@@ -1,0 +1,9 @@
+# Parent-state interventions and parallel-reader ablation
+
+Use experiment 015's environment and checkpoints. Add the sibling experiment 015 directory to the Python path. Run audit.py, summarize.py and branch_only.py. All weights are frozen. Each panel uses three experiment 014 pre-branch COG parents, with 320 episode evaluations per seed and four answers per episode. The word panel reuses word-pair prompts across source-family indices, so the pooled counts are not independent trials.
+
+In the load panel the recipient contains two irrelevant records, while the donor contains an equal number of spaces. At the question boundary both continuations are identical. In the word panel the recipient sees True/Fake and the donor sees a familiar source marker in the corresponding role. The cut is immediately after the four-letter marker. In the first-letter panel the donor changes only the first byte of True/Fake; suffixes from the cut onward are identical. The resulting nonce strings have no assigned semantic labels.
+
+Swap one component at a time: the raw-byte tail, side state, recurrent hidden vector, first eight protected slots, or remaining background bank in layer zero or one. Full-state donor continuation and self-continuation are checked against ordinary whole-prompt argmax outputs. The eligible set consists of strict recipient failures that the matched full donor solves. Counts of rescued episodes for distinct component interventions can overlap. Changing many coordinates together localizes a causal carrier and leaves the learning dynamics and the particular harmful write unresolved.
+
+The parallel-reader assay takes the selected 015 recurrent branch's own unblended next-token logits on the five original audit panels. This can be compared with the archived parent-only and blended outputs in experiment 015. No alternate reader or probe is trained.
