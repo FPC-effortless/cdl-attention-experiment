@@ -27,7 +27,15 @@ def run(seed):
                 for e,fn in zip(envs,funcs):e['delta']=fn
             digits=((x>=48)&(x<=51)).nonzero().reshape(len(x),5,2)[:,:,1]
             # Prefix contains original owners 0,1, revision owner 0, then 2,3.
-            pos=digits[torch.arange(len(x)),torch.tensor([0,1,3,4])[ow]]
+            import re
+            positions=[]
+            for row in x.tolist():
+                text=bytes(row).decode('ascii')
+                name=text.split('What code for ')[1].rstrip('?')
+                hit=re.search(r'\b'+re.escape(name)+r':([0-3])',text)
+                assert hit is not None
+                positions.append(hit.start(1))
+            pos=torch.tensor(positions)
             predictions=[base.numpy()]
             for layer in (0,1):
                 for mode in ('target_key','negative_key','zero_read','double_read'):
