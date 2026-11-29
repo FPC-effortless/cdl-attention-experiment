@@ -1,4 +1,5 @@
 from calibrate027 import *
+from sealed027 import fresh,DEST
 import io,zipfile,hashlib
 
 def read(p):return json.loads(p.read_text())
@@ -11,13 +12,14 @@ def aggregate():
     for seed in SEEDS:
         for shift,n in [(0,736),(901,160),(2600,128),(2700,320)]:
             bad.update(name for _,ns,*_ in training(seed+shift)[:n] for name in ns)
-    records,_,_=held()
-    keep=np.array([not bad.intersection(ns) for _,ns in records]);assert keep.sum()>24
+    records,_,_=fresh()
+    keep=np.array([not bad.intersection(ns) for _,ns in records]);assert keep.all()
     summary={'held_worlds_per_seed':int(keep.sum()),'test':{},'held':{},'diagnostics':{},'oracle':{},'collision':{}}
     for prefix in ('test','held','oracle','collision'):
-        tags=sorted({p.stem.split('-')[2] for p in ROOT.glob(prefix+'-*.json')})
+        source=ROOT if prefix=='test' else DEST
+        tags=sorted({p.stem.split('-')[2] for p in source.glob(prefix+'-*.json')})
         for tag in tags:
-            ds=[read(ROOT/f'{prefix}-{seed}-{tag}.json') for seed in SEEDS]
+            ds=[read(source/f'{prefix}-{seed}-{tag}.json') for seed in SEEDS]
             if prefix=='collision':
                 own=[];unrelated=[]
                 for d in ds:
@@ -50,13 +52,13 @@ def aggregate():
 
 def finish():
     summary=aggregate()
-    assert len(list(ROOT.glob('dev-*.json')))==39 and len(summary['test'])==11 and len(summary['held'])==9 and len(summary['oracle'])==2
+    assert len(list(ROOT.glob('dev-*.json')))==39 and len(summary['test'])==11 and len(summary['held'])==8 and len(summary['oracle'])==2
     (ROOT/'summary.json').write_text(json.dumps(summary,indent=2))
-    paths=sorted(list(ROOT.glob('*.py'))+list(ROOT.glob('*.md'))+list(ROOT.glob('*.json'))+list(ROOT.glob('*-aux11.pt'))+list(ROOT.glob('*-111.pt')))
+    paths=sorted(list(ROOT.glob('*.py'))+list(ROOT.glob('*.md'))+list(ROOT.glob('*.json'))+list(ROOT.glob('*-aux11.pt'))+list(ROOT.glob('*-111.pt'))+list(DEST.glob('*.json')))
     archive=Path('/mnt/data/COG_027_circuit_binding.zip')
     with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED,compresslevel=2) as z:
-        for f in paths:z.write(f,f.name)
-        z.writestr('hashes.json',json.dumps({f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in paths}))
+        for f in paths:z.write(f,str(f.relative_to(ROOT)))
+        z.writestr('hashes.json',json.dumps({str(f.relative_to(ROOT)):hashlib.sha256(f.read_bytes()).hexdigest() for f in paths}))
     with zipfile.ZipFile(archive) as z:
         for f,digest in json.loads(z.read('hashes.json')).items():assert hashlib.sha256(z.read(f)).hexdigest()==digest
         for seed in SEEDS:
