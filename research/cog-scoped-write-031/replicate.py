@@ -2,14 +2,15 @@
 from fit031 import *
 import study031 as core
 import time
-def second():
+def second(seed_value=31689,exclude=()):
     fit,dev,first=panels()
     banned={x for w,n,p in fit+dev+first for x in n};old={key(w) for w,n,p in fit+dev+first}
     for seed in SEEDS:
         for shift,lim in ((0,736),(901,160),(2600,128),(2700,320),(2800,448),(2900,256),(3100,736)):
             for w,n,*_ in training(seed+shift)[:lim]:old.add(key(w));banned.update(n)
     for w,n in sealed()[0]+cases()[0]:old.add(key(w));banned.update(n)
-    rng=np.random.default_rng(31689);out=[]
+    for w,n,p in exclude:old.add(key(w));banned.update(n)
+    rng=np.random.default_rng(seed_value);out=[]
     while len(out)<48:
         ids=rng.permutation(4);v=rng.integers(4,size=4)
         if v[0]==v[1] or len(set(v))==4:continue
