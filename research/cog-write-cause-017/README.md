@@ -1,0 +1,15 @@
+# Native COG write-factor diagnosis
+
+All three pre-branch COG parents are loaded through experiment 015's hash-checked setup. Each of three panels has 320 episode evaluations per seed, with four ordinary full-vocabulary answers per episode. The source panels reuse underlying prompts across family indices in the novel-recipient arm. The counts are paired descriptive results, not independent-trial p-values.
+
+Replay only layer one's native background matrix from immediately before the changed bytes. Its update is B' = B + r g k (v - k^T B)^T, where r is the hard background-role indicator, g is the squared sigmoid write strength, k is the normalized key and v is the candidate value. Use all 16 subsets of donor terms and diagnostic insert-only, erase-only and no-write replays. All remaining model state comes from the recipient. The native and all-donor endpoints must match their direct-state counterparts in all four predictions. For the load panel the donor replaces exactly 24 bytes with spaces. For the source panel the donor uses familiar role words. For the initial panel the donor exchanges only the first character of True/Fake. Nonce spellings carry no semantic meaning.
+
+The readout test removes the component of each interfering update lying along the later question's actual background read vectors. It uses the later question and is diagnostic only. A rotated subspace of equal rank is the control. Neither this intervention nor the gap-freezing intervention is an inference algorithm.
+
+The learning test starts each of the same three checkpoints under each of three prefix assignments. Suffixes always predict source role. F/T either predict role, predict the opposite role, or are crossed between roles within every update. Each arm sees both prefixes equally often and is optimized for the identical four answer targets for 160 updates. The test evaluates both congruent and incongruent prefix assignments, the old familiar family pairs, and True/Fake. This identifies the effect of the tested exposure manipulation; it does not reconstruct a counterfactual of the entire pretraining history.
+
+Use experiment 015's environment and native checkpoint directory. Run factors.py, readout.py and learning.py, then summary.py.
+
+The addresses.py intervention uses only the preceding three stored-digit write keys (the two original records and the revision). At each later distractor digit, remove from the new write direction its projection onto their span. The matched control rotates the same subspace in the 24-dimensional bank. Address energy is the fraction of squared normalized distractor-key length inside the span. This intervention uses fact positions supplied by the diagnostic; it is not a proposed model rule. Include addresses.py before summary.py.
+
+geometry.py varies all four names and all four digits at the final byte of the same record template. gain.py additionally holds the first layer's sigmoid-squared write strength at one of three fixed values at all digit positions; it leaves the native role, key and payload unchanged. Strict scoring includes the unmodified bystander after both source roles.
