@@ -64,7 +64,7 @@ def update(m,opt,record,arm):
     opt.zero_grad();loss.backward();torch.nn.utils.clip_grad_norm_(m.parameters(),1);opt.step()
 
 def measure(m,data,pairs):
-    return {f'{pos}_{label}':evaluate(m,'match',pos,data,source,True)
+    return {f'{pos}_{label}':[flag for j in range(0,len(data),4) for flag in evaluate(m,'match',pos,data[j:j+4],source,True)]
             for pos in ('near','far') for label,source in [('known',(BASE,)),('novel',pairs)]}
 
 def name(arm):return ''.join(map(str,arm))
@@ -102,7 +102,7 @@ def audit(job):
     (ROOT/f'test-{seed}-{tag}.json').write_text(json.dumps(metrics,separators=(',',':')))
 if __name__=='__main__':
     torch.set_num_threads(1)
-    with ProcessPoolExecutor(6) as pool:
+    with ProcessPoolExecutor(3) as pool:
         list(pool.map(screen,itertools.product(SEEDS,ARMS)))
         best=selection()
         arms=list(dict.fromkeys([best,(0,0,0)]))
