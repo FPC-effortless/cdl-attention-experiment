@@ -9,7 +9,7 @@ def merged(ds):
     return np.asarray(ds).sum((0,1)).tolist()
 def fmt(v):return ' / '.join(map(str,v))
 def table(data):
-    cols=list(next(iter(data.values())));return ['| Condition | '+' | '.join(cols)+' |','|---'*(len(cols)+1)+'|']+['| '+key+' | '+' | '.join(fmt(row[c]) for c in cols)+' |' for key,row in data.items()]
+    cols=list(next(iter(data.values())));return ['| Condition | '+' | '.join(cols)+' |','|---'*(len(cols)+1)+'|']+['| '+key.replace('|',' · ')+' | '+' | '.join(fmt(row[c]) for c in cols)+' |' for key,row in data.items()]
 def run():
     stages=('screen','confirm','oracle','post','graft','learned','collision','select-test')
     sums={k:merged(load(k)) for k in stages};m=sums['confirm'];v=sums['learned'];ws=load('whitespace');sums['space']={k:[d[k] for d in ws] for k in ws[0]}
