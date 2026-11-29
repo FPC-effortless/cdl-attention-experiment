@@ -15,3 +15,7 @@ The central correction is that COG-038's near parity was against nine-pass GQA. 
 - [Archive links, exact versions, hashes and validation receipt](research/cog-thread-handoff-20261129/ARTIFACT_CUSTODY.json)
 
 The three workspace evidence ZIP parts contain all 823 retained local research files, partitioned without overlap. The source snapshot contains 1,303 tracked files and the compressed 604-file historical text snapshot. All five initial Library writes succeeded. The start-here document is subsequently updated in place with direct archive links; the custody receipt records its initial version. Large checkpoints live in Library and are linked here rather than duplicated as Git blobs. Access follows the owner's existing GitHub/Library permissions; no new public sharing was enabled.
+
+## Current-build identity boundary
+
+[Current standard/thinking identity status](research/cog-thread-handoff-20261129/CURRENT_BUILD_IDENTITY.md): neither intended current source-and-checkpoint pair has been established by this handoff. COG-040 and the LR series remain historical controls. Do not infer that standard=HH or thinking=U, or promote a task-specific checkpoint to a general language release.
