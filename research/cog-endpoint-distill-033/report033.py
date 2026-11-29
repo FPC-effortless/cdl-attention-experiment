@@ -2,7 +2,10 @@ import numpy as np,json,zipfile,hashlib
 from pathlib import Path
 root=Path(__file__).resolve().parent
 seeds=(9731,9743,9769)
-def read(path):return json.loads((root/path).read_text())
+def read(path):
+    file=root/path
+    if not file.exists():file=root/path.replace(':','@')
+    return json.loads(file.read_text())
 def table(files):
     return {k:np.array([d[k] for d in files]).sum((0,1)).tolist() if k!='chunk_error' else max(d[k] for d in files) for k in files[0]}
 def load(tag,stage='test'):return [read(f'{stage}-{s}-{tag}.json') for s in seeds]
@@ -37,7 +40,7 @@ def pack(tags):
     with zipfile.ZipFile(dest,'w',zipfile.ZIP_DEFLATED) as z:
         for f in sorted(root.iterdir()):
             if f.suffix not in ('.pt','.py','.json','.md'):continue
-            data=f.read_bytes();hs[f.name]=hashlib.sha256(data).hexdigest();z.writestr(f.name,data)
+            data=f.read_bytes();name=f.name.replace(':','@');hs[name]=hashlib.sha256(data).hexdigest();z.writestr(name,data)
         z.writestr('SHA256.json',json.dumps(hs,indent=2))
     with zipfile.ZipFile(dest) as z:assert z.testzip() is None and all(hashlib.sha256(z.read(k)).hexdigest()==v for k,v in hs.items())
     print(len(hs),dest.stat().st_size)
