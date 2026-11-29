@@ -1,0 +1,9 @@
+# COG-034 gain experiments and confirmation
+
+The endpoint-only models were followed by two gain corrections on the same frozen backbone. Run gain034.py before limit034.py. The gain teacher uses the parent's effective write amplitude at the corresponding fact digit of a matched Log passage. Digit positions are available in training. At evaluation the correction runs on the incoming byte stream using the model's inferred role. A training world contains multiple correlated cases. The three model seeds are 9731, 9743 and 9769.
+
+The unrestricted correction interpolates the original and predicted amplitudes. Four blend strengths were screened. The restricted correction only increases gain when both the current gain is below a cutoff and the predicted increase exceeds a minimum. Eight threshold/blend combinations were screened on 12 development worlds with Log, Book, List and New tag. Selection prioritizes jointly preserving the development Log reversal and strict counts, then worst transfer reversal count, summed transfer strict count, and Log reversal count. No restricted combination met the first development condition. Thresholds were frozen before confirmation.
+
+Run locked034.py for the third independently drawn panel, which compares COG-033, broad COG-032, unrestricted gain and restricted gain. Town and Daily memo extend the seven-format panel. Run portable034.py to export and validate checkpoint and chunked-state reloading and final034.py to aggregate and package. Scripts use imports and predecessor artifacts from the COG research checkout. Full versus chunked comparisons use a tolerance of 0.002 logits.
+
+The prior templates and model seeds recur across panels. The panel comparisons estimate performance on new worlds from the same generator. Tests on noncanonical language, independent retraining seeds and longer natural-language documents are separate questions.
