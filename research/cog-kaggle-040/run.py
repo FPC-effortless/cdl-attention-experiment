@@ -1,11 +1,14 @@
 import os,sys,zipfile,pathlib,hashlib,json,subprocess,time
 root=pathlib.Path('/kaggle/working/cog040')
 root.mkdir(exist_ok=True)
-archive=next(pathlib.Path('/kaggle/input').rglob('cog040-input.zip'))
-with zipfile.ZipFile(archive) as z:
-    assert z.testzip() is None
-    assert all(not pathlib.PurePosixPath(n).is_absolute() and '..' not in pathlib.PurePosixPath(n).parts for n in z.namelist())
-    z.extractall(root)
+archives=list(pathlib.Path('/kaggle/input').rglob('cog040-input.zip'))
+if archives:
+    with zipfile.ZipFile(archives[0]) as z:
+        assert z.testzip() is None
+        assert all(not pathlib.PurePosixPath(n).is_absolute() and '..' not in pathlib.PurePosixPath(n).parts for n in z.namelist())
+        z.extractall(root)
+else:
+    root=next(pathlib.Path('/kaggle/input').rglob('manifest.json')).parent
 manifest=json.loads((root/'manifest.json').read_text())
 for name,digest in manifest.items():
     assert hashlib.sha256((root/name).read_bytes()).hexdigest()==digest,name
