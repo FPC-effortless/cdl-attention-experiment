@@ -2,7 +2,9 @@
 from train026 import *
 @torch.inference_mode()
 def trace(job):
-    seed,lex=job;m=build(seed,0);m.load_state_dict(torch.load(STAGES/f'long-{seed}-000-fresh-640.pt',weights_only=True));m.eval()
+    seed,lex,*variant=job;m=build(seed,0)
+    path=ROOT/f'{seed}-{variant[0]}.pt' if variant else STAGES/f'long-{seed}-000-fresh-640.pt'
+    m.load_state_dict(torch.load(path,weights_only=True));m.eval()
     p=m.parent;l=p.core.blocks[0];d=panels()[1];out={}
     for pos in ('near','far'):
         result=[]
@@ -27,7 +29,7 @@ def trace(job):
                 pred=initial*g[n,last+1:].prod(0)
                 result.append([x.size(1)-last-1,initial.norm().item(),end.norm().item(),(pred-end).abs().max().item()])
         out[pos]=result
-    (ROOT/f'decay-{seed}-{lex}.json').write_text(json.dumps(out,separators=(',',':')))
+    (ROOT/('-'.join(['decay',str(seed),lex,*variant])+'.json')).write_text(json.dumps(out,separators=(',',':')))
 if __name__=='__main__':
     torch.set_num_threads(1)
     with ProcessPoolExecutor(3) as ex:list(ex.map(trace,itertools.product(SEEDS,('known','novel'))))
