@@ -12,6 +12,7 @@ def cost(seed,code):
     _,state=m(x[:,:41],carry=True)
     replay=m(x[:,41:],state=state)
     def bytes_(v):
+        if v is None:return 0
         if torch.is_tensor(v):return v.element_size()*v.numel()
         return sum(bytes_(elem) for elem in v)
     timings=[]
