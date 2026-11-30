@@ -1,0 +1,1062 @@
+{
+  "study": "COG-STANDARD-001-S1-P",
+  "status": "COMPLETED_PILOT_FAILED_COMPETENCE_NO_RELEASE",
+  "source_base": "a0a1c5fd9bb109b43b2e1c4bf40822d1db345365",
+  "lock_sha256": "4e97f77a0610627742f3c8c7a4057c72730cecd61f3bbdfbf88fa74c273d599e",
+  "corpus_artifact_id": 15233623638,
+  "corpus_sha256": "550627d8df59a1c52ecfd50489c3f82ec537c1ff9dba163ae7900d4e36bec8ae",
+  "corpus_members_verified": 8,
+  "training_families": 1024,
+  "held_name_families": 256,
+  "delay_families": 128,
+  "syntax_shift_families": 128,
+  "historically_exposed_language_dev_windows": 256,
+  "steps_per_arm": 256,
+  "arms_completed": 9,
+  "fact_targets": 36864,
+  "language_targets": 589824,
+  "audited_terminal_predictions": 18432,
+  "oracle": {
+    "correct": 6144,
+    "total": 6144
+  },
+  "baseline": {
+    "dev": {
+      "latest": {
+        "correct": 256,
+        "total": 1024,
+        "strict": 0
+      },
+      "first": {
+        "correct": 394,
+        "total": 1024,
+        "strict": 0
+      },
+      "second": {
+        "correct": 374,
+        "total": 1024,
+        "strict": 0
+      }
+    },
+    "long": {
+      "latest": {
+        "correct": 128,
+        "total": 512,
+        "strict": 0
+      },
+      "first": {
+        "correct": 197,
+        "total": 512,
+        "strict": 0
+      },
+      "second": {
+        "correct": 187,
+        "total": 512,
+        "strict": 0
+      }
+    },
+    "syntax": {
+      "latest": {
+        "correct": 128,
+        "total": 512,
+        "strict": 0
+      },
+      "first": {
+        "correct": 200,
+        "total": 512,
+        "strict": 0
+      },
+      "second": {
+        "correct": 184,
+        "total": 512,
+        "strict": 0
+      }
+    }
+  },
+  "results": {
+    "A0": {
+      "receipt": {
+        "arm": "A0",
+        "seed": 202611290213,
+        "steps": 256,
+        "parameters": 1077024,
+        "parent_sha256": "bc892b9c2cc74bb26770165233ff1daa7434a96e24365112d6e4529fb31b4e4a",
+        "checkpoint_sha256": "fd06d2a251814d0ff6b1ec504c65d72e040a684c34ce2d0bac7de035a99beda1",
+        "restart_sha256": "78aa72695d6238a6871305b3693157422be786228a58d889a89c628240f80aa2",
+        "lock_sha256": "4e97f77a0610627742f3c8c7a4057c72730cecd61f3bbdfbf88fa74c273d599e",
+        "torch": "2.10.0+cpu",
+        "device": "cpu",
+        "fact_targets": 4096,
+        "fact_prompt_bytes": 77824,
+        "language_targets": 65536,
+        "optimizer": "fresh AdamW .001 betas .9/.95 wd .01 clip 1.0",
+        "loss": "answer CE + .25 * language CE",
+        "seconds_to_checkpoint": 15.486788581999917,
+        "scope": "local engineering screen; no release admission"
+      },
+      "initial_metrics": {
+        "dev": {
+          "n": 256,
+          "correct": 0,
+          "strict": 0,
+          "restricted_correct": 124,
+          "restricted_strict": 0,
+          "revision_A": 0,
+          "retention_B": 0,
+          "nll": 5.286537170410156
+        },
+        "long": {
+          "n": 128,
+          "correct": 0,
+          "strict": 0,
+          "restricted_correct": 62,
+          "restricted_strict": 0,
+          "revision_A": 0,
+          "retention_B": 0,
+          "nll": 5.630194187164307
+        },
+        "syntax": {
+          "n": 128,
+          "correct": 0,
+          "strict": 0,
+          "restricted_correct": 71,
+          "restricted_strict": 0,
+          "revision_A": 0,
+          "retention_B": 0,
+          "nll": 5.360716342926025
+        },
+        "language_bpb": 1.9619339926857458
+      },
+      "final_metrics": {
+        "dev": {
+          "n": 256,
+          "correct": 126,
+          "strict": 0,
+          "restricted_correct": 126,
+          "restricted_strict": 0,
+          "revision_A": 0,
+          "retention_B": 40,
+          "nll": 2.109565258026123
+        },
+        "long": {
+          "n": 128,
+          "correct": 56,
+          "strict": 0,
+          "restricted_correct": 56,
+          "restricted_strict": 0,
+          "revision_A": 0,
+          "retention_B": 13,
+          "nll": 2.103795051574707
+        },
+        "syntax": {
+          "n": 128,
+          "correct": 68,
+          "strict": 0,
+          "restricted_correct": 68,
+          "restricted_strict": 0,
+          "revision_A": 0,
+          "retention_B": 21,
+          "nll": 2.1015572547912598
+        },
+        "language_bpb": 2.705107459505925
+      },
+      "language_delta_bpb": 0.743173466820179,
+      "causal_decision_diagnostics": {
+        "dev": {
+          "pre_owner_switch": 2,
+          "post_owner_switch": 0,
+          "prediction_revision_change": 1,
+          "strict": 0
+        },
+        "long": {
+          "pre_owner_switch": 0,
+          "post_owner_switch": 0,
+          "prediction_revision_change": 0,
+          "strict": 0
+        },
+        "syntax": {
+          "pre_owner_switch": 0,
+          "post_owner_switch": 0,
+          "prediction_revision_change": 0,
+          "strict": 0
+        }
+      }
+    },
+    "GRU-scratch": {
+      "receipt": {
+        "arm": "GRU-scratch",
+        "seed": 202611290213,
+        "steps": 256,
+        "parameters": 1084800,
+        "parent_sha256": null,
+        "checkpoint_sha256": "b73727cd9dcb149fee652d9912b1d70f023b5600679c7c6db7c00e2c14a8a629",
+        "restart_sha256": "cbeaa06bf4307bcf3cd7cbc4ec24221a79ae6c2f3707e69bf9ac39b284bbc8ed",
+        "lock_sha256": "4e97f77a0610627742f3c8c7a4057c72730cecd61f3bbdfbf88fa74c273d599e",
+        "torch": "2.10.0+cpu",
+        "device": "cpu",
+        "fact_targets": 4096,
+        "fact_prompt_bytes": 77824,
+        "language_targets": 65536,
+        "optimizer": "fresh AdamW .001 betas .9/.95 wd .01 clip 1.0",
+        "loss": "answer CE + .25 * language CE",
+        "seconds_to_checkpoint": 22.60388093000006,
+        "scope": "local engineering screen; no release admission"
+      },
+      "initial_metrics": {
+        "dev": {
+          "n": 256,
+          "correct": 0,
+          "strict": 0,
+          "restricted_correct": 123,
+          "restricted_strict": 0,
+          "revision_A": 0,
+          "retention_B": 0,
+          "nll": 38.986846923828125
+        },
+        "long": {
+          "n": 128,
+          "correct": 0,
+          "strict": 0,
+          "restricted_correct": 74,
+          "restricted_strict": 0,
+          "revision_A": 0,
+          "retention_B": 0,
+          "nll": 39.330440521240234
+        },
+        "syntax": {
+          "n": 128,
+          "correct": 1,
+          "strict": 0,
+          "restricted_correct": 50,
+          "restricted_strict": 0,
+          "revision_A": 0,
+          "retention_B": 0,
+          "nll": 34.241493225097656
+        },
+        "language_bpb": 43.5674527900908
+      },
+      "final_metrics": {
+        "dev": {
+          "n": 256,
+          "correct": 366,
+          "strict": 0,
+          "restricted_correct": 366,
+          "restricted_strict": 0,
+          "revision_A": 12,
+          "retention_B": 83,
+          "nll": 1.841897964477539
+        },
+        "long": {
+          "n": 128,
+          "correct": 149,
+          "strict": 0,
+          "restricted_correct": 149,
+          "restricted_strict": 0,
+          "revision_A": 6,
+          "retention_B": 37,
+          "nll": 2.3827714920043945
+        },
+        "syntax": {
+          "n": 128,
+          "correct": 50,
+          "strict": 0,
+          "restricted_correct": 117,
+          "restricted_strict": 0,
+          "revision_A": 2,
+          "retention_B": 7,
+          "nll": 7.025672912597656
+        },
+        "language_bpb": 3.969654096828768
+      },
+      "language_delta_bpb": -39.59779869326203,
+      "causal_decision_diagnostics": {
+        "dev": {
+          "pre_owner_switch": 21,
+          "post_owner_switch": 8,
+          "prediction_revision_change": 110,
+          "strict": 0
+        },
+        "long": {
+          "pre_owner_switch": 14,
+          "post_owner_switch": 10,
+          "prediction_revision_change": 33,
+          "strict": 0
+        },
+        "syntax": {
+          "pre_owner_switch": 7,
+          "post_owner_switch": 6,
+          "prediction_revision_change": 27,
+          "strict": 0
+        }
+      }
+    },
+    "HH": {
+      "receipt": {
+        "arm": "HH",
+        "seed": 202611290213,
+        "steps": 256,
+        "parameters": 1077504,
+        "parent_sha256": "97df33e00a0b232aa853e15de5477a375b204aceecd1ce7e4592cd840b0fa58b",
+        "checkpoint_sha256": "d9660429b4865d47fb82db9bafb634e68437cb3846b72f1d2ec3373dfb3fc1c2",
+        "restart_sha256": "85dff4eb01a74a560f6b436358d3b17f088028dda6d191dcfc46ecf58cec4b28",
+        "lock_sha256": "4e97f77a0610627742f3c8c7a4057c72730cecd61f3bbdfbf88fa74c273d599e",
+        "torch": "2.10.0+cpu",
+        "device": "cpu",
+        "fact_targets": 4096,
+        "fact_prompt_bytes": 77824,
+        "language_targets": 65536,
+        "optimizer": "fresh AdamW .001 betas .9/.95 wd .01 clip 1.0",
+        "loss": "answer CE + .25 * language CE",
+        "seconds_to_checkpoint": 21.812333608000017,
+        "scope": "local engineering screen; no release admission"
+      },
+      "initial_metrics": {
+        "dev": {
+          "n": 256,
+          "correct": 0,
+          "strict": 0,
+          "restricted_correct": 121,
+          "restricted_strict": 0,
+          "revision_A": 0,
+          "retention_B": 0,
+          "nll": 7.911776542663574
+        },
+        "long": {
+          "n": 128,
+          "correct": 0,
+          "strict": 0,
+          "restricted_correct": 73,
+          "restricted_strict": 0,
+          "revision_A": 0,
+          "retention_B": 0,
+          "nll": 9.270931243896484
+        },
+        "syntax": {
+          "n": 128,
+          "correct": 0,
+          "strict": 0,
+          "restricted_correct": 67,
+          "restricted_strict": 0,
+          "revision_A": 0,
+          "retention_B": 0,
+          "nll": 8.490302085876465
+        },
+        "language_bpb": 1.9005095498428635
+      },
+      "final_metrics": {
+        "dev": {
+          "n": 256,
+          "correct": 263,
+          "strict": 0,
+          "restricted_correct": 263,
+          "restricted_strict": 0,
+          "revision_A": 14,
+          "retention_B": 47,
+          "nll": 1.8661000728607178
+        },
+        "long": {
+          "n": 128,
+          "correct": 149,
+          "strict": 0,
+          "restricted_correct": 149,
+          "restricted_strict": 0,
+          "revision_A": 8,
+          "retention_B": 35,
+          "nll": 1.8315727710723877
+        },
+        "syntax": {
+          "n": 128,
+          "correct": 129,
+          "strict": 0,
+          "restricted_correct": 129,
+          "restricted_strict": 0,
+          "revision_A": 7,
+          "retention_B": 22,
+          "nll": 1.8805832862854004
+        },
+        "language_bpb": 2.6167086564342488
+      },
+      "language_delta_bpb": 0.7161991065913853,
+      "causal_decision_diagnostics": {
+        "dev": {
+          "pre_owner_switch": 12,
+          "post_owner_switch": 19,
+          "prediction_revision_change": 134,
+          "strict": 0
+        },
+        "long": {
+          "pre_owner_switch": 6,
+          "post_owner_switch": 10,
+          "prediction_revision_change": 70,
+          "strict": 0
+        },
+        "syntax": {
+          "pre_owner_switch": 19,
+          "post_owner_switch": 17,
+          "prediction_revision_change": 64,
+          "strict": 0
+        }
+      }
+    },
+    "REPAIR009-HH": {
+      "receipt": {
+        "arm": "REPAIR009-HH",
+        "seed": 202611290213,
+        "steps": 256,
+        "parameters": 1077504,
+        "parent_sha256": "4d532cb33b48166e57043ea22b1f799387da025d2a9be209d6083d7e5be0156e",
+        "checkpoint_sha256": "e1d9adc9f35d56201fa3cc28002e2614c42c6422a0d575df8dce1a889668cfaa",
+        "restart_sha256": "bc91c16d9c1a771787e28eb5a8831f798d25a8c31656be1bc8a17edcd4d29728",
+        "lock_sha256": "4e97f77a0610627742f3c8c7a4057c72730cecd61f3bbdfbf88fa74c273d599e",
+        "torch": "2.10.0+cpu",
+        "device": "cpu",
+        "fact_targets": 4096,
+        "fact_prompt_bytes": 77824,
+        "language_targets": 65536,
+        "optimizer": "fresh AdamW .001 betas .9/.95 wd .01 clip 1.0",
+        "loss": "answer CE + .25 * language CE",
+        "seconds_to_checkpoint": 17.757142493999936,
+        "scope": "local engineering screen; no release admission"
+      },
+      "initial_metrics": {
+        "dev": {
+          "n": 256,
+          "correct": 0,
+          "strict": 0,
+          "restricted_correct": 120,
+          "restricted_strict": 0,
+          "revision_A": 0,
+          "retention_B": 0,
+          "nll": 7.909365653991699
+        },
+        "long": {
+          "n": 128,
+          "correct": 0,
+          "strict": 0,
+          "restricted_correct": 73,
+          "restricted_strict": 0,
+          "revision_A": 0,
+          "retention_B": 0,
+          "nll": 9.27017593383789
+        },
+        "syntax": {
+          "n": 128,
+          "correct": 0,
+          "strict": 0,
+          "restricted_correct": 67,
+          "restricted_strict": 0,
+          "revision_A": 0,
+          "retention_B": 0,
+          "nll": 8.488414764404297
+        },
+        "language_bpb": 1.9004995402510412
+      },
+      "final_metrics": {
+        "dev": {
+          "n": 256,
+          "correct": 268,
+          "strict": 0,
+          "restricted_correct": 268,
+          "restricted_strict": 0,
+          "revision_A": 14,
+          "retention_B": 51,
+          "nll": 1.8678327798843384
+        },
+        "long": {
+          "n": 128,
+          "correct": 150,
+          "strict": 0,
+          "restricted_correct": 150,
+          "restricted_strict": 0,
+          "revision_A": 8,
+          "retention_B": 35,
+          "nll": 1.8333436250686646
+        },
+        "syntax": {
+          "n": 128,
+          "correct": 124,
+          "strict": 0,
+          "restricted_correct": 124,
+          "restricted_strict": 0,
+          "revision_A": 6,
+          "retention_B": 21,
+          "nll": 1.8826786279678345
+        },
+        "language_bpb": 2.6190185681823244
+      },
+      "language_delta_bpb": 0.7185190279312832,
+      "causal_decision_diagnostics": {
+        "dev": {
+          "pre_owner_switch": 12,
+          "post_owner_switch": 17,
+          "prediction_revision_change": 131,
+          "strict": 0
+        },
+        "long": {
+          "pre_owner_switch": 5,
+          "post_owner_switch": 11,
+          "prediction_revision_change": 68,
+          "strict": 0
+        },
+        "syntax": {
+          "pre_owner_switch": 20,
+          "post_owner_switch": 19,
+          "prediction_revision_change": 67,
+          "strict": 0
+        }
+      }
+    },
+    "REPAIR009-U": {
+      "receipt": {
+        "arm": "REPAIR009-U",
+        "seed": 202611290213,
+        "steps": 256,
+        "parameters": 1076268,
+        "parent_sha256": "a2b1d4f887e3a7420730bbd72385258f3d47ee7cf324950895399fed25bac430",
+        "checkpoint_sha256": "1e0cd6297516975ab8a8e0cae1a9965d41e2eb70b0f8892aa749b5500aa97852",
+        "restart_sha256": "67acaf3ea08db9d5c87256885b39d78d5c76af86bd601758b19b67f3d3d11415",
+        "lock_sha256": "4e97f77a0610627742f3c8c7a4057c72730cecd61f3bbdfbf88fa74c273d599e",
+        "torch": "2.10.0+cpu",
+        "device": "cpu",
+        "fact_targets": 4096,
+        "fact_prompt_bytes": 77824,
+        "language_targets": 65536,
+        "optimizer": "fresh AdamW .001 betas .9/.95 wd .01 clip 1.0",
+        "loss": "answer CE + .25 * language CE",
+        "seconds_to_checkpoint": 25.262161864000063,
+        "scope": "local engineering screen; no release admission"
+      },
+      "initial_metrics": {
+        "dev": {
+          "n": 256,
+          "correct": 0,
+          "strict": 0,
+          "restricted_correct": 132,
+          "restricted_strict": 0,
+          "revision_A": 0,
+          "retention_B": 0,
+          "nll": 4.918472766876221
+        },
+        "long": {
+          "n": 128,
+          "correct": 0,
+          "strict": 0,
+          "restricted_correct": 64,
+          "restricted_strict": 0,
+          "revision_A": 0,
+          "retention_B": 0,
+          "nll": 5.135077476501465
+        },
+        "syntax": {
+          "n": 128,
+          "correct": 0,
+          "strict": 0,
+          "restricted_correct": 62,
+          "restricted_strict": 0,
+          "revision_A": 0,
+          "retention_B": 0,
+          "nll": 4.4344868659973145
+        },
+        "language_bpb": 1.8920466151307727
+      },
+      "final_metrics": {
+        "dev": {
+          "n": 256,
+          "correct": 111,
+          "strict": 0,
+          "restricted_correct": 111,
+          "restricted_strict": 0,
+          "revision_A": 0,
+          "retention_B": 24,
+          "nll": 2.1045680046081543
+        },
+        "long": {
+          "n": 128,
+          "correct": 70,
+          "strict": 0,
+          "restricted_correct": 70,
+          "restricted_strict": 0,
+          "revision_A": 0,
+          "retention_B": 19,
+          "nll": 2.096597909927368
+        },
+        "syntax": {
+          "n": 128,
+          "correct": 53,
+          "strict": 0,
+          "restricted_correct": 53,
+          "restricted_strict": 0,
+          "revision_A": 0,
+          "retention_B": 9,
+          "nll": 2.098740339279175
+        },
+        "language_bpb": 2.6287299031232934
+      },
+      "language_delta_bpb": 0.7366832879925207,
+      "causal_decision_diagnostics": {
+        "dev": {
+          "pre_owner_switch": 0,
+          "post_owner_switch": 4,
+          "prediction_revision_change": 4,
+          "strict": 0
+        },
+        "long": {
+          "pre_owner_switch": 0,
+          "post_owner_switch": 0,
+          "prediction_revision_change": 0,
+          "strict": 0
+        },
+        "syntax": {
+          "pre_owner_switch": 0,
+          "post_owner_switch": 0,
+          "prediction_revision_change": 0,
+          "strict": 0
+        }
+      }
+    },
+    "context_address": {
+      "receipt": {
+        "arm": "context_address",
+        "seed": 202611290213,
+        "steps": 256,
+        "parameters": 1077504,
+        "parent_sha256": "7aeca8d0a7721e3c37e94d2f21c89fff60f3c941b36caeec985da5aa50200906",
+        "checkpoint_sha256": "e78e6d8566a18be9c784db24527b0638104f3be2fd396934c72a0789f04b0c71",
+        "restart_sha256": "59cd3a5e475c29c7c3ad6ff494a6de99632d1d1bdaf4b90cd125099063bae58f",
+        "lock_sha256": "4e97f77a0610627742f3c8c7a4057c72730cecd61f3bbdfbf88fa74c273d599e",
+        "torch": "2.10.0+cpu",
+        "device": "cpu",
+        "fact_targets": 4096,
+        "fact_prompt_bytes": 77824,
+        "language_targets": 65536,
+        "optimizer": "fresh AdamW .001 betas .9/.95 wd .01 clip 1.0",
+        "loss": "answer CE + .25 * language CE",
+        "seconds_to_checkpoint": 18.691123522999987,
+        "scope": "local engineering screen; no release admission"
+      },
+      "initial_metrics": {
+        "dev": {
+          "n": 256,
+          "correct": 0,
+          "strict": 0,
+          "restricted_correct": 122,
+          "restricted_strict": 0,
+          "revision_A": 0,
+          "retention_B": 0,
+          "nll": 6.846473693847656
+        },
+        "long": {
+          "n": 128,
+          "correct": 0,
+          "strict": 0,
+          "restricted_correct": 65,
+          "restricted_strict": 0,
+          "revision_A": 0,
+          "retention_B": 0,
+          "nll": 6.5172882080078125
+        },
+        "syntax": {
+          "n": 128,
+          "correct": 0,
+          "strict": 0,
+          "restricted_correct": 70,
+          "restricted_strict": 0,
+          "revision_A": 0,
+          "retention_B": 0,
+          "nll": 6.272448539733887
+        },
+        "language_bpb": 1.9001394871815802
+      },
+      "final_metrics": {
+        "dev": {
+          "n": 256,
+          "correct": 269,
+          "strict": 0,
+          "restricted_correct": 269,
+          "restricted_strict": 0,
+          "revision_A": 9,
+          "retention_B": 55,
+          "nll": 1.9084455966949463
+        },
+        "long": {
+          "n": 128,
+          "correct": 136,
+          "strict": 0,
+          "restricted_correct": 136,
+          "restricted_strict": 0,
+          "revision_A": 5,
+          "retention_B": 34,
+          "nll": 1.8983687162399292
+        },
+        "syntax": {
+          "n": 128,
+          "correct": 105,
+          "strict": 0,
+          "restricted_correct": 105,
+          "restricted_strict": 0,
+          "revision_A": 5,
+          "retention_B": 18,
+          "nll": 1.9206147193908691
+        },
+        "language_bpb": 2.6201335249897957
+      },
+      "language_delta_bpb": 0.7199940378082155,
+      "causal_decision_diagnostics": {
+        "dev": {
+          "pre_owner_switch": 27,
+          "post_owner_switch": 32,
+          "prediction_revision_change": 113,
+          "strict": 0
+        },
+        "long": {
+          "pre_owner_switch": 0,
+          "post_owner_switch": 1,
+          "prediction_revision_change": 50,
+          "strict": 0
+        },
+        "syntax": {
+          "pre_owner_switch": 8,
+          "post_owner_switch": 8,
+          "prediction_revision_change": 47,
+          "strict": 0
+        }
+      }
+    },
+    "context_joint": {
+      "receipt": {
+        "arm": "context_joint",
+        "seed": 202611290213,
+        "steps": 256,
+        "parameters": 1077504,
+        "parent_sha256": "ac8dbe0b81dec712f188c4fc9251819a018c70ac7475713c1c9de1d22a1a06bb",
+        "checkpoint_sha256": "8ed749fb1acc49fdfe22cee1b402ac4b22369a7a22904ce8dd6a12eda28e1d43",
+        "restart_sha256": "445debb7cb93a08300c73234a2b45c67bb353a066d3cf8fd7cc8708828d49159",
+        "lock_sha256": "4e97f77a0610627742f3c8c7a4057c72730cecd61f3bbdfbf88fa74c273d599e",
+        "torch": "2.10.0+cpu",
+        "device": "cpu",
+        "fact_targets": 4096,
+        "fact_prompt_bytes": 77824,
+        "language_targets": 65536,
+        "optimizer": "fresh AdamW .001 betas .9/.95 wd .01 clip 1.0",
+        "loss": "answer CE + .25 * language CE",
+        "seconds_to_checkpoint": 20.060432751999997,
+        "scope": "local engineering screen; no release admission"
+      },
+      "initial_metrics": {
+        "dev": {
+          "n": 256,
+          "correct": 0,
+          "strict": 0,
+          "restricted_correct": 122,
+          "restricted_strict": 0,
+          "revision_A": 0,
+          "retention_B": 0,
+          "nll": 7.174030303955078
+        },
+        "long": {
+          "n": 128,
+          "correct": 0,
+          "strict": 0,
+          "restricted_correct": 68,
+          "restricted_strict": 0,
+          "revision_A": 0,
+          "retention_B": 0,
+          "nll": 9.85800838470459
+        },
+        "syntax": {
+          "n": 128,
+          "correct": 0,
+          "strict": 0,
+          "restricted_correct": 59,
+          "restricted_strict": 0,
+          "revision_A": 0,
+          "retention_B": 0,
+          "nll": 8.217533111572266
+        },
+        "language_bpb": 1.9017785926924957
+      },
+      "final_metrics": {
+        "dev": {
+          "n": 256,
+          "correct": 125,
+          "strict": 0,
+          "restricted_correct": 125,
+          "restricted_strict": 0,
+          "revision_A": 0,
+          "retention_B": 39,
+          "nll": 2.1090245246887207
+        },
+        "long": {
+          "n": 128,
+          "correct": 59,
+          "strict": 0,
+          "restricted_correct": 59,
+          "restricted_strict": 0,
+          "revision_A": 0,
+          "retention_B": 17,
+          "nll": 2.1086978912353516
+        },
+        "syntax": {
+          "n": 128,
+          "correct": 53,
+          "strict": 0,
+          "restricted_correct": 54,
+          "restricted_strict": 0,
+          "revision_A": 0,
+          "retention_B": 13,
+          "nll": 2.2012526988983154
+        },
+        "language_bpb": 2.61101978004684
+      },
+      "language_delta_bpb": 0.7092411873543445,
+      "causal_decision_diagnostics": {
+        "dev": {
+          "pre_owner_switch": 13,
+          "post_owner_switch": 20,
+          "prediction_revision_change": 8,
+          "strict": 0
+        },
+        "long": {
+          "pre_owner_switch": 0,
+          "post_owner_switch": 0,
+          "prediction_revision_change": 0,
+          "strict": 0
+        },
+        "syntax": {
+          "pre_owner_switch": 5,
+          "post_owner_switch": 6,
+          "prediction_revision_change": 1,
+          "strict": 0
+        }
+      }
+    },
+    "context_role": {
+      "receipt": {
+        "arm": "context_role",
+        "seed": 202611290213,
+        "steps": 256,
+        "parameters": 1077504,
+        "parent_sha256": "325086869363c93c52dbe78fcd92ff71556fde516d47f8911ad78a1e6dbea7ba",
+        "checkpoint_sha256": "413dae3b0631a57b4e0939aa83717b570e2712d112e32567390edec38e5eb578",
+        "restart_sha256": "36cfe21f93a460c17181b4c16417a7dffbe19a12c5a8a69da7b9a72f7e89b9ae",
+        "lock_sha256": "4e97f77a0610627742f3c8c7a4057c72730cecd61f3bbdfbf88fa74c273d599e",
+        "torch": "2.10.0+cpu",
+        "device": "cpu",
+        "fact_targets": 4096,
+        "fact_prompt_bytes": 77824,
+        "language_targets": 65536,
+        "optimizer": "fresh AdamW .001 betas .9/.95 wd .01 clip 1.0",
+        "loss": "answer CE + .25 * language CE",
+        "seconds_to_checkpoint": 19.17942749299982,
+        "scope": "local engineering screen; no release admission"
+      },
+      "initial_metrics": {
+        "dev": {
+          "n": 256,
+          "correct": 0,
+          "strict": 0,
+          "restricted_correct": 123,
+          "restricted_strict": 0,
+          "revision_A": 0,
+          "retention_B": 0,
+          "nll": 7.079647064208984
+        },
+        "long": {
+          "n": 128,
+          "correct": 0,
+          "strict": 0,
+          "restricted_correct": 68,
+          "restricted_strict": 0,
+          "revision_A": 0,
+          "retention_B": 0,
+          "nll": 9.65040111541748
+        },
+        "syntax": {
+          "n": 128,
+          "correct": 0,
+          "strict": 0,
+          "restricted_correct": 77,
+          "restricted_strict": 0,
+          "revision_A": 0,
+          "retention_B": 0,
+          "nll": 8.440653800964355
+        },
+        "language_bpb": 1.8961136729509065
+      },
+      "final_metrics": {
+        "dev": {
+          "n": 256,
+          "correct": 107,
+          "strict": 0,
+          "restricted_correct": 107,
+          "restricted_strict": 0,
+          "revision_A": 0,
+          "retention_B": 23,
+          "nll": 2.1052958965301514
+        },
+        "long": {
+          "n": 128,
+          "correct": 70,
+          "strict": 0,
+          "restricted_correct": 70,
+          "restricted_strict": 0,
+          "revision_A": 0,
+          "retention_B": 18,
+          "nll": 2.099902391433716
+        },
+        "syntax": {
+          "n": 128,
+          "correct": 48,
+          "strict": 0,
+          "restricted_correct": 48,
+          "restricted_strict": 0,
+          "revision_A": 0,
+          "retention_B": 10,
+          "nll": 2.1088995933532715
+        },
+        "language_bpb": 2.6180815576584964
+      },
+      "language_delta_bpb": 0.7219678847075899,
+      "causal_decision_diagnostics": {
+        "dev": {
+          "pre_owner_switch": 15,
+          "post_owner_switch": 15,
+          "prediction_revision_change": 3,
+          "strict": 0
+        },
+        "long": {
+          "pre_owner_switch": 35,
+          "post_owner_switch": 36,
+          "prediction_revision_change": 1,
+          "strict": 0
+        },
+        "syntax": {
+          "pre_owner_switch": 47,
+          "post_owner_switch": 45,
+          "prediction_revision_change": 8,
+          "strict": 0
+        }
+      }
+    },
+    "local_joint": {
+      "receipt": {
+        "arm": "local_joint",
+        "seed": 202611290213,
+        "steps": 256,
+        "parameters": 1077504,
+        "parent_sha256": "301b6e2677ce27f5fa497c82f605422c5e7895c02b68e82018f2b6f33f8f5a86",
+        "checkpoint_sha256": "5edf79058ee0fdb78566635d25cdfe1ca6bddefb3b1042161f15a7d274e8f9ed",
+        "restart_sha256": "810e741949a931c1913df84a988034022ebbb16fea382d493f8ad3c673f3da47",
+        "lock_sha256": "4e97f77a0610627742f3c8c7a4057c72730cecd61f3bbdfbf88fa74c273d599e",
+        "torch": "2.10.0+cpu",
+        "device": "cpu",
+        "fact_targets": 4096,
+        "fact_prompt_bytes": 77824,
+        "language_targets": 65536,
+        "optimizer": "fresh AdamW .001 betas .9/.95 wd .01 clip 1.0",
+        "loss": "answer CE + .25 * language CE",
+        "seconds_to_checkpoint": 21.821701793000102,
+        "scope": "local engineering screen; no release admission"
+      },
+      "initial_metrics": {
+        "dev": {
+          "n": 256,
+          "correct": 0,
+          "strict": 0,
+          "restricted_correct": 113,
+          "restricted_strict": 0,
+          "revision_A": 0,
+          "retention_B": 0,
+          "nll": 5.5655388832092285
+        },
+        "long": {
+          "n": 128,
+          "correct": 0,
+          "strict": 0,
+          "restricted_correct": 58,
+          "restricted_strict": 0,
+          "revision_A": 0,
+          "retention_B": 0,
+          "nll": 8.708271026611328
+        },
+        "syntax": {
+          "n": 128,
+          "correct": 0,
+          "strict": 0,
+          "restricted_correct": 49,
+          "restricted_strict": 0,
+          "revision_A": 0,
+          "retention_B": 0,
+          "nll": 8.048152923583984
+        },
+        "language_bpb": 1.8924662346600827
+      },
+      "final_metrics": {
+        "dev": {
+          "n": 256,
+          "correct": 186,
+          "strict": 0,
+          "restricted_correct": 186,
+          "restricted_strict": 0,
+          "revision_A": 10,
+          "retention_B": 21,
+          "nll": 1.9953240156173706
+        },
+        "long": {
+          "n": 128,
+          "correct": 144,
+          "strict": 0,
+          "restricted_correct": 144,
+          "restricted_strict": 0,
+          "revision_A": 6,
+          "retention_B": 35,
+          "nll": 1.958075761795044
+        },
+        "syntax": {
+          "n": 128,
+          "correct": 67,
+          "strict": 0,
+          "restricted_correct": 67,
+          "restricted_strict": 0,
+          "revision_A": 2,
+          "retention_B": 5,
+          "nll": 2.0923264026641846
+        },
+        "language_bpb": 2.5778717129171325
+      },
+      "language_delta_bpb": 0.6854054782570498,
+      "causal_decision_diagnostics": {
+        "dev": {
+          "pre_owner_switch": 49,
+          "post_owner_switch": 38,
+          "prediction_revision_change": 150,
+          "strict": 0
+        },
+        "long": {
+          "pre_owner_switch": 7,
+          "post_owner_switch": 8,
+          "prediction_revision_change": 50,
+          "strict": 0
+        },
+        "syntax": {
+          "pre_owner_switch": 33,
+          "post_owner_switch": 28,
+          "prediction_revision_change": 57,
+          "strict": 0
+        }
+      }
+    }
+  },
+  "release_register": {
+    "standard_001": null,
+    "thinking_001": null,
+    "gate": "HOLD"
+  },
+  "kaggle": {
+    "credential_located": true,
+    "api_dns_resolution": "FAILED",
+    "submitted": false,
+    "gpu_preflight": "NOT_RUN",
+    "private_input_archive_sha256": "99c4df842182593e22a478d1ed4173edd5d481c2a0d434b8df21a4e782acd9b6"
+  }
+}

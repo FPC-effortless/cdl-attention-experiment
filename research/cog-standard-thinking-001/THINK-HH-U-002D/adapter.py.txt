@@ -1,0 +1,22 @@
+class Diagnostic(nn.Module):
+    def __init__(self,m):super().__init__();self.m=m
+    def forward(self,x,steps=(0,4)):
+        z,s,h=self.m(x,carry=True,features=True);h=h[:,-1:];out={0:z[:,-1]};rs=[t[0] for t in s[0]];banks=[t[1] for t in s[0]];sd=list(s[2]) if self.m.with_side else None
+        h0=h.clone(); rs0=list(rs); sd0=list(sd) if sd is not None else None
+        ty,key,_=self.m.local(x,self.m.core.emb)[2];p0=hard(ty[:,-1:].softmax(-1));a0=hard(key[:,-1:].softmax(-1))
+        for r in range(1,max(steps)+1):
+            if self.mode=='reset_work':rs=list(rs0);sd=list(sd0) if sd0 is not None else None
+            l=self.m.local; a=l.trunk(torch.cat([h]*5,-1));rp=hard(l.typ(a).softmax(-1));addr=hard(l.keyhead(l.key(a)).softmax(-1));
+            if 'router' in self.mode:rp,addr=p0,a0
+            rd=rp[...,2:3];w=rp[...,1:2]+rp[...,3:4]
+            for i,l in enumerate(self.m.core.blocks):
+                extra=None
+                if sd is not None:extra,sd[i]=self.m.sides[i](h,sd[i])
+                u=l.norm(h);v,g=l.inp(u).chunk(2,-1);g=.5+.49*g.sigmoid();g=g.unflatten(-1,(D//2,2)).mean(-1,keepdim=True).expand(*g.shape[:-1],D//2,2).flatten(-2)
+                rr,rs[i]=scan(v.tanh(),g,rs[i]);q=F.normalize(l.readaddr(u)[...,8:],dim=-1);b=banks[i];msg=(addr@b[:,:8])*(rd+w)+(q@b[:,8:])*rp[...,0:1];o=rr+l.combine(u+rr).sigmoid()*l.direct(msg)
+                if extra is not None:o=o+extra
+                h=h+l.out(o);h=h+l.ff(l.norm2(h))
+            if 'anchor' in self.mode:h=.5*h+.5*h0
+            h=self.m.core.norm(h)
+            if r in steps:out[r]=F.linear(h[:,0],self.m.core.emb.weight)
+        return out

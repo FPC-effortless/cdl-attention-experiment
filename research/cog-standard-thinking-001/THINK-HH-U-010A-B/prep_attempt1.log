@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/mnt/data/think010/work/experiment.py", line 111, in <module>
+    if sys.argv[1]=='prep':prep()
+                           ~~~~^^
+  File "/mnt/data/think010/work/experiment.py", line 32, in prep
+    archive=P.parents[1]/'COG_THINK_HH_U_009A_C_EVIDENCE.zip';z=zipfile.ZipFile(archive);name=next(n for n in z.namelist() if n.endswith('SHA256SUMS.json'));d=json.loads(z.read(name));assert all(hashlib.sha256(z.read(k)).hexdigest()==v for k,v in d.items());print('archive checked',len(d),flush=True)
+                                                                                                                                                                                               ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/think010/work/experiment.py", line 32, in <genexpr>
+    archive=P.parents[1]/'COG_THINK_HH_U_009A_C_EVIDENCE.zip';z=zipfile.ZipFile(archive);name=next(n for n in z.namelist() if n.endswith('SHA256SUMS.json'));d=json.loads(z.read(name));assert all(hashlib.sha256(z.read(k)).hexdigest()==v for k,v in d.items());print('archive checked',len(d),flush=True)
+                                                                                                                                                                                                                  ~~~~~~^^^
+  File "/usr/lib/python3.13/zipfile/__init__.py", line 1602, in read
+    with self.open(name, "r", pwd) as fp:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/zipfile/__init__.py", line 1639, in open
+    zinfo = self.getinfo(name)
+  File "/usr/lib/python3.13/zipfile/__init__.py", line 1567, in getinfo
+    raise KeyError(
+        'There is no item named %r in the archive' % name)
+KeyError: "There is no item named 'AUDIT.json' in the archive"

@@ -1,0 +1,931 @@
+{
+  "runs": 18,
+  "prediction_records_recounted": 258048,
+  "target_bytes_verified": 2048,
+  "baseline": {
+    "lookup": {
+      "oracle_pairs": 256,
+      "simple_pairs": 256,
+      "simple_answers": 512
+    },
+    "familiar": {
+      "oracle_pairs": 256,
+      "simple_pairs": 123,
+      "simple_answers": 246
+    },
+    "held": {
+      "oracle_pairs": 256,
+      "simple_pairs": 151,
+      "simple_answers": 302
+    },
+    "nonlinear": {
+      "oracle_pairs": 256,
+      "simple_pairs": 127,
+      "simple_answers": 254
+    }
+  },
+  "summary": {
+    "HH-a0-joint": {
+      "fits": 3,
+      "params": 1077504,
+      "training_seconds_mean": 21.619786562000172,
+      "panels": {
+        "lookup": {
+          "0": {
+            "answers": 173,
+            "pairs": 1,
+            "changed_query": 69
+          },
+          "1": {
+            "answers": 177,
+            "pairs": 0,
+            "changed_query": 0
+          },
+          "2": {
+            "answers": 177,
+            "pairs": 0,
+            "changed_query": 0
+          },
+          "4": {
+            "answers": 177,
+            "pairs": 0,
+            "changed_query": 0
+          },
+          "8": {
+            "answers": 177,
+            "pairs": 0,
+            "changed_query": 0
+          }
+        },
+        "familiar": {
+          "0": {
+            "answers": 194,
+            "pairs": 2,
+            "changed_query": 82
+          },
+          "1": {
+            "answers": 203,
+            "pairs": 0,
+            "changed_query": 0
+          },
+          "2": {
+            "answers": 203,
+            "pairs": 0,
+            "changed_query": 0
+          },
+          "4": {
+            "answers": 203,
+            "pairs": 0,
+            "changed_query": 0
+          },
+          "8": {
+            "answers": 203,
+            "pairs": 0,
+            "changed_query": 0
+          }
+        },
+        "held": {
+          "0": {
+            "answers": 192,
+            "pairs": 0,
+            "changed_query": 68
+          },
+          "1": {
+            "answers": 186,
+            "pairs": 0,
+            "changed_query": 0
+          },
+          "2": {
+            "answers": 186,
+            "pairs": 0,
+            "changed_query": 0
+          },
+          "4": {
+            "answers": 186,
+            "pairs": 0,
+            "changed_query": 0
+          },
+          "8": {
+            "answers": 186,
+            "pairs": 0,
+            "changed_query": 0
+          }
+        },
+        "nonlinear": {
+          "0": {
+            "answers": 224,
+            "pairs": 3,
+            "changed_query": 72
+          },
+          "1": {
+            "answers": 210,
+            "pairs": 0,
+            "changed_query": 0
+          },
+          "2": {
+            "answers": 210,
+            "pairs": 0,
+            "changed_query": 0
+          },
+          "4": {
+            "answers": 210,
+            "pairs": 0,
+            "changed_query": 0
+          },
+          "8": {
+            "answers": 210,
+            "pairs": 0,
+            "changed_query": 0
+          }
+        }
+      },
+      "counterfactual_pairs": 0,
+      "exact_prompt_overlap": {
+        "lookup": 0,
+        "familiar": 2,
+        "held": 0,
+        "nonlinear": 0
+      }
+    },
+    "HH-a2-direct": {
+      "fits": 3,
+      "params": 1077504,
+      "training_seconds_mean": 14.64543796833353,
+      "panels": {
+        "lookup": {
+          "0": {
+            "answers": 177,
+            "pairs": 0,
+            "changed_query": 0
+          },
+          "1": {
+            "answers": 177,
+            "pairs": 0,
+            "changed_query": 0
+          },
+          "2": {
+            "answers": 168,
+            "pairs": 0,
+            "changed_query": 0
+          },
+          "4": {
+            "answers": 167,
+            "pairs": 0,
+            "changed_query": 2
+          },
+          "8": {
+            "answers": 0,
+            "pairs": 0,
+            "changed_query": 156
+          }
+        },
+        "familiar": {
+          "0": {
+            "answers": 203,
+            "pairs": 0,
+            "changed_query": 0
+          },
+          "1": {
+            "answers": 203,
+            "pairs": 0,
+            "changed_query": 0
+          },
+          "2": {
+            "answers": 195,
+            "pairs": 0,
+            "changed_query": 0
+          },
+          "4": {
+            "answers": 195,
+            "pairs": 0,
+            "changed_query": 0
+          },
+          "8": {
+            "answers": 0,
+            "pairs": 0,
+            "changed_query": 155
+          }
+        },
+        "held": {
+          "0": {
+            "answers": 186,
+            "pairs": 0,
+            "changed_query": 0
+          },
+          "1": {
+            "answers": 186,
+            "pairs": 0,
+            "changed_query": 0
+          },
+          "2": {
+            "answers": 180,
+            "pairs": 0,
+            "changed_query": 0
+          },
+          "4": {
+            "answers": 180,
+            "pairs": 0,
+            "changed_query": 0
+          },
+          "8": {
+            "answers": 0,
+            "pairs": 0,
+            "changed_query": 137
+          }
+        },
+        "nonlinear": {
+          "0": {
+            "answers": 210,
+            "pairs": 0,
+            "changed_query": 0
+          },
+          "1": {
+            "answers": 210,
+            "pairs": 0,
+            "changed_query": 0
+          },
+          "2": {
+            "answers": 207,
+            "pairs": 0,
+            "changed_query": 0
+          },
+          "4": {
+            "answers": 207,
+            "pairs": 0,
+            "changed_query": 0
+          },
+          "8": {
+            "answers": 0,
+            "pairs": 0,
+            "changed_query": 141
+          }
+        }
+      },
+      "counterfactual_pairs": 0,
+      "exact_prompt_overlap": {
+        "lookup": 0,
+        "familiar": 2,
+        "held": 0,
+        "nonlinear": 0
+      }
+    },
+    "HH-a2-joint": {
+      "fits": 3,
+      "params": 1077504,
+      "training_seconds_mean": 21.98849951366674,
+      "panels": {
+        "lookup": {
+          "0": {
+            "answers": 174,
+            "pairs": 1,
+            "changed_query": 58
+          },
+          "1": {
+            "answers": 177,
+            "pairs": 0,
+            "changed_query": 0
+          },
+          "2": {
+            "answers": 177,
+            "pairs": 0,
+            "changed_query": 0
+          },
+          "4": {
+            "answers": 177,
+            "pairs": 0,
+            "changed_query": 0
+          },
+          "8": {
+            "answers": 177,
+            "pairs": 0,
+            "changed_query": 0
+          }
+        },
+        "familiar": {
+          "0": {
+            "answers": 204,
+            "pairs": 1,
+            "changed_query": 70
+          },
+          "1": {
+            "answers": 203,
+            "pairs": 0,
+            "changed_query": 0
+          },
+          "2": {
+            "answers": 203,
+            "pairs": 0,
+            "changed_query": 0
+          },
+          "4": {
+            "answers": 203,
+            "pairs": 0,
+            "changed_query": 0
+          },
+          "8": {
+            "answers": 203,
+            "pairs": 0,
+            "changed_query": 0
+          }
+        },
+        "held": {
+          "0": {
+            "answers": 190,
+            "pairs": 0,
+            "changed_query": 63
+          },
+          "1": {
+            "answers": 186,
+            "pairs": 0,
+            "changed_query": 0
+          },
+          "2": {
+            "answers": 186,
+            "pairs": 0,
+            "changed_query": 0
+          },
+          "4": {
+            "answers": 186,
+            "pairs": 0,
+            "changed_query": 0
+          },
+          "8": {
+            "answers": 186,
+            "pairs": 0,
+            "changed_query": 0
+          }
+        },
+        "nonlinear": {
+          "0": {
+            "answers": 220,
+            "pairs": 3,
+            "changed_query": 66
+          },
+          "1": {
+            "answers": 210,
+            "pairs": 0,
+            "changed_query": 0
+          },
+          "2": {
+            "answers": 210,
+            "pairs": 0,
+            "changed_query": 0
+          },
+          "4": {
+            "answers": 210,
+            "pairs": 0,
+            "changed_query": 0
+          },
+          "8": {
+            "answers": 210,
+            "pairs": 0,
+            "changed_query": 0
+          }
+        }
+      },
+      "counterfactual_pairs": 0,
+      "exact_prompt_overlap": {
+        "lookup": 0,
+        "familiar": 2,
+        "held": 0,
+        "nonlinear": 0
+      }
+    },
+    "U-a0-joint": {
+      "fits": 3,
+      "params": 1076268,
+      "training_seconds_mean": 26.014387438666745,
+      "panels": {
+        "lookup": {
+          "0": {
+            "answers": 161,
+            "pairs": 1,
+            "changed_query": 43
+          },
+          "1": {
+            "answers": 174,
+            "pairs": 0,
+            "changed_query": 0
+          },
+          "2": {
+            "answers": 172,
+            "pairs": 0,
+            "changed_query": 4
+          },
+          "4": {
+            "answers": 165,
+            "pairs": 0,
+            "changed_query": 0
+          },
+          "8": {
+            "answers": 165,
+            "pairs": 0,
+            "changed_query": 0
+          }
+        },
+        "familiar": {
+          "0": {
+            "answers": 291,
+            "pairs": 0,
+            "changed_query": 50
+          },
+          "1": {
+            "answers": 277,
+            "pairs": 0,
+            "changed_query": 1
+          },
+          "2": {
+            "answers": 278,
+            "pairs": 0,
+            "changed_query": 4
+          },
+          "4": {
+            "answers": 264,
+            "pairs": 0,
+            "changed_query": 0
+          },
+          "8": {
+            "answers": 264,
+            "pairs": 0,
+            "changed_query": 0
+          }
+        },
+        "held": {
+          "0": {
+            "answers": 269,
+            "pairs": 0,
+            "changed_query": 53
+          },
+          "1": {
+            "answers": 253,
+            "pairs": 0,
+            "changed_query": 0
+          },
+          "2": {
+            "answers": 253,
+            "pairs": 0,
+            "changed_query": 1
+          },
+          "4": {
+            "answers": 247,
+            "pairs": 0,
+            "changed_query": 0
+          },
+          "8": {
+            "answers": 247,
+            "pairs": 0,
+            "changed_query": 0
+          }
+        },
+        "nonlinear": {
+          "0": {
+            "answers": 285,
+            "pairs": 1,
+            "changed_query": 62
+          },
+          "1": {
+            "answers": 263,
+            "pairs": 0,
+            "changed_query": 0
+          },
+          "2": {
+            "answers": 263,
+            "pairs": 0,
+            "changed_query": 3
+          },
+          "4": {
+            "answers": 264,
+            "pairs": 0,
+            "changed_query": 0
+          },
+          "8": {
+            "answers": 264,
+            "pairs": 0,
+            "changed_query": 0
+          }
+        }
+      },
+      "counterfactual_pairs": 0,
+      "exact_prompt_overlap": {
+        "lookup": 0,
+        "familiar": 2,
+        "held": 0,
+        "nonlinear": 0
+      }
+    },
+    "U-a2-direct": {
+      "fits": 3,
+      "params": 1076268,
+      "training_seconds_mean": 15.798740640999918,
+      "panels": {
+        "lookup": {
+          "0": {
+            "answers": 162,
+            "pairs": 0,
+            "changed_query": 76
+          },
+          "1": {
+            "answers": 174,
+            "pairs": 0,
+            "changed_query": 27
+          },
+          "2": {
+            "answers": 172,
+            "pairs": 1,
+            "changed_query": 50
+          },
+          "4": {
+            "answers": 177,
+            "pairs": 2,
+            "changed_query": 97
+          },
+          "8": {
+            "answers": 199,
+            "pairs": 0,
+            "changed_query": 2
+          }
+        },
+        "familiar": {
+          "0": {
+            "answers": 280,
+            "pairs": 4,
+            "changed_query": 73
+          },
+          "1": {
+            "answers": 204,
+            "pairs": 0,
+            "changed_query": 22
+          },
+          "2": {
+            "answers": 192,
+            "pairs": 2,
+            "changed_query": 47
+          },
+          "4": {
+            "answers": 188,
+            "pairs": 2,
+            "changed_query": 89
+          },
+          "8": {
+            "answers": 134,
+            "pairs": 0,
+            "changed_query": 1
+          }
+        },
+        "held": {
+          "0": {
+            "answers": 261,
+            "pairs": 4,
+            "changed_query": 82
+          },
+          "1": {
+            "answers": 184,
+            "pairs": 0,
+            "changed_query": 30
+          },
+          "2": {
+            "answers": 178,
+            "pairs": 0,
+            "changed_query": 48
+          },
+          "4": {
+            "answers": 178,
+            "pairs": 0,
+            "changed_query": 111
+          },
+          "8": {
+            "answers": 129,
+            "pairs": 0,
+            "changed_query": 0
+          }
+        },
+        "nonlinear": {
+          "0": {
+            "answers": 302,
+            "pairs": 4,
+            "changed_query": 77
+          },
+          "1": {
+            "answers": 213,
+            "pairs": 2,
+            "changed_query": 34
+          },
+          "2": {
+            "answers": 202,
+            "pairs": 2,
+            "changed_query": 46
+          },
+          "4": {
+            "answers": 194,
+            "pairs": 0,
+            "changed_query": 84
+          },
+          "8": {
+            "answers": 134,
+            "pairs": 0,
+            "changed_query": 0
+          }
+        }
+      },
+      "counterfactual_pairs": 0,
+      "exact_prompt_overlap": {
+        "lookup": 0,
+        "familiar": 2,
+        "held": 0,
+        "nonlinear": 0
+      }
+    },
+    "U-a2-joint": {
+      "fits": 3,
+      "params": 1076268,
+      "training_seconds_mean": 25.993035178333532,
+      "panels": {
+        "lookup": {
+          "0": {
+            "answers": 166,
+            "pairs": 1,
+            "changed_query": 17
+          },
+          "1": {
+            "answers": 179,
+            "pairs": 0,
+            "changed_query": 5
+          },
+          "2": {
+            "answers": 182,
+            "pairs": 0,
+            "changed_query": 0
+          },
+          "4": {
+            "answers": 182,
+            "pairs": 0,
+            "changed_query": 0
+          },
+          "8": {
+            "answers": 182,
+            "pairs": 0,
+            "changed_query": 0
+          }
+        },
+        "familiar": {
+          "0": {
+            "answers": 270,
+            "pairs": 0,
+            "changed_query": 22
+          },
+          "1": {
+            "answers": 204,
+            "pairs": 0,
+            "changed_query": 18
+          },
+          "2": {
+            "answers": 201,
+            "pairs": 0,
+            "changed_query": 0
+          },
+          "4": {
+            "answers": 201,
+            "pairs": 0,
+            "changed_query": 0
+          },
+          "8": {
+            "answers": 201,
+            "pairs": 0,
+            "changed_query": 0
+          }
+        },
+        "held": {
+          "0": {
+            "answers": 249,
+            "pairs": 0,
+            "changed_query": 17
+          },
+          "1": {
+            "answers": 187,
+            "pairs": 0,
+            "changed_query": 8
+          },
+          "2": {
+            "answers": 189,
+            "pairs": 0,
+            "changed_query": 0
+          },
+          "4": {
+            "answers": 189,
+            "pairs": 0,
+            "changed_query": 0
+          },
+          "8": {
+            "answers": 189,
+            "pairs": 0,
+            "changed_query": 0
+          }
+        },
+        "nonlinear": {
+          "0": {
+            "answers": 266,
+            "pairs": 0,
+            "changed_query": 18
+          },
+          "1": {
+            "answers": 211,
+            "pairs": 0,
+            "changed_query": 7
+          },
+          "2": {
+            "answers": 199,
+            "pairs": 0,
+            "changed_query": 0
+          },
+          "4": {
+            "answers": 199,
+            "pairs": 0,
+            "changed_query": 0
+          },
+          "8": {
+            "answers": 199,
+            "pairs": 0,
+            "changed_query": 0
+          }
+        }
+      },
+      "counterfactual_pairs": 0,
+      "exact_prompt_overlap": {
+        "lookup": 0,
+        "familiar": 2,
+        "held": 0,
+        "nonlinear": 0
+      }
+    }
+  },
+  "state_diagnostics": {
+    "HH-a0-joint-3811": {
+      "background_role_fraction": 0.7890625,
+      "protected_role_fraction": 0.0,
+      "state_bytes": 3104,
+      "context_bank_diff_l2": 0.04698529839515686,
+      "context_tv_0": 0.002815499436110258,
+      "context_tv_4": 0.00047429301775991917
+    },
+    "HH-a0-joint-3817": {
+      "background_role_fraction": 1.0,
+      "protected_role_fraction": 0.0,
+      "state_bytes": 3104,
+      "context_bank_diff_l2": 0.4907723665237427,
+      "context_tv_0": 0.0027175559662282467,
+      "context_tv_4": 0.00041123328264802694
+    },
+    "HH-a0-joint-3829": {
+      "background_role_fraction": 1.0,
+      "protected_role_fraction": 0.0,
+      "state_bytes": 3104,
+      "context_bank_diff_l2": 1.117909550666809,
+      "context_tv_0": 0.002250503748655319,
+      "context_tv_4": 0.0005361653747968376
+    },
+    "HH-a2-direct-3811": {
+      "background_role_fraction": 1.0,
+      "protected_role_fraction": 0.0,
+      "state_bytes": 3104,
+      "context_bank_diff_l2": 0.16799339652061462,
+      "context_tv_0": 0.0058481935411691666,
+      "context_tv_4": 0.016525177285075188
+    },
+    "HH-a2-direct-3817": {
+      "background_role_fraction": 1.0,
+      "protected_role_fraction": 0.0,
+      "state_bytes": 3104,
+      "context_bank_diff_l2": 0.6947027444839478,
+      "context_tv_0": 0.002969681750983,
+      "context_tv_4": 0.005647965241223574
+    },
+    "HH-a2-direct-3829": {
+      "background_role_fraction": 1.0,
+      "protected_role_fraction": 0.0,
+      "state_bytes": 3104,
+      "context_bank_diff_l2": 0.2870182693004608,
+      "context_tv_0": 0.0023265122435986996,
+      "context_tv_4": 0.007314156740903854
+    },
+    "HH-a2-joint-3811": {
+      "background_role_fraction": 0.6458333134651184,
+      "protected_role_fraction": 0.0,
+      "state_bytes": 3104,
+      "context_bank_diff_l2": 0.021370697766542435,
+      "context_tv_0": 0.003301442600786686,
+      "context_tv_4": 0.0005348679842427373,
+      "batch1_ms_median": {
+        "0": 2.1168570001464104,
+        "4": 4.517918000146892
+      }
+    },
+    "HH-a2-joint-3817": {
+      "background_role_fraction": 1.0,
+      "protected_role_fraction": 0.0,
+      "state_bytes": 3104,
+      "context_bank_diff_l2": 0.3960423469543457,
+      "context_tv_0": 0.0026803542859852314,
+      "context_tv_4": 0.0004126687999814749,
+      "batch1_ms_median": {
+        "0": 2.076556999782042,
+        "4": 4.772656000113784
+      }
+    },
+    "HH-a2-joint-3829": {
+      "background_role_fraction": 1.0,
+      "protected_role_fraction": 0.0,
+      "state_bytes": 3104,
+      "context_bank_diff_l2": 1.2391270399093628,
+      "context_tv_0": 0.0029254534747451544,
+      "context_tv_4": 0.0005051589105278254,
+      "batch1_ms_median": {
+        "0": 2.0987200000490702,
+        "4": 4.478357999687432
+      }
+    },
+    "U-a0-joint-3811": {
+      "background_role_fraction": 1.0,
+      "protected_role_fraction": 0.0,
+      "state_bytes": 3232,
+      "context_bank_diff_l2": 1.371669054031372,
+      "context_tv_0": 0.14392293989658356,
+      "context_tv_4": 0.07563422620296478
+    },
+    "U-a0-joint-3817": {
+      "background_role_fraction": 1.0,
+      "protected_role_fraction": 0.0,
+      "state_bytes": 3232,
+      "context_bank_diff_l2": 0.7381778359413147,
+      "context_tv_0": 0.010789071209728718,
+      "context_tv_4": 0.0002994565584231168
+    },
+    "U-a0-joint-3829": {
+      "background_role_fraction": 1.0,
+      "protected_role_fraction": 0.0,
+      "state_bytes": 3232,
+      "context_bank_diff_l2": 1.338096022605896,
+      "context_tv_0": 0.04060898721218109,
+      "context_tv_4": 0.03984031453728676
+    },
+    "U-a2-direct-3811": {
+      "background_role_fraction": 1.0,
+      "protected_role_fraction": 0.0,
+      "state_bytes": 3232,
+      "context_bank_diff_l2": 0.0663221925497055,
+      "context_tv_0": 0.008709809742867947,
+      "context_tv_4": 0.0017636017873883247
+    },
+    "U-a2-direct-3817": {
+      "background_role_fraction": 1.0,
+      "protected_role_fraction": 0.0,
+      "state_bytes": 3232,
+      "context_bank_diff_l2": 0.017683222889900208,
+      "context_tv_0": 0.002503383671864867,
+      "context_tv_4": 0.0003339190734550357
+    },
+    "U-a2-direct-3829": {
+      "background_role_fraction": 1.0,
+      "protected_role_fraction": 0.0,
+      "state_bytes": 3232,
+      "context_bank_diff_l2": 1.4949398040771484,
+      "context_tv_0": 0.056333739310503006,
+      "context_tv_4": 0.0054627214558422565
+    },
+    "U-a2-joint-3811": {
+      "background_role_fraction": 1.0,
+      "protected_role_fraction": 0.0,
+      "state_bytes": 3232,
+      "context_bank_diff_l2": 0.23395812511444092,
+      "context_tv_0": 0.008521505631506443,
+      "context_tv_4": 0.0005015009082853794,
+      "batch1_ms_median": {
+        "0": 2.852199999779259,
+        "4": 7.149818000016239
+      }
+    },
+    "U-a2-joint-3817": {
+      "background_role_fraction": 1.0,
+      "protected_role_fraction": 0.0,
+      "state_bytes": 3232,
+      "context_bank_diff_l2": 0.07106990367174149,
+      "context_tv_0": 0.0024800030514597893,
+      "context_tv_4": 0.00027847144519910216,
+      "batch1_ms_median": {
+        "0": 2.939689999948314,
+        "4": 7.3940119996223075
+      }
+    },
+    "U-a2-joint-3829": {
+      "background_role_fraction": 1.0,
+      "protected_role_fraction": 0.0,
+      "state_bytes": 3232,
+      "context_bank_diff_l2": 1.4783434867858887,
+      "context_tv_0": 0.06239220127463341,
+      "context_tv_4": 0.0006640427745878696,
+      "batch1_ms_median": {
+        "0": 2.8273030002310406,
+        "4": 6.96346100039591
+      }
+    }
+  }
+}
