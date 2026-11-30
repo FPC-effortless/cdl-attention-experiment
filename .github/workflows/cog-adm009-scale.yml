@@ -1,0 +1,60 @@
+name: COG ADM-009 independent scale and convergence calibration
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'research/cog-world-model/adm009/**'
+      - '.github/workflows/cog-adm009-scale.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  matched-fits:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        kind: [cog, gqa, gru]
+        width: [128, 384]
+        seed: [1001, 1002, 1003]
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU dependencies
+        run: |
+          python -m pip install numpy==2.2.6
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+      - name: Verify source identity and run full fit
+        working-directory: research/cog-world-model/adm009
+        run: |
+          set -o pipefail
+          printf '%s\n' '7dccddbf09e09c0ba3e464ac5e142e2aab3de26f31363a8f60f6ad4d74c5ce6c  experiment.py' 'eaf5ae7973957bc68330fe754a8aa6cdb1199189413fee6995aa749f809e75c8  model.py' | sha256sum -c -
+          python experiment.py "${{ matrix.kind }}" --width "${{ matrix.width }}" --seed "${{ matrix.seed }}" --steps 2400 2>&1 | tee train.log
+      - name: Check terminal results and archive
+        working-directory: research/cog-world-model/adm009
+        run: |
+          python -c "import json,glob; p=glob.glob('*_*.json'); assert len(p)==1; x=json.load(open(p[0])); assert x['steps']==2400 and 'audit' in x and 'ood' in x; print(x['parameters'])"
+          sha256sum experiment.py model.py PROTOCOL.md REMOTE_SCALE_PROTOCOL.md *.pt *.json train.log > SHA256SUMS
+      - name: Preserve successful and failed run evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: adm009-${{ matrix.kind }}-${{ matrix.width }}-${{ matrix.seed }}
+          path: |
+            research/cog-world-model/adm009/experiment.py
+            research/cog-world-model/adm009/model.py
+            research/cog-world-model/adm009/PROTOCOL.md
+            research/cog-world-model/adm009/REMOTE_SCALE_PROTOCOL.md
+            research/cog-world-model/adm009/*.pt
+            research/cog-world-model/adm009/*.json
+            research/cog-world-model/adm009/train.log
+            research/cog-world-model/adm009/SHA256SUMS
+          retention-days: 90
