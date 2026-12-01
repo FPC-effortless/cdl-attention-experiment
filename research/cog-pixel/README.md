@@ -30,3 +30,8 @@ PIXEL-003: frozen matched comparison of positional mean-pooled byte caption cond
 6. Pixel Art Atlas (https://huggingface.co/datasets/Angais/pixel-art-atlas-1.4m) is not admitted: archive ingestion and commercial rights review pending; the CC0 dedication cannot override other rights. Local runtime had no CUDA and DNS failure for external hosts. Do not treat the public data card as a verified local dataset.
 
 **Custody warning:** The original archives above are preserved in the conversation, but not yet confirmed in GitHub. A source/summary commit is not full historical custody. Do not close archival work until the original binary archives have been uploaded and their SHA-256 readback verified.
+
+## 2026-12-01 research checkpoint
+- Durable continuation ledger: [#158](https://github.com/FPC-effortless/cdl-attention-experiment/issues/158).
+- PIXEL-003 completed: 10 fits; 1,966,080 target presentations; 10 reloaded checkpoint audits and 40 metric checks; zero nonempty greedy and zero exact sampled images. Caption intervention has measurable but weak sensitivity. No scientific promotion.
+- Verified immutable source/results commit: c596a9d70313088423625f89536c1bee32864043; 160/160 inventoried Git blobs match. The raw output ZIP contains 92 files. Local restore verifies all 248 non-checkpoint manifest entries (137 + 111), with 22 original checkpoint files still missing from GitHub. Read REPLAY.md and AGENTS.md. The original large archive custody tasks remain open; do not infer that they were uploaded.
