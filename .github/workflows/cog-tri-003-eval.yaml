@@ -1,0 +1,58 @@
+name: COG-TRI-003 trained checkpoint diagnostic qualification
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches: [research/cog-tri-003-diagnostics]
+    paths: ['.github/workflows/cog-tri-003-eval.yaml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: cog-tri-003-diagnostic-9311
+  cancel-in-progress: false
+env:
+  OMP_NUM_THREADS: '4'
+  MKL_NUM_THREADS: '4'
+  OPENBLAS_NUM_THREADS: '4'
+jobs:
+  evaluate:
+    if: github.event.pull_request.head.ref == 'research/cog-tri-003-eval-s1-9311' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.10.0
+          python -m pip install numpy==2.3.5
+      - uses: actions/download-artifact@v4
+        with:
+          name: tri-fit-HHUAHHUA-9311
+          path: ${{ runner.temp }}/fit
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          run-id: '46565146812'
+      - uses: actions/download-artifact@v4
+        with:
+          name: tri-corpus
+          path: ${{ runner.temp }}/corpus
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          run-id: '46565146812'
+      - name: Verify checkpoint and run frozen diagnostic panel
+        run: |
+          echo '9ded010a462c86d75b07851d7150acf81a869e11fe93fae012da9fd1f2bca556  checkpoint.pt' | (cd "$RUNNER_TEMP/fit" && sha256sum -c -)
+          python research/cog-tri-001/diagnostic_preflight.py
+          python -u research/cog-tri-001/diagnostics.py --checkpoint "$RUNNER_TEMP/fit/checkpoint.pt" --data "$RUNNER_TEMP/corpus" --out "$RUNNER_TEMP/diagnostics" --threads 4
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tri-s1-HHUAHHUA-9311-diagnostics
+          path: ${{ runner.temp }}/diagnostics
+          retention-days: 30
+          if-no-files-found: warn

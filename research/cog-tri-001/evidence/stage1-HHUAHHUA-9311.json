@@ -1,0 +1,80 @@
+{
+  "source_commit": "6059f3ab31e0391588e222f82fe6a5564e96edfc",
+  "diagnostic_commit": "a5e64bdef6468e5010efc5acf1f97a251efaa0d3",
+  "training_run": 46565146812,
+  "training_job": 142362689693,
+  "artifact_id": 15450098310,
+  "artifact_expires_at": "2026-12-31T03:49:17Z",
+  "artifact_bytes": 19428092,
+  "stage_receipt": {
+    "stage": 1,
+    "stage_complete": true,
+    "full_horizon_complete": false,
+    "step": 1024,
+    "targets": 12582912,
+    "stage_targets": 12582912,
+    "dev": {
+      "bpb": 2.007509743230284,
+      "accuracy": 0.590540334177473,
+      "targets": 5029184
+    },
+    "lock": {
+      "arm": "HHUAHHUA",
+      "seed": 9311,
+      "config": {
+        "d": 128,
+        "layers": "HHUAHHUA",
+        "ff": 467,
+        "heads": 4,
+        "vocab": 256
+      },
+      "parameters": 1700728,
+      "frontend_sha256": "510195f9f0fd3f4c7c2338cdcd4fc560265dc38b489c4217f64f438cb7cae3ee",
+      "data": "2955e5b6e772cf4539615b0585c1b522f7cf168c3c8e47c95b29dc97dda40c35",
+      "order_sha256": "d9656663fbabce736c37429c341527f140aa75a884bc5c7ea3100e75342b46ee",
+      "sources": {
+        "model.py": "954590745aae2ed3f0305af002850b24b2f384256aa9c0d1ec09b4b2f686ce24",
+        "train.py": "e3ecf5115333bfba23eabeb7b3be689d7da3b35bb8c4e2c83ec2693a0a3f38aa",
+        "train_staged.py": "3ec80a45d51dfa098ad41fd92215ce68a434c800876a194314aa37a233e86f23"
+      },
+      "torch": "2.10.0+cpu",
+      "numpy": "2.3.5",
+      "steps": 8192,
+      "batch": 16,
+      "micro": 4,
+      "context": 768,
+      "threads": 4,
+      "optimizer": "AdamW .9 .95; wd .1 matrices; clip 1",
+      "lr_peak": 0.003,
+      "warmup": 200
+    },
+    "checkpoint_sha256": "9ded010a462c86d75b07851d7150acf81a869e11fe93fae012da9fd1f2bca556",
+    "reload_verified": true
+  },
+  "local_independent_audit": {
+    "checkpoint_sha256_verified": true,
+    "model_source_sha256_verified": true,
+    "training_source_sha256_verified": true,
+    "order_sha256_verified": true,
+    "trace_rows": 1024,
+    "clipped_updates": 127,
+    "mean_update_seconds": 2.595956703695318,
+    "median_update_seconds": 2.598658744500085,
+    "total_measured_update_seconds": 2658.259664584006,
+    "mean_train_bpb_per_128_updates": [
+      4.596954,
+      2.75039,
+      2.396035,
+      2.242759,
+      2.154992,
+      2.102647,
+      2.058044,
+      2.027507
+    ],
+    "grad_norm_range": [
+      0.2620740532875061,
+      4.26023530960083
+    ]
+  },
+  "scope": "single seed, first 1/8 horizon; no architectural ranking or promotion"
+}
