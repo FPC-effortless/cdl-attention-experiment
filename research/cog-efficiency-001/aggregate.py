@@ -1,6 +1,7 @@
 """Validate completeness and publish separate quality, latency and memory results."""
 import argparse
 import csv
+import hashlib
 import json
 from pathlib import Path
 import statistics
@@ -33,6 +34,26 @@ def main():
     memory_keys = [(r['arm'], r['seed'], r['context']) for r in memory]
     if len(memory_keys) != len(set(memory_keys)) or set(memory_keys) != expected_cells:
         raise ValueError('Missing, extra or duplicate memory cases')
+    supplement = read('memory_postexec.json')
+    if hashlib.sha256((root / 'timings.jsonl').read_bytes()).hexdigest() != supplement['timings_sha256_unchanged']:
+        raise ValueError('Frozen timing evidence changed since the memory correction')
+    corrected = supplement['rows']
+    corrected_keys = [(r['arm'], r['seed'], r['context']) for r in corrected]
+    if (not supplement['complete'] or len(corrected_keys) != len(set(corrected_keys))
+            or set(corrected_keys) != expected_cells):
+        raise ValueError('Incomplete post-exec memory correction')
+    original_by_key = {(r['arm'], r['seed'], r['context']): r for r in memory}
+    for new in corrected:
+        old = original_by_key[(new['arm'], new['seed'], new['context'])]
+        for field in ['state_after_prefill', 'state_after_one_decode']:
+            if old[field] != new[field]:
+                raise ValueError('State accounting changed in memory-only correction')
+        if not new['persistence']['passed']:
+            raise ValueError('Supplemental state restoration failed')
+        # Proc RSS counters are approximate and can vary slightly between reads.
+        # Preserve raw stages; retain the largest HWM or RSS actually observed.
+        old['postexec_peak_rss_bytes'] = max(value for stage in new['stages'].values() for value in stage.values())
+        old['postexec_rss_before_model_bytes'] = new['postexec_rss_before_model_bytes']
     if not completion['complete'] or completion['timing_rows'] != len(expected):
         raise ValueError('Completion receipt mismatch')
     for row in rows:
@@ -85,6 +106,8 @@ def main():
                         cell[f'{label}_{metric}'] = statistics.median(r[label][metric] for r in mem)
                 for metric in ['process_lifetime_peak_rss_bytes', 'process_peak_rss_before_inference_bytes', 'model_load_page_cache_ms']:
                     cell[metric] = statistics.median(r[metric] for r in mem)
+                for metric in ['postexec_peak_rss_bytes', 'postexec_rss_before_model_bytes']:
+                    cell[metric] = statistics.median(r[metric] for r in mem)
                 for metric in ['state_file_bytes', 'save_fsync_ms', 'page_cache_load_ms']:
                     cell[f'persistence_{metric}'] = statistics.median(r['persistence'][metric] for r in mem)
             paired = []
@@ -98,6 +121,7 @@ def main():
             cell['paired_ratios_vs_gru'] = paired
             cells.append(cell)
     report = {'study': p['study'], 'protocol': p, 'environment': read('environment.json'),
+              'memory_measurement_amendment': 'A1: summary postexec_peak_rss_bytes is the maximum observed VmHWM or VmRSS across recorded post-exec stages; raw fields remain unchanged. Original process_lifetime_peak_rss_bytes is invalid for comparisons because of inherited pre-exec high-water mark.',
               'complete': True, 'quality': quality, 'cells': cells,
               'passed_checkpoints': sum(c['passed'] for c in checks.values()),
               'total_checkpoints': len(checks), 'completion': completion,
@@ -109,6 +133,7 @@ def main():
                   'Energy unmeasured. Runtime cannot substitute for joules.',
                   'Training seconds are observational across hosted runners.',
                   'Persistence is a session-state round trip and cached filesystem I/O, not a cold reboot or power-loss test.',
+                  'The original ru_maxrss was inherited across exec. A1 repeated only memory cases. Reported peak is the maximum observed approximate VmHWM or VmRSS across stages; frozen timings remain unchanged.',
               ]}
     (root / 'summary.json').write_text(json.dumps(report, indent=2, allow_nan=False) + '\n')
     fields = sorted({k for r in cells for k in r if k != 'paired_ratios_vs_gru'})
@@ -127,14 +152,14 @@ def main():
               'Medians over all three seeds and ten measured repetitions per seed; B=1, CPU FP32, two PyTorch threads. Both prefills use the unchanged API, including full vocabulary projection at every input position.', '']
     for context in p['contexts']:
         lines += [f'### {context} input tokens', '',
-                  '| Arm | Equivalent inference qualified | Full prefill ms | Chunk-256 prefill ms | Decode ms/token | Decode p95 ms | State logical KiB | State backing KiB | Fresh process peak MiB |',
+                  '| Arm | Equivalent inference qualified | Full prefill ms | Chunk-256 prefill ms | Decode ms/token | Decode p95 ms | State logical KiB | State backing KiB | Post-exec process peak MiB |',
                   '|---|---|---:|---:|---:|---:|---:|---:|---:|']
         for r in [x for x in cells if x['context'] == context]:
             val = lambda key, div: f'{r[key]/div:.2f}' if key in r else 'missing'
-            lines.append(f"| {r['arm']} | {r['eligible_equivalent_inference']} | {r['prefill_full_median_ms']:.3f} | {r['prefill_chunk256_median_ms']:.3f} | {r['decode_token_median_ms']:.3f} | {r['decode_token_p95_ms']:.3f} | {val('state_after_prefill_logical_bytes',1024)} | {val('state_after_prefill_unique_storage_bytes',1024)} | {val('process_lifetime_peak_rss_bytes',1048576)} |")
+            lines.append(f"| {r['arm']} | {r['eligible_equivalent_inference']} | {r['prefill_full_median_ms']:.3f} | {r['prefill_chunk256_median_ms']:.3f} | {r['decode_token_median_ms']:.3f} | {r['decode_token_p95_ms']:.3f} | {val('state_after_prefill_logical_bytes',1024)} | {val('state_after_prefill_unique_storage_bytes',1024)} | {val('postexec_peak_rss_bytes',1048576)} |")
         lines += ['']
     lines += ['## Limits', ''] + ['- ' + x for x in report['limitations']]
-    lines += ['', 'State backing storage is not process memory. Fresh-process lifetime peak includes interpreter, checkpoint/model loading, inference and persistence. See memory.json for before/after-decode state and individual seed values.', '',
+    lines += ['', 'State backing storage is not process memory. Corrected post-exec peak includes interpreter, checkpoint/model loading, inference and persistence. See memory.json for original state values and memory_postexec.json for the A1 correction; inherited ru_maxrss values are retained but invalid for comparing architectures.', '',
               'No universal architecture winner is selected. Timings for an unqualified equivalent-inference row remain diagnostic only.', '']
     (root / 'RESULTS.md').write_text('\n'.join(lines))
     print(json.dumps({'complete': True, 'checkpoints': len(checks), 'passed': report['passed_checkpoints'], 'cells': len(cells)}))

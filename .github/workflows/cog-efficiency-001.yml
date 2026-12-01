@@ -44,7 +44,9 @@ jobs:
           MKL_NUM_THREADS: '2'
         run: python research/cog-efficiency-001/benchmark.py --artifacts artifacts --data artifacts/nano-shared-corpus --out efficiency-results
       - name: Validate and aggregate
-        run: python research/cog-efficiency-001/aggregate.py efficiency-results
+        run: |
+          python research/cog-efficiency-001/memory_postexec.py --artifacts artifacts --data artifacts/nano-shared-corpus --results efficiency-results
+          python research/cog-efficiency-001/aggregate.py efficiency-results
       - uses: actions/upload-artifact@v4
         if: always()
         with:
