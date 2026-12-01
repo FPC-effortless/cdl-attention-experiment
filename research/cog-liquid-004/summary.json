@@ -1,0 +1,25 @@
+{
+  "cases": 22,
+  "prefill_positions": 136192,
+  "prefill_chunks": 517,
+  "median_decode_change_pct": 0.40083766645251373,
+  "median_prefill_change_pct": -0.2586045336597065,
+  "incomplete": [
+    {
+      "size": 17000000,
+      "arm": "gqa",
+      "context": 8192,
+      "reason": "execution window exceeded; 2048-token replacement completed separately"
+    },
+    {
+      "size": 170000000,
+      "arms": [
+        "liquid",
+        "free"
+      ],
+      "context": 2048,
+      "reason": "not reached before timeout; 512-token cases completed separately"
+    }
+  ],
+  "scope": "random initialized matched weights; held-out real token stream; no language-quality claim"
+}
