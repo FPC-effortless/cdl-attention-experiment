@@ -1,0 +1,6 @@
+# Terminal held-out evaluator
+
+This is a reviewer-only gate, not a new model result. All 48 terminal fits must exist, share the approved campaign and code/pack locks, match registered schedules and hashes, and complete the same target budget. A candidate or fixture cannot be evaluated as a scientific campaign. The held-out panel uses a separate manifest and needs an independently authorized split-isolation and contamination review; no official TEST is accessed. The evaluation approval binds the exact panel manifest, campaign, and all 48 terminal receipt hashes. No raw corpus or panel text belongs in public GitHub artifacts. The evaluator reports BPB, byte accuracy, per-document losses, three-seed curriculum contrasts and matched GQA contrasts. Document bootstrap intervals are conditional on the three seeds; seed-specific deltas are reported separately. The current code does not authenticate the reviewer, prove semantic contamination absence, certify inference/memory quality, or authorize training. The test cases are engineering fixtures, not scientific results.
+
+Run only with approved inputs and in a private evidence workspace:
+`python evaluate_panel.py --recipe RECIPE --pack PACK --campaign CAMPAIGN --runs RUNS --panel PANEL --panel-manifest MANIFEST --approval APPROVAL --out PRIVATE_OUTPUT`
