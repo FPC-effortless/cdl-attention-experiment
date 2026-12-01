@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 import torch
 from corpus import compile_pack,verify_pack,read,write,sha,quotas,schedules
-from models import ARMS,preflight,LiquidStyleLM
+from models import ARMS,preflight,LiquidStyleLM,build,logits
 from train import rate,checkpoint,restore,campaign_lock,code_lock
 
 class TestEngineering(unittest.TestCase):
@@ -90,6 +90,15 @@ class TestEngineering(unittest.TestCase):
             self.assertEqual(campaign_lock(*args)["peak_lr"],.0006)
             c["peak_lr"]=.0009;write(p/"c.json",c)
             with self.assertRaises(ValueError):campaign_lock(*args)
+    def test_noncontiguous_batched_nanogpt(self):
+        torch.set_num_threads(1)
+        x=torch.arange(2*33).reshape(2,33)%256
+        z=x[:,:-1];self.assertFalse(z.is_contiguous())
+        m=build("nanoGPT",9001)
+        a=logits(m,z);b=logits(m,z.contiguous())
+        self.assertTrue(torch.equal(a,b))
+        torch.nn.functional.cross_entropy(a.flatten(0,1),x[:,1:].flatten()).backward()
+        self.assertTrue(all(torch.isfinite(p.grad).all() for p in m.parameters() if p.grad is not None))
     def test_sliding_boundary(self):
         torch.set_num_threads(1);torch.manual_seed(19);m=LiquidStyleLM().eval();x=torch.arange(281)[None]%256
         with torch.no_grad():

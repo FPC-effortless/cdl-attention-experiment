@@ -90,7 +90,12 @@ def build(arm,seed,context=1024,scale="calibration"):
     raise ValueError("unknown arm")
 
 def logits(model,x):
-    return model(x,x)[0] if isinstance(model,GPT) else model(x)
+    if isinstance(model,GPT):
+        # Pinned upstream GPT.forward uses targets.view(-1); sliced B>1 inputs
+        # are non-contiguous. Preserve the upstream model and normalize layout.
+        x=x.contiguous()
+        return model(x,x)[0]
+    return model(x)
 
 def parameters(model): return sum(p.numel() for p in model.parameters())
 
