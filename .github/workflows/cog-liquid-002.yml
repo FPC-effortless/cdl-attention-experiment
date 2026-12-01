@@ -1,0 +1,74 @@
+name: COG-Liquid-002 matched Nano language pretraining
+on:
+  push:
+    branches: ['research/cog-liquid-001']
+    paths: ['research/cog-liquid-002/**', '.github/workflows/cog-liquid-002.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  corpus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy==2.2.6 tokenizers==0.21.4 pyarrow==20.0.0 huggingface_hub==0.34.4
+      - run: python research/cog-liquid-002/prepare_corpus.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nano-shared-corpus
+          path: data/
+          retention-days: 30
+  fit:
+    needs: corpus
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        arm: [liquid, free, lfm, native, unified, gqa, gru]
+        seed: [17, 29, 43]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install numpy==2.2.6
+      - uses: actions/download-artifact@v4
+        with:
+          name: nano-shared-corpus
+          path: data
+      - name: Train fixed budget (incomplete runs fail, preserve latest checkpoint)
+        env:
+          OMP_NUM_THREADS: '2'
+          MKL_NUM_THREADS: '2'
+        run: |
+          timeout 315m python research/cog-liquid-001/train.py --size 1700000 --arm '${{ matrix.arm }}' --seed '${{ matrix.seed }}' --train data/train.bin --valid data/valid.bin --tokenizer data/tokenizer.json --manifest data/manifest.json --out result --tokens 33996800 --seq 256 --batch 8 --accum 4 --eval-every 400 --eval-batches 128 --checkpoint-every 200
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nano-${{ matrix.arm }}-${{ matrix.seed }}
+          path: result/
+          if-no-files-found: warn
+          retention-days: 30
+  aggregate:
+    needs: fit
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: nano-*
+          path: artifacts
+      - run: python research/cog-liquid-002/aggregate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nano-matched-report
+          path: aggregate.json
