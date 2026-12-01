@@ -48,6 +48,12 @@ jobs:
           python make_kaggle_kernel.py --owner example --dataset example/authorized-private-musdb --data-root /kaggle/input/authorized-private-musdb --dataset-digest $(printf '%064d' 0) --commit "$GITHUB_SHA" --arm band-U --out /tmp/cog-audio-kernel
           python -m py_compile /tmp/cog-audio-kernel/worker.py
           cp /tmp/cog-audio-kernel/submission.json ci-evidence/fixture-submission.json
+      - name: Compile pinned resumable Kaggle calibration worker
+        working-directory: research/cog-audio
+        run: |
+          python make_kaggle_kernel005.py --owner example --dataset example/private-fixture --dataset-version 1 --data-root /kaggle/input/private-fixture --data-digest $(printf '%064d' 0) --commit "$GITHUB_SHA" --arm band-U --out /tmp/audio005-v2
+          python -m py_compile /tmp/audio005-v2/worker.py
+          cp /tmp/audio005-v2/launch_receipt.json ci-evidence/fixture-v2-launch-receipt.json
       - name: Run recovered CPU engineering smoke
         working-directory: research/cog-audio/recorded
         run: |
