@@ -1,0 +1,36 @@
+{
+  "status": "STAGED_CPU_FALLBACK_PROPOSED_NOT_ADMITTED",
+  "budget": {
+    "updates_per_fit": 12800,
+    "stages": [
+      3200,
+      6400,
+      9600,
+      12800
+    ],
+    "targets_per_segment": 52428800,
+    "total_target_bytes_per_fit": 209715200,
+    "fits": 48,
+    "total_segments": 192
+  },
+  "resource": {
+    "source": "evidence/resource-same-host-002.json",
+    "total_projected_runner_hours": 222.12641888000024,
+    "slowest_segment_projected_hours": 1.9675675626666715,
+    "limits": "Five synthetic timed steps per arm; not a guarantee. Actual runner variation, checkpoint and evaluation overhead excluded."
+  },
+  "execution": {
+    "runner": "standard public GitHub CPU only, subject to Actions terms/availability",
+    "time_limit_seconds": 16200,
+    "job_timeout_minutes": 330,
+    "maximum_parallel_initial": 4,
+    "checkpoint_policy": "Explicit resume from hash-bound prior checkpoint. No public weights/raw corpus. Need reviewed private custody or approved encrypted artifact transport. Cross-host numerical parity not yet established.",
+    "dispatch": false
+  },
+  "gates": [
+    "Independent data admission",
+    "Authorized storage and checkpoint transport",
+    "Explicit campaign/compute admission",
+    "Full-shape engineering validation and cross-host replay"
+  ]
+}

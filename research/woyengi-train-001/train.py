@@ -47,6 +47,43 @@ def restore(p,model,opt,lock,steps):
     if lock["device"].startswith("cuda"):torch.cuda.set_rng_state_all(cp["cuda_rng"])
     return cp
 
+def train_step(model,opt,batch,microbatch,device,i,steps,peak):
+    model.train();opt.zero_grad(set_to_none=True);begin=time.monotonic();b=batch.size(0)
+    loss_value=0.
+    for x in batch.split(microbatch):
+        loss=F.cross_entropy(logits(model,x[:,:-1]).flatten(0,1),x[:,1:].flatten())*(len(x)/b)
+        if not torch.isfinite(loss):raise ValueError("nonfinite loss")
+        loss.backward();loss_value+=loss.detach().item()
+    gn=torch.nn.utils.clip_grad_norm_(model.parameters(),1.,error_if_nonfinite=True).item()
+    lr=rate(i,steps,peak)
+    for g in opt.param_groups:g["lr"]=lr
+    opt.step()
+    if device.startswith("cuda"):torch.cuda.synchronize()
+    return {"step":i+1,"loss":loss_value,"preclip_norm":gn,"lr":lr,"targets":(i+1)*b*(batch.size(1)-1)},time.monotonic()-begin
+
+def stage_stop(start,requested,steps):
+    # Absolute endpoints preserve LR schedule and total target exposure.
+    require(type(start) is int and type(steps) is int and 0<=start<=steps and steps>0,"invalid stage start")
+    end=steps if requested is None else requested
+    require(type(end) is int and start<=end<=steps and (start<end or start==steps),"invalid stage end")
+    require(end==steps or end in (3200,6400,9600),"unregistered stage boundary")
+    return end
+
+def stage_receipt(out,lock,start,end,step,b,t,checkpoint_path,status):
+    require(status in ("STAGE_COMPLETE_NOT_TERMINAL","PAUSED_BEFORE_STAGE_END"),"invalid stage status")
+    require(start<=step<=end and (status=="STAGE_COMPLETE_NOT_TERMINAL")== (step==end),"stage status mismatch")
+    p=Path(checkpoint_path);receipt=read(p.with_suffix(".json"))
+    require(receipt["step"]==step and receipt["lock"]==lock and receipt["sha256"]==sha(p),"stage checkpoint verification failed")
+    out=Path(out);path=out/f"segment-{start:06d}-{step:06d}.json";require(not path.exists(),"segment receipt already exists")
+    tmp=path.with_suffix(".tmp")
+    write(tmp,{"status":status,"lock":lock,"start_update":start,"requested_end_update":end,"completed_update":step,
+        "segment_targets":(step-start)*b*t,"cumulative_targets":step*b*t,"checkpoint_name":p.name,
+        "checkpoint_sha256":sha(p),"checkpoint_receipt_sha256":sha(p.with_suffix(".json")),
+        "github_run_id":os.environ.get("GITHUB_RUN_ID"),"github_job":os.environ.get("GITHUB_JOB"),
+        "host_cpu":next((x.split(":",1)[1].strip() for x in Path("/proc/cpuinfo").read_text().splitlines() if x.startswith("model name")),platform.processor()) if Path("/proc/cpuinfo").exists() else platform.processor(),
+        "terminal":False});os.replace(tmp,path)
+    return path
+
 @torch.no_grad()
 def dev(model,root,m,device):
     model.eval();t=m["context"];n=m["rows"]["dev"]
@@ -91,24 +128,24 @@ def run(a):
         require(len(curve)==start and (start==0 or curve[-1]["targets"]==start*b*t),"curve exposure mismatch")
     else:require(not out.exists(),"refuse overwrite")
     out.mkdir(parents=True,exist_ok=True);write(out/"lock.json",lock)
+    end=stage_stop(start,a.stop_after,steps)
+    require(a.time_limit_seconds is None or type(a.time_limit_seconds) is int and a.time_limit_seconds>0,"invalid time limit")
+    deadline=None if a.time_limit_seconds is None else time.monotonic()+a.time_limit_seconds
     raw=np.memmap(root/"train.bin",dtype=np.uint8,mode="r",shape=(m["rows"]["train"],t+1))
-    for i in range(start,steps):
-        model.train();opt.zero_grad(set_to_none=True);begin=time.monotonic()
-        batch=torch.from_numpy(np.asarray(raw[order[i*b:(i+1)*b]],dtype=np.int64)).to(a.device);loss_value=0.
-        for x in batch.split(a.microbatch):
-            loss=F.cross_entropy(logits(model,x[:,:-1]).flatten(0,1),x[:,1:].flatten())*(len(x)/b)
-            if not torch.isfinite(loss):raise ValueError("nonfinite loss")
-            loss.backward();loss_value+=loss.detach().item()
-        gn=torch.nn.utils.clip_grad_norm_(model.parameters(),1.,error_if_nonfinite=True).item()
-        lr=rate(i,steps,lock["peak_lr"])
-        for g in opt.param_groups:g["lr"]=lr
-        opt.step()
-        if a.device.startswith("cuda"):torch.cuda.synchronize()
-        elapsed+=time.monotonic()-begin
-        curve.append({"step":i+1,"loss":loss_value,"preclip_norm":gn,"lr":lr,"targets":(i+1)*b*t})
-        if (i+1)%256==0:print(json.dumps(curve[-1]),flush=True)
-        if (i+1)%1024==0 or i+1==steps:
-            checkpoint(out,i+1,model,opt,lock,curve,elapsed)
+    for i in range(start,end):
+        batch=torch.from_numpy(np.asarray(raw[order[i*b:(i+1)*b]],dtype=np.int64)).to(a.device)
+        record,seconds=train_step(model,opt,batch,a.microbatch,a.device,i,steps,lock["peak_lr"])
+        elapsed+=seconds;curve.append(record);step=i+1
+        if step%256==0:print(json.dumps(record),flush=True)
+        paused=deadline is not None and time.monotonic()>=deadline and step<end
+        if step%1024==0 or step==end or paused:
+            p=checkpoint(out,step,model,opt,lock,curve,elapsed)
+        if paused or (step==end and end<steps):
+            status="PAUSED_BEFORE_STAGE_END" if paused else "STAGE_COMPLETE_NOT_TERMINAL"
+            receipt=stage_receipt(out,lock,start,end,step,b,t,p,status)
+            print(json.dumps({"status":status,"completed_update":step,"target_updates":steps,"receipt":receipt.name}),flush=True)
+            # A deadline pause must be explicitly resumed; it is not a completed stage.
+            return 75 if paused else 0
     result=dev(model,root,m,a.device);write(out/"development.json",result);write(out/"curve.json",curve)
     p=out/"model.safetensors";temp=p.with_suffix(".tmp")
     save_file({k:v.detach().cpu().contiguous().clone() for k,v in model.state_dict().items()},str(temp));os.replace(temp,p)
@@ -117,4 +154,4 @@ def run(a):
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     for k in ("recipe","data","campaign","admission","run-id","out"):p.add_argument("--"+k,required=True)
-    p.add_argument("--device",default="cpu");p.add_argument("--threads",type=int,default=4);p.add_argument("--microbatch",type=int,default=4);p.add_argument("--resume");run(p.parse_args())
+    p.add_argument("--device",default="cpu");p.add_argument("--threads",type=int,default=4);p.add_argument("--microbatch",type=int,default=4);p.add_argument("--resume");p.add_argument("--stop-after",type=int);p.add_argument("--time-limit-seconds",type=int);raise SystemExit(run(p.parse_args()) or 0)
