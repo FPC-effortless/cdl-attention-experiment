@@ -53,6 +53,11 @@ jobs:
         run: |
           set -o pipefail
           python smoke_recorded.py 2>&1 | tee ../ci-evidence/recorded-smoke.log
+      - name: Verify deterministic resume and dataset guards
+        working-directory: research/cog-audio/recorded
+        run: |
+          set -o pipefail
+          python test_resume005.py 2>&1 | tee ../ci-evidence/resume005.log
       - name: Preserve engineering logs
         if: always()
         uses: actions/upload-artifact@v4
