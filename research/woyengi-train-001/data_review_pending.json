@@ -1,0 +1,28 @@
+{
+  "status": "PENDING_INDEPENDENT_REVIEW",
+  "dataset_card_checks": [
+    {
+      "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb",
+      "finding": "ODC-By database license; CommonCrawl contents and opt-outs require attention."
+    },
+    {
+      "url": "https://huggingface.co/datasets/HuggingFaceFW/finepdfs",
+      "finding": "English PDFs span domains beyond science; ODC-By plus CommonCrawl terms, potential PII and no NSFW filtering."
+    },
+    {
+      "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2",
+      "finding": "ODC-By plus CommonCrawl terms; potential PII, language identification errors, and limited native-speaker validation."
+    },
+    {
+      "url": "https://huggingface.co/datasets/codeparrot/codeparrot-clean",
+      "finding": "Python files and license metadata, narrower than Stack v2. Not a blanket license to redistribute or train on all contents."
+    }
+  ],
+  "required": [
+    "Independent document-level rights/attribution and privacy review; maintain opt-out and source identity in private storage.",
+    "Verify code provenance and permissions at original file level, not only repository metadata.",
+    "Evaluate benchmark contamination with authorized non-protected panels; approximate near-dedup is not exhaustive.",
+    "Native-speaker language audit and science category quality audit; English PDFs not necessarily scientific.",
+    "Private corpus custody and independent verification of replay/pack; training authority and measured compute quota."
+  ]
+}

@@ -1,0 +1,554 @@
+{
+  "protocol_id": "WOYENGI-TRAIN-001-CP-CANDIDATE",
+  "status": "CANDIDATE_ONLY_NOT_ADMITTED",
+  "objective": "Separate architecture effects from curriculum ordering and distillation; compare language, retrieval, persistent memory and measured deployment efficiency.",
+  "provenance": {
+    "source_repo": "FPC-effortless/cdl-attention-experiment",
+    "historical_revision": "99a97c1b2ff9c669f4e45356b02083d3bc29a621",
+    "model_path": "research/math-repair-009/model.py",
+    "model_blob_sha": "31c3555521469425d884c700aed01b48c4fab50e",
+    "training_path": "research/math-repair-009/train009.py",
+    "training_blob_sha": "5d0d726338a3fd635c25a9fbbd7e7a1f4cec822d",
+    "historical_protocol": "research/math-repair-009/PROTOCOL.md",
+    "references": [
+      "https://arxiv.org/abs/2511.23404",
+      "https://docs.allenai.org/latest-releases/index.html",
+      "https://huggingface.co/blog/smollm3"
+    ],
+    "warning": "The historical byte-level source is not an authenticated COG-040 or Thinking COG release. Do not substitute it for either.",
+    "parent_recipe_sha256": "1ab0ca3c0399c138c80e5386feb11900adb3d0443ee81972e0cc2f7519cb0dd9"
+  },
+  "architecture": {
+    "arms": [
+      "HH",
+      "U",
+      "UA",
+      "AU",
+      "A0",
+      "nanoGPT",
+      "GRU",
+      "LFM-style"
+    ],
+    "existing_historical_arms": [
+      "HH",
+      "U",
+      "UA",
+      "AU",
+      "A0",
+      "nanoGPT"
+    ],
+    "new_adapters_required": [
+      "GRU",
+      "LFM-style"
+    ],
+    "lfm_style_scope": "Scaled causal gated convolution + local/global GQA hybrid, independently implemented/verified; not official pretrained LFM3 or a reproduction of its exact training.",
+    "extension_baselines": [
+      "BDH",
+      "Mamba-2",
+      "Mamba-3"
+    ],
+    "parameters_calibration_target": 1080000,
+    "parameters_primary_target": 10000000,
+    "max_relative_parameter_deviation": 0.02,
+    "measure_embedding_and_total_parameters": true,
+    "compute_matching": "Separate measured compute-matched comparison, never infer equal FLOPs from parameter count or target exposure."
+  },
+  "corpus": {
+    "status": "CodeParrot Clean alternative for candidate packing only; original Stack v2 recipe unchanged. Independent rights, contamination, private custody and compute approval required.",
+    "tokenizer": "UTF-8 identity byte IDs 0..255; independent subword track requires separate parameter matching and teacher alignment",
+    "sources": {
+      "web": [
+        "HuggingFaceFW/fineweb"
+      ],
+      "educational": [
+        "HuggingFaceFW/fineweb-edu"
+      ],
+      "code": [
+        "codeparrot/codeparrot-clean"
+      ],
+      "math_science": [
+        "HuggingFaceTB/finemath",
+        "HuggingFaceFW/finepdfs"
+      ],
+      "multilingual": [
+        "HuggingFaceFW/fineweb-2"
+      ]
+    },
+    "source_rules": [
+      "Assign each document to exactly one category with fixed priority; deduplicate exact and near duplicates across sources and split groups before sampling.",
+      "Exclude protected TEST, held QA/benchmark material and near duplicates; never access protected official TEST.",
+      "Freeze revision, document rights, checksums, split groups, tokenizer, nonoverlapping windows, data order and masks; count scored next-byte targets, unique bytes, repeat exposures and truncated tails.",
+      "Stage and shuffled-control schedules use identical eligible window multiset and repeat multiplicities per seed, same context, same batch, same budget, same LR by update; only order differs.",
+      "Implement category quotas as integer scored windows with deterministic remainder allocation and record achieved counts."
+    ],
+    "stage_mixture": [
+      {
+        "name": "foundation",
+        "fraction": 0.7,
+        "updates": 8960,
+        "mixture_pct": {
+          "web": 60,
+          "educational": 20,
+          "code": 8,
+          "math_science": 7,
+          "multilingual": 5
+        }
+      },
+      {
+        "name": "enrichment",
+        "fraction": 0.2,
+        "updates": 2560,
+        "mixture_pct": {
+          "web": 40,
+          "educational": 30,
+          "code": 12,
+          "math_science": 13,
+          "multilingual": 5
+        }
+      },
+      {
+        "name": "high_quality",
+        "fraction": 0.1,
+        "updates": 1280,
+        "mixture_pct": {
+          "web": 20,
+          "educational": 35,
+          "code": 20,
+          "math_science": 20,
+          "multilingual": 5
+        }
+      }
+    ],
+    "weighted_mixture_pct": {
+      "web": 52,
+      "educational": 23.5,
+      "code": 10,
+      "math_science": 9.5,
+      "multilingual": 5
+    }
+  },
+  "recipe": {
+    "objective": "next-byte cross-entropy",
+    "calibration": {
+      "context": 1024,
+      "global_sequences_per_update": 16,
+      "updates": 12800,
+      "target_bytes": 209715200
+    },
+    "primary": {
+      "context": 1024,
+      "global_sequences_per_update": 32,
+      "updates": 64000,
+      "target_bytes": 2097152000,
+      "status": "GATED; scale only after reviewed adapter/corpus/resource admission, calibration integrity and explicit compute budget"
+    },
+    "schedule": {
+      "name": "warmup_stable_decay",
+      "warmup_fraction": 0.02,
+      "stable_fraction": 0.88,
+      "decay_fraction": 0.1,
+      "decay_end_fraction_of_peak": 0.1,
+      "peak_lr_candidate": 0.0006,
+      "optimizer": "AdamW",
+      "betas": [
+        0.9,
+        0.95
+      ],
+      "epsilon": 1e-8,
+      "weight_decay_matrices": 0.1,
+      "weight_decay_vectors": 0,
+      "gradient_clip_norm": 1,
+      "notes": "Proposed starting calibration, not Liquid AI's undisclosed hyperparameters. Log preclip norms, clipping rates and nonfinite checks. Symmetric DEV-only tuning with equal trial/exposure budgets; freeze LR before primary run; compare Muon separately, not by selectively tuning COG."
+    }
+  },
+  "runs": [
+    {
+      "id": "HH_staged_ce_9001",
+      "arm": "HH",
+      "recipe": "staged_ce",
+      "seed": 9001,
+      "status": "PLANNED"
+    },
+    {
+      "id": "HH_staged_ce_9011",
+      "arm": "HH",
+      "recipe": "staged_ce",
+      "seed": 9011,
+      "status": "PLANNED"
+    },
+    {
+      "id": "HH_staged_ce_9029",
+      "arm": "HH",
+      "recipe": "staged_ce",
+      "seed": 9029,
+      "status": "PLANNED"
+    },
+    {
+      "id": "HH_shuffled_same_multiset_ce_9001",
+      "arm": "HH",
+      "recipe": "shuffled_same_multiset_ce",
+      "seed": 9001,
+      "status": "PLANNED"
+    },
+    {
+      "id": "HH_shuffled_same_multiset_ce_9011",
+      "arm": "HH",
+      "recipe": "shuffled_same_multiset_ce",
+      "seed": 9011,
+      "status": "PLANNED"
+    },
+    {
+      "id": "HH_shuffled_same_multiset_ce_9029",
+      "arm": "HH",
+      "recipe": "shuffled_same_multiset_ce",
+      "seed": 9029,
+      "status": "PLANNED"
+    },
+    {
+      "id": "U_staged_ce_9001",
+      "arm": "U",
+      "recipe": "staged_ce",
+      "seed": 9001,
+      "status": "PLANNED"
+    },
+    {
+      "id": "U_staged_ce_9011",
+      "arm": "U",
+      "recipe": "staged_ce",
+      "seed": 9011,
+      "status": "PLANNED"
+    },
+    {
+      "id": "U_staged_ce_9029",
+      "arm": "U",
+      "recipe": "staged_ce",
+      "seed": 9029,
+      "status": "PLANNED"
+    },
+    {
+      "id": "U_shuffled_same_multiset_ce_9001",
+      "arm": "U",
+      "recipe": "shuffled_same_multiset_ce",
+      "seed": 9001,
+      "status": "PLANNED"
+    },
+    {
+      "id": "U_shuffled_same_multiset_ce_9011",
+      "arm": "U",
+      "recipe": "shuffled_same_multiset_ce",
+      "seed": 9011,
+      "status": "PLANNED"
+    },
+    {
+      "id": "U_shuffled_same_multiset_ce_9029",
+      "arm": "U",
+      "recipe": "shuffled_same_multiset_ce",
+      "seed": 9029,
+      "status": "PLANNED"
+    },
+    {
+      "id": "UA_staged_ce_9001",
+      "arm": "UA",
+      "recipe": "staged_ce",
+      "seed": 9001,
+      "status": "PLANNED"
+    },
+    {
+      "id": "UA_staged_ce_9011",
+      "arm": "UA",
+      "recipe": "staged_ce",
+      "seed": 9011,
+      "status": "PLANNED"
+    },
+    {
+      "id": "UA_staged_ce_9029",
+      "arm": "UA",
+      "recipe": "staged_ce",
+      "seed": 9029,
+      "status": "PLANNED"
+    },
+    {
+      "id": "UA_shuffled_same_multiset_ce_9001",
+      "arm": "UA",
+      "recipe": "shuffled_same_multiset_ce",
+      "seed": 9001,
+      "status": "PLANNED"
+    },
+    {
+      "id": "UA_shuffled_same_multiset_ce_9011",
+      "arm": "UA",
+      "recipe": "shuffled_same_multiset_ce",
+      "seed": 9011,
+      "status": "PLANNED"
+    },
+    {
+      "id": "UA_shuffled_same_multiset_ce_9029",
+      "arm": "UA",
+      "recipe": "shuffled_same_multiset_ce",
+      "seed": 9029,
+      "status": "PLANNED"
+    },
+    {
+      "id": "AU_staged_ce_9001",
+      "arm": "AU",
+      "recipe": "staged_ce",
+      "seed": 9001,
+      "status": "PLANNED"
+    },
+    {
+      "id": "AU_staged_ce_9011",
+      "arm": "AU",
+      "recipe": "staged_ce",
+      "seed": 9011,
+      "status": "PLANNED"
+    },
+    {
+      "id": "AU_staged_ce_9029",
+      "arm": "AU",
+      "recipe": "staged_ce",
+      "seed": 9029,
+      "status": "PLANNED"
+    },
+    {
+      "id": "AU_shuffled_same_multiset_ce_9001",
+      "arm": "AU",
+      "recipe": "shuffled_same_multiset_ce",
+      "seed": 9001,
+      "status": "PLANNED"
+    },
+    {
+      "id": "AU_shuffled_same_multiset_ce_9011",
+      "arm": "AU",
+      "recipe": "shuffled_same_multiset_ce",
+      "seed": 9011,
+      "status": "PLANNED"
+    },
+    {
+      "id": "AU_shuffled_same_multiset_ce_9029",
+      "arm": "AU",
+      "recipe": "shuffled_same_multiset_ce",
+      "seed": 9029,
+      "status": "PLANNED"
+    },
+    {
+      "id": "A0_staged_ce_9001",
+      "arm": "A0",
+      "recipe": "staged_ce",
+      "seed": 9001,
+      "status": "PLANNED"
+    },
+    {
+      "id": "A0_staged_ce_9011",
+      "arm": "A0",
+      "recipe": "staged_ce",
+      "seed": 9011,
+      "status": "PLANNED"
+    },
+    {
+      "id": "A0_staged_ce_9029",
+      "arm": "A0",
+      "recipe": "staged_ce",
+      "seed": 9029,
+      "status": "PLANNED"
+    },
+    {
+      "id": "A0_shuffled_same_multiset_ce_9001",
+      "arm": "A0",
+      "recipe": "shuffled_same_multiset_ce",
+      "seed": 9001,
+      "status": "PLANNED"
+    },
+    {
+      "id": "A0_shuffled_same_multiset_ce_9011",
+      "arm": "A0",
+      "recipe": "shuffled_same_multiset_ce",
+      "seed": 9011,
+      "status": "PLANNED"
+    },
+    {
+      "id": "A0_shuffled_same_multiset_ce_9029",
+      "arm": "A0",
+      "recipe": "shuffled_same_multiset_ce",
+      "seed": 9029,
+      "status": "PLANNED"
+    },
+    {
+      "id": "nanoGPT_staged_ce_9001",
+      "arm": "nanoGPT",
+      "recipe": "staged_ce",
+      "seed": 9001,
+      "status": "PLANNED"
+    },
+    {
+      "id": "nanoGPT_staged_ce_9011",
+      "arm": "nanoGPT",
+      "recipe": "staged_ce",
+      "seed": 9011,
+      "status": "PLANNED"
+    },
+    {
+      "id": "nanoGPT_staged_ce_9029",
+      "arm": "nanoGPT",
+      "recipe": "staged_ce",
+      "seed": 9029,
+      "status": "PLANNED"
+    },
+    {
+      "id": "nanoGPT_shuffled_same_multiset_ce_9001",
+      "arm": "nanoGPT",
+      "recipe": "shuffled_same_multiset_ce",
+      "seed": 9001,
+      "status": "PLANNED"
+    },
+    {
+      "id": "nanoGPT_shuffled_same_multiset_ce_9011",
+      "arm": "nanoGPT",
+      "recipe": "shuffled_same_multiset_ce",
+      "seed": 9011,
+      "status": "PLANNED"
+    },
+    {
+      "id": "nanoGPT_shuffled_same_multiset_ce_9029",
+      "arm": "nanoGPT",
+      "recipe": "shuffled_same_multiset_ce",
+      "seed": 9029,
+      "status": "PLANNED"
+    },
+    {
+      "id": "GRU_staged_ce_9001",
+      "arm": "GRU",
+      "recipe": "staged_ce",
+      "seed": 9001,
+      "status": "PLANNED"
+    },
+    {
+      "id": "GRU_staged_ce_9011",
+      "arm": "GRU",
+      "recipe": "staged_ce",
+      "seed": 9011,
+      "status": "PLANNED"
+    },
+    {
+      "id": "GRU_staged_ce_9029",
+      "arm": "GRU",
+      "recipe": "staged_ce",
+      "seed": 9029,
+      "status": "PLANNED"
+    },
+    {
+      "id": "GRU_shuffled_same_multiset_ce_9001",
+      "arm": "GRU",
+      "recipe": "shuffled_same_multiset_ce",
+      "seed": 9001,
+      "status": "PLANNED"
+    },
+    {
+      "id": "GRU_shuffled_same_multiset_ce_9011",
+      "arm": "GRU",
+      "recipe": "shuffled_same_multiset_ce",
+      "seed": 9011,
+      "status": "PLANNED"
+    },
+    {
+      "id": "GRU_shuffled_same_multiset_ce_9029",
+      "arm": "GRU",
+      "recipe": "shuffled_same_multiset_ce",
+      "seed": 9029,
+      "status": "PLANNED"
+    },
+    {
+      "id": "LFM-style_staged_ce_9001",
+      "arm": "LFM-style",
+      "recipe": "staged_ce",
+      "seed": 9001,
+      "status": "PLANNED"
+    },
+    {
+      "id": "LFM-style_staged_ce_9011",
+      "arm": "LFM-style",
+      "recipe": "staged_ce",
+      "seed": 9011,
+      "status": "PLANNED"
+    },
+    {
+      "id": "LFM-style_staged_ce_9029",
+      "arm": "LFM-style",
+      "recipe": "staged_ce",
+      "seed": 9029,
+      "status": "PLANNED"
+    },
+    {
+      "id": "LFM-style_shuffled_same_multiset_ce_9001",
+      "arm": "LFM-style",
+      "recipe": "shuffled_same_multiset_ce",
+      "seed": 9001,
+      "status": "PLANNED"
+    },
+    {
+      "id": "LFM-style_shuffled_same_multiset_ce_9011",
+      "arm": "LFM-style",
+      "recipe": "shuffled_same_multiset_ce",
+      "seed": 9011,
+      "status": "PLANNED"
+    },
+    {
+      "id": "LFM-style_shuffled_same_multiset_ce_9029",
+      "arm": "LFM-style",
+      "recipe": "shuffled_same_multiset_ce",
+      "seed": 9029,
+      "status": "PLANNED"
+    }
+  ],
+  "distillation": {
+    "status": "GATED_TEACHER_NOT_BOUND",
+    "arms": [
+      "HH",
+      "U",
+      "UA",
+      "A0"
+    ],
+    "seeds": [
+      9001,
+      9011,
+      9029
+    ],
+    "additional_runs": 12,
+    "control": "matched staged_ce",
+    "teacher_requirements": [
+      "Same causal byte prediction target vocabulary and position alignment; immutable teacher checkpoint, documented training rights and contamination audit; no protected TEST knowledge or teacher evaluation on sealed labels.",
+      "Cache top-32 logits/probability mass and teacher metadata, temperature and checksum; verify decoupled top-K formula against LFM2 paper and full-distribution control.",
+      "Use same input and target bytes; fix CE/KD weighting from symmetric DEV-only pilots; report teacher compute, cache bytes and student cost separately.",
+      "A different tokenizer requires a validated probability mapping or separate sequence-level distillation study; never align token IDs by index."
+    ],
+    "objective": "CE + lambda * decoupled top-K KD (formula and coefficients to be frozen after review)"
+  },
+  "preflight": [
+    "Pin sources and dependencies; parity against archived HH/U/UA/AU/A0; implement GRU and LFM-style; causality, chunk/stream parity, state reset, gradient finiteness, parameter count, loss mask and optimizer-resume tests.",
+    "Reproduce data manifest and order hashes; verify identical per-seed data multisets and exposure receipts.",
+    "Dry-run memory and timing on actual permitted CPU/GPU, calculate total resource envelope, obtain quota and explicit authorization for new paid compute."
+  ],
+  "evaluation": {
+    "primary": "held-out bits per byte (same raw bytes, all eligible targets), no protected TEST",
+    "secondary": [
+      "next-byte accuracy",
+      "free-generation QA exact match and blinded coherence",
+      "paired distinct-value retrieval, distractors, absent-value hallucination, cross-owner binding and revision",
+      "state carry and restart, counterfactual memory ablations",
+      "context lengths 256/1024/2048/8192 where supported; distinguish extrapolation from trained context",
+      "CPU/GPU prefill and decode latency, throughput, peak memory, carried state bytes, measured power/energy where instrumented"
+    ],
+    "stats": "All 3 paired seeds per arm, report individual values, paired document bootstrap and seed-level spread, incomplete/failed fits visible; no claim of superiority from a single seed. Hold evaluation frozen until terminal budget. No architecture ranking from preflight.",
+    "hardware": "Same device, dtype, batch, sequence, threads, warmups, repeat counts; measure actual cost per correct response/session; report not measured if unavailable."
+  },
+  "custody": [
+    "GitHub immutable source and run IDs; dataset revision and processed shard checksums; source/recipe/data/order locks; model/optimizer/scheduler/RNG state; atomic checkpoints; safe weights; environment and hardware receipts; losses/timing; archive checksum and independently verified restore. Preserve all negative results and partial runs.",
+    "Never expose credentials, restricted datasets, private raw evidence or protected labels on public GitHub. Record archive export identity before upload. No merge/deployment/promotion without applicable approval."
+  ],
+  "execution": {
+    "small_runs": "GitHub Actions only after admission and free quota verification",
+    "larger_runs": "Kaggle if accelerator, quota, access and source/data mounts are verified; otherwise authorized compute only",
+    "dispatched": false,
+    "completed_fits": 0,
+    "notes": "Candidate pack only. No permission for scientific training inferred from candidate receipt."
+  }
+}

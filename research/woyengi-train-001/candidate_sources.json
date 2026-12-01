@@ -1,6 +1,6 @@
 {
-  "status": "CANDIDATE_SOURCE_REGISTER_NOT_DATA_ADMISSION",
-  "description": "Public repository metadata, not document-level rights or contamination approval. Full immutable revisions needed for every selected source. No data bytes have been downloaded.",
+  "status": "OBSERVED_CANDIDATE_ACQUISITION_NOT_ADMITTED",
+  "description": "Original Stack v2 recipe unchanged; all selected candidate sources now pinned. Real candidate raw bytes were acquired then removed from temporary runner. No private custody or rights/contamination approval.",
   "sources": [
     {
       "dataset": "HuggingFaceFW/fineweb",
@@ -9,7 +9,8 @@
       "license_tag": "odc-by",
       "gated": false,
       "metadata_url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb",
-      "dataset_url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb"
+      "dataset_url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb",
+      "observed_real_acquisition": true
     },
     {
       "dataset": "HuggingFaceFW/fineweb-edu",
@@ -19,7 +20,8 @@
       "gated": false,
       "warning": "Subset of FineWeb; cross-source deduplication mandatory.",
       "metadata_url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb-edu",
-      "dataset_url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu"
+      "dataset_url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu",
+      "observed_real_acquisition": true
     },
     {
       "dataset": "bigcode/the-stack-v2",
@@ -38,27 +40,35 @@
       "license_tag": "odc-by",
       "gated": false,
       "metadata_url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath",
-      "dataset_url": "https://huggingface.co/datasets/HuggingFaceTB/finemath"
+      "dataset_url": "https://huggingface.co/datasets/HuggingFaceTB/finemath",
+      "observed_real_acquisition": true
     },
     {
       "dataset": "HuggingFaceFW/finepdfs",
       "category": "math_science",
-      "revision": null,
-      "observed_short_revision": "220bac3",
+      "revision": "220bac3acbf07789502c621d2d33952f51ac7f86",
       "license_tag": "odc-by",
-      "warning": "Full revision not resolved; cannot admit.",
       "metadata_url": "https://huggingface.co/api/datasets/HuggingFaceFW/finepdfs",
-      "dataset_url": "https://huggingface.co/datasets/HuggingFaceFW/finepdfs"
+      "dataset_url": "https://huggingface.co/datasets/HuggingFaceFW/finepdfs",
+      "observed_real_acquisition": true
     },
     {
       "dataset": "HuggingFaceFW/fineweb-2",
       "category": "multilingual",
-      "revision": null,
-      "observed_short_revision": "af9c133",
+      "revision": "af9c13333eb981300149d5ca60a8e9d659b276b9",
       "license_tag": "odc-by",
-      "warning": "Full revision not resolved; cannot admit.",
       "metadata_url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb-2",
-      "dataset_url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2"
+      "dataset_url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2",
+      "observed_real_acquisition": true
+    },
+    {
+      "dataset": "codeparrot/codeparrot-clean",
+      "category": "code",
+      "revision": "35a59fb025bc0a102f7d96eac09d145b896d487b",
+      "gated": false,
+      "observed_real_acquisition": true,
+      "warning": "Candidate replacement only; per-file permissive license metadata is not an independent underlying-rights review.",
+      "dataset_url": "https://huggingface.co/datasets/codeparrot/codeparrot-clean"
     }
   ],
   "resource_envelope": {

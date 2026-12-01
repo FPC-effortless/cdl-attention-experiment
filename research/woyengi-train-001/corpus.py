@@ -61,7 +61,8 @@ def compile_pack(recipe_path,inventory,review_path,out,scale="calibration"):
     require(t>0 and b>0 and steps>0 and t*b*steps==cfg["target_bytes"],"bad exposure")
     require(review.get("inventory_sha256")==sha(inventory) and review.get("recipe_sha256")==sha(recipe_path),"review/input hash mismatch")
     fixture=review.get("fixture") is True
-    require(review.get("status")==("FIXTURE_ONLY" if fixture else "APPROVED"),"review not approved")
+    status=review.get("status")
+    require((fixture and status=="FIXTURE_ONLY") or (not fixture and status in ("APPROVED","CANDIDATE_ONLY")),"invalid data review status")
     require(all(isinstance(review.get(k),str) and review[k].strip() for k in ("rights_evidence","dedup_evidence","contamination_evidence","reviewer")),"review evidence missing")
     sources={(s["dataset"],s["revision"]):s["license"] for s in review["sources"]}
     require(len(sources)==len(review["sources"]) and bool(sources),"invalid source lock")
@@ -117,7 +118,7 @@ def compile_pack(recipe_path,inventory,review_path,out,scale="calibration"):
             np.save(tmp/f"staged_ce-{seed}.npy",a,allow_pickle=False)
             np.save(tmp/f"shuffled_same_multiset_ce-{seed}.npy",z,allow_pickle=False)
             stage_receipts[str(seed)]=receipt
-        manifest={"fixture":fixture,"scale":scale,"context":t,"batch":b,"steps":steps,"target_bytes":t*b*steps,
+        manifest={"fixture":fixture,"data_admission":status,"scale":scale,"context":t,"batch":b,"steps":steps,"target_bytes":t*b*steps,
             "recipe_sha256":sha(recipe_path),"inventory_sha256":sha(inventory),"review_sha256":sha(review_path),
             "rows":rows,"document_counts":counts,"dropped_target_bytes":dropped,"dev_targets":sum(dev_lengths),
             "categories":categories,"eligible_category_windows":{k:len(v) for k,v in pools.items()},"stage_receipts":stage_receipts,
@@ -128,6 +129,7 @@ def compile_pack(recipe_path,inventory,review_path,out,scale="calibration"):
 
 def verify_pack(root,recipe_path):
     root=Path(root); m=read(root/"manifest.json"); r=read(recipe_path)
+    require(m.get("data_admission") in ("FIXTURE_ONLY","CANDIDATE_ONLY","APPROVED") and m.get("fixture")==(m["data_admission"]=="FIXTURE_ONLY"),"data admission marker mismatch")
     require(m["recipe_sha256"]==sha(recipe_path),"recipe hash mismatch")
     cfg=r["recipe"][m["scale"]]
     require((m["context"],m["batch"],m["steps"],m["target_bytes"])==(cfg["context"],cfg["global_sequences_per_update"],cfg["updates"],cfg["target_bytes"]),"pack budget mismatch")

@@ -1,0 +1,133 @@
+{
+  "status": "REPLAY_PINNED_CANDIDATE_ONLY_NOT_TRAINING_ADMISSION",
+  "context": 1024,
+  "seed": 20261130,
+  "margin": 1.1,
+  "dev_fraction": 0.02,
+  "max_rows_per_source": 500000,
+  "max_doc_bytes": 2097152,
+  "shuffle_buffer": 128,
+  "category_priority": [
+    "math_science",
+    "educational",
+    "code",
+    "multilingual",
+    "web"
+  ],
+  "code_fallback": "CodeParrot Clean is an alternative to gated Stack v2, not currently allowed by recipe.json. No silent substitution. Filter metadata to MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause; underlying file license and provenance still require review.",
+  "sources": [
+    {
+      "key": "math",
+      "category": "math_science",
+      "repo": "HuggingFaceTB/finemath",
+      "revision": "e92b25a616738fe95dc186b64dfb19f9c8525594",
+      "config": "finemath-4plus",
+      "field": "text",
+      "share": 60,
+      "license": "odc-by"
+    },
+    {
+      "key": "science",
+      "category": "math_science",
+      "repo": "HuggingFaceFW/finepdfs",
+      "revision": "220bac3acbf07789502c621d2d33952f51ac7f86",
+      "config": "eng_Latn",
+      "field": "text",
+      "share": 40,
+      "license": "odc-by"
+    },
+    {
+      "key": "education",
+      "category": "educational",
+      "repo": "HuggingFaceFW/fineweb-edu",
+      "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+      "config": "sample-10BT",
+      "field": "text",
+      "share": 100,
+      "license": "odc-by"
+    },
+    {
+      "key": "code_candidate",
+      "category": "code",
+      "repo": "codeparrot/codeparrot-clean",
+      "revision": "35a59fb025bc0a102f7d96eac09d145b896d487b",
+      "config": null,
+      "field": "content",
+      "share": 100,
+      "license": "per-file-metadata-unverified",
+      "code_license_allowlist": [
+        "mit",
+        "apache-2.0",
+        "bsd-2-clause",
+        "bsd-3-clause"
+      ]
+    },
+    {
+      "key": "french",
+      "category": "multilingual",
+      "repo": "HuggingFaceFW/fineweb-2",
+      "revision": "af9c13333eb981300149d5ca60a8e9d659b276b9",
+      "config": "fra_Latn",
+      "field": "text",
+      "share": 35,
+      "license": "odc-by"
+    },
+    {
+      "key": "swahili",
+      "category": "multilingual",
+      "repo": "HuggingFaceFW/fineweb-2",
+      "revision": "af9c13333eb981300149d5ca60a8e9d659b276b9",
+      "config": "swh_Latn",
+      "field": "text",
+      "share": 25,
+      "license": "odc-by"
+    },
+    {
+      "key": "hausa",
+      "category": "multilingual",
+      "repo": "HuggingFaceFW/fineweb-2",
+      "revision": "af9c13333eb981300149d5ca60a8e9d659b276b9",
+      "config": "hau_Latn",
+      "field": "text",
+      "share": 20,
+      "license": "odc-by"
+    },
+    {
+      "key": "yoruba",
+      "category": "multilingual",
+      "repo": "HuggingFaceFW/fineweb-2",
+      "revision": "af9c13333eb981300149d5ca60a8e9d659b276b9",
+      "config": "yor_Latn",
+      "field": "text",
+      "share": 10,
+      "license": "odc-by"
+    },
+    {
+      "key": "igbo",
+      "category": "multilingual",
+      "repo": "HuggingFaceFW/fineweb-2",
+      "revision": "af9c13333eb981300149d5ca60a8e9d659b276b9",
+      "config": "ibo_Latn",
+      "field": "text",
+      "share": 10,
+      "license": "odc-by"
+    },
+    {
+      "key": "web",
+      "category": "web",
+      "repo": "HuggingFaceFW/fineweb",
+      "revision": "9bb295ddab0e05d785b879661af7260fed5140fc",
+      "config": "sample-10BT",
+      "field": "text",
+      "share": 100,
+      "license": "odc-by"
+    }
+  ],
+  "limits": [
+    "No gated dataset requests; no official TEST split; no secret use. Resolve abbreviated revision to immutable SHA; no fallback to main if pin fails.",
+    "No raw documents, raw URLs, raw source rows, model weights or raw corpus in public GitHub artifacts. Candidate data is temporary on the runner unless a reviewed private destination exists.",
+    "Exact raw/normalized duplicate detection and approximate 64-bit SimHash, Hamming radius 3; not exhaustive near-duplicate detection or benchmark-contamination review.",
+    "The multilingual quota prioritizes French, Swahili, Hausa, Yoruba and Igbo. This is a proposed allocation; missing language configs must be reported rather than silently filled.",
+    "A completed candidate is not an approved training pack. Independent provenance/rights/contamination review and durable private custody remain necessary."
+  ]
+}

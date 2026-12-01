@@ -67,7 +67,8 @@ def dev(model,root,m,device):
 
 def run(a):
     r=read(a.recipe);root=Path(a.data);out=Path(a.out);m=verify_pack(root,a.recipe)
-    require(m["scale"]=="calibration" and not m["fixture"],"unadmitted scale or synthetic fixture")
+    require(m["scale"]=="calibration" and not m["fixture"] and m.get("data_admission")=="APPROVED","unadmitted scale or candidate/fixture data")
+    require(r.get("status")!="CANDIDATE_ONLY_NOT_ADMITTED","candidate recipe cannot train")
     arms=[v for v in r["runs"] if v["id"]==a.run_id];require(len(arms)==1,"unregistered run")
     run=arms[0];t,b,steps=m["context"],m["batch"],m["steps"]
     require(a.device=="cpu" or a.device.startswith("cuda"),"unsupported device")
