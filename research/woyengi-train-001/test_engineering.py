@@ -5,7 +5,7 @@ import numpy as np
 import torch
 from corpus import compile_pack,verify_pack,read,write,sha,quotas,schedules
 from models import ARMS,preflight,LiquidStyleLM
-from train import rate
+from train import rate,checkpoint,restore,campaign_lock,code_lock
 
 class TestEngineering(unittest.TestCase):
     def test_quota_exact(self):
@@ -54,8 +54,42 @@ class TestEngineering(unittest.TestCase):
         self.assertAlmostEqual(rate(11519,12800,.0006),.0006);self.assertAlmostEqual(rate(12799,12800,.0006),.00006)
     def test_all_eight(self):
         torch.set_num_threads(1)
-        for arm in ARMS:
-            with self.subTest(arm=arm): print(json.dumps(preflight(arm)),flush=True)
+        for seed in (9001,9011,9029):
+            for arm in ARMS:
+                with self.subTest(arm=arm,seed=seed): print(json.dumps(preflight(arm,seed)),flush=True)
+    def test_stage_receipt_recount(self):
+        with tempfile.TemporaryDirectory() as td:
+            p=Path(td);self.fixture(p);q=p/"pack"
+            compile_pack(p/"recipe.json",p/"docs.jsonl",p/"review.json",q)
+            a=np.load(q/"staged_ce-9001.npy",allow_pickle=False);cat=np.load(q/"train_categories.npy",allow_pickle=False)
+            i=next(i for i in range(6) if cat[a[i]]!=cat[a[6]])
+            a[i],a[6]=a[6],a[i]
+            np.save(q/"staged_ce-9001.npy",a,allow_pickle=False)
+            m=read(q/"manifest.json");m["files"]["staged_ce-9001.npy"]=sha(q/"staged_ce-9001.npy");write(q/"manifest.json",m)
+            with self.assertRaisesRegex(ValueError,"stage category quota mismatch"):verify_pack(q,p/"recipe.json")
+    def test_resume_exact(self):
+        torch.set_num_threads(1);torch.manual_seed(17)
+        with tempfile.TemporaryDirectory() as td:
+            out=Path(td);m=torch.nn.Sequential(torch.nn.Linear(3,4),torch.nn.Dropout(.2),torch.nn.Linear(4,1))
+            opt=torch.optim.AdamW(m.parameters(),lr=.001);lock={"device":"cpu","run_id":"engineering-fixture"}
+            def step(model,optimizer):
+                optimizer.zero_grad();x=torch.randn(5,3);target=torch.randn(5,1)
+                loss=(model(x)-target).square().mean();loss.backward();optimizer.step();return float(loss.detach())
+            l1=step(m,opt);p=checkpoint(out,1,m,opt,lock,[{"loss":l1}],0.)
+            l2=step(m,opt);wanted={k:v.clone() for k,v in m.state_dict().items()};rng=torch.get_rng_state().clone()
+            other=torch.nn.Sequential(torch.nn.Linear(3,4),torch.nn.Dropout(.2),torch.nn.Linear(4,1));o2=torch.optim.AdamW(other.parameters(),lr=.001)
+            restore(p,other,o2,lock,1)
+            self.assertEqual(l2,step(other,o2));self.assertTrue(all(torch.equal(wanted[k],v) for k,v in other.state_dict().items()));self.assertTrue(torch.equal(rng,torch.get_rng_state()))
+            with self.assertRaises(ValueError):restore(p,other,o2,dict(lock,run_id="wrong"),2)
+    def test_campaign_binding(self):
+        with tempfile.TemporaryDirectory() as td:
+            p=Path(td);write(p/"r.json",{});write(p/"m.json",{})
+            c={"status":"APPROVED","campaign_id":"fixture","reviewer":"fixture","compute_authority":"fixture","resource_receipt":"fixture","recipe_sha256":sha(p/"r.json"),"pack_sha256":sha(p/"m.json"),"code":code_lock(),"device":"cpu","microbatch":2,"threads":1,"max_updates":4,"peak_lr":.0006}
+            write(p/"c.json",c);write(p/"a.json",{"status":"APPROVED","run_id":"fixture","campaign_sha256":sha(p/"c.json"),"reviewer":"fixture","resource_receipt":"fixture"})
+            args=[p/"c.json",p/"a.json","fixture",p/"r.json",p/"m.json","cpu",2,1,4]
+            self.assertEqual(campaign_lock(*args)["peak_lr"],.0006)
+            c["peak_lr"]=.0009;write(p/"c.json",c)
+            with self.assertRaises(ValueError):campaign_lock(*args)
     def test_sliding_boundary(self):
         torch.set_num_threads(1);torch.manual_seed(19);m=LiquidStyleLM().eval();x=torch.arange(281)[None]%256
         with torch.no_grad():

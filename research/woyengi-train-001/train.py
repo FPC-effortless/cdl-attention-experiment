@@ -15,6 +15,15 @@ def code_lock():
     names=("corpus.py","models.py","train.py","vendor/cog009.py","vendor/nanogpt.py")
     return {n:sha(HERE/n) for n in names}
 
+def campaign_lock(campaign_path,admission_path,run_id,recipe_path,pack_path,device,microbatch,threads,steps):
+    c=read(campaign_path);ad=read(admission_path)
+    require(c.get("status")=="APPROVED" and all(isinstance(c.get(k),str) and c[k].strip() for k in ("campaign_id","reviewer","compute_authority","resource_receipt")),"campaign not admitted")
+    common={"recipe_sha256":sha(recipe_path),"pack_sha256":sha(pack_path),"code":code_lock(),"device":device,"microbatch":microbatch,"threads":threads,"max_updates":steps}
+    for k,v in common.items(): require(c.get(k)==v,"campaign mismatch: "+k)
+    require(ad.get("status")=="APPROVED" and ad.get("run_id")==run_id and ad.get("campaign_sha256")==sha(campaign_path) and all(isinstance(ad.get(k),str) and ad[k].strip() for k in ("reviewer","resource_receipt")),"run admission mismatch")
+    require(isinstance(c.get("peak_lr"),(int,float)) and not isinstance(c["peak_lr"],bool) and math.isfinite(c["peak_lr"]) and c["peak_lr"]>0,"invalid shared LR")
+    return dict(common,campaign_id=c["campaign_id"],campaign_sha256=sha(campaign_path),admission_sha256=sha(admission_path),run_id=run_id,peak_lr=c["peak_lr"])
+
 def rate(i,steps,peak):
     warm=max(1,round(steps*.02)); decay=max(1,round(steps*.10))
     if i<warm:return peak*(i+1)/warm
@@ -29,6 +38,14 @@ def checkpoint(out,step,model,opt,lock,curve,elapsed):
     torch.save(cp,tmp);os.replace(tmp,p)
     receipt=p.with_suffix(".json");rtmp=receipt.with_suffix(".tmp")
     write(rtmp,{"sha256":sha(p),"step":step,"lock":lock});os.replace(rtmp,receipt);return p
+
+def restore(p,model,opt,lock,steps):
+    p=Path(p);receipt=read(p.with_suffix(".json"));require(receipt["sha256"]==sha(p) and receipt["lock"]==lock,"resume receipt mismatch")
+    cp=torch.load(p,map_location="cpu",weights_only=True)
+    require(cp["lock"]==lock and cp["step"]==receipt["step"] and 0<=cp["step"]<=steps,"resume checkpoint mismatch")
+    model.load_state_dict(cp["model"]);opt.load_state_dict(cp["optimizer"]);torch.set_rng_state(cp["cpu_rng"])
+    if lock["device"].startswith("cuda"):torch.cuda.set_rng_state_all(cp["cuda_rng"])
+    return cp
 
 @torch.no_grad()
 def dev(model,root,m,device):
@@ -52,20 +69,13 @@ def run(a):
     r=read(a.recipe);root=Path(a.data);out=Path(a.out);m=verify_pack(root,a.recipe)
     require(m["scale"]=="calibration" and not m["fixture"],"unadmitted scale or synthetic fixture")
     arms=[v for v in r["runs"] if v["id"]==a.run_id];require(len(arms)==1,"unregistered run")
-    run=arms[0];ad=read(a.admission)
-    lock={"run_id":a.run_id,"recipe_sha256":sha(a.recipe),"pack_sha256":sha(root/"manifest.json"),
-        "code":code_lock(),"device":a.device,"microbatch":a.microbatch,"threads":a.threads,
-        "torch":str(torch.__version__),"numpy":np.__version__,"python":platform.python_version(),
-        "device_name":torch.cuda.get_device_name(a.device) if a.device.startswith("cuda") else platform.processor(),
-        "peak_lr":ad["peak_lr"],"admission_sha256":sha(a.admission)}
-    for k in ("run_id","recipe_sha256","pack_sha256","code","device","microbatch","threads"):
-        require(ad.get(k)==lock[k],"admission mismatch: "+k)
-    require(ad.get("status")=="APPROVED" and ad.get("max_updates")==m["steps"] and all(isinstance(ad.get(k),str) and ad[k].strip() for k in ("reviewer","compute_authority","resource_receipt")),"missing execution admission")
+    run=arms[0];t,b,steps=m["context"],m["batch"],m["steps"]
     require(a.device=="cpu" or a.device.startswith("cuda"),"unsupported device")
-    require(isinstance(lock["peak_lr"],(int,float)) and not isinstance(lock["peak_lr"],bool) and math.isfinite(lock["peak_lr"]) and lock["peak_lr"]>0,"invalid LR")
-    t,b,steps=m["context"],m["batch"],m["steps"]
     require(a.microbatch>0 and b%a.microbatch==0 and a.threads>0,"invalid microbatch or threads")
-    os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG",":4096:8");torch.set_num_threads(a.threads);torch.use_deterministic_algorithms(True)
+    os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG",":4096:8")
+    torch.set_num_threads(a.threads);torch.use_deterministic_algorithms(True)
+    lock=campaign_lock(a.campaign,a.admission,a.run_id,a.recipe,root/"manifest.json",a.device,a.microbatch,a.threads,steps)
+    lock.update(torch=str(torch.__version__),numpy=np.__version__,python=platform.python_version(),device_name=torch.cuda.get_device_name(a.device) if a.device.startswith("cuda") else platform.processor())
     model=build(run["arm"],run["seed"],t).to(a.device);n=parameters(model)
     require(abs(n-1080000)/1080000<=.02,"parameter mismatch")
     opt=torch.optim.AdamW([{"params":[p for p in model.parameters() if p.ndim>=2],"weight_decay":.1},{"params":[p for p in model.parameters() if p.ndim<2],"weight_decay":0.}],lr=lock["peak_lr"],betas=(.9,.95),eps=1e-8)
@@ -73,11 +83,11 @@ def run(a):
     lock["order_sha256"]=sha(order_path);lock["parameter_count"]=n
     start=0;curve=[];elapsed=0.
     if a.resume:
-        p=Path(a.resume);receipt=read(p.with_suffix(".json"));require(receipt["sha256"]==sha(p) and receipt["lock"]==lock,"resume receipt mismatch")
-        cp=torch.load(p,map_location="cpu",weights_only=True);require(cp["lock"]==lock and cp["step"]==receipt["step"] and 0<=cp["step"]<steps,"resume checkpoint mismatch")
-        model.load_state_dict(cp["model"]);opt.load_state_dict(cp["optimizer"]);torch.set_rng_state(cp["cpu_rng"])
-        if a.device.startswith("cuda"):torch.cuda.set_rng_state_all(cp["cuda_rng"])
+        if out.exists():
+            require((out/"lock.json").exists() and read(out/"lock.json")==lock and not (out/"terminal.json").exists(),"output custody mismatch or already terminal")
+        cp=restore(a.resume,model,opt,lock,steps)
         start=cp["step"];curve=cp["curve"];elapsed=cp["train_seconds"]
+        require(len(curve)==start and (start==0 or curve[-1]["targets"]==start*b*t),"curve exposure mismatch")
     else:require(not out.exists(),"refuse overwrite")
     out.mkdir(parents=True,exist_ok=True);write(out/"lock.json",lock)
     raw=np.memmap(root/"train.bin",dtype=np.uint8,mode="r",shape=(m["rows"]["train"],t+1))
@@ -105,5 +115,5 @@ def run(a):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
-    for k in ("recipe","data","admission","run-id","out"):p.add_argument("--"+k,required=True)
+    for k in ("recipe","data","campaign","admission","run-id","out"):p.add_argument("--"+k,required=True)
     p.add_argument("--device",default="cpu");p.add_argument("--threads",type=int,default=4);p.add_argument("--microbatch",type=int,default=4);p.add_argument("--resume");run(p.parse_args())

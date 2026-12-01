@@ -109,4 +109,4 @@ def preflight(arm,seed=9001):
     m.train();loss=F.cross_entropy(logits(m,x[:,:-1]).flatten(0,1),x[:,1:].flatten());loss.backward()
     gradients=[p.grad for p in m.parameters() if p.grad is not None]
     if not gradients or not all(torch.isfinite(g).all().item() for g in gradients): raise ValueError("invalid gradients")
-    return {"arm":arm,"parameters":n,"causal_error":causal,"chunk_error":chunk,"finite_gradient":True}
+    return {"arm":arm,"seed":seed,"parameters":n,"causal_error":causal,"chunk_error":chunk,"finite_gradient":True,"gradient_parameter_elements":sum(g.numel() for g in gradients)}

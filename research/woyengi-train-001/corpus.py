@@ -31,6 +31,12 @@ def quotas(total,weights):
     for k in order[:total-sum(q.values())]: q[k]+=1
     return q
 
+def stage_plan(r,scale):
+    cfg=r["recipe"][scale]; stages=r["corpus"]["stage_mixture"]
+    weights={str(i):s["updates"] for i,s in enumerate(stages)}
+    step_counts=quotas(cfg["updates"],weights)
+    return [dict(name=s["name"],windows=step_counts[str(i)]*cfg["global_sequences_per_update"],mixture_pct=s["mixture_pct"]) for i,s in enumerate(stages)]
+
 def schedules(pools,stages,seed):
     rng=np.random.default_rng(seed)
     p={k:rng.permutation(np.asarray(v,dtype=np.int64)) for k,v in pools.items()}
@@ -69,7 +75,9 @@ def compile_pack(recipe_path,inventory,review_path,out,scale="calibration"):
     try:
         pools={k:[] for k in allowed}; rows={"train":0,"dev":0}; dropped={"train":0,"dev":0}
         ids=set(); hashes=set(); near=set(); groups={}; dev_lengths=[]; dev_docs=[]; counts={}
-        with open(inventory,encoding="utf-8") as fin, open(tmp/"train.bin","wb") as tr, open(tmp/"dev.bin","wb") as dv:
+        categories=sorted(allowed); category_id={k:i for i,k in enumerate(categories)}
+        train_categories=[]
+        with open(inventory,encoding="utf-8") as fin, open(tmp/"train.bin","wb") as tr, open(tmp/"dev.bin","wb") as dv, open(tmp/"document_index.jsonl","w",encoding="utf-8") as idx:
             for line_no,line in enumerate(fin,1):
                 d=json.loads(line); sp=d["split"]; cat=d["category"]; ds=d["dataset"]; rev=d["revision"]
                 require(sp in ("train","dev"),"non-admitted split")
@@ -82,23 +90,24 @@ def compile_pack(recipe_path,inventory,review_path,out,scale="calibration"):
                 require(groups.setdefault(sg,sp)==sp,"cross-split group leakage")
                 ids.add(doc); hashes.add(h); near.add(ng)
                 n=max(0,len(raw)-1); counts[sp]=counts.get(sp,0)+1
+                first=rows[sp]; first_dropped=dropped[sp]
                 for i in range(0,n,t):
                     length=min(t,n-i)
                     if sp=="train" and length<t:
                         dropped[sp]+=length; continue
                     w=raw[i:i+length+1]
-                    if sp=="train": pools[cat].append(rows[sp]); tr.write(w)
+                    if sp=="train":
+                        pools[cat].append(rows[sp]);train_categories.append(category_id[cat]);tr.write(w)
                     else:
                         dv.write(w+b"\0"*(t-length))
                         dev_lengths.append(length); dev_docs.append(line_no)
                     rows[sp]+=1
+                idx.write(json.dumps({"line":line_no,"doc_id":doc,"sha256":h,"dataset":ds,"revision":rev,"license":d["license"],"category":cat,"split":sp,"near_group":ng,"split_group":sg,"first_row":first,"rows":rows[sp]-first,"target_bytes":n,"dropped_targets":dropped[sp]-first_dropped},sort_keys=True)+"\n")
         require(rows["train"]>0 and rows["dev"]>0,"empty train/dev")
         np.save(tmp/"dev_lengths.npy",np.asarray(dev_lengths,dtype=np.int64),allow_pickle=False)
         np.save(tmp/"dev_docs.npy",np.asarray(dev_docs,dtype=np.int64),allow_pickle=False)
-        stages=r["corpus"]["stage_mixture"]
-        weights={str(i):s["updates"] for i,s in enumerate(stages)}
-        step_counts=quotas(steps,weights)
-        plan=[dict(name=s["name"],windows=step_counts[str(i)]*b,mixture_pct=s["mixture_pct"]) for i,s in enumerate(stages)]
+        np.save(tmp/"train_categories.npy",np.asarray(train_categories,dtype=np.int16),allow_pickle=False)
+        plan=stage_plan(r,scale)
         stage_receipts={}
         seeds=sorted({v["seed"] for v in r["runs"]})
         require(bool(seeds),"no registered seeds")
@@ -111,7 +120,7 @@ def compile_pack(recipe_path,inventory,review_path,out,scale="calibration"):
         manifest={"fixture":fixture,"scale":scale,"context":t,"batch":b,"steps":steps,"target_bytes":t*b*steps,
             "recipe_sha256":sha(recipe_path),"inventory_sha256":sha(inventory),"review_sha256":sha(review_path),
             "rows":rows,"document_counts":counts,"dropped_target_bytes":dropped,"dev_targets":sum(dev_lengths),
-            "eligible_category_windows":{k:len(v) for k,v in pools.items()},"stage_receipts":stage_receipts,
+            "categories":categories,"eligible_category_windows":{k:len(v) for k,v in pools.items()},"stage_receipts":stage_receipts,
             "files":{p.name:sha(p) for p in sorted(tmp.iterdir())}}
         write(tmp/"manifest.json",manifest); tmp.rename(out); return manifest
     except BaseException:
@@ -123,16 +132,43 @@ def verify_pack(root,recipe_path):
     cfg=r["recipe"][m["scale"]]
     require((m["context"],m["batch"],m["steps"],m["target_bytes"])==(cfg["context"],cfg["global_sequences_per_update"],cfg["updates"],cfg["target_bytes"]),"pack budget mismatch")
     seeds=sorted({x["seed"] for x in r["runs"]})
-    expected={"train.bin","dev.bin","dev_lengths.npy","dev_docs.npy"}|{f"{v}-{s}.npy" for v in ("staged_ce","shuffled_same_multiset_ce") for s in seeds}
+    expected={"train.bin","dev.bin","dev_lengths.npy","dev_docs.npy","train_categories.npy","document_index.jsonl"}|{f"{v}-{s}.npy" for v in ("staged_ce","shuffled_same_multiset_ce") for s in seeds}
     require(set(m["files"])==expected,"unexpected pack files")
     for name,h in m["files"].items(): require(sha(root/name)==h,"corrupt pack: "+name)
     for sp,n in m["rows"].items(): require((root/(sp+".bin")).stat().st_size==n*(m["context"]+1),"invalid row size")
+    categories=sorted(r["corpus"]["sources"])
+    require(m["categories"]==categories,"category metadata mismatch")
+    cat=np.load(root/"train_categories.npy",allow_pickle=False)
+    require(cat.dtype==np.int16 and cat.shape==(m["rows"]["train"],) and cat.min()>=0 and cat.max()<len(categories),"invalid category IDs")
+    require({k:int((cat==i).sum()) for i,k in enumerate(categories)}==m["eligible_category_windows"],"category population mismatch")
+    plan=stage_plan(r,m["scale"])
     for seed in seeds:
         a=np.load(root/f"staged_ce-{seed}.npy",allow_pickle=False); z=np.load(root/f"shuffled_same_multiset_ce-{seed}.npy",allow_pickle=False)
         require(a.dtype==z.dtype==np.int64 and a.shape==z.shape==(m["batch"]*m["steps"],),"invalid schedule shape")
         require(a.min()>=0 and a.max()<m["rows"]["train"] and len(np.unique(a))==len(a) and np.array_equal(np.sort(a),np.sort(z)),"invalid paired order")
+        offset=0; actual=[]
+        for stage in plan:
+            window=a[offset:offset+stage["windows"]];offset+=stage["windows"]
+            observed={k:int((cat[window]==i).sum()) for i,k in enumerate(categories)}
+            expected=quotas(stage["windows"],stage["mixture_pct"])
+            require(observed==expected,"stage category quota mismatch")
+            actual.append({"stage":stage["name"],"category_windows":observed,"windows":stage["windows"]})
+        require(offset==len(a) and actual==m["stage_receipts"][str(seed)],"stage receipt mismatch")
     lens=np.load(root/"dev_lengths.npy",allow_pickle=False); docs=np.load(root/"dev_docs.npy",allow_pickle=False)
     require(lens.shape==docs.shape==(m["rows"]["dev"],) and (lens>0).all() and (lens<=m["context"]).all() and int(lens.sum())==m["dev_targets"],"invalid dev mask")
+    offsets={"train":0,"dev":0};dropped={"train":0,"dev":0}; counts={}; ids=set(); hashes=set(); near=set(); groups={}; t=m["context"]
+    with open(root/"document_index.jsonl",encoding="utf-8") as idx:
+        for line_no,line in enumerate(idx,1):
+            d=json.loads(line);sp=d["split"];n=d["target_bytes"];nr=d["rows"];first=d["first_row"];k=d["category"]
+            require(sp in offsets and d["line"]==line_no and k in categories and first==offsets[sp] and nr>=0 and n>=0,"document index invalid")
+            require(d["doc_id"] not in ids and d["sha256"] not in hashes and d["near_group"] not in near and groups.setdefault(d["split_group"],sp)==sp,"document index overlap")
+            ids.add(d["doc_id"]);hashes.add(d["sha256"]);near.add(d["near_group"])
+            if sp=="train":
+                require(nr==n//t and d["dropped_targets"]==n%t and (cat[first:first+nr]==categories.index(k)).all(),"document train mapping invalid")
+            else:
+                require(nr==(n+t-1)//t and d["dropped_targets"]==0 and int(lens[first:first+nr].sum())==n and (docs[first:first+nr]==line_no).all(),"document dev mapping invalid")
+            offsets[sp]+=nr; dropped[sp]+=d["dropped_targets"];counts[sp]=counts.get(sp,0)+1
+    require(offsets==m["rows"] and dropped==m["dropped_target_bytes"] and counts==m["document_counts"],"document totals invalid")
     return m
 
 if __name__=="__main__":
