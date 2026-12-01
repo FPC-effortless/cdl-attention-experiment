@@ -5,6 +5,11 @@ on:
     paths:
       - 'research/cog-audio/**'
       - '.github/workflows/cog-audio-005.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'research/cog-audio/**'
+      - '.github/workflows/cog-audio-005.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -24,6 +29,7 @@ jobs:
       - name: Verify recovered recorded-music source and compile
         working-directory: research/cog-audio
         run: |
+          set -o pipefail
           mkdir -p ci-evidence
           python - <<'PY' | tee ci-evidence/source-verification.log
           import hashlib, json, pathlib
