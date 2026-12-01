@@ -44,7 +44,7 @@ def execute(args):
     out=Path(args.out);out.mkdir(parents=True,exist_ok=False);audit=out/"audit";audit.mkdir()
     expected=read(args.expected);orig=read(args.original);plan=read(args.plan);candidate_recipe=read(args.candidate_recipe)
     require(candidate_recipe["status"]=="CANDIDATE_ONLY_NOT_ADMITTED","wrong recipe")
-    result=acquire(args.original,args.plan,out/"replay")
+    result=acquire(args.original,args.plan,out/"replay",out/"private_attribution.jsonl" if getattr(args,"private_attribution",False) else None)
     src=out/"replay"/"candidate.jsonl"
     matching=result["candidate_sha256"]==expected["candidate_sha256"]
     public={"status":"REPLAY_MATCH" if matching else "REPLAY_MISMATCH","expected_candidate_sha256":expected["candidate_sha256"],"actual_candidate_sha256":result["candidate_sha256"],"replay":result,"scientific_training_updates":0,"raw_uploaded":False}
@@ -80,4 +80,4 @@ def execute(args):
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     for x in ("original","candidate-recipe","plan","expected","out"):p.add_argument("--"+x,required=True)
-    execute(p.parse_args())
+    p.add_argument("--private-attribution",action="store_true");execute(p.parse_args())

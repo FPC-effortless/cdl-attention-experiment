@@ -1,0 +1,41 @@
+name: WOYENGI-TRAIN-001 encrypted private candidate transfer
+on:
+  push:
+    branches: [research/woyengi-train-001-protocol]
+    paths:
+      - 'research/woyengi-train-001/custody_package.py'
+      - '.github/workflows/woyengi-train-001-custody.yml'
+permissions:
+  contents: read
+jobs:
+  custody:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
+      HF_HUB_DISABLE_XET: '1'
+      HF_HUB_ETAG_TIMEOUT: '20'
+      HF_HUB_DOWNLOAD_TIMEOUT: '60'
+    defaults:
+      run:
+        working-directory: research/woyengi-train-001
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy==1.26.4 pyarrow==19.0.1 pandas==2.2.3 datasets==3.6.0 huggingface_hub==0.33.5
+      - run: python replay_candidate.py --original recipe.json --candidate-recipe recipe_codeparrot_candidate.json --plan acquisition_plan_pinned.json --expected evidence/acquisition-002.json --out "${{ runner.temp }}/woyengi-replay" --private-attribution
+      - run: python custody_package.py --work "${{ runner.temp }}/woyengi-replay" --expected evidence/corpus-replay-003.json --public-key transfer_public_key.asc --out "${{ runner.temp }}/woyengi-encrypted"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: encrypted-candidate-transfer
+          path: |
+            ${{ runner.temp }}/woyengi-encrypted/cipher-*.gpgpart
+            ${{ runner.temp }}/woyengi-encrypted/transfer.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Remove temporary plaintext and ciphertext
+        if: always()
+        run: rm -rf "${{ runner.temp }}/woyengi-replay" "${{ runner.temp }}/woyengi-encrypted"

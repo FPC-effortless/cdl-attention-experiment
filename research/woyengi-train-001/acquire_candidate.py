@@ -64,7 +64,7 @@ def resolve(source,api):
     require(info.gated in (False,None) and not info.private,"gated/private dataset")
     return rev
 
-def acquire(recipe_path,plan_path,out):
+def acquire(recipe_path,plan_path,out,attribution_path=None):
     from datasets import load_dataset
     from huggingface_hub import HfApi
     recipe=read(recipe_path);plan=read(plan_path);out=Path(out);out.mkdir(parents=True,exist_ok=False)
@@ -80,7 +80,9 @@ def acquire(recipe_path,plan_path,out):
             "candidate_sha256":sha(private) if private.exists() else None,"training_admitted":False,
             "protected_test_accessed":False,"raw_corpus_uploaded":False}
         write(audit/"acquisition.json",summary)
-    with private.open("w",encoding="utf-8") as f,(audit/"document_hashes.jsonl").open("w",encoding="utf-8") as receipt:
+    from contextlib import nullcontext
+    attribution_context=Path(attribution_path).open("w",encoding="utf-8") if attribution_path is not None else nullcontext(None)
+    with private.open("w",encoding="utf-8") as f,(audit/"document_hashes.jsonl").open("w",encoding="utf-8") as receipt,attribution_context as attrib:
         for source in plan["sources"]:
             key=source["key"];s={"dataset":source["repo"],"config":source["config"],"requested_revision":source["revision"],"target_windows":targets[key],"status":"STARTED","counts":collections.Counter()}
             stats[key]=s;begin=time.monotonic()
@@ -109,6 +111,9 @@ def acquire(recipe_path,plan_path,out):
                     rec={"doc_id":doc,"dataset":source["repo"],"revision":rev,"license":lic,
                         "category":source["category"],"split":split,"split_group":group,"near_group":near,"sha256":h}
                     f.write(json.dumps(dict(rec,text=val),ensure_ascii=False)+"\n")
+                    if attrib is not None:
+                        loc={k:row[k] for k in ("id","url","repo_name","path","file_path","license","dump","date","language","file_id","commit_id","revision") if k in row and isinstance(row[k],(str,int,float,bool))}
+                        attrib.write(json.dumps({"doc_id":doc,"sha256":h,"dataset":source["repo"],"config":source["config"],"revision":rev,"stream_index":i,"source_locator":loc},ensure_ascii=False,sort_keys=True)+"\n")
                     receipt.write(json.dumps(dict(rec,source_key=key,stream_index=i,raw_bytes=len(raw),windows=n),sort_keys=True)+"\n")
                     c[split+"_docs"]+=1;c[split+"_windows"]+=n;c[split+"_raw_bytes"]+=len(raw)
                     if split=="train":totals[source["category"]]+=n
