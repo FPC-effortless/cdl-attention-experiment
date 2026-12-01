@@ -28,7 +28,12 @@ def release(candidate_recipe_path,candidate_pack,expected_path,review_path,out):
     candidate_recipe_path,candidate_pack,expected_path,review_path,out=map(Path,(candidate_recipe_path,candidate_pack,expected_path,review_path,out))
     recipe=read(candidate_recipe_path);m=verify_pack(candidate_pack,candidate_recipe_path);e=read(expected_path)
     require(recipe["status"]=="CANDIDATE_ONLY_NOT_ADMITTED" and m["data_admission"]=="CANDIDATE_ONLY" and not m["fixture"] and m["scale"]=="calibration","not the exact unadmitted real candidate")
-    require(e["status"]=="EXACT_REPLAY_AND_CANDIDATE_PACK_VERIFIED_NOT_ADMITTED" and sha(candidate_pack/"manifest.json")==e["pack_manifest_sha256"] and m==e["pack_manifest"],"original candidate receipt mismatch")
+    require(e["status"] in ("EXACT_REPLAY_AND_CANDIDATE_PACK_VERIFIED_NOT_ADMITTED","SANITIZED_CANDIDATE_PACK_VERIFIED_NOT_ADMITTED") and sha(candidate_pack/"manifest.json")==e["pack_manifest_sha256"] and m==e["pack_manifest"],"candidate receipt mismatch")
+    if e["status"]=="SANITIZED_CANDIDATE_PACK_VERIFIED_NOT_ADMITTED":
+        require(recipe.get("protocol_id")=="WOYENGI-TRAIN-001-CP-SANITIZED-CANDIDATE" and recipe["provenance"]["parent_candidate_sha256"]==e["parent_candidate_sha256"],"sanitized candidate parent binding mismatch")
+        require(all(e["coverage"].values()) and e["training_admitted"] is False and e["protected_test_accessed"] is False,"sanitized candidate integrity incomplete")
+    else:
+        require(recipe.get("protocol_id")!="WOYENGI-TRAIN-001-CP-SANITIZED-CANDIDATE","unsanitized receipt cannot approve sanitized recipe")
     require(m["inventory_sha256"]==e["candidate_inventory_sha256"],"candidate inventory binding mismatch")
     expected={"candidate_recipe_sha256":sha(candidate_recipe_path),"candidate_pack_manifest_sha256":sha(candidate_pack/"manifest.json"),"candidate_inventory_sha256":m["inventory_sha256"],"withheld_inventory_sha256":e["partition"]["withheld_inventory_sha256"],"panel_files":e["partition"]["panel_files"]}
     require(all(is_sha(expected[k]) for k in expected if k!="panel_files"),"invalid candidate hash")
