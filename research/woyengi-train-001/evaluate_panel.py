@@ -7,13 +7,16 @@ import numpy as np
 import torch
 from torch.nn import functional as F
 from safetensors.torch import load_file
-from corpus import read,write,sha,require
+from corpus import read,write,sha,require,verify_pack
+from promote_candidate import validate_admitted_pack
 from models import build,logits,parameters
 from train import code_lock
 
 def locked_runs(recipe_path,pack_root,campaign_path,runs_root):
     recipe=read(recipe_path);pack=read(Path(pack_root)/"manifest.json");campaign=read(campaign_path)
-    require(recipe.get("status")!="CANDIDATE_ONLY_NOT_ADMITTED" and pack.get("data_admission")=="APPROVED" and not pack.get("fixture"),"candidate pack forbidden")
+    require(recipe.get("status")=="APPROVED_FOR_RESEARCH_TRAINING" and pack.get("data_admission")=="APPROVED" and not pack.get("fixture"),"candidate pack forbidden")
+    pack=verify_pack(pack_root,recipe_path)
+    validate_admitted_pack(recipe_path,pack_root,pack)
     require(campaign.get("status")=="APPROVED" and campaign.get("recipe_sha256")==sha(recipe_path) and campaign.get("pack_sha256")==sha(Path(pack_root)/"manifest.json"),"campaign binding failed")
     require(campaign.get("code")==code_lock(),"source mismatch")
     root=Path(runs_root);expected={x["id"]:x for x in recipe["runs"]}
@@ -101,6 +104,8 @@ def run(a):
     require(approval.get("campaign_sha256")==sha(a.campaign) and approval.get("panel_manifest_sha256")==sha(a.panel_manifest),"unbound evaluation panel")
     require(approval.get("terminal_receipt_sha256")=={id:v["receipt_sha256"] for id,v in receipts.items()},"terminal receipt roster mismatch")
     # External independent review must verify withheld groups against train/dev.
+    panel_manifest=read(a.panel_manifest)
+    require(panel_manifest["panel_files"]==pack["panel_files"] and panel_manifest["withheld_inventory_sha256"]==pack["withheld_inventory_sha256"],"reviewed panel identity mismatch")
     raw,lens,docs=panel_open(a.panel,a.panel_manifest,pack["context"])
     torch.set_num_threads(a.threads);torch.use_deterministic_algorithms(True)
     out=Path(a.out);out.mkdir(parents=True,exist_ok=False)

@@ -8,11 +8,12 @@ import torch
 from torch.nn import functional as F
 from safetensors.torch import save_file
 from corpus import read,write,sha,verify_pack,require
+from promote_candidate import validate_admitted_pack
 from models import build,logits,parameters
 HERE=Path(__file__).resolve().parent
 
 def code_lock():
-    names=("corpus.py","models.py","train.py","vendor/cog009.py","vendor/nanogpt.py")
+    names=("corpus.py","models.py","train.py","promote_candidate.py","vendor/cog009.py","vendor/nanogpt.py")
     return {n:sha(HERE/n) for n in names}
 
 def campaign_lock(campaign_path,admission_path,run_id,recipe_path,pack_path,device,microbatch,threads,steps):
@@ -105,7 +106,7 @@ def dev(model,root,m,device):
 def run(a):
     r=read(a.recipe);root=Path(a.data);out=Path(a.out);m=verify_pack(root,a.recipe)
     require(m["scale"]=="calibration" and not m["fixture"] and m.get("data_admission")=="APPROVED","unadmitted scale or candidate/fixture data")
-    require(r.get("status")!="CANDIDATE_ONLY_NOT_ADMITTED","candidate recipe cannot train")
+    validate_admitted_pack(a.recipe,root,m)
     arms=[v for v in r["runs"] if v["id"]==a.run_id];require(len(arms)==1,"unregistered run")
     run=arms[0];t,b,steps=m["context"],m["batch"],m["steps"]
     require(a.device=="cpu" or a.device.startswith("cuda"),"unsupported device")
