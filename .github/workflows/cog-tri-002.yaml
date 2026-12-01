@@ -1,0 +1,150 @@
+name: COG-TRI-002 matched full-horizon architecture search
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches: [research/cog-tri-001]
+    paths:
+      - 'research/cog-tri-001/**'
+      - '.github/workflows/cog-tri-002.yaml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: cog-tri-002-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+env:
+  OMP_NUM_THREADS: '4'
+  MKL_NUM_THREADS: '4'
+  OPENBLAS_NUM_THREADS: '4'
+jobs:
+  prepare:
+    if: (github.event_name == 'workflow_dispatch' && github.ref_name == 'research/cog-tri-002-search') || (github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'research/cog-tri-002-search' && github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    outputs:
+      stage: ${{ steps.request.outputs.stage }}
+      prior_run: ${{ steps.request.outputs.prior_run }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.10.0
+          python -m pip install numpy==2.3.5
+      - uses: actions/download-artifact@v4
+        with:
+          name: corpus
+          path: ${{ runner.temp }}/corpus
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          run-id: '46039004295'
+      - name: Validate corpus, paired initialization and 16 budgets
+        run: |
+          mkdir -p "$RUNNER_TEMP/preflight"
+          python research/cog-tri-001/preflight_staged.py "$RUNNER_TEMP/corpus" | tee "$RUNNER_TEMP/preflight/report.txt"
+          python -m py_compile research/cog-tri-001/*.py
+      - name: Validate stage request
+        id: request
+        run: |
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          r=json.loads(Path('research/cog-tri-001/stage_request.json').read_text())
+          s=r['stage'];p=r['prior_run']
+          assert type(s)==int and 1<=s<=8
+          assert (s==1 and p=='') or (s>1 and str(p).isdigit())
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write(f'stage={s}\nprior_run={p}\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tri-corpus
+          path: ${{ runner.temp }}/corpus
+          retention-days: 30
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tri-preflight
+          path: ${{ runner.temp }}/preflight
+          retention-days: 30
+  train:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        arm: ['HHUAHHUA','HHHHHHHH','UUUUUUUU','AAAAAAAA','RRRRRRRR','HUHAHUHA','AHHUAHHU','HUAHHUHA','HHHUHHUA','HUHUHUHA','HUUAHUUA','HUAAHUHA','HUAAHUAA','HHAAHHAA','UUAAUUAA','HHUUHHUU']
+        seed: [9301,9311,9329]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.10.0
+          python -m pip install numpy==2.3.5
+      - uses: actions/download-artifact@v4
+        with:
+          name: tri-corpus
+          path: ${{ runner.temp }}/corpus
+      - uses: actions/download-artifact@v4
+        if: needs.prepare.outputs.stage != '1'
+        with:
+          name: tri-fit-${{ matrix.arm }}-${{ matrix.seed }}
+          path: ${{ runner.temp }}/prior
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          run-id: ${{ needs.prepare.outputs.prior_run }}
+      - name: Matched 1024-update milestone of 8192-update training
+        env:
+          ARM: ${{ matrix.arm }}
+          SEED: ${{ matrix.seed }}
+          STAGE: ${{ needs.prepare.outputs.stage }}
+        run: |
+          args=()
+          if [ "$STAGE" != "1" ]; then args+=(--prior "$RUNNER_TEMP/prior"); fi
+          python research/cog-tri-001/train_staged.py --arm "$ARM" --seed "$SEED" --stage "$STAGE" --data "$RUNNER_TEMP/corpus" --out "$RUNNER_TEMP/fit" --threads 4 "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tri-fit-${{ matrix.arm }}-${{ matrix.seed }}
+          path: ${{ runner.temp }}/fit
+          retention-days: 30
+          if-no-files-found: warn
+  aggregate:
+    if: always() && needs.prepare.result == 'success'
+    needs: [prepare,train]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.10.0
+          python -m pip install numpy==2.3.5
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: tri-fit-*
+          path: ${{ runner.temp }}/fits
+      - run: python research/cog-tri-001/aggregate_staged.py --stage '${{ needs.prepare.outputs.stage }}' --input "$RUNNER_TEMP/fits" --out "$RUNNER_TEMP/summary/comparison.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tri-comparison
+          path: ${{ runner.temp }}/summary
+          retention-days: 30
+          if-no-files-found: error
