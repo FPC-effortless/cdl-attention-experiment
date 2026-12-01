@@ -1,0 +1,54 @@
+name: COG-Efficiency-001 matched checkpoint inference
+on:
+  push:
+    branches: ['research/cog-efficiency-001']
+    paths: ['research/cog-efficiency-001/*.py', 'research/cog-efficiency-001/protocol.json', '.github/workflows/cog-efficiency-001.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install numpy==2.3.5
+      - run: python -m unittest discover -s research/cog-efficiency-001 -p 'test_checks.py' -v
+      - run: python -m py_compile research/cog-efficiency-001/benchmark.py research/cog-efficiency-001/aggregate.py
+  benchmark:
+    if: github.event_name == 'workflow_dispatch'
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install numpy==2.3.5
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46564856445
+          github-token: ${{ github.token }}
+          pattern: nano-*
+          path: artifacts
+      - name: Matched same-host inference
+        env:
+          OMP_NUM_THREADS: '2'
+          MKL_NUM_THREADS: '2'
+        run: python research/cog-efficiency-001/benchmark.py --artifacts artifacts --data artifacts/nano-shared-corpus --out efficiency-results
+      - name: Validate and aggregate
+        run: python research/cog-efficiency-001/aggregate.py efficiency-results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cog-efficiency-001-evidence
+          path: efficiency-results/
+          if-no-files-found: error
+          retention-days: 90
