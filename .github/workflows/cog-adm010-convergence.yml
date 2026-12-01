@@ -1,0 +1,83 @@
+name: COG ADM-010 exact parent continuation
+on:
+  pull_request:
+    branches: [research/cog-wm-adm-evidence-20261130]
+    paths:
+      - 'research/cog-world-model/adm010/**'
+      - '.github/workflows/cog-adm010-convergence.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  continuation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {kind: cog, width: 128, seed: 1001, schedule: constant}
+          - {kind: cog, width: 128, seed: 1002, schedule: constant}
+          - {kind: cog, width: 128, seed: 1003, schedule: constant}
+          - {kind: cog, width: 384, seed: 1001, schedule: constant}
+          - {kind: cog, width: 384, seed: 1002, schedule: constant}
+          - {kind: cog, width: 384, seed: 1003, schedule: constant}
+          - {kind: gqa, width: 128, seed: 1001, schedule: constant}
+          - {kind: gqa, width: 128, seed: 1002, schedule: constant}
+          - {kind: gqa, width: 128, seed: 1003, schedule: constant}
+          - {kind: gqa, width: 384, seed: 1001, schedule: constant}
+          - {kind: gqa, width: 384, seed: 1002, schedule: constant}
+          - {kind: gqa, width: 384, seed: 1003, schedule: constant}
+          - {kind: gru, width: 128, seed: 1001, schedule: constant}
+          - {kind: gru, width: 128, seed: 1002, schedule: constant}
+          - {kind: gru, width: 128, seed: 1003, schedule: constant}
+          - {kind: gru, width: 384, seed: 1001, schedule: constant}
+          - {kind: gru, width: 384, seed: 1002, schedule: constant}
+          - {kind: gru, width: 384, seed: 1003, schedule: constant}
+          - {kind: cog, width: 384, seed: 1001, schedule: cosine}
+          - {kind: cog, width: 384, seed: 1002, schedule: cosine}
+          - {kind: cog, width: 384, seed: 1003, schedule: cosine}
+          - {kind: gqa, width: 384, seed: 1001, schedule: cosine}
+          - {kind: gqa, width: 384, seed: 1002, schedule: cosine}
+          - {kind: gqa, width: 384, seed: 1003, schedule: cosine}
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install matched CPU dependencies
+        run: |
+          python -m pip install numpy==2.2.6
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+      - uses: actions/download-artifact@v4
+        with:
+          name: adm009-${{ matrix.kind }}-${{ matrix.width }}-${{ matrix.seed }}
+          path: parent
+          run-id: 46457005447
+          github-token: ${{ github.token }}
+      - name: Verify parent archive contents
+        run: cd parent && sha256sum -c SHA256SUMS
+      - name: Continue exact optimizer state
+        run: |
+          mkdir -p out
+          set -o pipefail
+          python research/cog-world-model/adm010/continue_scale.py --kind "${{ matrix.kind }}" --width "${{ matrix.width }}" --seed "${{ matrix.seed }}" --schedule "${{ matrix.schedule }}" --parent parent --out out --steps 7200 2>&1 | tee out/train.log
+      - name: Terminal integrity
+        run: |
+          python -c "import json; x=json.load(open('out/result.json')); assert x['steps']==7200 and 'audit' in x and 'ood' in x"
+          cp research/cog-world-model/adm009/{experiment.py,model.py} out/
+          cp research/cog-world-model/adm010/{continue_scale.py,PARENT_SHA256.txt,PROTOCOL.md} out/
+          cd out && sha256sum *.py *.txt *.md *.json *.pt train.log > SHA256SUMS
+      - name: Preserve terminal or partial results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: adm010-${{ matrix.kind }}-${{ matrix.width }}-${{ matrix.seed }}-${{ matrix.schedule }}
+          path: out/
+          retention-days: 90
