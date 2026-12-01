@@ -1,0 +1,245 @@
+{
+  "scope": "preliminary 13/21 completed Nano checkpoints, same held-out validation split; no Micro or Edge language training",
+  "training_artifact_audit": {
+    "free": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "mean_nll": 2.9880981830259166,
+      "sd_nll": 0.004947810553221533,
+      "ppl_from_mean_nll": 19.847899502614027,
+      "mean_train_seconds": 6097.7276203293495,
+      "mean_tokens_per_sec": 5685.775891240679
+    },
+    "gqa": {
+      "seeds": [
+        17
+      ],
+      "mean_nll": 3.0667307637631893,
+      "sd_nll": null,
+      "ppl_from_mean_nll": 21.471592099730426,
+      "mean_train_seconds": 4150.711824020989,
+      "mean_tokens_per_sec": 8190.595117505822
+    },
+    "lfm": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "mean_nll": 2.9714864126096168,
+      "sd_nll": 0.0031276403790195854,
+      "ppl_from_mean_nll": 19.520914174719543,
+      "mean_train_seconds": 4067.495349831664,
+      "mean_tokens_per_sec": 8394.352052772989
+    },
+    "liquid": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "mean_nll": 2.961408789580067,
+      "sd_nll": 0.011645446541532187,
+      "ppl_from_mean_nll": 19.325177696251654,
+      "mean_train_seconds": 5133.962156118998,
+      "mean_tokens_per_sec": 6622.156862802703
+    },
+    "native": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "mean_nll": 2.976488843560219,
+      "sd_nll": 0.0049915699257093975,
+      "ppl_from_mean_nll": 19.618810856516994,
+      "mean_train_seconds": 7129.717904501018,
+      "mean_tokens_per_sec": 4834.330714657759
+    }
+  },
+  "paired": {
+    "free": {
+      "deltas": [
+        0.03887954726815224,
+        0.03241444192826748,
+        0.00877419114112854
+      ],
+      "mean_delta": 0.02668939344584942,
+      "relative_perplexity_reduction": 0.026336379136418286,
+      "ci95": [
+        -0.012679705320559849,
+        0.06605849221225868
+      ]
+    },
+    "gqa": {
+      "deltas": [
+        0.11603269353508949
+      ],
+      "mean_delta": 0.11603269353508949,
+      "relative_perplexity_reduction": 0.10955388900959184,
+      "ci95": null
+    },
+    "lfm": {
+      "deltas": [
+        0.022471139207482338,
+        0.008154584094882011,
+        -0.0003928542137145996
+      ],
+      "mean_delta": 0.010077623029549917,
+      "relative_perplexity_reduction": 0.010027013935719253,
+      "ci95": [
+        -0.01862079379031889,
+        0.03877603984941873
+      ]
+    },
+    "native": {
+      "deltas": [
+        0.02539111115038395,
+        0.011986048892140388,
+        0.007863001897931099
+      ],
+      "mean_delta": 0.015080053980151812,
+      "relative_perplexity_reduction": 0.014966919372068066,
+      "ci95": [
+        -0.00768586055886585,
+        0.03784596851916947
+      ]
+    }
+  },
+  "evaluation": {
+    "free": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "validation_tokens_per_checkpoint": 65536,
+      "validation_nll": 2.9525668770074844,
+      "top1": 0.412811279296875,
+      "top5": 0.6530405680338541,
+      "context_full_nll": 3.106191719571749,
+      "context_short_nll": 3.1427131295204163,
+      "context_delta": 0.03652140994866689,
+      "name_total": 288,
+      "name_full_correct": 64,
+      "name_short_correct": 43,
+      "name_full_top5": 125,
+      "name_short_top5": 83,
+      "name_full_nll": 4.062170610659653,
+      "name_short_nll": 4.894455504500204,
+      "generation_cases": 48,
+      "mean_repeat_4gram_fraction": 0.12337712954034073,
+      "eos_count": 5
+    },
+    "gqa": {
+      "seeds": [
+        17
+      ],
+      "validation_tokens_per_checkpoint": 65536,
+      "validation_nll": 3.0313110053539276,
+      "top1": 0.400146484375,
+      "top5": 0.637115478515625,
+      "context_full_nll": 3.1641323938965797,
+      "context_short_nll": 3.2350030839443207,
+      "context_delta": 0.07087069004774094,
+      "name_total": 96,
+      "name_full_correct": 16,
+      "name_short_correct": 13,
+      "name_full_top5": 40,
+      "name_short_top5": 25,
+      "name_full_nll": 4.143190369009972,
+      "name_short_nll": 4.835459183901548,
+      "generation_cases": 16,
+      "mean_repeat_4gram_fraction": 0.1403688524590164,
+      "eos_count": 1
+    },
+    "lfm": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "validation_tokens_per_checkpoint": 65536,
+      "validation_nll": 2.936333214243253,
+      "top1": 0.4164632161458333,
+      "top5": 0.6555124918619791,
+      "context_full_nll": 3.083282560110092,
+      "context_short_nll": 3.1428543428579965,
+      "context_delta": 0.05957178274790446,
+      "name_total": 288,
+      "name_full_correct": 77,
+      "name_short_correct": 40,
+      "name_full_top5": 155,
+      "name_short_top5": 87,
+      "name_full_nll": 3.697601860259763,
+      "name_short_nll": 4.760736126038763,
+      "generation_cases": 48,
+      "mean_repeat_4gram_fraction": 0.1721311475409836,
+      "eos_count": 1
+    },
+    "liquid": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "validation_tokens_per_checkpoint": 65536,
+      "validation_nll": 2.9251821811000505,
+      "top1": 0.41778564453125,
+      "top5": 0.6578318277994791,
+      "context_full_nll": 3.0858047182361283,
+      "context_short_nll": 3.150797682503859,
+      "context_delta": 0.06499296426773071,
+      "name_total": 288,
+      "name_full_correct": 80,
+      "name_short_correct": 41,
+      "name_full_top5": 152,
+      "name_short_top5": 84,
+      "name_full_nll": 3.5538481826273105,
+      "name_short_nll": 4.737397356372741,
+      "generation_cases": 48,
+      "mean_repeat_4gram_fraction": 0.1474610510405767,
+      "eos_count": 3
+    },
+    "native": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "validation_tokens_per_checkpoint": 65536,
+      "validation_nll": 2.9395901933312416,
+      "top1": 0.41204833984375,
+      "top5": 0.6518758138020834,
+      "context_full_nll": 3.1195184513926506,
+      "context_short_nll": 3.175586221118768,
+      "context_delta": 0.056067769726117454,
+      "name_total": 288,
+      "name_full_correct": 64,
+      "name_short_correct": 40,
+      "name_full_top5": 135,
+      "name_short_top5": 85,
+      "name_full_nll": 3.876491762128555,
+      "name_short_nll": 4.763727932961451,
+      "generation_cases": 48,
+      "mean_repeat_4gram_fraction": 0.12231647879210664,
+      "eos_count": 3
+    }
+  },
+  "total_exposure": 441958400,
+  "independent_validation_targets": 851968,
+  "free_generations": 208,
+  "context_cases": 416,
+  "name_pairs": 1248,
+  "limits": [
+    "three paired seeds insufficient for robust superiority; GQA one seed; Unified and GRU unfinished",
+    "CPU timings on different runners not matched hardware",
+    "TinyStories is narrow AI-generated text; same validation split used for training evaluation, not fresh test data",
+    "independent validation subsample after serialization failure; original failed logs preserved",
+    "name test is teacher-forced single-token cloze, not generation or unrestricted QA",
+    "reference snippets and generations are ungraded; repeated 4-grams not a coherence score"
+  ]
+}

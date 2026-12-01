@@ -1,0 +1,9 @@
+{
+  "validation": "65536 target tokens, 32 systematically spaced batches of 8x256 from the original held-out validation stream; independent subsample, not full recomputation",
+  "context": "32 systematically spaced complete validation docs with >=160 tokens, compare next 32 targets following 128 versus 16 previous tokens; not a factual retrieval test",
+  "generation": "16 of those docs, 24 true prompt tokens, 64 greedy new tokens or EOS, no reference feedback; repeated 4gram fraction is a degeneracy diagnostic, not coherence score",
+  "precision": "FP32 CPU",
+  "selection": "all 13 checkpoints with successful receipt verification as of initial snapshot; no cherry-picking",
+  "model": "LIQUID-004 inference repair, strict load of LIQUID-001 weights",
+  "amendment": "First attempt completed computation for two models but failed JSON serialization before emitting any results. Preserve exception logs; cast document offsets to native int. Reduce independent validation to fixed systematic 32-batch panel to fit CPU time; full 262144-token training validation remains the primary reported metric."
+}
