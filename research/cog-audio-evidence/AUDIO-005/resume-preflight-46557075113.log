@@ -1,0 +1,350 @@
+﻿2026-12-01T01:55:08.7255754Z Current runner version: '2.338.2'
+2026-12-01T01:55:08.7282037Z ##[group]Runner Image Provisioner
+2026-12-01T01:55:08.7283285Z Hosted Compute Agent
+2026-12-01T01:55:08.7284117Z Version: 20261111.635
+2026-12-01T01:55:08.7284820Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-01T01:55:08.7285931Z Build Date: 2026-11-11T01:49:01Z
+2026-12-01T01:55:08.7286727Z Worker ID: {39a9a275-5a9b-4862-bfee-86c5628e2c87}
+2026-12-01T01:55:08.7287522Z Region: eastus
+2026-12-01T01:55:08.7288219Z Cloud: Azure
+2026-12-01T01:55:08.7288827Z ##[endgroup]
+2026-12-01T01:55:08.7290474Z ##[group]Operating System
+2026-12-01T01:55:08.7291234Z Ubuntu
+2026-12-01T01:55:08.7291853Z 26.04.1
+2026-12-01T01:55:08.7292779Z LTS
+2026-12-01T01:55:08.7293465Z ##[endgroup]
+2026-12-01T01:55:08.7294141Z ##[group]Runner Image
+2026-12-01T01:55:08.7294825Z Image: ubuntu-26.04
+2026-12-01T01:55:08.7295447Z Version: 20261122.9.1
+2026-12-01T01:55:08.7296861Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-01T01:55:08.7298533Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-12-01T01:55:08.7299600Z ##[endgroup]
+2026-12-01T01:55:08.7300869Z ##[group]GITHUB_TOKEN Permissions
+2026-12-01T01:55:08.7303213Z Contents: read
+2026-12-01T01:55:08.7303891Z Metadata: read
+2026-12-01T01:55:08.7304665Z ##[endgroup]
+2026-12-01T01:55:08.7306828Z Secret source: Actions
+2026-12-01T01:55:08.7308002Z Cache mode: write
+2026-12-01T01:55:08.7308766Z Prepare workflow directory
+2026-12-01T01:55:08.7642869Z Prepare all required actions
+2026-12-01T01:55:08.7712434Z Getting action download info
+2026-12-01T01:55:09.0501632Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-01T01:55:09.1446222Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-01T01:55:09.2029713Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-01T01:55:09.3908583Z Complete job name: cpu-engineering
+2026-12-01T01:55:09.4802843Z ##[group]Run actions/checkout@v4
+2026-12-01T01:55:09.4803775Z with:
+2026-12-01T01:55:09.4804319Z   repository: FPC-effortless/cdl-attention-experiment
+2026-12-01T01:55:09.4808440Z   token: ***
+2026-12-01T01:55:09.4808897Z   ssh-strict: true
+2026-12-01T01:55:09.4809355Z   ssh-user: git
+2026-12-01T01:55:09.4809819Z   persist-credentials: true
+2026-12-01T01:55:09.4810318Z   clean: true
+2026-12-01T01:55:09.4810779Z   sparse-checkout-cone-mode: true
+2026-12-01T01:55:09.4811320Z   fetch-depth: 1
+2026-12-01T01:55:09.4811770Z   fetch-tags: false
+2026-12-01T01:55:09.4812232Z   show-progress: true
+2026-12-01T01:55:09.4812828Z   lfs: false
+2026-12-01T01:55:09.4813261Z   submodules: false
+2026-12-01T01:55:09.4813728Z   set-safe-directory: true
+2026-12-01T01:55:09.4814261Z   allow-unsafe-pr-checkout: false
+2026-12-01T01:55:09.4815028Z ##[endgroup]
+2026-12-01T01:55:09.7909933Z Syncing repository: FPC-effortless/cdl-attention-experiment
+2026-12-01T01:55:09.7913759Z ##[group]Getting Git version info
+2026-12-01T01:55:09.7915897Z Working directory is '/home/runner/work/cdl-attention-experiment/cdl-attention-experiment'
+2026-12-01T01:55:09.7918783Z [command]/usr/bin/git version
+2026-12-01T01:55:09.7924896Z git version 2.56.1
+2026-12-01T01:55:09.7957529Z ##[endgroup]
+2026-12-01T01:55:09.7989521Z Temporarily overriding HOME='/home/runner/work/_temp/966e5511-c3ec-4336-981f-e1ab8bd9f713' before making global git config changes
+2026-12-01T01:55:09.7995813Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-01T01:55:09.7998721Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cdl-attention-experiment/cdl-attention-experiment
+2026-12-01T01:55:09.8076388Z Deleting the contents of '/home/runner/work/cdl-attention-experiment/cdl-attention-experiment'
+2026-12-01T01:55:09.8080720Z ##[group]Initializing the repository
+2026-12-01T01:55:09.8086125Z [command]/usr/bin/git init /home/runner/work/cdl-attention-experiment/cdl-attention-experiment
+2026-12-01T01:55:09.8210383Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-01T01:55:09.8212917Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-01T01:55:09.8214998Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-01T01:55:09.8216543Z hint: call:
+2026-12-01T01:55:09.8217405Z hint:
+2026-12-01T01:55:09.8218551Z hint: 	git config --global init.defaultBranch <name>
+2026-12-01T01:55:09.8219812Z hint:
+2026-12-01T01:55:09.8221007Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-01T01:55:09.8223132Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-01T01:55:09.8224760Z hint:
+2026-12-01T01:55:09.8225695Z hint: 	git branch -m <name>
+2026-12-01T01:55:09.8226704Z hint:
+2026-12-01T01:55:09.8227957Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-01T01:55:09.8230463Z Initialized empty Git repository in /home/runner/work/cdl-attention-experiment/cdl-attention-experiment/.git/
+2026-12-01T01:55:09.8244777Z [command]/usr/bin/git remote add origin https://github.com/FPC-effortless/cdl-attention-experiment
+2026-12-01T01:55:09.8329679Z ##[endgroup]
+2026-12-01T01:55:09.8331528Z ##[group]Disabling automatic garbage collection
+2026-12-01T01:55:09.8335096Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-01T01:55:09.8392667Z ##[endgroup]
+2026-12-01T01:55:09.8393593Z ##[group]Setting up auth
+2026-12-01T01:55:09.8394409Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T01:55:09.8448227Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T01:55:09.8989675Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T01:55:09.9042790Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T01:55:09.9319838Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-01T01:55:09.9355346Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-01T01:55:09.9631827Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-01T01:55:09.9671802Z ##[endgroup]
+2026-12-01T01:55:09.9673862Z ##[group]Fetching the repository
+2026-12-01T01:55:09.9683669Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +f9152ec998b2cc9f37ab9adee646bbcd9409d558:refs/remotes/pull/153/merge
+2026-12-01T01:55:10.8814710Z From https://github.com/FPC-effortless/cdl-attention-experiment
+2026-12-01T01:55:10.8817560Z  * [new ref]         f9152ec998b2cc9f37ab9adee646bbcd9409d558 -> pull/153/merge
+2026-12-01T01:55:10.8821671Z ##[endgroup]
+2026-12-01T01:55:10.8823528Z ##[group]Determining the checkout info
+2026-12-01T01:55:10.8825180Z ##[endgroup]
+2026-12-01T01:55:10.8831400Z [command]/usr/bin/git sparse-checkout disable
+2026-12-01T01:55:10.8890578Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-01T01:55:10.8927167Z ##[group]Checking out the ref
+2026-12-01T01:55:10.8931555Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/153/merge
+2026-12-01T01:55:11.1223006Z Note: switching to 'refs/remotes/pull/153/merge'.
+2026-12-01T01:55:11.1223602Z 
+2026-12-01T01:55:11.1224064Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-01T01:55:11.1225106Z changes and commit them, and you can discard any commits you make in this
+2026-12-01T01:55:11.1226077Z state without impacting any branches by switching back to a branch.
+2026-12-01T01:55:11.1227075Z 
+2026-12-01T01:55:11.1227486Z If you want to create a new branch to retain commits you create, you may
+2026-12-01T01:55:11.1228356Z do so (now or later) by using -c with the switch command. Example:
+2026-12-01T01:55:11.1228828Z 
+2026-12-01T01:55:11.1229043Z   git switch -c <new-branch-name>
+2026-12-01T01:55:11.1229373Z 
+2026-12-01T01:55:11.1229576Z Or undo this operation with:
+2026-12-01T01:55:11.1229878Z 
+2026-12-01T01:55:11.1230059Z   git switch -
+2026-12-01T01:55:11.1230323Z 
+2026-12-01T01:55:11.1230720Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-01T01:55:11.1231347Z 
+2026-12-01T01:55:11.1231996Z HEAD is now at f9152ec Merge 869b3e8d4754f8ae3eb693429135968c06c66fd9 into d59cba0d1f02f1606df81fe8b368403022aa6944
+2026-12-01T01:55:11.1248585Z ##[endgroup]
+2026-12-01T01:55:11.1300511Z [command]/usr/bin/git log -1 --format=%H
+2026-12-01T01:55:11.1423069Z f9152ec998b2cc9f37ab9adee646bbcd9409d558
+2026-12-01T01:55:11.1652170Z ##[group]Run actions/setup-python@v5
+2026-12-01T01:55:11.1652875Z with:
+2026-12-01T01:55:11.1653160Z   python-version: 3.11
+2026-12-01T01:55:11.1653442Z   check-latest: false
+2026-12-01T01:55:11.1656149Z   token: ***
+2026-12-01T01:55:11.1656418Z   update-environment: true
+2026-12-01T01:55:11.1656715Z   allow-prereleases: false
+2026-12-01T01:55:11.1657016Z   freethreaded: false
+2026-12-01T01:55:11.1657277Z ##[endgroup]
+2026-12-01T01:55:11.3039188Z ##[group]Installed versions
+2026-12-01T01:55:11.3230849Z (node:2379) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-01T01:55:11.3232000Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-01T01:55:11.3233112Z Successfully set up CPython (3.11.18)
+2026-12-01T01:55:11.3233712Z ##[endgroup]
+2026-12-01T01:55:11.3361757Z ##[group]Run python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+2026-12-01T01:55:11.3363293Z [36;1mpython -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu[0m
+2026-12-01T01:55:11.3364024Z [36;1mpython -m pip install numpy==1.26.4 scipy==1.13.1 soundfile==0.12.1[0m
+2026-12-01T01:55:11.3416745Z shell: /usr/bin/bash -e {0}
+2026-12-01T01:55:11.3417076Z env:
+2026-12-01T01:55:11.3417401Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-01T01:55:11.3417909Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-01T01:55:11.3418418Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-01T01:55:11.3418854Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-01T01:55:11.3419294Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-01T01:55:11.3419732Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-01T01:55:11.3420137Z ##[endgroup]
+2026-12-01T01:55:12.2463862Z Looking in indexes: https://download.pytorch.org/whl/cpu
+2026-12-01T01:55:12.3589973Z Collecting torch==2.6.0
+2026-12-01T01:55:12.4035690Z   Downloading torch-2.6.0%2Bcpu-cp311-cp311-linux_x86_64.whl.metadata (26 kB)
+2026-12-01T01:55:12.4441009Z Collecting filelock (from torch==2.6.0)
+2026-12-01T01:55:12.5133228Z   Downloading filelock-4.2.4-py3-none-any.whl.metadata (2.0 kB)
+2026-12-01T01:55:12.5316385Z Collecting typing-extensions>=4.10.0 (from torch==2.6.0)
+2026-12-01T01:55:12.5476663Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-01T01:55:12.5732067Z Collecting networkx (from torch==2.6.0)
+2026-12-01T01:55:12.5901616Z   Downloading networkx-3.6.1-py3-none-any.whl.metadata (6.8 kB)
+2026-12-01T01:55:12.6076341Z Collecting jinja2 (from torch==2.6.0)
+2026-12-01T01:55:12.6136321Z   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+2026-12-01T01:55:12.6420108Z Collecting fsspec (from torch==2.6.0)
+2026-12-01T01:55:12.6583692Z   Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+2026-12-01T01:55:12.6886217Z Collecting sympy==1.13.1 (from torch==2.6.0)
+2026-12-01T01:55:12.7045465Z   Downloading sympy-1.13.1-py3-none-any.whl.metadata (12 kB)
+2026-12-01T01:55:12.7235330Z Collecting mpmath<1.4,>=1.1.0 (from sympy==1.13.1->torch==2.6.0)
+2026-12-01T01:55:12.7397185Z   Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+2026-12-01T01:55:12.7637199Z Collecting MarkupSafe>=2.0 (from jinja2->torch==2.6.0)
+2026-12-01T01:55:12.7725083Z   Downloading markupsafe-3.0.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+2026-12-01T01:55:12.7893395Z Downloading torch-2.6.0%2Bcpu-cp311-cp311-linux_x86_64.whl (178.7 MB)
+2026-12-01T01:55:13.8859383Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 178.7/178.7 MB 164.1 MB/s  0:00:01
+2026-12-01T01:55:13.9075102Z Downloading sympy-1.13.1-py3-none-any.whl (6.2 MB)
+2026-12-01T01:55:14.0120569Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.2/6.2 MB 86.7 MB/s  0:00:00
+2026-12-01T01:55:14.0280795Z Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+2026-12-01T01:55:14.0330947Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 99.0 MB/s  0:00:00
+2026-12-01T01:55:14.0499775Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-01T01:55:14.0682322Z Downloading filelock-4.2.4-py3-none-any.whl (162 kB)
+2026-12-01T01:55:14.0866851Z Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+2026-12-01T01:55:14.0946967Z Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+2026-12-01T01:55:14.1018961Z Downloading markupsafe-3.0.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+2026-12-01T01:55:14.1318206Z Downloading networkx-3.6.1-py3-none-any.whl (2.1 MB)
+2026-12-01T01:55:14.1458986Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 173.9 MB/s  0:00:00
+2026-12-01T01:55:14.5001006Z Installing collected packages: mpmath, typing-extensions, sympy, networkx, MarkupSafe, fsspec, filelock, jinja2, torch
+2026-12-01T01:55:29.3915309Z 
+2026-12-01T01:55:29.3926554Z Successfully installed MarkupSafe-3.0.3 filelock-4.2.4 fsspec-2026.9.0 jinja2-3.1.6 mpmath-1.3.0 networkx-3.6.1 sympy-1.13.1 torch-2.6.0+cpu typing-extensions-4.16.0
+2026-12-01T01:55:30.2729419Z Collecting numpy==1.26.4
+2026-12-01T01:55:30.4969128Z   Downloading numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+2026-12-01T01:55:30.7061169Z Collecting scipy==1.13.1
+2026-12-01T01:55:30.7777479Z   Downloading scipy-1.13.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (60 kB)
+2026-12-01T01:55:30.8328288Z Collecting soundfile==0.12.1
+2026-12-01T01:55:30.9028739Z   Downloading soundfile-0.12.1-py2.py3-none-manylinux_2_31_x86_64.whl.metadata (14 kB)
+2026-12-01T01:55:31.0113140Z Collecting cffi>=1.0 (from soundfile==0.12.1)
+2026-12-01T01:55:31.0808593Z   Downloading cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+2026-12-01T01:55:31.1103034Z Collecting pycparser (from cffi>=1.0->soundfile==0.12.1)
+2026-12-01T01:55:31.1794233Z   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+2026-12-01T01:55:31.2536996Z Downloading numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.3 MB)
+2026-12-01T01:55:31.7606497Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 18.3/18.3 MB 43.8 MB/s  0:00:00
+2026-12-01T01:55:31.8305643Z Downloading scipy-1.13.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (38.6 MB)
+2026-12-01T01:55:32.0934060Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 38.6/38.6 MB 147.1 MB/s  0:00:00
+2026-12-01T01:55:32.1648968Z Downloading soundfile-0.12.1-py2.py3-none-manylinux_2_31_x86_64.whl (1.2 MB)
+2026-12-01T01:55:32.1717424Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 199.2 MB/s  0:00:00
+2026-12-01T01:55:32.2478479Z Downloading cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (217 kB)
+2026-12-01T01:55:32.3192143Z Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+2026-12-01T01:55:32.4722110Z Installing collected packages: pycparser, numpy, scipy, cffi, soundfile
+2026-12-01T01:55:37.4508323Z 
+2026-12-01T01:55:37.4520531Z Successfully installed cffi-2.1.1 numpy-1.26.4 pycparser-3.12 scipy-1.13.1 soundfile-0.12.1
+2026-12-01T01:55:37.5150922Z ##[group]Run set -o pipefail
+2026-12-01T01:55:37.5151264Z [36;1mset -o pipefail[0m
+2026-12-01T01:55:37.5151509Z [36;1mmkdir -p ci-evidence[0m
+2026-12-01T01:55:37.5151855Z [36;1mpython - <<'PY' | tee ci-evidence/source-verification.log[0m
+2026-12-01T01:55:37.5152227Z [36;1mimport hashlib, json, pathlib[0m
+2026-12-01T01:55:37.5152862Z [36;1mindex=json.loads(pathlib.Path('archive-index.json').read_text())[0m
+2026-12-01T01:55:37.5153341Z [36;1mfor name,expected in index['recorded_source_sha256'].items():[0m
+2026-12-01T01:55:37.5153722Z [36;1m    f=pathlib.Path('recorded')/name[0m
+2026-12-01T01:55:37.5154117Z [36;1m    assert hashlib.sha256(f.read_bytes()).hexdigest()==expected, name[0m
+2026-12-01T01:55:37.5154517Z [36;1m    compile(f.read_text(),str(f),'exec')[0m
+2026-12-01T01:55:37.5154830Z [36;1m    print('VERIFIED', name, expected)[0m
+2026-12-01T01:55:37.5155097Z [36;1mPY[0m
+2026-12-01T01:55:37.5155464Z [36;1mpython -m compileall -q recorded make_kaggle_kernel.py verify_archives.py[0m
+2026-12-01T01:55:37.5155959Z [36;1mpython -m pip freeze > ci-evidence/environment.txt[0m
+2026-12-01T01:55:37.5190500Z shell: /usr/bin/bash -e {0}
+2026-12-01T01:55:37.5190752Z env:
+2026-12-01T01:55:37.5191019Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-01T01:55:37.5191467Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-01T01:55:37.5191909Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-01T01:55:37.5192299Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-01T01:55:37.5193024Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-01T01:55:37.5193426Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-01T01:55:37.5193749Z ##[endgroup]
+2026-12-01T01:55:37.5608120Z VERIFIED backbone001.py f242fdefaa95c43e89be5d459fb37d1f327b8e72668dd8332f6625ef6f8f7109
+2026-12-01T01:55:37.5609106Z VERIFIED recorded_train.py d91faf9a1137f7672aa446773e1df236de1bec2991a2295f45add2796ad17de2
+2026-12-01T01:55:37.5609935Z VERIFIED make_musdb_manifest.py 404a15876aecf7669e97b1209ca5cc805b01e559dafc324a5f8fc103bb432f5e
+2026-12-01T01:55:37.5610748Z VERIFIED smoke_recorded.py 880de463abd7db360999553f413f45e30f201bd66e012b0ff1be2f4d32490ccf
+2026-12-01T01:55:37.5611551Z VERIFIED recorded_separate.py c05ffb1a6284ff4779905a0e6f85a8b8b4d7c481707a484261189d3ca7bc91a6
+2026-12-01T01:55:37.8300185Z ##[group]Run python make_kaggle_kernel.py --owner example --dataset example/authorized-private-musdb --data-root /kaggle/input/authorized-private-musdb --dataset-digest $(printf '%064d' 0) --commit "$GITHUB_SHA" --arm band-U --out /tmp/cog-audio-kernel
+2026-12-01T01:55:37.8301943Z [36;1mpython make_kaggle_kernel.py --owner example --dataset example/authorized-private-musdb --data-root /kaggle/input/authorized-private-musdb --dataset-digest $(printf '%064d' 0) --commit "$GITHUB_SHA" --arm band-U --out /tmp/cog-audio-kernel[0m
+2026-12-01T01:55:37.8303266Z [36;1mpython -m py_compile /tmp/cog-audio-kernel/worker.py[0m
+2026-12-01T01:55:37.8303782Z [36;1mcp /tmp/cog-audio-kernel/submission.json ci-evidence/fixture-submission.json[0m
+2026-12-01T01:55:37.8336769Z shell: /usr/bin/bash -e {0}
+2026-12-01T01:55:37.8337012Z env:
+2026-12-01T01:55:37.8337272Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-01T01:55:37.8337740Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-01T01:55:37.8338175Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-01T01:55:37.8338553Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-01T01:55:37.8338931Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-01T01:55:37.8339307Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-01T01:55:37.8339647Z ##[endgroup]
+2026-12-01T01:55:37.8680082Z example/cog-audio-005-cal-band-u-f9152ec9
+2026-12-01T01:55:37.9077665Z ##[group]Run set -o pipefail
+2026-12-01T01:55:37.9077975Z [36;1mset -o pipefail[0m
+2026-12-01T01:55:37.9078517Z [36;1mpython smoke_recorded.py 2>&1 | tee ../ci-evidence/recorded-smoke.log[0m
+2026-12-01T01:55:37.9110132Z shell: /usr/bin/bash -e {0}
+2026-12-01T01:55:37.9110368Z env:
+2026-12-01T01:55:37.9110628Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-01T01:55:37.9111070Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-01T01:55:37.9111492Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-01T01:55:37.9111879Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-01T01:55:37.9112254Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-01T01:55:37.9112815Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-01T01:55:37.9113139Z ##[endgroup]
+2026-12-01T01:55:41.4792995Z STEP 1 DEV SI-SDR -2.944548934698105
+2026-12-01T01:55:41.8292043Z SMOKE PASS band-HH 1000036
+2026-12-01T01:55:43.8694281Z STEP 1 DEV SI-SDR -2.701011747121811
+2026-12-01T01:55:44.2167087Z SMOKE PASS band-U 999996
+2026-12-01T01:55:46.2125169Z STEP 1 DEV SI-SDR -2.428715258836746
+2026-12-01T01:55:46.5917910Z SMOKE PASS band-GRU 999986
+2026-12-01T01:55:48.8229230Z STEP 1 DEV SI-SDR -3.5714517533779144
+2026-12-01T01:55:49.1726832Z SMOKE PASS band-GQA 1000019
+2026-12-01T01:55:49.4105761Z ##[group]Run set -o pipefail
+2026-12-01T01:55:49.4106087Z [36;1mset -o pipefail[0m
+2026-12-01T01:55:49.4106445Z [36;1mpython test_resume005.py 2>&1 | tee ../ci-evidence/resume005.log[0m
+2026-12-01T01:55:49.4138648Z shell: /usr/bin/bash -e {0}
+2026-12-01T01:55:49.4138903Z env:
+2026-12-01T01:55:49.4139166Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-01T01:55:49.4139610Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-01T01:55:49.4140058Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-01T01:55:49.4140452Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-01T01:55:49.4140851Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-01T01:55:49.4141259Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-01T01:55:49.4141591Z ##[endgroup]
+2026-12-01T01:55:52.7277699Z CHECKPOINT 2 a8d39b0831c5c47bd24e112e27b422016c8196975b0947aa548cbefb44b8cfd6
+2026-12-01T01:55:52.8342895Z CHECKPOINT 4 a8d39b0831c5c47bd24e112e27b422016c8196975b0947aa548cbefb44b8cfd6
+2026-12-01T01:55:55.2820792Z CHECKPOINT 2 a8d39b0831c5c47bd24e112e27b422016c8196975b0947aa548cbefb44b8cfd6
+2026-12-01T01:55:57.7853104Z CHECKPOINT 4 a8d39b0831c5c47bd24e112e27b422016c8196975b0947aa548cbefb44b8cfd6
+2026-12-01T01:55:58.2339715Z EXACT RESUME PASS band-HH
+2026-12-01T01:56:00.3399724Z CHECKPOINT 2 a91b59c37401f2c1c586b33c6cca407c94de2309f15576739991fcc21173b389
+2026-12-01T01:56:00.4584401Z CHECKPOINT 4 a91b59c37401f2c1c586b33c6cca407c94de2309f15576739991fcc21173b389
+2026-12-01T01:56:02.9028957Z CHECKPOINT 2 a91b59c37401f2c1c586b33c6cca407c94de2309f15576739991fcc21173b389
+2026-12-01T01:56:05.4469184Z CHECKPOINT 4 a91b59c37401f2c1c586b33c6cca407c94de2309f15576739991fcc21173b389
+2026-12-01T01:56:05.9771520Z EXACT RESUME PASS band-U
+2026-12-01T01:56:08.0515566Z CHECKPOINT 2 3685386ef3ec755705cecdf42da94d0fd8969c9005080e0fc11526434eed928b
+2026-12-01T01:56:08.1502892Z CHECKPOINT 4 3685386ef3ec755705cecdf42da94d0fd8969c9005080e0fc11526434eed928b
+2026-12-01T01:56:10.5836881Z CHECKPOINT 2 3685386ef3ec755705cecdf42da94d0fd8969c9005080e0fc11526434eed928b
+2026-12-01T01:56:13.0424024Z CHECKPOINT 4 3685386ef3ec755705cecdf42da94d0fd8969c9005080e0fc11526434eed928b
+2026-12-01T01:56:13.4555402Z EXACT RESUME PASS band-GRU
+2026-12-01T01:56:15.5274955Z CHECKPOINT 2 c82b21e77a4a3b8f04d12e088b124d44ceae3d67a5abc22f311e9a4dc8e01102
+2026-12-01T01:56:15.6257114Z CHECKPOINT 4 c82b21e77a4a3b8f04d12e088b124d44ceae3d67a5abc22f311e9a4dc8e01102
+2026-12-01T01:56:18.0406135Z CHECKPOINT 2 c82b21e77a4a3b8f04d12e088b124d44ceae3d67a5abc22f311e9a4dc8e01102
+2026-12-01T01:56:20.5550249Z CHECKPOINT 4 c82b21e77a4a3b8f04d12e088b124d44ceae3d67a5abc22f311e9a4dc8e01102
+2026-12-01T01:56:20.9781868Z EXACT RESUME PASS band-GQA
+2026-12-01T01:56:23.8353764Z DATA IDENTITY AND SCIENTIFIC CPU REFUSAL PASS
+2026-12-01T01:56:24.0899721Z ##[group]Run actions/upload-artifact@v4
+2026-12-01T01:56:24.0900037Z with:
+2026-12-01T01:56:24.0900249Z   name: cog-audio-005-cpu-preflight
+2026-12-01T01:56:24.0900527Z   path: research/cog-audio/ci-evidence/
+2026-12-01T01:56:24.0900799Z   if-no-files-found: warn
+2026-12-01T01:56:24.0901027Z   retention-days: 30
+2026-12-01T01:56:24.0901238Z   compression-level: 6
+2026-12-01T01:56:24.0901448Z   overwrite: false
+2026-12-01T01:56:24.0901671Z   include-hidden-files: false
+2026-12-01T01:56:24.0901900Z env:
+2026-12-01T01:56:24.0902148Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-01T01:56:24.0902832Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-01T01:56:24.0903278Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-01T01:56:24.0903661Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-01T01:56:24.0904071Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-01T01:56:24.0904490Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-01T01:56:24.0904811Z ##[endgroup]
+2026-12-01T01:56:24.2598529Z (node:2653) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-01T01:56:24.2599384Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-01T01:56:24.2665381Z With the provided path, there will be 5 files uploaded
+2026-12-01T01:56:24.2667368Z Artifact name is valid!
+2026-12-01T01:56:24.2668239Z Root directory input is valid!
+2026-12-01T01:56:24.4835493Z Beginning upload of artifact content to blob storage
+2026-12-01T01:56:24.5112196Z (node:2653) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-01T01:56:24.5556892Z Uploaded bytes 1774
+2026-12-01T01:56:24.5737034Z Finished uploading artifact content to blob storage!
+2026-12-01T01:56:24.5738122Z SHA256 digest of uploaded artifact zip is 7b501b11226850b3f0e1722ae4daf6552393601851c24611374a33fca2b21e68
+2026-12-01T01:56:24.5740260Z Finalizing artifact upload
+2026-12-01T01:56:25.0259679Z Artifact cog-audio-005-cpu-preflight.zip successfully finalized. Artifact ID 15444186774
+2026-12-01T01:56:25.0260762Z Artifact cog-audio-005-cpu-preflight has been successfully uploaded! Final size is 1774 bytes. Artifact ID is 15444186774
+2026-12-01T01:56:25.0266574Z Artifact download URL: https://github.com/FPC-effortless/cdl-attention-experiment/actions/runs/46557075113/artifacts/15444186774
+2026-12-01T01:56:25.0470775Z Post job cleanup.
+2026-12-01T01:56:25.1679860Z (node:2665) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-01T01:56:25.1680799Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-01T01:56:25.1864845Z Post job cleanup.
+2026-12-01T01:56:25.2865604Z [command]/usr/bin/git version
+2026-12-01T01:56:25.2910412Z git version 2.56.1
+2026-12-01T01:56:25.2954016Z Temporarily overriding HOME='/home/runner/work/_temp/89706139-0504-438c-800f-f08be084db87' before making global git config changes
+2026-12-01T01:56:25.2955665Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-01T01:56:25.2960804Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cdl-attention-experiment/cdl-attention-experiment
+2026-12-01T01:56:25.3006965Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T01:56:25.3049026Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T01:56:25.3428951Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T01:56:25.3448040Z http.https://github.com/.extraheader
+2026-12-01T01:56:25.3461081Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-01T01:56:25.3511786Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T01:56:25.3834393Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-01T01:56:25.3876234Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-01T01:56:25.4354900Z Cleaning up orphan processes
+2026-12-01T01:56:25.4899489Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

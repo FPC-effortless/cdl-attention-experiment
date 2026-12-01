@@ -1,0 +1,74 @@
+name: COG Audio research preflight
+on:
+  push:
+    branches: [research/cog-audio-ledger-005]
+    paths:
+      - 'research/cog-audio/**'
+      - '.github/workflows/cog-audio-005.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'research/cog-audio/**'
+      - '.github/workflows/cog-audio-005.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cpu-engineering:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU dependencies
+        run: |
+          python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy==1.26.4 scipy==1.13.1 soundfile==0.12.1
+      - name: Verify recovered recorded-music source and compile
+        working-directory: research/cog-audio
+        run: |
+          set -o pipefail
+          mkdir -p ci-evidence
+          python - <<'PY' | tee ci-evidence/source-verification.log
+          import hashlib, json, pathlib
+          index=json.loads(pathlib.Path('archive-index.json').read_text())
+          for name,expected in index['recorded_source_sha256'].items():
+              f=pathlib.Path('recorded')/name
+              assert hashlib.sha256(f.read_bytes()).hexdigest()==expected, name
+              compile(f.read_text(),str(f),'exec')
+              print('VERIFIED', name, expected)
+          PY
+          python -m compileall -q recorded make_kaggle_kernel.py verify_archives.py
+          python -m pip freeze > ci-evidence/environment.txt
+      - name: Verify generated private Kaggle worker (no submission)
+        working-directory: research/cog-audio
+        run: |
+          python make_kaggle_kernel.py --owner example --dataset example/authorized-private-musdb --data-root /kaggle/input/authorized-private-musdb --dataset-digest $(printf '%064d' 0) --commit "$GITHUB_SHA" --arm band-U --out /tmp/cog-audio-kernel
+          python -m py_compile /tmp/cog-audio-kernel/worker.py
+          cp /tmp/cog-audio-kernel/submission.json ci-evidence/fixture-submission.json
+      - name: Compile pinned resumable Kaggle calibration worker
+        working-directory: research/cog-audio
+        run: |
+          python make_kaggle_kernel005.py --owner example --dataset example/private-fixture --dataset-version 1 --data-root /kaggle/input/private-fixture --data-digest $(printf '%064d' 0) --commit "$GITHUB_SHA" --arm band-U --out /tmp/audio005-v2
+          python -m py_compile /tmp/audio005-v2/worker.py
+          cp /tmp/audio005-v2/launch_receipt.json ci-evidence/fixture-v2-launch-receipt.json
+      - name: Run recovered CPU engineering smoke
+        working-directory: research/cog-audio/recorded
+        run: |
+          set -o pipefail
+          python smoke_recorded.py 2>&1 | tee ../ci-evidence/recorded-smoke.log
+      - name: Verify deterministic resume and dataset guards
+        working-directory: research/cog-audio/recorded
+        run: |
+          set -o pipefail
+          python test_resume005.py 2>&1 | tee ../ci-evidence/resume005.log
+      - name: Preserve engineering logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cog-audio-005-cpu-preflight
+          path: research/cog-audio/ci-evidence/
+          if-no-files-found: warn
+          retention-days: 30

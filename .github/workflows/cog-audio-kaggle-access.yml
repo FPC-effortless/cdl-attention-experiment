@@ -1,0 +1,61 @@
+name: COG Audio Kaggle access gate
+on:
+  push:
+    branches: [research/cog-audio-ledger-005]
+    paths: ['.github/workflows/cog-audio-kaggle-access.yml']
+  pull_request:
+    branches: [main]
+    paths: ['.github/workflows/cog-audio-kaggle-access.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  access:
+    if: github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'research/cog-audio-ledger-005')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install official Kaggle client
+        run: python -m pip install kaggle==2.2.5
+      - name: Check authorized account and dataset configuration without exposing credentials
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          AUDIO_DATASET: ${{ vars.AUDIO_KAGGLE_DATASET }}
+          AUDIO_DATA_DIGEST: ${{ vars.AUDIO_KAGGLE_DATA_DIGEST }}
+          AUDIO_DATA_ROOT: ${{ vars.AUDIO_KAGGLE_DATA_ROOT }}
+        run: |
+          set -eu
+          mkdir -p gate
+          : > gate/access.txt
+          if [ -z "$KAGGLE_API_TOKEN" ] && { [ -z "$KAGGLE_USERNAME" ] || [ -z "$KAGGLE_KEY" ]; }; then
+            echo 'BLOCKED: Kaggle credential secrets unavailable to this job' | tee -a gate/access.txt
+            exit 1
+          fi
+          if ! kaggle kernels list --mine --page-size 1 >/dev/null 2>&1; then
+            echo 'BLOCKED: Kaggle authenticated account probe failed' | tee -a gate/access.txt
+            exit 1
+          fi
+          echo 'PASS: authenticated account probe' | tee -a gate/access.txt
+          if [ -z "$AUDIO_DATASET" ] || [ -z "$AUDIO_DATA_ROOT" ] || ! printf '%s' "$AUDIO_DATA_DIGEST" | grep -Eq '^[0-9a-f]{64}$'; then
+            echo 'BLOCKED: authorized dataset identifier, mounted root or canonical digest not configured' | tee -a gate/access.txt
+            exit 1
+          fi
+          if ! kaggle datasets files "$AUDIO_DATASET" >/dev/null 2>&1; then
+            echo 'BLOCKED: dataset access probe failed' | tee -a gate/access.txt
+            exit 1
+          fi
+          echo 'PASS: dataset listing accessible; content hash and licensing still require independent verification' | tee -a gate/access.txt
+          echo 'READ ONLY: no kernel submitted; no GPU quota consumed' | tee -a gate/access.txt
+      - name: Preserve sanitized gate status
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cog-audio-kaggle-access-status
+          path: gate/access.txt
+          if-no-files-found: warn
+          retention-days: 30
