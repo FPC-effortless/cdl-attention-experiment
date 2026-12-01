@@ -1,0 +1,28 @@
+name: COG-Liquid-001 verification
+on:
+  push:
+    branches: ['research/cog-liquid-001']
+    paths: ['research/cog-liquid-001/**', '.github/workflows/cog-liquid-001.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install numpy tokenizers
+      - run: |
+          cd research/cog-liquid-001
+          sha256sum -c SHA256SUMS
+          python model.py
+          python test_model.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cog-liquid-verification
+          path: research/cog-liquid-001/verification.json
