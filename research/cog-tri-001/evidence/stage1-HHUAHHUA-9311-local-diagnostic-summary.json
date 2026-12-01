@@ -1,0 +1,129 @@
+{
+  "scope": "Single trained HHUAHHUA seed 9311, stage 1/8; independently executed local batched diagnostics at 256 and 768 bytes. No architecture ranking. Full frozen serial diagnostics separately launched.",
+  "source_commit": "6059f3ab31e0391588e222f82fe6a5564e96edfc",
+  "training_run": 46565146812,
+  "training_job": 142362689693,
+  "training_artifact": 15450098310,
+  "full_diagnostic_run": 46572138841,
+  "checkpoint_sha256": "9ded010a462c86d75b07851d7150acf81a869e11fe93fae012da9fd1f2bca556",
+  "local_full_evidence": {
+    "filename": "COG_TRI_002_S1_9311_VERIFIED_EVIDENCE.zip",
+    "bytes": 19496584,
+    "sha256": "86e917cc6f2ae3d7ba285c95cfd4b304740afe07f19b39cab253c4001fa1fc2d",
+    "manifest_entries": 17,
+    "raw_diagnostics_sha256": "10637e3328722a4ecd4fc505b369a49d14314c9fe1502080f19d2ad3bb5f7642",
+    "local_audit_source_sha256": "5ac601e619ff9975e32440a584d33277ef93bb397f63f9284e700f18dd9002c6",
+    "extension_source_sha256": "0625f8ac01fc0413bc759dd8aae92286367ab7352081aaf1fc839dd1973e1694",
+    "location": "Conversation downloadable verified local archive; not yet durably stored as a Git blob."
+  },
+  "parameters": 1700728,
+  "development_bpb": 2.007509743230284,
+  "development_accuracy": 0.590540334177473,
+  "development_targets": 5029184,
+  "scored_training_bytes": 12582912,
+  "trace": {
+    "updates": 1024,
+    "clipped_updates": 127,
+    "mean_update_seconds": 2.595956703695318,
+    "grad_range": [
+      0.2620740532875061,
+      4.26023530960083
+    ],
+    "means_per_128": [
+      4.596954,
+      2.75039,
+      2.396035,
+      2.242759,
+      2.154992,
+      2.102647,
+      2.058044,
+      2.027507
+    ]
+  },
+  "local_scoring_parity_abs_error": 0.0000019073486328125,
+  "panels": [
+    {
+      "length_bytes": 256,
+      "mode": "binding",
+      "worlds": 64,
+      "prompts": 128,
+      "individual_likelihood_correct": 64,
+      "paired_likelihood_correct": 0,
+      "paired_greedy_correct": 0,
+      "individual_greedy_correct": 0,
+      "absent_greedy_outputs": 128,
+      "counterfactual_positive": 34,
+      "counterfactual_mean_shift_nats": 0.003878176212310791,
+      "counterfactual_mean_abs_shift_nats": 0.0116424560546875
+    },
+    {
+      "length_bytes": 256,
+      "mode": "revision",
+      "worlds": 64,
+      "prompts": 128,
+      "individual_likelihood_correct": 37,
+      "paired_likelihood_correct": 0,
+      "paired_greedy_correct": 0,
+      "individual_greedy_correct": 0,
+      "absent_greedy_outputs": 128,
+      "counterfactual_positive": 33,
+      "counterfactual_mean_shift_nats": 0.0024875998497009277,
+      "counterfactual_mean_abs_shift_nats": 0.009798794984817505
+    },
+    {
+      "length_bytes": 768,
+      "mode": "binding",
+      "worlds": 64,
+      "prompts": 128,
+      "individual_likelihood_correct": 64,
+      "paired_likelihood_correct": 0,
+      "paired_greedy_correct": 0,
+      "individual_greedy_correct": 0,
+      "absent_greedy_outputs": 128,
+      "counterfactual_positive": 30,
+      "counterfactual_mean_shift_nats": 0.00018343329429626465,
+      "counterfactual_mean_abs_shift_nats": 0.004961222410202026
+    },
+    {
+      "length_bytes": 768,
+      "mode": "revision",
+      "worlds": 64,
+      "prompts": 128,
+      "individual_likelihood_correct": 36,
+      "paired_likelihood_correct": 0,
+      "paired_greedy_correct": 0,
+      "individual_greedy_correct": 0,
+      "absent_greedy_outputs": 128,
+      "counterfactual_positive": 38,
+      "counterfactual_mean_shift_nats": 0.0018060356378555298,
+      "counterfactual_mean_abs_shift_nats": 0.005285248160362244
+    }
+  ],
+  "greedy_samples": [
+    {
+      "prompt": "The history of Nigeria begins with",
+      "continuation": " the state of the state . The state was a starter of the state ,"
+    },
+    {
+      "prompt": "The city of Lagos is",
+      "continuation": " a starter of the state . The state was a start of the state , a"
+    },
+    {
+      "prompt": "The purpose of a computer is",
+      "continuation": " a starter of the state . The state was a start of the state , a"
+    },
+    {
+      "prompt": "In the early nineteenth century,",
+      "continuation": " , and the start of the state was a start of the state . The sta"
+    },
+    {
+      "prompt": "A scientist discovered that",
+      "continuation": " the start of the state was a start of the state . The state was"
+    },
+    {
+      "prompt": "Once upon a time, there was",
+      "continuation": " a start of the state . The state was a start of the state , and"
+    }
+  ],
+  "interpretation": "Paired factual retrieval and exact greedy recall both failed in every tested world; the mean assignment-induced preference shift is tiny. Repetitive greedy completions. Early single-seed evidence does not establish superiority or permanent architectural failure. Preserve the existing 48-fit experiment and wait for same-stage baselines. Do not silently shorten horizon or add task-specific supervision to the primary campaign."
+}
