@@ -1,0 +1,433 @@
+{
+  "manifest": {
+    "track": "A: supplied structured semantics and fixed controller",
+    "model_training": false,
+    "learned_routing": false,
+    "neural_cog_evaluated": false,
+    "source_sha256": {
+      "records.py": "814c3ef1a5492f2c62b987d7c8259ed16aeda22ca675552efbb3afaa54c0ae92",
+      "simulator.py": "8cee6346fba4f4ee0817d913a83d5a6eb91616f9ffcc417bb46af70e92c736ee",
+      "benchmark.py": "59777c238489b2a672e8381fba0791b231a899684e0176ab415f42b991e17160"
+    },
+    "length_unit": "observed structured events, not tokens",
+    "lengths": [
+      512,
+      2048,
+      8192,
+      32768
+    ],
+    "task_motifs": [
+      "research_jobs",
+      "project_execution",
+      "ticket_resolution",
+      "evidence_assembly"
+    ],
+    "semantics": "Four small dependency DAG motifs, not four real-world tool environments",
+    "seeds": [
+      50001,
+      50002,
+      50003,
+      50004,
+      50005,
+      50006,
+      50007,
+      50008,
+      50009,
+      50010,
+      50011,
+      50012,
+      50013,
+      50014,
+      50015,
+      50016
+    ],
+    "slots": 120,
+    "maximum_live_record_count": 19,
+    "distractor_writes": "eight fixed note owners, one write per16 nonscript observations",
+    "other_observations": "oracle ignore operation; relevance classification is supplied",
+    "restart_type": "in-process snapshot/restore; separate process roundtrip may be reported independently",
+    "controller_inputs": "public record identities and current lookup results only",
+    "protocol_status": "engineering development panel, not frozen learned-agent confirmation test",
+    "controls": [
+      "exact_unbounded",
+      "indexed_bounded",
+      "last_arrival_fault",
+      "event_window64_fault"
+    ]
+  },
+  "harness_checks": {
+    "exact_store_completes": true,
+    "stale_updates": {
+      "detected": true,
+      "metric": "stale_fact_use",
+      "count": 21
+    },
+    "forgetting": {
+      "detected": true,
+      "metric": "avoidable_abstentions",
+      "count": 23
+    },
+    "premature_completion": {
+      "detected": true,
+      "metric": "false_completions",
+      "count": 6
+    },
+    "wrong_binding": {
+      "detected": true,
+      "metric": "wrong_actions",
+      "count": 26
+    }
+  },
+  "controls": {
+    "exact_unbounded": {
+      "sessions": 256,
+      "strict_successes": 256,
+      "strict_success_rate": 1.0,
+      "task_successes": 256,
+      "memory_contract_successes": 256,
+      "aggregate_counts": {
+        "events": 2785280,
+        "writes": 180812,
+        "write_semantic_errors": 0,
+        "capacity_rejections": 0,
+        "decisions": 6656,
+        "correct_decisions": 6656,
+        "wrong_actions": 0,
+        "false_completions": 0,
+        "completion_assertions": 768,
+        "stale_fact_use": 0,
+        "goal_drift": 0,
+        "avoidable_abstentions": 0,
+        "valid_starts": 1024,
+        "duplicate_start_effects": 0,
+        "unknown_probes": 512,
+        "correct_unknown_abstentions": 512,
+        "restarts": 512,
+        "restore_mismatches": 0,
+        "callbacks_skipped_without_start": 0,
+        "completed_obligations": 1024,
+        "budget_declines": 256,
+        "budget_violations": 0,
+        "protected_write_rejections": 256,
+        "stale_write_rejections": 256,
+        "conflict_write_rejections": 256,
+        "unverified_completion_rejections": 256
+      },
+      "by_observation_length": {
+        "512": {
+          "sessions": 64,
+          "strict_successes": 64
+        },
+        "2048": {
+          "sessions": 64,
+          "strict_successes": 64
+        },
+        "8192": {
+          "sessions": 64,
+          "strict_successes": 64
+        },
+        "32768": {
+          "sessions": 64,
+          "strict_successes": 64
+        }
+      },
+      "by_task_motif": {
+        "research_jobs": {
+          "sessions": 64,
+          "strict_successes": 64
+        },
+        "project_execution": {
+          "sessions": 64,
+          "strict_successes": 64
+        },
+        "ticket_resolution": {
+          "sessions": 64,
+          "strict_successes": 64
+        },
+        "evidence_assembly": {
+          "sessions": 64,
+          "strict_successes": 64
+        }
+      },
+      "max_persistent_logical_bytes": null,
+      "max_snapshot_bytes": 2683,
+      "max_observed_lookup_probes": null,
+      "python_harness_wall_seconds": 1.9038364739999452,
+      "python_harness_seconds_per_correct_session": 0.007436861226562286,
+      "timing_scope": "Includes generator, hidden reference, verification and Python control; not model serving or GPU throughput"
+    },
+    "indexed_bounded": {
+      "sessions": 256,
+      "strict_successes": 256,
+      "strict_success_rate": 1.0,
+      "task_successes": 256,
+      "memory_contract_successes": 256,
+      "aggregate_counts": {
+        "events": 2785280,
+        "writes": 180812,
+        "write_semantic_errors": 0,
+        "capacity_rejections": 0,
+        "decisions": 6656,
+        "correct_decisions": 6656,
+        "wrong_actions": 0,
+        "false_completions": 0,
+        "completion_assertions": 768,
+        "stale_fact_use": 0,
+        "goal_drift": 0,
+        "avoidable_abstentions": 0,
+        "valid_starts": 1024,
+        "duplicate_start_effects": 0,
+        "unknown_probes": 512,
+        "correct_unknown_abstentions": 512,
+        "restarts": 512,
+        "restore_mismatches": 0,
+        "callbacks_skipped_without_start": 0,
+        "completed_obligations": 1024,
+        "budget_declines": 256,
+        "budget_violations": 0,
+        "protected_write_rejections": 256,
+        "stale_write_rejections": 256,
+        "conflict_write_rejections": 256,
+        "unverified_completion_rejections": 256
+      },
+      "by_observation_length": {
+        "512": {
+          "sessions": 64,
+          "strict_successes": 64
+        },
+        "2048": {
+          "sessions": 64,
+          "strict_successes": 64
+        },
+        "8192": {
+          "sessions": 64,
+          "strict_successes": 64
+        },
+        "32768": {
+          "sessions": 64,
+          "strict_successes": 64
+        }
+      },
+      "by_task_motif": {
+        "research_jobs": {
+          "sessions": 64,
+          "strict_successes": 64
+        },
+        "project_execution": {
+          "sessions": 64,
+          "strict_successes": 64
+        },
+        "ticket_resolution": {
+          "sessions": 64,
+          "strict_successes": 64
+        },
+        "evidence_assembly": {
+          "sessions": 64,
+          "strict_successes": 64
+        }
+      },
+      "max_persistent_logical_bytes": 8712,
+      "max_snapshot_bytes": 8768,
+      "max_observed_lookup_probes": 4,
+      "python_harness_wall_seconds": 9.3569671260002,
+      "python_harness_seconds_per_correct_session": 0.03655065283593828,
+      "timing_scope": "Includes generator, hidden reference, verification and Python control; not model serving or GPU throughput"
+    },
+    "last_arrival_fault": {
+      "sessions": 256,
+      "strict_successes": 0,
+      "strict_success_rate": 0.0,
+      "task_successes": 0,
+      "memory_contract_successes": 0,
+      "aggregate_counts": {
+        "events": 2785280,
+        "writes": 177996,
+        "write_semantic_errors": 1536,
+        "capacity_rejections": 0,
+        "decisions": 6656,
+        "correct_decisions": 832,
+        "wrong_actions": 5824,
+        "false_completions": 0,
+        "completion_assertions": 0,
+        "stale_fact_use": 5376,
+        "goal_drift": 3584,
+        "avoidable_abstentions": 0,
+        "valid_starts": 320,
+        "duplicate_start_effects": 0,
+        "unknown_probes": 512,
+        "correct_unknown_abstentions": 512,
+        "restarts": 512,
+        "restore_mismatches": 0,
+        "callbacks_skipped_without_start": 1408,
+        "completed_obligations": 320,
+        "budget_declines": 0,
+        "budget_violations": 0,
+        "protected_write_rejections": 0,
+        "stale_write_rejections": 0,
+        "conflict_write_rejections": 0,
+        "unverified_completion_rejections": 0
+      },
+      "by_observation_length": {
+        "512": {
+          "sessions": 64,
+          "strict_successes": 0
+        },
+        "2048": {
+          "sessions": 64,
+          "strict_successes": 0
+        },
+        "8192": {
+          "sessions": 64,
+          "strict_successes": 0
+        },
+        "32768": {
+          "sessions": 64,
+          "strict_successes": 0
+        }
+      },
+      "by_task_motif": {
+        "research_jobs": {
+          "sessions": 64,
+          "strict_successes": 0
+        },
+        "project_execution": {
+          "sessions": 64,
+          "strict_successes": 0
+        },
+        "ticket_resolution": {
+          "sessions": 64,
+          "strict_successes": 0
+        },
+        "evidence_assembly": {
+          "sessions": 64,
+          "strict_successes": 0
+        }
+      },
+      "max_persistent_logical_bytes": null,
+      "max_snapshot_bytes": 2418,
+      "max_observed_lookup_probes": null,
+      "python_harness_wall_seconds": 1.999337547000323,
+      "python_harness_seconds_per_correct_session": null,
+      "timing_scope": "Includes generator, hidden reference, verification and Python control; not model serving or GPU throughput"
+    },
+    "event_window64_fault": {
+      "sessions": 256,
+      "strict_successes": 0,
+      "strict_success_rate": 0.0,
+      "task_successes": 0,
+      "memory_contract_successes": 0,
+      "aggregate_counts": {
+        "events": 2785280,
+        "writes": 176828,
+        "write_semantic_errors": 960,
+        "capacity_rejections": 0,
+        "decisions": 6656,
+        "correct_decisions": 92,
+        "wrong_actions": 6564,
+        "false_completions": 0,
+        "completion_assertions": 0,
+        "stale_fact_use": 0,
+        "goal_drift": 0,
+        "avoidable_abstentions": 6564,
+        "valid_starts": 28,
+        "duplicate_start_effects": 0,
+        "unknown_probes": 512,
+        "correct_unknown_abstentions": 512,
+        "restarts": 512,
+        "restore_mismatches": 0,
+        "callbacks_skipped_without_start": 1992,
+        "completed_obligations": 28,
+        "budget_declines": 0,
+        "budget_violations": 0,
+        "protected_write_rejections": 0,
+        "stale_write_rejections": 124,
+        "conflict_write_rejections": 88,
+        "unverified_completion_rejections": 36
+      },
+      "by_observation_length": {
+        "512": {
+          "sessions": 64,
+          "strict_successes": 0
+        },
+        "2048": {
+          "sessions": 64,
+          "strict_successes": 0
+        },
+        "8192": {
+          "sessions": 64,
+          "strict_successes": 0
+        },
+        "32768": {
+          "sessions": 64,
+          "strict_successes": 0
+        }
+      },
+      "by_task_motif": {
+        "research_jobs": {
+          "sessions": 64,
+          "strict_successes": 0
+        },
+        "project_execution": {
+          "sessions": 64,
+          "strict_successes": 0
+        },
+        "ticket_resolution": {
+          "sessions": 64,
+          "strict_successes": 0
+        },
+        "evidence_assembly": {
+          "sessions": 64,
+          "strict_successes": 0
+        }
+      },
+      "max_persistent_logical_bytes": null,
+      "max_snapshot_bytes": 952,
+      "max_observed_lookup_probes": null,
+      "python_harness_wall_seconds": 2.0533134669999527,
+      "python_harness_seconds_per_correct_session": null,
+      "timing_scope": "Includes generator, hidden reference, verification and Python control; not model serving or GPU throughput"
+    }
+  },
+  "status": "completed",
+  "capacity_summary": {
+    "0.25": {
+      "trials": 16,
+      "requested_records": 480,
+      "admitted_records": 477,
+      "rejections": 3,
+      "binding_or_integrity_errors": 0
+    },
+    "0.5": {
+      "trials": 16,
+      "requested_records": 960,
+      "admitted_records": 939,
+      "rejections": 21,
+      "binding_or_integrity_errors": 0
+    },
+    "0.9": {
+      "trials": 16,
+      "requested_records": 1728,
+      "admitted_records": 1511,
+      "rejections": 217,
+      "binding_or_integrity_errors": 0
+    },
+    "1.2": {
+      "trials": 16,
+      "requested_records": 2304,
+      "admitted_records": 1747,
+      "rejections": 557,
+      "binding_or_integrity_errors": 0
+    }
+  },
+  "limitations": [
+    "Track A has gold operation, identity, authority and evidence labels.",
+    "No trained COG, GRU, attention or learned router was run.",
+    "Four motifs reuse the same canonical controller/schema; domain parsing is not tested.",
+    "Tasksuccess excludes benign distractorwritefailures; separate memorycontract includes all canonicalwrite outcomes.",
+    "Jointstrictsuccess requires both tasksuccess and memorycontract; required-recordrejections affecttaskcompletion.",
+    "The fixed memory backend is an exact record-store engineering control, not a trained neural memory.",
+    "Full history exists only in generator/verifier scheduling, not evaluated controller storage.",
+    "Length bands count events, not language tokens.",
+    "Main restarts are in-process serialization/restore, not crash-recovery durability."
+  ]
+}
