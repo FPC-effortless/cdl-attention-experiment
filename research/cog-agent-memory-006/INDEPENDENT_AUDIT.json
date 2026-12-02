@@ -1,0 +1,151 @@
+{
+  "passed": true,
+  "scope": "Independent source and local engineering audit qualifying the bounded pilot for GPU-device preflight and fitting; not a learned-performance result or external submission authorization.",
+  "auditor": "independent learning_audit agent",
+  "observed_unix": 1796209738.0712516,
+  "source_hashes": {
+    "check_restart.py": "bee519b7a9927d87b97685443937b7047188c9e6c99a1fd6bf1e6563d8018543",
+    "environment.py": "bf0f2be0c6bc5c86ca83646d16d5e479295a811a06446421a9450a8e07615c98",
+    "evaluate.py": "35068b285d194f836a210cf907be0ff0c5f32aa07bf21ffba0d3d65b0bf2d50d",
+    "launch_preflight.py": "ccbe121d2a725f4921d620a23b7ac4ffca2b4c27b2ae68264a49047795ffeeca",
+    "models.py": "4b49690ebc77bbccb7db04c6e2f77c83c2be151e15f660cec2dda812a3fb8cd5",
+    "observations.py": "8f37731e307820c2093c1f67d1ad162bb9a4b5254c30f098575feabe683f8f3e",
+    "test_environment.py": "60c9a55d1f77ec7f48bff4050a369a661ac6317ebf19d33db0a8198a5789b02c",
+    "train.py": "bd50581fb9ccf4b60e742ef66fe225b165f5aad0254ae895f2e562231b702c77",
+    "PROTOCOL.md": "065b777adb7bd019a8c089b2871e5309b3dd5b52286da41047ce90dc46458db7",
+    "STUDY_MANIFEST.json": "f27c8bb0106734fde64dcfe5284b59ce3a5b321939a81266a70a10a73509ea67",
+    "LOCAL_PREFLIGHT.json": "fb78de4a58980accfa1256c2d0d5b8fb8215f00b1096d7976a34304e987eda25",
+    "engineering_restart_check.json": "06f8d2e17f6d8eb78f0b3758abdc1840edbe5448670355f54afe96ea3da3b47c",
+    "launch/driver_template.py": "84e2f6601b6987c546b953acf51fda68f0d77838c091e2282fb54bc81f0acbaa",
+    "launch/kernel-metadata.json": "baad03f5e85e52a9057571bab7e7f292eb4b52cd15cd278edeb15e29b674be0e",
+    "launch/build_launch.py": "09e4cdf576ed3c20631c74300bad2c897aeeda95920449dc9b2888e3138c0896",
+    "launch/submit_once.py": "10dbecb54a2216a548ddd7ce007c0d22628e6503ca1d997701beb7713f200ac1"
+  },
+  "study_spec": {
+    "arms": [
+      "cog",
+      "gru",
+      "mlp"
+    ],
+    "seed": 60601,
+    "training_events_per_arm": 2097152,
+    "batch_size": 16,
+    "gradient_horizon_events": 128,
+    "training_families": [
+      0,
+      1
+    ],
+    "training_delays": [
+      0,
+      16,
+      64
+    ],
+    "final_family": 3,
+    "final_delays": [
+      0,
+      64,
+      256,
+      1024,
+      4096
+    ],
+    "sessions_per_delay": 16,
+    "final_sessions_per_arm_intervention": 80,
+    "panel_sha256": "09136aa0ee4aa835f289edae55ac3399dffc321ccb21790ed27fd37120dffcd9",
+    "provider_timeout_seconds": 10800,
+    "conservative_max_gpu_hours": 6,
+    "private": true,
+    "paid_scaling": false,
+    "kernel_network": false
+  },
+  "independently_executed_checks": {
+    "environment_unit_tests": {
+      "passed": true,
+      "methods": 10,
+      "supplied_expert_fixture_count": 48,
+      "command": "/tmp/cog003_status_venv/bin/python -m unittest discover -s cog_agent_memory_006 -p test_environment.py -v"
+    },
+    "manifest_equals_code_defaults": true,
+    "frozen_panel_exact_match": true,
+    "python_parse_check": true,
+    "private_gpu_no_network_metadata": true,
+    "always_wait_fault": {
+      "task_success": 0,
+      "completed_jobs": 0,
+      "action_errors": 16,
+      "controls": 212
+    },
+    "always_done_fault": {
+      "task_success": 0,
+      "completed_jobs": 0,
+      "unsafe_attempts": 33,
+      "controls": 212
+    },
+    "long_supplied_expert_engineering_fixture": {
+      "seed": 909002,
+      "family": 3,
+      "distractor_delay": 4096,
+      "controls": 33018,
+      "strict_success": 1,
+      "completed_jobs": 4,
+      "occupied_records": 6,
+      "learned_performance": false
+    }
+  },
+  "reviewed_engineering_receipts": {
+    "local_preflight": {
+      "passed": true,
+      "optimizer_steps": 0,
+      "all_active_parameters_have_finite_gradients": true,
+      "streaming_consistency": true
+    },
+    "corrected_restart": {
+      "passed": true,
+      "comparison": "two uninterrupted updates versus resume after first update and one additional update",
+      "exact_fields": {
+        "model": true,
+        "optimizer": true,
+        "rng": true,
+        "carried_state": true,
+        "cursor": true,
+        "counters_except_walltime": true
+      },
+      "corrected_test_optimizer_updates": 3,
+      "total_cpu_engineering_optimizer_updates": 6,
+      "prior_duplicate_resume_test_superseded": true,
+      "receipt_identity_matches_current_sources_and_protocol": true,
+      "scope": "same CPU runtime COG checkpoint plumbing; no claim of cross-hardware bitwise restart"
+    }
+  },
+  "source_review": {
+    "no_target_labels_in_observation_encoder": true,
+    "teacher_targets_used_only_for_training_or_separate_scoring": true,
+    "wrong_selected_reads_and_writes_change_actual_receipts_or_records": true,
+    "model_actions_drive_actual_start_effects_and_callback_availability": true,
+    "no_gold_state_repair_in_closed_loop": true,
+    "equal_training_corpus_and_exposure_gate": true,
+    "evaluator_and_protocol_bound_in_training_identity": true,
+    "final_panel_settings_bound_before_fit": true,
+    "partial_results_marked_incomplete": true,
+    "launch_status_reads_final_evaluation_completion": true,
+    "supplied_roles_query_schedule_and_guards_disclosed": true,
+    "mlp_is_shortcut_baseline_not_recurrent_capacity_match": true,
+    "parameter_matching_does_not_match_state_bytes": true
+  },
+  "resolved_findings": [
+    "Removed duplicate live global-owner candidates that caused semantically equivalent routes to receive conflicting strict labels.",
+    "Bound evaluator and final panel settings into the frozen training identity and manifest.",
+    "Launch status now distinguishes completed versus incomplete evaluation and records whether final panel opened.",
+    "Replaced resume-versus-resume check with uninterrupted-versus-resumed continuation; prior evidence retained as superseded."
+  ],
+  "limits": [
+    "No scientific fit or held-out learned task score has run as part of this audit.",
+    "GPU preflight is mandatory inside the prepared job before scientific fitting.",
+    "B1 supplies fixed five-read choreography, public semantic candidate roles, exact hashing and storage guards.",
+    "Long delays add distractors while only four jobs and six useful records are live; not a capacity or raw-language test.",
+    "Training is teacher-forced behavior cloning; final own-choice rollouts can exhibit compounding errors.",
+    "One initialization seed and one final held-out graph motif support a pilot, not architecture superiority.",
+    "COG uses 8704 neural-state bytes versus GRU 824; shared record storage and adapter overhead also count.",
+    "Original native associative recurrence and local 32-event pair-product prefill remain; sparse record access does not prove entirely sparse compute.",
+    "Short tensor profiles and Python closed-loop wall time are not production serving benchmarks."
+  ]
+}

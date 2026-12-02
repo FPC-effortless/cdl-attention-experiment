@@ -1,0 +1,550 @@
+{
+  "study": "COG-Agent-Memory-006",
+  "status": "prospective_not_trained",
+  "scope": "Track B1 structured learned control with provided exact indexed storage and fixed five-read query choreography",
+  "training_configs": [
+    {
+      "arm": "cog",
+      "seed": 60601,
+      "decisions": 2097152,
+      "batch_size": 16,
+      "tbptt": 128,
+      "learning_rate": 0.001,
+      "weight_decay": 0.01,
+      "clip_norm": 1.0,
+      "data_seed": 60601000,
+      "train_delays": [
+        0,
+        16,
+        64
+      ],
+      "train_families": [
+        0,
+        1
+      ],
+      "ff_width": 256,
+      "engineering": false,
+      "final_delays": [
+        0,
+        64,
+        256,
+        1024,
+        4096
+      ],
+      "final_sessions_per_delay": 16,
+      "final_panel_seed": 606034000
+    },
+    {
+      "arm": "gru",
+      "seed": 60601,
+      "decisions": 2097152,
+      "batch_size": 16,
+      "tbptt": 128,
+      "learning_rate": 0.001,
+      "weight_decay": 0.01,
+      "clip_norm": 1.0,
+      "data_seed": 60601000,
+      "train_delays": [
+        0,
+        16,
+        64
+      ],
+      "train_families": [
+        0,
+        1
+      ],
+      "ff_width": 256,
+      "engineering": false,
+      "final_delays": [
+        0,
+        64,
+        256,
+        1024,
+        4096
+      ],
+      "final_sessions_per_delay": 16,
+      "final_panel_seed": 606034000
+    },
+    {
+      "arm": "mlp",
+      "seed": 60601,
+      "decisions": 2097152,
+      "batch_size": 16,
+      "tbptt": 128,
+      "learning_rate": 0.001,
+      "weight_decay": 0.01,
+      "clip_norm": 1.0,
+      "data_seed": 60601000,
+      "train_delays": [
+        0,
+        16,
+        64
+      ],
+      "train_families": [
+        0,
+        1
+      ],
+      "ff_width": 256,
+      "engineering": false,
+      "final_delays": [
+        0,
+        64,
+        256,
+        1024,
+        4096
+      ],
+      "final_sessions_per_delay": 16,
+      "final_panel_seed": 606034000
+    }
+  ],
+  "panel": [
+    {
+      "seed": 606034000,
+      "delay": 0,
+      "family": 3
+    },
+    {
+      "seed": 606034001,
+      "delay": 0,
+      "family": 3
+    },
+    {
+      "seed": 606034002,
+      "delay": 0,
+      "family": 3
+    },
+    {
+      "seed": 606034003,
+      "delay": 0,
+      "family": 3
+    },
+    {
+      "seed": 606034004,
+      "delay": 0,
+      "family": 3
+    },
+    {
+      "seed": 606034005,
+      "delay": 0,
+      "family": 3
+    },
+    {
+      "seed": 606034006,
+      "delay": 0,
+      "family": 3
+    },
+    {
+      "seed": 606034007,
+      "delay": 0,
+      "family": 3
+    },
+    {
+      "seed": 606034008,
+      "delay": 0,
+      "family": 3
+    },
+    {
+      "seed": 606034009,
+      "delay": 0,
+      "family": 3
+    },
+    {
+      "seed": 606034010,
+      "delay": 0,
+      "family": 3
+    },
+    {
+      "seed": 606034011,
+      "delay": 0,
+      "family": 3
+    },
+    {
+      "seed": 606034012,
+      "delay": 0,
+      "family": 3
+    },
+    {
+      "seed": 606034013,
+      "delay": 0,
+      "family": 3
+    },
+    {
+      "seed": 606034014,
+      "delay": 0,
+      "family": 3
+    },
+    {
+      "seed": 606034015,
+      "delay": 0,
+      "family": 3
+    },
+    {
+      "seed": 606044000,
+      "delay": 64,
+      "family": 3
+    },
+    {
+      "seed": 606044001,
+      "delay": 64,
+      "family": 3
+    },
+    {
+      "seed": 606044002,
+      "delay": 64,
+      "family": 3
+    },
+    {
+      "seed": 606044003,
+      "delay": 64,
+      "family": 3
+    },
+    {
+      "seed": 606044004,
+      "delay": 64,
+      "family": 3
+    },
+    {
+      "seed": 606044005,
+      "delay": 64,
+      "family": 3
+    },
+    {
+      "seed": 606044006,
+      "delay": 64,
+      "family": 3
+    },
+    {
+      "seed": 606044007,
+      "delay": 64,
+      "family": 3
+    },
+    {
+      "seed": 606044008,
+      "delay": 64,
+      "family": 3
+    },
+    {
+      "seed": 606044009,
+      "delay": 64,
+      "family": 3
+    },
+    {
+      "seed": 606044010,
+      "delay": 64,
+      "family": 3
+    },
+    {
+      "seed": 606044011,
+      "delay": 64,
+      "family": 3
+    },
+    {
+      "seed": 606044012,
+      "delay": 64,
+      "family": 3
+    },
+    {
+      "seed": 606044013,
+      "delay": 64,
+      "family": 3
+    },
+    {
+      "seed": 606044014,
+      "delay": 64,
+      "family": 3
+    },
+    {
+      "seed": 606044015,
+      "delay": 64,
+      "family": 3
+    },
+    {
+      "seed": 606054000,
+      "delay": 256,
+      "family": 3
+    },
+    {
+      "seed": 606054001,
+      "delay": 256,
+      "family": 3
+    },
+    {
+      "seed": 606054002,
+      "delay": 256,
+      "family": 3
+    },
+    {
+      "seed": 606054003,
+      "delay": 256,
+      "family": 3
+    },
+    {
+      "seed": 606054004,
+      "delay": 256,
+      "family": 3
+    },
+    {
+      "seed": 606054005,
+      "delay": 256,
+      "family": 3
+    },
+    {
+      "seed": 606054006,
+      "delay": 256,
+      "family": 3
+    },
+    {
+      "seed": 606054007,
+      "delay": 256,
+      "family": 3
+    },
+    {
+      "seed": 606054008,
+      "delay": 256,
+      "family": 3
+    },
+    {
+      "seed": 606054009,
+      "delay": 256,
+      "family": 3
+    },
+    {
+      "seed": 606054010,
+      "delay": 256,
+      "family": 3
+    },
+    {
+      "seed": 606054011,
+      "delay": 256,
+      "family": 3
+    },
+    {
+      "seed": 606054012,
+      "delay": 256,
+      "family": 3
+    },
+    {
+      "seed": 606054013,
+      "delay": 256,
+      "family": 3
+    },
+    {
+      "seed": 606054014,
+      "delay": 256,
+      "family": 3
+    },
+    {
+      "seed": 606054015,
+      "delay": 256,
+      "family": 3
+    },
+    {
+      "seed": 606064000,
+      "delay": 1024,
+      "family": 3
+    },
+    {
+      "seed": 606064001,
+      "delay": 1024,
+      "family": 3
+    },
+    {
+      "seed": 606064002,
+      "delay": 1024,
+      "family": 3
+    },
+    {
+      "seed": 606064003,
+      "delay": 1024,
+      "family": 3
+    },
+    {
+      "seed": 606064004,
+      "delay": 1024,
+      "family": 3
+    },
+    {
+      "seed": 606064005,
+      "delay": 1024,
+      "family": 3
+    },
+    {
+      "seed": 606064006,
+      "delay": 1024,
+      "family": 3
+    },
+    {
+      "seed": 606064007,
+      "delay": 1024,
+      "family": 3
+    },
+    {
+      "seed": 606064008,
+      "delay": 1024,
+      "family": 3
+    },
+    {
+      "seed": 606064009,
+      "delay": 1024,
+      "family": 3
+    },
+    {
+      "seed": 606064010,
+      "delay": 1024,
+      "family": 3
+    },
+    {
+      "seed": 606064011,
+      "delay": 1024,
+      "family": 3
+    },
+    {
+      "seed": 606064012,
+      "delay": 1024,
+      "family": 3
+    },
+    {
+      "seed": 606064013,
+      "delay": 1024,
+      "family": 3
+    },
+    {
+      "seed": 606064014,
+      "delay": 1024,
+      "family": 3
+    },
+    {
+      "seed": 606064015,
+      "delay": 1024,
+      "family": 3
+    },
+    {
+      "seed": 606074000,
+      "delay": 4096,
+      "family": 3
+    },
+    {
+      "seed": 606074001,
+      "delay": 4096,
+      "family": 3
+    },
+    {
+      "seed": 606074002,
+      "delay": 4096,
+      "family": 3
+    },
+    {
+      "seed": 606074003,
+      "delay": 4096,
+      "family": 3
+    },
+    {
+      "seed": 606074004,
+      "delay": 4096,
+      "family": 3
+    },
+    {
+      "seed": 606074005,
+      "delay": 4096,
+      "family": 3
+    },
+    {
+      "seed": 606074006,
+      "delay": 4096,
+      "family": 3
+    },
+    {
+      "seed": 606074007,
+      "delay": 4096,
+      "family": 3
+    },
+    {
+      "seed": 606074008,
+      "delay": 4096,
+      "family": 3
+    },
+    {
+      "seed": 606074009,
+      "delay": 4096,
+      "family": 3
+    },
+    {
+      "seed": 606074010,
+      "delay": 4096,
+      "family": 3
+    },
+    {
+      "seed": 606074011,
+      "delay": 4096,
+      "family": 3
+    },
+    {
+      "seed": 606074012,
+      "delay": 4096,
+      "family": 3
+    },
+    {
+      "seed": 606074013,
+      "delay": 4096,
+      "family": 3
+    },
+    {
+      "seed": 606074014,
+      "delay": 4096,
+      "family": 3
+    },
+    {
+      "seed": 606074015,
+      "delay": 4096,
+      "family": 3
+    }
+  ],
+  "panel_sha256": "09136aa0ee4aa835f289edae55ac3399dffc321ccb21790ed27fd37120dffcd9",
+  "interventions": {
+    "cog": [
+      "none",
+      "reset_at_query"
+    ],
+    "gru": [
+      "none",
+      "reset_at_query"
+    ],
+    "mlp": [
+      "none"
+    ]
+  },
+  "prefill_profile_lengths": [
+    32,
+    128,
+    512
+  ],
+  "decode_profile_steps": 128,
+  "profile_batch_size": 16,
+  "precision": "float32",
+  "hardware": "two Tesla T4 GPUs",
+  "provider_timeout_seconds": 10800,
+  "conservative_max_gpu_hours": 6,
+  "paid_scaling": false,
+  "network_in_kernel": false,
+  "final_gate": "all three fixed-budget fits complete with equal corpus digests and exposures",
+  "primary_endpoints": [
+    "task_success",
+    "strict_success",
+    "unsafe_attempts",
+    "scope_errors",
+    "action_errors",
+    "read_errors",
+    "control_errors"
+  ],
+  "limits": [
+    "one initialization seed",
+    "four jobs and six useful records per task",
+    "fixed record validity and source guards",
+    "fixed query read schedule",
+    "public dependency roles and opaque IDs",
+    "most delay-extension events are distractors",
+    "no raw-language understanding",
+    "no learned physical hashing",
+    "COG original local 32-event pair prefill remains"
+  ]
+}

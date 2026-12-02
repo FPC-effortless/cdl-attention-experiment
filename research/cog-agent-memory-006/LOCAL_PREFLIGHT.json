@@ -1,0 +1,114 @@
+{
+  "passed": true,
+  "device": "cpu",
+  "torch_version": "2.15.0+cpu",
+  "observed_unix": 1796209236.0933933,
+  "scientific_training_updates": 0,
+  "optimizer_steps": 0,
+  "arms": [
+    {
+      "arm": "cog",
+      "architecture": {
+        "arm": "cog",
+        "width": 64,
+        "depth": 2,
+        "ff_width": 256,
+        "native_memory_shape": [
+          32,
+          32
+        ],
+        "direct_slots": [
+          8,
+          8
+        ],
+        "native_delta_chunk": 32,
+        "original_language_frontend": false,
+        "original_checkpoint": false,
+        "strict_pair_free_prefill": false,
+        "initialized_from_scratch": true,
+        "feature_dim": 123,
+        "head_sizes": {
+          "operation": 5,
+          "owner": 4,
+          "field": 3,
+          "payload": 4,
+          "action": 6
+        },
+        "active_parameters": 132028,
+        "match_target_parameters": 132028,
+        "parameter_match_relative_error": 0.0
+      },
+      "state_bytes_per_session": 8704,
+      "streaming_max_abs_error": {
+        "operation": 2.0116567611694336e-07,
+        "owner": 1.3783574104309082e-07,
+        "field": 1.7881393432617188e-07,
+        "payload": 1.1920928955078125e-07,
+        "action": 1.7881393432617188e-07
+      },
+      "all_parameters_receive_finite_gradients": true,
+      "finite_engineering_loss": 7.356653213500977
+    },
+    {
+      "arm": "gru",
+      "architecture": {
+        "arm": "gru",
+        "width": 103,
+        "depth": 2,
+        "initialized_from_scratch": true,
+        "feature_dim": 123,
+        "head_sizes": {
+          "operation": 5,
+          "owner": 4,
+          "field": 3,
+          "payload": 4,
+          "action": 6
+        },
+        "active_parameters": 132643,
+        "match_target_parameters": 132028,
+        "parameter_match_relative_error": 0.00465810282667313
+      },
+      "state_bytes_per_session": 824,
+      "streaming_max_abs_error": {
+        "operation": 1.1175870895385742e-08,
+        "owner": 1.1175870895385742e-08,
+        "field": 1.4901161193847656e-08,
+        "payload": 1.4901161193847656e-08,
+        "action": 1.4901161193847656e-08
+      },
+      "all_parameters_receive_finite_gradients": true,
+      "finite_engineering_loss": 7.285318374633789
+    },
+    {
+      "arm": "mlp",
+      "architecture": {
+        "arm": "mlp",
+        "width": 285,
+        "hidden_layers": 2,
+        "initialized_from_scratch": true,
+        "role": "stateless_shortcut_baseline",
+        "feature_dim": 123,
+        "head_sizes": {
+          "operation": 5,
+          "owner": 4,
+          "field": 3,
+          "payload": 4,
+          "action": 6
+        },
+        "active_parameters": 131993,
+        "match_target_parameters": 132028,
+        "parameter_match_relative_error": 0.000265095282818796
+      },
+      "state_bytes_per_session": 0,
+      "streaming_max_abs_error": {
+        "operation": 0.0,
+        "owner": 0.0,
+        "field": 0.0,
+        "payload": 0.0,
+        "action": 0.0
+      },
+      "all_parameters_receive_finite_gradients": true,
+      "finite_engineering_loss": 7.285016059875488
+    }
+  ]
+}
