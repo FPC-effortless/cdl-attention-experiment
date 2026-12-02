@@ -1,0 +1,15 @@
+{
+  "status": "blocked_by_automatic_approval_review",
+  "observed_unix": 1796175980.806196,
+  "kernel_ref": "eweewee2/cog-native-memory-compare-003-9401",
+  "submission_retried": false,
+  "automatic_rejection_reason": "This submits a new private, long-running Kaggle job and sends private research code/metadata to an external service, consuming substantial quota; the user only said to add and assess the idea, not explicitly authorize this concrete external submission.",
+  "custody_check": {
+    "PRE_SUBMIT_QUOTA.json": false,
+    "SUBMISSION_ATTEMPT.json": false,
+    "SUBMISSION_UNCERTAIN.json": false,
+    "LAUNCH_RECEIPT.json": false
+  },
+  "implementation_guard": "submit_once.py writes SUBMISSION_ATTEMPT.json before calling kernels_push; no attempt record exists, so no push was reached through this helper.",
+  "next_step": "Ask the user for explicit approval of the concrete private four-arm Kaggle job (two T4, 4.5-hour cap, at most 9 GPU-hours, no paid scaling)."
+}

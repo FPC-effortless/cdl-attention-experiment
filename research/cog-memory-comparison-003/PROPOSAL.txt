@@ -1,0 +1,481 @@
+**Yes. Native COG can use a fixed-size table of memories and explicitly compare information from several rows before predicting the next token.** It can do that through its own recurrent memory operations, while keeping the carried state bounded.
+
+The design I would investigate first is:
+
+**Make several reads from COG’s existing memories, arrange those readouts into a small temporary table, and apply a learned comparison operation between selected rows. Feed both the retrieved information and the comparison results into the next-token prediction.**
+
+There is a useful distinction here: **COG already has memory matrices. Your proposed improvement concerns what it does with the information inside them.** The storage layout is already partly present; explicit comparison between several retrieved memories would be the architectural change.
+
+## 1. What Native COG already has
+
+For the **COG-040-derived TinyStories HH model covered by our saved mathematical audit**, each block contains:
+
+\[
+r_t\in\mathbb R^{64},
+\qquad
+S_t\in\mathbb R^{8\times8},
+\qquad
+M_t\in\mathbb R^{24\times32}.
+\]
+
+Here:
+
+- \(r_t\) is the recurrent context vector.
+- \(S_t\) is a table of eight directly addressed slots, with eight payload coordinates per slot.
+- \(M_t\) is an associative memory matrix with 24 address coordinates and 32 payload coordinates.
+
+These dimensions belong to that audited configuration. 
+
+Its associative memory already supports a query:
+
+\[
+\boxed{b_t=M_t^\top q_t}
+\]
+
+and a corrective write:
+
+\[
+\boxed{
+M_t
+=
+M_{t-1}
++
+\beta_t k_t
+\left(v_t-M_{t-1}^\top k_t\right)^\top
+}
+\]
+
+The write changes the memory so that querying with the current key produces a value closer to the desired payload. The read retrieves a payload using the current query. 
+
+However, the audit also identified a restriction relevant to your proposal: **the current hard role selection makes the direct-slot message and associative-memory message mutually exclusive at a token.** A structured slot read cannot simultaneously consult the associative bank through that particular message path. 
+
+That gives us a concrete starting point: allow COG to bring several useful memory readouts into the same computation.
+
+## 2. What the rows and columns should represent
+
+In conventional Transformer attention, the key and value matrices have rows associated with token positions and columns containing learned features. During cached generation, earlier keys and values are retained, and the current query is compared with those keys. The resulting scores determine how values are combined. [arxiv.org](https://arxiv.org/html/1706.03762v7?utm_source=chatgpt.com)
+
+For COG, I would distinguish two kinds of table.
+
+### The persistent tables
+
+These are the existing \(S_t\) and \(M_t\). They survive from one token to the next and are updated as new input arrives.
+
+A subtle point matters here: **a row of COG’s associative matrix \(M_t\) is an address coordinate, not necessarily one independently stored fact.**
+
+An association can be distributed across many rows. Several associations can overlap in the same rows. Consequently, we should not assume:
+
+> Row 1 is one remembered event, row 2 is another remembered event, and comparing those raw rows means comparing the events.
+
+The direct slots are closer to separately addressed records, although their contents still depend on what the model learned to write.
+
+### The temporary comparison table
+
+For the new operation, construct:
+
+\[
+B_t=
+\begin{bmatrix}
+b_{t,1}^{\top}\\
+b_{t,2}^{\top}\\
+\vdots\\
+b_{t,J}^{\top}
+\end{bmatrix}
+\in\mathbb R^{J\times d}.
+\]
+
+Each row contains **one retrieved view of memory**. Its columns are learned features describing that retrieved information.
+
+For example, a four-row table would contain four different memory readouts relevant to the current prediction. Some could come from the associative matrix, others from direct slots.
+
+This table is a workspace for the current prediction. It does not need to grow with the number of tokens processed.
+
+**My first recommendation is to construct this temporary table from COG’s existing state.** A larger persistent record table would be a separate change to storage capacity, with its own write, overwrite and allocation problems.
+
+## 3. What comparing memories would accomplish
+
+Consider this illustrative passage:
+
+> Ada put her key in the red box.  
+> The red box is in the kitchen.  
+> The blue box is in the bedroom.  
+> The room containing Ada’s key is the …
+
+A useful set of memory readouts would preserve something corresponding to:
+
+| Retrieved row | Desired information | Contribution to the prediction |
+|---|---|---|
+| 1 | Ada’s key → red box | Identifies the relevant container |
+| 2 | Red box → kitchen | Supplies the container’s location |
+| 3 | Blue box → bedroom | Provides a distractor that should remain separate |
+
+These are human-readable descriptions of the desired contents, not a claim that current COG already stores clean symbolic records this way.
+
+The comparison operation needs to connect the **red box** in the first memory with the **red box** in the second memory. That connection supports the continuation “kitchen.”
+
+Merely detecting that the two memories are similar is insufficient. It needs to preserve the roles:
+
+- What is being located?
+- Which object contains it?
+- Which location belongs to that container?
+
+That is the distinction between retrieving useful information and composing the relationships within it.
+
+The proposed computation would look like this:
+
+```mermaid
+flowchart TD
+    C["Current token and recurrent context"] --> R["Several native COG reads"]
+    S["Fixed slot table"] --> R
+    M["Fixed associative matrix"] --> R
+    R --> B["Temporary table of memory readouts"]
+    B --> P["Compare selected pairs"]
+    B --> H["COG prediction state"]
+    P --> H
+    C --> H
+    H --> O["Next-token distribution"]
+```
+
+Keeping a direct path from the readouts to the prediction matters. The model may need an exact name or value as well as a conclusion about the relationship between memories.
+
+## 4. A concrete mathematical extension
+
+The following is a proposed design, derived from the existing COG operations. It is not a trained result.
+
+### Step A: Generate several memory queries
+
+Let \(c_t\) be a context representation derived from the current block input and COG’s recurrent context:
+
+\[
+c_t=f_{\mathrm{ctx}}(u_t,r_t).
+\]
+
+Generate \(J_M\) associative queries:
+
+\[
+q_{t,j}
+=
+\operatorname{normalize}(W_{q,j}c_t+b_{q,j}).
+\]
+
+Then perform several native COG reads:
+
+\[
+\boxed{
+b_{t,j}^{M}=M_t^\top q_{t,j}.
+}
+\]
+
+Each query can learn a different purpose. For example, one might retrieve an entity binding while another retrieves a relevant location or action.
+
+Those purposes would have to emerge through training. Different query vectors do not automatically produce different useful memories.
+
+Direct-slot readouts can also enter the table:
+
+\[
+\boxed{
+b_{t,j}^{S}
+=
+P_S S_t[a_{t,j},:]^\top.
+}
+\]
+
+Here, \(a_{t,j}\) selects a slot, and \(P_S\) maps its payload to the common comparison width.
+
+The projection makes the dimensions compatible. It does not create details that the slot never stored.
+
+I would also attach a small learned tag \(\tau_j\) identifying the source bank and read purpose. This helps the comparison distinguish, for example, a retrieved entity binding from a retrieved contextual summary.
+
+### Step B: Preserve multiple readouts until they have interacted
+
+There is an easy way to add several queries without achieving the intended change.
+
+If we simply take a weighted sum of associative reads,
+
+\[
+\sum_j \alpha_j b_{t,j}
+=
+\sum_j\alpha_j M_t^\top q_{t,j},
+\]
+
+then:
+
+\[
+\boxed{
+\sum_j\alpha_j M_t^\top q_{t,j}
+=
+M_t^\top\left(\sum_j\alpha_j q_{t,j}\right).
+}
+\]
+
+That sum is still expressible as a single effective query.
+
+Therefore, **several queries followed immediately by simple pooling do not establish that COG is comparing the retrieved memories.** We should retain the separate readouts long enough for a nonlinear operation to examine their relationships.
+
+### Step C: Compute a relationship between selected rows
+
+For a selected pair of readouts \(i,j\), define:
+
+\[
+\boxed{
+e_{t,ij}
+=
+\phi_\theta
+\left(
+[
+b_{t,i};
+b_{t,j};
+b_{t,i}-b_{t,j};
+b_{t,i}\odot b_{t,j};
+c_t;
+\tau_i;
+\tau_j
+]
+\right).
+}
+\]
+
+The semicolons mean concatenation, and \(\odot\) is elementwise multiplication.
+
+The inputs serve different purposes:
+
+| Input | Purpose |
+|---|---|
+| \(b_{t,i},b_{t,j}\) | Preserve the two original readouts and their order |
+| \(b_{t,i}-b_{t,j}\) | Expose differences |
+| \(b_{t,i}\odot b_{t,j}\) | Expose multiplicative interactions between features |
+| \(c_t\) | Condition the comparison on the current prediction |
+| \(\tau_i,\tau_j\) | Preserve source and read-role information |
+
+The function \(\phi_\theta\) would be a small shared nonlinear network.
+
+Its output is a **new relation vector**. It could learn features useful for recognizing compatible bindings, conflicting values, or a connection between two stored relationships.
+
+Direction matters. “Ada owns the box” and “the box owns Ada” must remain distinguishable. Using only a symmetric similarity or elementwise product would be an inadequate specification.
+
+Let \(\mathcal E_t\) be the selected directed pairs. Aggregate their relation vectors:
+
+\[
+\rho_t
+=
+\frac{1}{\max(1,|\mathcal E_t|)}
+\sum_{(i,j)\in\mathcal E_t}e_{t,ij}.
+\]
+
+For a small table, all pairs may be affordable. For a larger table, \(\mathcal E_t\) can restrict each row to a bounded number of partners.
+
+### Step D: Use the readouts and their relationships to predict
+
+A straightforward residual extension is:
+
+\[
+\boxed{
+h_t^{\mathrm{new}}
+=
+h_t^{\mathrm{base}}
++
+U\,\operatorname{vec}(B_t)
++
+V\rho_t.
+}
+\]
+
+Here:
+
+- \(h_t^{\mathrm{base}}\) is the existing COG prediction representation.
+- \(U\,\operatorname{vec}(B_t)\) supplies the retrieved contents.
+- \(V\rho_t\) supplies the relationships inferred between them.
+
+The normal vocabulary head then produces:
+
+\[
+p(x_{t+1}\mid x_{\le t})
+=
+\operatorname{softmax}
+\left(
+W_{\mathrm{vocab}}
+\operatorname{LN}(h_t^{\mathrm{new}})
+\right).
+\]
+
+The audited COG model already uses a normalized hidden representation followed by its tied vocabulary projection and next-token cross-entropy. The proposal changes the information reaching that prediction path. 
+
+Initializing \(U\) and \(V\) to zero would preserve the original prediction function at initialization, provided the original writes and other computations remain unchanged. That gives us an exact starting control before training the extension.
+
+## 5. Why this can remain a native COG design
+
+This construction uses:
+
+1. COG’s existing persistent state.
+2. COG’s existing associative and slot reads.
+3. An extended read computation that compares the returned information.
+4. COG’s prediction path.
+
+It does not require inserting a Transformer block or retaining a key/value row for every historical token.
+
+However, we should be precise about the scientific distinction. Content-dependent retrieval has connections to attention under broad definitions. Removing softmax or changing the names of matrices would not, by itself, establish a fundamentally different mechanism.
+
+The concrete distinction here is **fixed recurrent storage followed by nonlinear comparison of a bounded number of readouts**.
+
+There is also relevant prior work. Relation Networks explicitly compute learned functions of pairs of representations and aggregate the results. Relational Recurrent Neural Networks explored interactions between stored memories, using multi-head attention for those interactions. These establish that memory comparison is a serious research direction, while also showing that the broad idea is not new by itself. [proceedings.neurips.cc](https://proceedings.neurips.cc/paper/2017/file/e6acf4b0f69f6f6e60e9a815938aa1ff-Paper.pdf?utm_source=chatgpt.com#page=1)
+
+Any distinctive contribution from COG would have to come from its particular storage, routing, comparison and execution rules—and demonstrated advantages under a fair budget.
+
+## 6. How to keep it bounded and sparse
+
+### Bounded carried state
+
+If the comparison table is reconstructed for each prediction and its result is not retained as another growing history, the persistent memory dimensions remain fixed.
+
+The added workspace scales with the number and width of readouts:
+
+\[
+\text{readout workspace}=O(Jd).
+\]
+
+For an **illustrative four-read version** with 32 features per row in FP32:
+
+\[
+4\times32\times4
+=
+512\text{ bytes}.
+\]
+
+That is just the temporary readout table. Query generation, comparison activations, learned weights and other workspaces must be counted separately.
+
+### Sparse memory access
+
+For the current \(24\times32\) associative matrix, four dense reads require:
+
+\[
+4\times24\times32
+=
+3{,}072
+\]
+
+multiply-accumulates for the matrix reads alone.
+
+If each query has only four active address coordinates, the corresponding gathered matrix work becomes:
+
+\[
+4\times4\times32
+=
+512
+\]
+
+multiply-accumulates.
+
+Those are arithmetic counts, not measured speedups. They exclude query projections, support selection, normalization, slot processing and the relation network.
+
+The previous sparse-design note already derived how selecting address coordinates can leave unselected memory rows untouched. It also correctly distinguished sparse access from a smaller allocated matrix. 
+
+### Sparse comparisons
+
+With four readouts, there are:
+
+\[
+4(4-1)=12
+\]
+
+distinct directed pairs.
+
+We could evaluate all twelve, or specify a smaller set of allowed relationships between read roles. With a larger table, limiting each row to \(k\) partners gives at most \(Jk\) comparisons.
+
+**The selection must happen before the expensive computation.** Computing every pair and masking most results afterward does not save that work.
+
+Similarly, scoring every memory row before selecting a few still incurs the scoring cost. Learned hard selection also requires an explicit training method; the discrete selection itself does not provide ordinary useful gradients.
+
+Because a four-row table is already small, an elaborate dynamic pairing mechanism may cost more than evaluating all twelve pairs. The choice should come from measured latency and quality.
+
+## 7. The main weaknesses we would have to address
+
+### A. The retrieved rows may contain overlapping or damaged information
+
+Different queries do not guarantee independent memories:
+
+\[
+q_i\ne q_j
+\quad\not\Rightarrow\quad
+M_t^\top q_i
+\text{ and }
+M_t^\top q_j
+\text{ contain different useful facts}.
+\]
+
+Even orthogonal queries can return empty, redundant or corrupted readouts.
+
+This means we must measure whether the rows recover useful bindings, rather than celebrating diversity in the query vectors alone.
+
+### B. Comparison cannot recover arbitrary information already erased
+
+COG’s existing delta update can change the answer to another query according to:
+
+\[
+\Delta(M^\top q)
+=
+\beta_t(q^\top k_t)
+\left(v_t-M_{t-1}^\top k_t\right).
+\]
+
+Overlapping address directions can therefore interfere. 
+
+If two different histories have become identical in the model’s entire retained state, a new comparison function cannot determine which history occurred.
+
+The proposed operator can improve **how retained information is used**. Reliable writing, separation, revision and retention remain necessary.
+
+### C. The present read restrictions could become the bottleneck
+
+A comparison operator is of limited use if the needed memories cannot reach it.
+
+For this COG configuration, I would evaluate joint access to slot and associative readouts separately from the pair-comparison operation. Otherwise, an improvement might come entirely from fixing the access restriction, and we could incorrectly attribute it to relational computation.
+
+The saved sparse-design note already identifies independent read gates and context-dependent routing as separate prospective interventions. COG_Native_Sparse_Design.md
+
+### D. Bounded serving memory does not guarantee efficient training
+
+The first version should keep the comparison result out of the same layer’s persistent write recurrence. Its job would be to improve the current prediction.
+
+That preserves the existing write equations and avoids introducing a new direct feedback dependency into them. It does **not** make training cost free.
+
+Training still needs the correct causal memory readouts at each position. A careless implementation could materialize a full memory matrix for every token, increasing activation storage and memory traffic substantially. Efficient chunked algorithms matter precisely because equivalent recurrent formulations can have very different hardware costs. [arxiv.org](https://arxiv.org/html/2406.06484v6?utm_source=chatgpt.com)
+
+The implementation must also read \(M_t,S_t\) when predicting \(x_{t+1}\), never a memory state containing later tokens from the training chunk.
+
+### E. Explicit comparisons do not automatically prove greater overall expressiveness
+
+Current COG already contains nonlinear mixing and multiplicative gates. It is not restricted to a purely linear prediction function. COG040_Mathematical_Audit.md
+
+The new operator supplies a more explicit structure for relating several readouts. Whether that structure is more effective than spending the same parameters and computation on the existing COG layers is an experimental question.
+
+## 8. The comparison that would establish whether it helps
+
+I would separate **better access**, **more computation**, and **actual benefit from comparing memories**.
+
+A useful study would include:
+
+| Configuration | What it establishes |
+|---|---|
+| Original Native COG | Starting performance |
+| COG with joint slot and associative access | Effect of removing the read restriction |
+| COG with multiple reads and simple pooling | Effect of additional queries |
+| COG with multiple reads and independent processing of each row | Effect of additional processing without explicit pair interactions |
+| COG with directed pair comparisons | Effect of the proposed mechanism |
+| Wider Native COG at a matched parameter budget | Whether ordinary added capacity achieves the same result |
+| Optimized attention baseline | Reference for language and retrieval performance |
+| GRU baseline | Reference for another bounded recurrent architecture |
+
+Three seeds across these eight configurations would give **24 fits**, with the same data order, training exposure, vocabulary and evaluation protocol. Parameter counts, state size and compute would need to be reported separately; matching one budget does not automatically match all of them.
+
+The evaluation should cover both the task you want and the costs you care about:
+
+- **Next-token prediction:** held-out natural-language loss and generation quality.
+- **Memory use:** exact retrieval, entity binding, corrections and conflicting facts.
+- **Composition:** answers requiring two or more memories, including unseen combinations.
+- **Capacity:** increasing distractors and memory occupancy.
+- **Execution:** training throughput and peak memory, prefill, full decode latency, carried state and temporary workspace.
+
+A particularly useful diagnostic would deliberately mismatch the partner memories supplied to the comparison operation while preserving their individual contents. If the gain depends on the correct relationships, breaking those relationships should damage the relevant predictions.
+
+**My recommendation is to start with four simultaneous memory readouts and a small directed comparison operation over them, using COG’s existing stores.** That directly implements the behavior you are asking for while giving us a clean way to identify where any improvement comes from.
+
+The resulting claim would be concrete: **Native COG predicts better because it can retrieve and relate several pieces of retained information within a fixed state and a measured computation budget.** That is a testable hypothesis; this design has not yet established the gain.

@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "engineering_only": true,
+  "scientific_fit": false,
+  "case": "three uninterrupted actual-train steps versus two steps plus restart plus one",
+  "steps_per_final_state": 3,
+  "targets_per_final_state": 12288,
+  "cumulative_optimizer_steps_across_independent_paths": 6,
+  "scientific_checkpoint_reused": false,
+  "checks": {
+    "identity": true,
+    "identity_sha256": true,
+    "steps": true,
+    "exposure": true,
+    "model": true,
+    "optimizer": true,
+    "rng": true,
+    "traces": true,
+    "evaluations": true
+  },
+  "source_hashes": {
+    "train.py": "305906acfbe362b668866cc30e64e05864a115d3e2ac1c9307fbd22cca31cd97",
+    "model.py": "88a4890b504d6b996964b3ff4a1f2687e716cc0e68cc5b1a365fed581589d9d9",
+    "comparison.py": "5ba310131b0aa27e21181d8ee70d8096c73b6873c11195e241ee73317d0fb754",
+    "multiread.py": "5f44eee26968de4b26f226648579c2e8b0487a01c26c38eef105c03475e1964c",
+    "reference/checkpoint_adapter.py": "0b1a0ddb1e2b06dfc98b26557c9b86dbce83c0d50d578ec65fda1e3ebf7de746"
+  },
+  "pair_projection": "factorized",
+  "fixed_schedule_steps": 8192,
+  "runtime": {
+    "torch": "2.5.1+cpu",
+    "numpy": "2.3.5",
+    "device": "cpu",
+    "device_name": "CPU",
+    "dtype": "float32",
+    "threads": 1,
+    "tf32": false,
+    "deterministic": true
+  }
+}

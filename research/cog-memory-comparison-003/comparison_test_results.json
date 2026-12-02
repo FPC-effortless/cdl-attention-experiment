@@ -1,0 +1,185 @@
+{
+  "engineering_only": true,
+  "scientific_fits": 0,
+  "optimizer_updates": 0,
+  "torch": "2.5.1+cpu",
+  "tests_run": 6,
+  "failures": 0,
+  "errors": 0,
+  "passed": true,
+  "module_sha256": "5ba310131b0aa27e21181d8ee70d8096c73b6873c11195e241ee73317d0fb754",
+  "test_source_sha256": "df8fee842dc31f162d676e87449e7d3e22aa5433e60ede4610d92501afb008a0",
+  "records": [
+    {
+      "check": "combine_gradcheck_and_state_dict",
+      "pair_set": "all",
+      "passed": true
+    },
+    {
+      "check": "combine_gradcheck_and_state_dict",
+      "pair_set": "cycle",
+      "passed": true
+    },
+    {
+      "check": "rowwise_control_independence",
+      "passed": true
+    },
+    {
+      "check": "zero_head_gradient_staging",
+      "mode": "pooled",
+      "latent_zero_parameters": [
+        "context_net.0.weight",
+        "context_net.0.bias",
+        "assoc_query.weight",
+        "assoc_query.bias",
+        "slot_query.weight",
+        "slot_query.bias",
+        "slot_projection.weight"
+      ],
+      "output_head_gradients_nonzero": true,
+      "latent_gradients_after_manual_head_perturbation": true,
+      "optimizer_updates": 0
+    },
+    {
+      "check": "zero_head_gradient_staging",
+      "mode": "linear",
+      "latent_zero_parameters": [
+        "context_net.0.weight",
+        "context_net.0.bias",
+        "assoc_query.weight",
+        "assoc_query.bias",
+        "slot_query.weight",
+        "slot_query.bias",
+        "slot_projection.weight"
+      ],
+      "output_head_gradients_nonzero": true,
+      "latent_gradients_after_manual_head_perturbation": true,
+      "optimizer_updates": 0
+    },
+    {
+      "check": "zero_head_gradient_staging",
+      "mode": "independent",
+      "latent_zero_parameters": [
+        "tags",
+        "context_net.0.weight",
+        "context_net.0.bias",
+        "assoc_query.weight",
+        "assoc_query.bias",
+        "slot_query.weight",
+        "slot_query.bias",
+        "slot_projection.weight",
+        "relation_net.0.weight",
+        "relation_net.0.bias",
+        "relation_net.2.weight",
+        "relation_net.2.bias"
+      ],
+      "output_head_gradients_nonzero": true,
+      "latent_gradients_after_manual_head_perturbation": true,
+      "optimizer_updates": 0
+    },
+    {
+      "check": "zero_head_gradient_staging",
+      "mode": "pairs",
+      "latent_zero_parameters": [
+        "tags",
+        "context_net.0.weight",
+        "context_net.0.bias",
+        "assoc_query.weight",
+        "assoc_query.bias",
+        "slot_query.weight",
+        "slot_query.bias",
+        "slot_projection.weight",
+        "relation_net.0.weight",
+        "relation_net.0.bias",
+        "relation_net.2.weight",
+        "relation_net.2.bias"
+      ],
+      "output_head_gradients_nonzero": true,
+      "latent_gradients_after_manual_head_perturbation": true,
+      "optimizer_updates": 0
+    },
+    {
+      "check": "ordered_features_and_preselected_pairs",
+      "pair_set": "all",
+      "pair_count": 12,
+      "relation_first_linear_input_shapes": [
+        [
+          2,
+          3,
+          12,
+          168
+        ]
+      ]
+    },
+    {
+      "check": "ordered_features_and_preselected_pairs",
+      "pair_set": "cycle",
+      "pair_count": 4,
+      "relation_first_linear_input_shapes": [
+        [
+          2,
+          3,
+          4,
+          168
+        ]
+      ]
+    },
+    {
+      "check": "parameter_counts_per_block",
+      "counts": {
+        "pooled": 8544,
+        "linear": 14688,
+        "independent": 20016,
+        "pairs": 23216
+      }
+    },
+    {
+      "check": "zero_endpoint_and_shapes",
+      "mode": "pooled",
+      "dtype": "torch.float32",
+      "exact": true
+    },
+    {
+      "check": "zero_endpoint_and_shapes",
+      "mode": "linear",
+      "dtype": "torch.float32",
+      "exact": true
+    },
+    {
+      "check": "zero_endpoint_and_shapes",
+      "mode": "independent",
+      "dtype": "torch.float32",
+      "exact": true
+    },
+    {
+      "check": "zero_endpoint_and_shapes",
+      "mode": "pairs",
+      "dtype": "torch.float32",
+      "exact": true
+    },
+    {
+      "check": "zero_endpoint_and_shapes",
+      "mode": "pooled",
+      "dtype": "torch.float64",
+      "exact": true
+    },
+    {
+      "check": "zero_endpoint_and_shapes",
+      "mode": "linear",
+      "dtype": "torch.float64",
+      "exact": true
+    },
+    {
+      "check": "zero_endpoint_and_shapes",
+      "mode": "independent",
+      "dtype": "torch.float64",
+      "exact": true
+    },
+    {
+      "check": "zero_endpoint_and_shapes",
+      "mode": "pairs",
+      "dtype": "torch.float64",
+      "exact": true
+    }
+  ]
+}
