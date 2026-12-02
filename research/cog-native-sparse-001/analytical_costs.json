@@ -1,0 +1,153 @@
+{
+  "status": "analytic arithmetic assertions passed",
+  "scope": "Native COG-040 width-64, two-layer, FFN-1690, vocabulary-50257 design only. Previous hybrid cost proposals are withdrawn and are not renamed as native COG.",
+  "source_configuration": {
+    "width": 64,
+    "layers": 2,
+    "ffn_width": 1690,
+    "vocabulary": 50257
+  },
+  "partition": {
+    "groups": 10,
+    "units_per_group": 169
+  },
+  "dense_ffn_macs_per_token": 432640,
+  "full_vocab_projection_macs_per_token": 3216448,
+  "new_router_weights": 1280,
+  "new_router_biases": 20,
+  "new_router_parameters": 1300,
+  "ffn_comparisons": [
+    {
+      "variant": "original_dense_without_router",
+      "selected_groups": 10,
+      "fixed_gain": 1.0,
+      "ffn_affine_macs_per_token": 432640,
+      "router_affine_macs_per_token": 0,
+      "ffn_plus_router_macs_per_token": 432640,
+      "full_vocab_projection_macs_per_token": 3216448,
+      "ffn_router_vocab_subtotal_macs_per_token": 3649088,
+      "ffn_router_subtotal_reduction_percent": 0.0,
+      "ffn_router_vocab_subtotal_reduction_percent": 0.0,
+      "added_router_parameters": 0
+    },
+    {
+      "variant": "native_ffn_top_2_of_10",
+      "selected_groups": 2,
+      "fixed_gain": 5.0,
+      "ffn_affine_macs_per_token": 86528,
+      "router_affine_macs_per_token": 1280,
+      "ffn_plus_router_macs_per_token": 87808,
+      "full_vocab_projection_macs_per_token": 3216448,
+      "ffn_router_vocab_subtotal_macs_per_token": 3304256,
+      "ffn_router_subtotal_reduction_percent": 79.70414201183432,
+      "ffn_router_vocab_subtotal_reduction_percent": 9.449813213602965,
+      "added_router_parameters": 1300
+    },
+    {
+      "variant": "native_ffn_top_5_of_10",
+      "selected_groups": 5,
+      "fixed_gain": 2.0,
+      "ffn_affine_macs_per_token": 216320,
+      "router_affine_macs_per_token": 1280,
+      "ffn_plus_router_macs_per_token": 217600,
+      "full_vocab_projection_macs_per_token": 3216448,
+      "ffn_router_vocab_subtotal_macs_per_token": 3434048,
+      "ffn_router_subtotal_reduction_percent": 49.70414201183432,
+      "ffn_router_vocab_subtotal_reduction_percent": 5.892979286879352,
+      "added_router_parameters": 1300
+    },
+    {
+      "variant": "native_ffn_top_10_of_10",
+      "selected_groups": 10,
+      "fixed_gain": 1.0,
+      "ffn_affine_macs_per_token": 432640,
+      "router_affine_macs_per_token": 1280,
+      "ffn_plus_router_macs_per_token": 433920,
+      "full_vocab_projection_macs_per_token": 3216448,
+      "ffn_router_vocab_subtotal_macs_per_token": 3650368,
+      "ffn_router_subtotal_reduction_percent": -0.2958579881656709,
+      "ffn_router_vocab_subtotal_reduction_percent": -0.035077257659987815,
+      "added_router_parameters": 1300
+    }
+  ],
+  "state_accounting": {
+    "per_layer_fast_scalars": 64,
+    "per_layer_slot_active_scalars": 64,
+    "per_layer_background_scalars": 768,
+    "layers": 2,
+    "state_float_bytes": 4,
+    "last_four_token_ids_bytes": 32,
+    "current_packed_state_bytes": 8736,
+    "compact_state_bytes_without_zero_slot_padding": 7200,
+    "ffn_grouping_changes_recurrent_state": false,
+    "coordinate_sparse_updates_reduce_allocated_memory": false
+  },
+  "optional_coordinate_memory_sparsity": [
+    {
+      "write_key_support": 24,
+      "read_query_support": 24,
+      "memory_update_and_read_macs_per_layer": 2304,
+      "memory_update_and_read_macs_two_layers": 4608,
+      "trimmed_24_row_key_query_projection_macs_two_layers": 6144,
+      "current_32_row_key_query_projection_macs_two_layers": 8192,
+      "sparse_write_active_rows": 24,
+      "stored_rows_per_layer": 24
+    },
+    {
+      "write_key_support": 12,
+      "read_query_support": 12,
+      "memory_update_and_read_macs_per_layer": 1152,
+      "memory_update_and_read_macs_two_layers": 2304,
+      "trimmed_24_row_key_query_projection_macs_two_layers": 6144,
+      "current_32_row_key_query_projection_macs_two_layers": 8192,
+      "sparse_write_active_rows": 12,
+      "stored_rows_per_layer": 24
+    },
+    {
+      "write_key_support": 8,
+      "read_query_support": 8,
+      "memory_update_and_read_macs_per_layer": 768,
+      "memory_update_and_read_macs_two_layers": 1536,
+      "trimmed_24_row_key_query_projection_macs_two_layers": 6144,
+      "current_32_row_key_query_projection_macs_two_layers": 8192,
+      "sparse_write_active_rows": 8,
+      "stored_rows_per_layer": 24
+    },
+    {
+      "write_key_support": 4,
+      "read_query_support": 4,
+      "memory_update_and_read_macs_per_layer": 384,
+      "memory_update_and_read_macs_two_layers": 768,
+      "trimmed_24_row_key_query_projection_macs_two_layers": 6144,
+      "current_32_row_key_query_projection_macs_two_layers": 8192,
+      "sparse_write_active_rows": 4,
+      "stored_rows_per_layer": 24
+    },
+    {
+      "write_key_support": 4,
+      "read_query_support": 8,
+      "memory_update_and_read_macs_per_layer": 512,
+      "memory_update_and_read_macs_two_layers": 1024,
+      "trimmed_24_row_key_query_projection_macs_two_layers": 6144,
+      "current_32_row_key_query_projection_macs_two_layers": 8192,
+      "sparse_write_active_rows": 4,
+      "stored_rows_per_layer": 24
+    }
+  ],
+  "whole_model_cost_known": false,
+  "measured_runtime": false,
+  "model_quality_measured": false,
+  "notes": [
+    "FFN affine MACs exclude GELU, bias additions, top-k, gain multiplication, aggregation and dispatch.",
+    "Routing uses the current layer input and precedes group projections. Computing all groups and masking afterward does not obtain these sparse arithmetic savings.",
+    "The ten-group decomposition with all groups and gain one is the original dense FFN algebra; no per-group probability weights are inserted.",
+    "Selecting fewer groups changes the function. The fixed gain 10/K does not guarantee equality or unbiasedness for learned deterministic top-k routing.",
+    "The FFN-plus-router-plus-vocabulary number is a subtotal, not total decode cost. Remaining local and recurrent backbone operations are not counted.",
+    "All original FFN weights remain allocated. The router adds 1300 parameters. Recurrent state is unchanged by FFN grouping.",
+    "Compacting zero slot padding is a separate exact representation change, not a consequence of sparse FFN execution.",
+    "Optional sparse k/q coordinates change the memory mechanism unless the removed coordinates were already zero. All 24 memory rows remain allocated.",
+    "When beta is zero, the native memory write can be skipped, but query read must remain available. Key projection can also be skipped only if implementation and other uses permit it.",
+    "Current native address/readaddr modules compute 32 outputs then slice the first eight away. Counts show both that shipped projection cost and a separately trimmed 24-output projection.",
+    "The earlier hybrid design and its numbers are not a proposal for this native-only direction."
+  ]
+}

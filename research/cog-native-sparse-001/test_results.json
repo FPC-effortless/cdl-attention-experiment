@@ -1,0 +1,490 @@
+{
+  "scope": "Independent CPU engineering checks of copied FFN operations and gradients. No language training, trained-checkpoint evaluation, benchmark, or speed/quality claim.",
+  "torch_version": "2.5.1+cpu",
+  "module_sha256": "f3b37180cf75663d34a2d22ffc07f8410b7d7473ec581bca28091f9840feacd1",
+  "test_source_sha256": "a714e228668c1fba930b0f82ff2a06cea262220194ed45429657209f3e5c3f25",
+  "tests_run": 11,
+  "failures": 0,
+  "errors": 0,
+  "all_passed": true,
+  "test_records": [
+    {
+      "test": "__main__.GroupedFFNTests.test_bias_free_and_tanh_gelu_preserved",
+      "status": "passed",
+      "seconds": 0.012796092996723019
+    },
+    {
+      "test": "__main__.GroupedFFNTests.test_copied_weights_preserve_values_without_sharing",
+      "status": "passed",
+      "seconds": 0.0016933160004555248
+    },
+    {
+      "test": "__main__.GroupedFFNTests.test_dense_modes_do_not_call_router_and_add_bias_once",
+      "status": "passed",
+      "seconds": 0.001579224001034163
+    },
+    {
+      "test": "__main__.GroupedFFNTests.test_k1_and_invalid_configs_rejected",
+      "status": "passed",
+      "seconds": 0.0020731090007757302
+    },
+    {
+      "test": "__main__.GroupedFFNTests.test_native_size_dense_and_all_groups_forward_and_gradients",
+      "status": "passed",
+      "seconds": 0.06485882800188847
+    },
+    {
+      "test": "__main__.GroupedFFNTests.test_only_selected_token_group_projections_execute",
+      "status": "passed",
+      "seconds": 0.0024982800023281015
+    },
+    {
+      "test": "__main__.GroupedFFNTests.test_rng_dtype_training_and_requires_grad_preservation",
+      "status": "passed",
+      "seconds": 0.0005684479983756319
+    },
+    {
+      "test": "__main__.GroupedFFNTests.test_routed_bias_added_once_and_coefficient_sum",
+      "status": "passed",
+      "seconds": 0.003408653999940725
+    },
+    {
+      "test": "__main__.GroupedFFNTests.test_routed_masked_dense_oracle_forward_and_gradients",
+      "status": "passed",
+      "seconds": 0.04428773100153194
+    },
+    {
+      "test": "__main__.GroupedFFNTests.test_routed_router_gradient_finite_difference_on_stable_support",
+      "status": "passed",
+      "seconds": 0.002503068000805797
+    },
+    {
+      "test": "__main__.GroupedFFNTests.test_shapes_noncontiguous_inputs_and_state_dict_roundtrip",
+      "status": "passed",
+      "seconds": 0.03202719699766021
+    }
+  ],
+  "numerical_checks": [
+    {
+      "comparison": "dense/bias_False/tanh_output",
+      "dtype": "torch.float64",
+      "max_abs_error": 0.0
+    },
+    {
+      "comparison": "dense/bias_False/tanh_input_grad",
+      "dtype": "torch.float64",
+      "max_abs_error": 0.0
+    },
+    {
+      "comparison": "dense/bias_False/w1_grad",
+      "dtype": "torch.float64",
+      "max_abs_error": 0.0
+    },
+    {
+      "comparison": "dense/bias_False/w2_grad",
+      "dtype": "torch.float64",
+      "max_abs_error": 0.0
+    },
+    {
+      "comparison": "all_groups/bias_False/tanh_output",
+      "dtype": "torch.float64",
+      "max_abs_error": 1.3877787807814457e-17
+    },
+    {
+      "comparison": "all_groups/bias_False/tanh_input_grad",
+      "dtype": "torch.float64",
+      "max_abs_error": 4.163336342344337e-17
+    },
+    {
+      "comparison": "all_groups/bias_False/w1_grad",
+      "dtype": "torch.float64",
+      "max_abs_error": 1.3877787807814457e-17
+    },
+    {
+      "comparison": "all_groups/bias_False/w2_grad",
+      "dtype": "torch.float64",
+      "max_abs_error": 2.7755575615628914e-17
+    },
+    {
+      "comparison": "dense/bias_True/tanh_output",
+      "dtype": "torch.float64",
+      "max_abs_error": 0.0
+    },
+    {
+      "comparison": "dense/bias_True/tanh_input_grad",
+      "dtype": "torch.float64",
+      "max_abs_error": 0.0
+    },
+    {
+      "comparison": "dense/bias_True/w1_grad",
+      "dtype": "torch.float64",
+      "max_abs_error": 0.0
+    },
+    {
+      "comparison": "dense/bias_True/b1_grad",
+      "dtype": "torch.float64",
+      "max_abs_error": 0.0
+    },
+    {
+      "comparison": "dense/bias_True/w2_grad",
+      "dtype": "torch.float64",
+      "max_abs_error": 0.0
+    },
+    {
+      "comparison": "dense/bias_True/b2_grad",
+      "dtype": "torch.float64",
+      "max_abs_error": 0.0
+    },
+    {
+      "comparison": "all_groups/bias_True/tanh_output",
+      "dtype": "torch.float64",
+      "max_abs_error": 5.551115123125783e-17
+    },
+    {
+      "comparison": "all_groups/bias_True/tanh_input_grad",
+      "dtype": "torch.float64",
+      "max_abs_error": 6.938893903907228e-17
+    },
+    {
+      "comparison": "all_groups/bias_True/w1_grad",
+      "dtype": "torch.float64",
+      "max_abs_error": 1.3877787807814457e-17
+    },
+    {
+      "comparison": "all_groups/bias_True/b1_grad",
+      "dtype": "torch.float64",
+      "max_abs_error": 2.7755575615628914e-17
+    },
+    {
+      "comparison": "all_groups/bias_True/w2_grad",
+      "dtype": "torch.float64",
+      "max_abs_error": 5.551115123125783e-17
+    },
+    {
+      "comparison": "all_groups/bias_True/b2_grad",
+      "dtype": "torch.float64",
+      "max_abs_error": 0.0
+    },
+    {
+      "comparison": "dense/native/output",
+      "dtype": "torch.float64",
+      "max_abs_error": 0.0
+    },
+    {
+      "comparison": "dense/native/input_grad",
+      "dtype": "torch.float64",
+      "max_abs_error": 0.0
+    },
+    {
+      "comparison": "dense/native/w1_grad",
+      "dtype": "torch.float64",
+      "max_abs_error": 0.0
+    },
+    {
+      "comparison": "dense/native/b1_grad",
+      "dtype": "torch.float64",
+      "max_abs_error": 0.0
+    },
+    {
+      "comparison": "dense/native/w2_grad",
+      "dtype": "torch.float64",
+      "max_abs_error": 0.0
+    },
+    {
+      "comparison": "dense/native/b2_grad",
+      "dtype": "torch.float64",
+      "max_abs_error": 0.0
+    },
+    {
+      "comparison": "all_groups/native/output",
+      "dtype": "torch.float64",
+      "max_abs_error": 4.163336342344337e-16
+    },
+    {
+      "comparison": "all_groups/native/input_grad",
+      "dtype": "torch.float64",
+      "max_abs_error": 8.604228440844963e-16
+    },
+    {
+      "comparison": "all_groups/native/w1_grad",
+      "dtype": "torch.float64",
+      "max_abs_error": 4.163336342344337e-17
+    },
+    {
+      "comparison": "all_groups/native/b1_grad",
+      "dtype": "torch.float64",
+      "max_abs_error": 6.938893903907228e-17
+    },
+    {
+      "comparison": "all_groups/native/w2_grad",
+      "dtype": "torch.float64",
+      "max_abs_error": 2.220446049250313e-16
+    },
+    {
+      "comparison": "all_groups/native/b2_grad",
+      "dtype": "torch.float64",
+      "max_abs_error": 4.440892098500626e-16
+    },
+    {
+      "comparison": "dense/native/output",
+      "dtype": "torch.float32",
+      "max_abs_error": 0.0
+    },
+    {
+      "comparison": "dense/native/input_grad",
+      "dtype": "torch.float32",
+      "max_abs_error": 0.0
+    },
+    {
+      "comparison": "dense/native/w1_grad",
+      "dtype": "torch.float32",
+      "max_abs_error": 0.0
+    },
+    {
+      "comparison": "dense/native/b1_grad",
+      "dtype": "torch.float32",
+      "max_abs_error": 0.0
+    },
+    {
+      "comparison": "dense/native/w2_grad",
+      "dtype": "torch.float32",
+      "max_abs_error": 0.0
+    },
+    {
+      "comparison": "dense/native/b2_grad",
+      "dtype": "torch.float32",
+      "max_abs_error": 0.0
+    },
+    {
+      "comparison": "all_groups/native/output",
+      "dtype": "torch.float32",
+      "max_abs_error": 5.960464477539063e-08
+    },
+    {
+      "comparison": "all_groups/native/input_grad",
+      "dtype": "torch.float32",
+      "max_abs_error": 1.341104507446289e-07
+    },
+    {
+      "comparison": "all_groups/native/w1_grad",
+      "dtype": "torch.float32",
+      "max_abs_error": 2.9802322387695312e-08
+    },
+    {
+      "comparison": "all_groups/native/b1_grad",
+      "dtype": "torch.float32",
+      "max_abs_error": 5.960464477539063e-08
+    },
+    {
+      "comparison": "all_groups/native/w2_grad",
+      "dtype": "torch.float32",
+      "max_abs_error": 5.960464477539063e-08
+    },
+    {
+      "comparison": "all_groups/native/b2_grad",
+      "dtype": "torch.float32",
+      "max_abs_error": 2.384185791015625e-07
+    },
+    {
+      "comparison": "selected_projection_dispatch",
+      "input_tokens": 6,
+      "active_groups": 2,
+      "first_projection_token_group_rows": 12,
+      "second_projection_token_group_rows": 12
+    },
+    {
+      "comparison": "K2/routing_coefficients",
+      "dtype": "torch.float64",
+      "max_abs_error": 0.0
+    },
+    {
+      "comparison": "K2/routed_output",
+      "dtype": "torch.float64",
+      "max_abs_error": 3.885780586188048e-16
+    },
+    {
+      "comparison": "K2/routed_input_grad",
+      "dtype": "torch.float64",
+      "max_abs_error": 1.5543122344752192e-15
+    },
+    {
+      "comparison": "K2/routed_w1_grad",
+      "dtype": "torch.float64",
+      "max_abs_error": 6.661338147750939e-16
+    },
+    {
+      "comparison": "K2/routed_b1_grad",
+      "dtype": "torch.float64",
+      "max_abs_error": 8.881784197001252e-16
+    },
+    {
+      "comparison": "K2/routed_w2_grad",
+      "dtype": "torch.float64",
+      "max_abs_error": 8.881784197001252e-16
+    },
+    {
+      "comparison": "K2/routed_b2_grad",
+      "dtype": "torch.float64",
+      "max_abs_error": 4.440892098500626e-16
+    },
+    {
+      "comparison": "K2/router_weight_grad",
+      "dtype": "torch.float64",
+      "max_abs_error": 2.220446049250313e-16
+    },
+    {
+      "comparison": "K2/router_bias_grad",
+      "dtype": "torch.float64",
+      "max_abs_error": 0.0
+    },
+    {
+      "comparison": "K5/routing_coefficients",
+      "dtype": "torch.float64",
+      "max_abs_error": 0.0
+    },
+    {
+      "comparison": "K5/routed_output",
+      "dtype": "torch.float64",
+      "max_abs_error": 3.885780586188048e-16
+    },
+    {
+      "comparison": "K5/routed_input_grad",
+      "dtype": "torch.float64",
+      "max_abs_error": 1.3322676295501878e-15
+    },
+    {
+      "comparison": "K5/routed_w1_grad",
+      "dtype": "torch.float64",
+      "max_abs_error": 3.3306690738754696e-16
+    },
+    {
+      "comparison": "K5/routed_b1_grad",
+      "dtype": "torch.float64",
+      "max_abs_error": 4.579669976578771e-16
+    },
+    {
+      "comparison": "K5/routed_w2_grad",
+      "dtype": "torch.float64",
+      "max_abs_error": 7.771561172376096e-16
+    },
+    {
+      "comparison": "K5/routed_b2_grad",
+      "dtype": "torch.float64",
+      "max_abs_error": 4.440892098500626e-16
+    },
+    {
+      "comparison": "K5/router_weight_grad",
+      "dtype": "torch.float64",
+      "max_abs_error": 2.220446049250313e-16
+    },
+    {
+      "comparison": "K5/router_bias_grad",
+      "dtype": "torch.float64",
+      "max_abs_error": 2.220446049250313e-16
+    },
+    {
+      "comparison": "K2/routing_coefficients",
+      "dtype": "torch.float32",
+      "max_abs_error": 0.0
+    },
+    {
+      "comparison": "K2/routed_output",
+      "dtype": "torch.float32",
+      "max_abs_error": 1.9371509552001953e-07
+    },
+    {
+      "comparison": "K2/routed_input_grad",
+      "dtype": "torch.float32",
+      "max_abs_error": 3.2782554626464844e-07
+    },
+    {
+      "comparison": "K2/routed_w1_grad",
+      "dtype": "torch.float32",
+      "max_abs_error": 2.384185791015625e-07
+    },
+    {
+      "comparison": "K2/routed_b1_grad",
+      "dtype": "torch.float32",
+      "max_abs_error": 4.76837158203125e-07
+    },
+    {
+      "comparison": "K2/routed_w2_grad",
+      "dtype": "torch.float32",
+      "max_abs_error": 4.76837158203125e-07
+    },
+    {
+      "comparison": "K2/routed_b2_grad",
+      "dtype": "torch.float32",
+      "max_abs_error": 2.384185791015625e-07
+    },
+    {
+      "comparison": "K2/router_weight_grad",
+      "dtype": "torch.float32",
+      "max_abs_error": 6.705522537231445e-08
+    },
+    {
+      "comparison": "K2/router_bias_grad",
+      "dtype": "torch.float32",
+      "max_abs_error": 0.0
+    },
+    {
+      "comparison": "K5/routing_coefficients",
+      "dtype": "torch.float32",
+      "max_abs_error": 0.0
+    },
+    {
+      "comparison": "K5/routed_output",
+      "dtype": "torch.float32",
+      "max_abs_error": 1.043081283569336e-07
+    },
+    {
+      "comparison": "K5/routed_input_grad",
+      "dtype": "torch.float32",
+      "max_abs_error": 2.086162567138672e-07
+    },
+    {
+      "comparison": "K5/routed_w1_grad",
+      "dtype": "torch.float32",
+      "max_abs_error": 2.384185791015625e-07
+    },
+    {
+      "comparison": "K5/routed_b1_grad",
+      "dtype": "torch.float32",
+      "max_abs_error": 2.980232238769531e-07
+    },
+    {
+      "comparison": "K5/routed_w2_grad",
+      "dtype": "torch.float32",
+      "max_abs_error": 2.384185791015625e-07
+    },
+    {
+      "comparison": "K5/routed_b2_grad",
+      "dtype": "torch.float32",
+      "max_abs_error": 1.1920928955078125e-07
+    },
+    {
+      "comparison": "K5/router_weight_grad",
+      "dtype": "torch.float32",
+      "max_abs_error": 8.195638656616211e-08
+    },
+    {
+      "comparison": "K5/router_bias_grad",
+      "dtype": "torch.float32",
+      "max_abs_error": 1.1920928955078125e-07
+    },
+    {
+      "comparison": "stable_router_bias_finite_difference",
+      "analytic": 0.00010727916087236583,
+      "numeric": 0.00010727919941277975,
+      "absolute_error": 3.854041391582186e-11
+    }
+  ],
+  "caveats": [
+    "The source FFNs use deterministic random weights, including actual COG dimensions 64-1690-64; no archived trained model is loaded.",
+    "Routed gradients are compared only where the selected support has a nonzero margin; no derivative across a top-k boundary is claimed.",
+    "FP32/FP64 CPU only. CUDA, mixed precision, compiled kernels and complete-model integration are not covered.",
+    "State-dict restore requires the caller to reconstruct the same architectural configuration; module mode and active-group count are not checkpoint tensors.",
+    "Selected-operation tracing verifies which affine calls execute, not wall-clock speed or hardware efficiency.",
+    "Routed G-times-selected-softmax coefficients differ from the earlier fixed G/K proposal; K=G routed mode is not generally the dense function. Dense and all_groups are the exact controls."
+  ]
+}

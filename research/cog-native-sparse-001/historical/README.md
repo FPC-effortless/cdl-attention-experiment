@@ -1,0 +1,1 @@
+Initial timing pass retained, not used for final claims. Superseded because the isolated FFN backward probe omitted input gradients and memory-accounting work may have overlapped startup. The final pass includes input gradients, adds serving prefill (last-token vocabulary projection only), and ran after other compute checks finished. No parameters changed between passes.

@@ -1,0 +1,7702 @@
+{
+  "status": "completed",
+  "scope": "recovered checkpoint block-0 FFN only, CPU FP32 training-mode forward and backward",
+  "measurement": "unique tensor backing storage retained by autograd saves at end of FFN forward; excludes parameter and input storages",
+  "not_measured": [
+    "whole-process peak or RSS",
+    "allocator reserved bytes",
+    "transient workspaces",
+    "autograd non-tensor bookkeeping",
+    "inference memory",
+    "whole-model training memory"
+  ],
+  "checkpoint_receipt": {
+    "identity": {
+      "tape": "6f77f51e4a9f1bbfe1a9ee43c57af97ad5e7f3a819a2ed324510f5ce63894915",
+      "manifest": "cc686a89e123bd8c6e0f6ddb0b6efab64655a1e2f35909d14f328c4dc10106e0",
+      "source": "855d84840e1f69b298535bf90217939972084db681abf0ae0225668400ac2e87",
+      "port_source": "846d3298cd10546548bea7a65c66ed4e3f6f4a0e50ab2290b3872f38397156ff",
+      "backend": "cuda_fp32_no_tf32",
+      "accelerator": "Tesla T4",
+      "config": "ff74c30d5ebb5ab1da0f2ea479adf7197c504b42b5522a858c334ab91ed4958c",
+      "seed": 8242,
+      "model": "cog",
+      "threads": 3,
+      "torch": "2.11.0+cu130",
+      "order": "ab4068e4c65a07b8992dc05d19e329e28b0d455f45bc1c396dc48bba8d76e3ab",
+      "family_source": "20782865cf7b591f2a5bf5f55f9775d27c8543a8348dd35f6d9a31919a1622a0",
+      "backbone_source": "eaf5ae7973957bc68330fe754a8aa6cdb1199189413fee6995aa749f809e75c8",
+      "layer_patch_source": "f3e96aa736252b48c7b21ed127360f9578f394420b4bed099e854084ce931315"
+    },
+    "steps": 28217,
+    "exposure": 115576832,
+    "checkpoint_sha256": "54f5195d2f7f9b09055810f10a1f4eb1e2d81ce983939ec1bccb0963093305e9"
+  },
+  "torch_version": "2.5.1+cpu",
+  "source_sha256": "e883e2d4bde4bbe1eab27596314fcb2de81e1017e55118a8a2857c2275f42724",
+  "module_sha256": "f3b37180cf75663d34a2d22ffc07f8410b7d7473ec581bca28091f9840feacd1",
+  "input_note": "matched synthetic LayerNorm-scaled inputs; does not evaluate model quality or learned routing",
+  "optimizer_note": "AdamW counts include only two FP32 moment tensors, exclude step scalars/master weights, and were not allocated",
+  "cases": [
+    {
+      "variant": "original",
+      "tokens": 128,
+      "input_shape": [
+        1,
+        128,
+        64
+      ],
+      "dtype": "torch.float32",
+      "device": "cpu",
+      "training": true,
+      "retained_saved_tensor_storage_bytes_excluding_parameter_and_input_storages": 1730560,
+      "saved_storage_bytes_by_dtype": {
+        "torch.float32": 1730560
+      },
+      "saved_unique_storage_count": 2,
+      "saved_tensor_hook_calls": 5,
+      "excluded_saved_hook_calls": {
+        "parameter": 2,
+        "input": 1
+      },
+      "parameter_elements": 218074,
+      "parameter_logical_bytes": 872296,
+      "parameter_unique_storage_bytes": 872296,
+      "allocated_parameter_gradient_logical_bytes_after_backward": 872296,
+      "allocated_parameter_gradient_unique_storage_bytes_after_backward": 872296,
+      "parameters_without_gradient": [],
+      "analytical_adamw_two_moment_bytes_if_all_parameters_initialized": 1744592,
+      "analytical_adamw_two_moment_bytes_for_parameters_with_gradient": 1744592,
+      "adamw_state_instantiated": false,
+      "excluded_input_storage_bytes": 32768,
+      "excluded_input_gradient_bytes_after_backward": 32768,
+      "unsaved_output_logical_bytes": 32768,
+      "saved_storage_details": [
+        {
+          "storage_index": 0,
+          "backing_storage_bytes": 865280,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                1,
+                128,
+                1690
+              ],
+              "stride": [
+                216320,
+                1690,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 865280
+            }
+          ]
+        },
+        {
+          "storage_index": 1,
+          "backing_storage_bytes": 865280,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                128,
+                1690
+              ],
+              "stride": [
+                1690,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 865280
+            }
+          ]
+        }
+      ],
+      "saved_storage_ratio_to_original_at_same_tokens": 1.0,
+      "saved_storage_reduction_fraction_vs_original": 0.0
+    },
+    {
+      "variant": "dense",
+      "tokens": 128,
+      "input_shape": [
+        1,
+        128,
+        64
+      ],
+      "dtype": "torch.float32",
+      "device": "cpu",
+      "training": true,
+      "retained_saved_tensor_storage_bytes_excluding_parameter_and_input_storages": 2163200,
+      "saved_storage_bytes_by_dtype": {
+        "torch.float32": 2163200
+      },
+      "saved_unique_storage_count": 3,
+      "saved_tensor_hook_calls": 5,
+      "excluded_saved_hook_calls": {
+        "parameter": 1,
+        "input": 1
+      },
+      "parameter_elements": 218724,
+      "parameter_logical_bytes": 874896,
+      "parameter_unique_storage_bytes": 874896,
+      "allocated_parameter_gradient_logical_bytes_after_backward": 872296,
+      "allocated_parameter_gradient_unique_storage_bytes_after_backward": 872296,
+      "parameters_without_gradient": [
+        "router.weight",
+        "router.bias"
+      ],
+      "analytical_adamw_two_moment_bytes_if_all_parameters_initialized": 1749792,
+      "analytical_adamw_two_moment_bytes_for_parameters_with_gradient": 1744592,
+      "adamw_state_instantiated": false,
+      "excluded_input_storage_bytes": 32768,
+      "excluded_input_gradient_bytes_after_backward": 32768,
+      "unsaved_output_logical_bytes": 32768,
+      "saved_storage_details": [
+        {
+          "storage_index": 0,
+          "backing_storage_bytes": 865280,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                128,
+                1690
+              ],
+              "stride": [
+                1690,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 865280
+            }
+          ]
+        },
+        {
+          "storage_index": 1,
+          "backing_storage_bytes": 865280,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                128,
+                1690
+              ],
+              "stride": [
+                1690,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 865280
+            }
+          ]
+        },
+        {
+          "storage_index": 2,
+          "backing_storage_bytes": 432640,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                1690,
+                64
+              ],
+              "stride": [
+                1,
+                1690
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 432640
+            }
+          ]
+        }
+      ],
+      "saved_storage_ratio_to_original_at_same_tokens": 1.25,
+      "saved_storage_reduction_fraction_vs_original": -0.25
+    },
+    {
+      "variant": "all_groups",
+      "tokens": 128,
+      "input_shape": [
+        1,
+        128,
+        64
+      ],
+      "dtype": "torch.float32",
+      "device": "cpu",
+      "training": true,
+      "retained_saved_tensor_storage_bytes_excluding_parameter_and_input_storages": 1730560,
+      "saved_storage_bytes_by_dtype": {
+        "torch.float32": 1730560
+      },
+      "saved_unique_storage_count": 20,
+      "saved_tensor_hook_calls": 50,
+      "excluded_saved_hook_calls": {
+        "parameter": 20,
+        "input": 10
+      },
+      "parameter_elements": 218724,
+      "parameter_logical_bytes": 874896,
+      "parameter_unique_storage_bytes": 874896,
+      "allocated_parameter_gradient_logical_bytes_after_backward": 872296,
+      "allocated_parameter_gradient_unique_storage_bytes_after_backward": 872296,
+      "parameters_without_gradient": [
+        "router.weight",
+        "router.bias"
+      ],
+      "analytical_adamw_two_moment_bytes_if_all_parameters_initialized": 1749792,
+      "analytical_adamw_two_moment_bytes_for_parameters_with_gradient": 1744592,
+      "adamw_state_instantiated": false,
+      "excluded_input_storage_bytes": 32768,
+      "excluded_input_gradient_bytes_after_backward": 32768,
+      "unsaved_output_logical_bytes": 32768,
+      "saved_storage_details": [
+        {
+          "storage_index": 0,
+          "backing_storage_bytes": 86528,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                128,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 86528
+            }
+          ]
+        },
+        {
+          "storage_index": 1,
+          "backing_storage_bytes": 86528,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                128,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 86528
+            }
+          ]
+        },
+        {
+          "storage_index": 2,
+          "backing_storage_bytes": 86528,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                128,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 86528
+            }
+          ]
+        },
+        {
+          "storage_index": 3,
+          "backing_storage_bytes": 86528,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                128,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 86528
+            }
+          ]
+        },
+        {
+          "storage_index": 4,
+          "backing_storage_bytes": 86528,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                128,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 86528
+            }
+          ]
+        },
+        {
+          "storage_index": 5,
+          "backing_storage_bytes": 86528,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                128,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 86528
+            }
+          ]
+        },
+        {
+          "storage_index": 6,
+          "backing_storage_bytes": 86528,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                128,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 86528
+            }
+          ]
+        },
+        {
+          "storage_index": 7,
+          "backing_storage_bytes": 86528,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                128,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 86528
+            }
+          ]
+        },
+        {
+          "storage_index": 8,
+          "backing_storage_bytes": 86528,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                128,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 86528
+            }
+          ]
+        },
+        {
+          "storage_index": 9,
+          "backing_storage_bytes": 86528,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                128,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 86528
+            }
+          ]
+        },
+        {
+          "storage_index": 10,
+          "backing_storage_bytes": 86528,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                128,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 86528
+            }
+          ]
+        },
+        {
+          "storage_index": 11,
+          "backing_storage_bytes": 86528,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                128,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 86528
+            }
+          ]
+        },
+        {
+          "storage_index": 12,
+          "backing_storage_bytes": 86528,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                128,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 86528
+            }
+          ]
+        },
+        {
+          "storage_index": 13,
+          "backing_storage_bytes": 86528,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                128,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 86528
+            }
+          ]
+        },
+        {
+          "storage_index": 14,
+          "backing_storage_bytes": 86528,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                128,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 86528
+            }
+          ]
+        },
+        {
+          "storage_index": 15,
+          "backing_storage_bytes": 86528,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                128,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 86528
+            }
+          ]
+        },
+        {
+          "storage_index": 16,
+          "backing_storage_bytes": 86528,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                128,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 86528
+            }
+          ]
+        },
+        {
+          "storage_index": 17,
+          "backing_storage_bytes": 86528,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                128,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 86528
+            }
+          ]
+        },
+        {
+          "storage_index": 18,
+          "backing_storage_bytes": 86528,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                128,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 86528
+            }
+          ]
+        },
+        {
+          "storage_index": 19,
+          "backing_storage_bytes": 86528,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                128,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 86528
+            }
+          ]
+        }
+      ],
+      "saved_storage_ratio_to_original_at_same_tokens": 1.0,
+      "saved_storage_reduction_fraction_vs_original": 0.0
+    },
+    {
+      "variant": "routed2",
+      "tokens": 128,
+      "input_shape": [
+        1,
+        128,
+        64
+      ],
+      "dtype": "torch.float32",
+      "device": "cpu",
+      "training": true,
+      "retained_saved_tensor_storage_bytes_excluding_parameter_and_input_storages": 564224,
+      "saved_storage_bytes_by_dtype": {
+        "torch.int64": 14336,
+        "torch.float32": 549888
+      },
+      "saved_unique_storage_count": 73,
+      "saved_tensor_hook_calls": 126,
+      "excluded_saved_hook_calls": {
+        "parameter": 21,
+        "input": 1
+      },
+      "parameter_elements": 218724,
+      "parameter_logical_bytes": 874896,
+      "parameter_unique_storage_bytes": 874896,
+      "allocated_parameter_gradient_logical_bytes_after_backward": 874896,
+      "allocated_parameter_gradient_unique_storage_bytes_after_backward": 874896,
+      "parameters_without_gradient": [],
+      "analytical_adamw_two_moment_bytes_if_all_parameters_initialized": 1749792,
+      "analytical_adamw_two_moment_bytes_for_parameters_with_gradient": 1749792,
+      "adamw_state_instantiated": false,
+      "excluded_input_storage_bytes": 32768,
+      "excluded_input_gradient_bytes_after_backward": 32768,
+      "unsaved_output_logical_bytes": 32768,
+      "saved_storage_details": [
+        {
+          "storage_index": 0,
+          "backing_storage_bytes": 10240,
+          "dtype": "torch.int64",
+          "saved_reference_count": 2,
+          "views": [
+            {
+              "shape": [
+                128,
+                10
+              ],
+              "stride": [
+                10,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 10240
+            },
+            {
+              "shape": [
+                128,
+                2
+              ],
+              "stride": [
+                10,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 2048
+            }
+          ]
+        },
+        {
+          "storage_index": 1,
+          "backing_storage_bytes": 5120,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                128,
+                10
+              ],
+              "stride": [
+                10,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 5120
+            }
+          ]
+        },
+        {
+          "storage_index": 2,
+          "backing_storage_bytes": 1024,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                128,
+                2
+              ],
+              "stride": [
+                2,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 1024
+            }
+          ]
+        },
+        {
+          "storage_index": 3,
+          "backing_storage_bytes": 368,
+          "dtype": "torch.int64",
+          "saved_reference_count": 4,
+          "views": [
+            {
+              "shape": [
+                23
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 184
+            },
+            {
+              "shape": [
+                23
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 23,
+              "logical_tensor_bytes": 184
+            }
+          ]
+        },
+        {
+          "storage_index": 4,
+          "backing_storage_bytes": 5888,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                23,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 5888
+            }
+          ]
+        },
+        {
+          "storage_index": 5,
+          "backing_storage_bytes": 15548,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                23,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 15548
+            }
+          ]
+        },
+        {
+          "storage_index": 6,
+          "backing_storage_bytes": 15548,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                23,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 15548
+            }
+          ]
+        },
+        {
+          "storage_index": 7,
+          "backing_storage_bytes": 92,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                23,
+                1
+              ],
+              "stride": [
+                1,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 92
+            }
+          ]
+        },
+        {
+          "storage_index": 8,
+          "backing_storage_bytes": 5888,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                23,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 5888
+            }
+          ]
+        },
+        {
+          "storage_index": 9,
+          "backing_storage_bytes": 5888,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                23,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 5888
+            }
+          ]
+        },
+        {
+          "storage_index": 10,
+          "backing_storage_bytes": 320,
+          "dtype": "torch.int64",
+          "saved_reference_count": 4,
+          "views": [
+            {
+              "shape": [
+                20
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 160
+            },
+            {
+              "shape": [
+                20
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 20,
+              "logical_tensor_bytes": 160
+            }
+          ]
+        },
+        {
+          "storage_index": 11,
+          "backing_storage_bytes": 5120,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                20,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 5120
+            }
+          ]
+        },
+        {
+          "storage_index": 12,
+          "backing_storage_bytes": 13520,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                20,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 13520
+            }
+          ]
+        },
+        {
+          "storage_index": 13,
+          "backing_storage_bytes": 13520,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                20,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 13520
+            }
+          ]
+        },
+        {
+          "storage_index": 14,
+          "backing_storage_bytes": 80,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                20,
+                1
+              ],
+              "stride": [
+                1,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 80
+            }
+          ]
+        },
+        {
+          "storage_index": 15,
+          "backing_storage_bytes": 5120,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                20,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 5120
+            }
+          ]
+        },
+        {
+          "storage_index": 16,
+          "backing_storage_bytes": 5120,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                20,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 5120
+            }
+          ]
+        },
+        {
+          "storage_index": 17,
+          "backing_storage_bytes": 496,
+          "dtype": "torch.int64",
+          "saved_reference_count": 4,
+          "views": [
+            {
+              "shape": [
+                31
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 248
+            },
+            {
+              "shape": [
+                31
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 31,
+              "logical_tensor_bytes": 248
+            }
+          ]
+        },
+        {
+          "storage_index": 18,
+          "backing_storage_bytes": 7936,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                31,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 7936
+            }
+          ]
+        },
+        {
+          "storage_index": 19,
+          "backing_storage_bytes": 20956,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                31,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 20956
+            }
+          ]
+        },
+        {
+          "storage_index": 20,
+          "backing_storage_bytes": 20956,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                31,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 20956
+            }
+          ]
+        },
+        {
+          "storage_index": 21,
+          "backing_storage_bytes": 124,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                31,
+                1
+              ],
+              "stride": [
+                1,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 124
+            }
+          ]
+        },
+        {
+          "storage_index": 22,
+          "backing_storage_bytes": 7936,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                31,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 7936
+            }
+          ]
+        },
+        {
+          "storage_index": 23,
+          "backing_storage_bytes": 7936,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                31,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 7936
+            }
+          ]
+        },
+        {
+          "storage_index": 24,
+          "backing_storage_bytes": 272,
+          "dtype": "torch.int64",
+          "saved_reference_count": 4,
+          "views": [
+            {
+              "shape": [
+                17
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 136
+            },
+            {
+              "shape": [
+                17
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 17,
+              "logical_tensor_bytes": 136
+            }
+          ]
+        },
+        {
+          "storage_index": 25,
+          "backing_storage_bytes": 4352,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                17,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 4352
+            }
+          ]
+        },
+        {
+          "storage_index": 26,
+          "backing_storage_bytes": 11492,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                17,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 11492
+            }
+          ]
+        },
+        {
+          "storage_index": 27,
+          "backing_storage_bytes": 11492,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                17,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 11492
+            }
+          ]
+        },
+        {
+          "storage_index": 28,
+          "backing_storage_bytes": 68,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                17,
+                1
+              ],
+              "stride": [
+                1,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 68
+            }
+          ]
+        },
+        {
+          "storage_index": 29,
+          "backing_storage_bytes": 4352,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                17,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 4352
+            }
+          ]
+        },
+        {
+          "storage_index": 30,
+          "backing_storage_bytes": 4352,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                17,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 4352
+            }
+          ]
+        },
+        {
+          "storage_index": 31,
+          "backing_storage_bytes": 320,
+          "dtype": "torch.int64",
+          "saved_reference_count": 4,
+          "views": [
+            {
+              "shape": [
+                20
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 160
+            },
+            {
+              "shape": [
+                20
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 20,
+              "logical_tensor_bytes": 160
+            }
+          ]
+        },
+        {
+          "storage_index": 32,
+          "backing_storage_bytes": 5120,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                20,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 5120
+            }
+          ]
+        },
+        {
+          "storage_index": 33,
+          "backing_storage_bytes": 13520,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                20,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 13520
+            }
+          ]
+        },
+        {
+          "storage_index": 34,
+          "backing_storage_bytes": 13520,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                20,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 13520
+            }
+          ]
+        },
+        {
+          "storage_index": 35,
+          "backing_storage_bytes": 80,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                20,
+                1
+              ],
+              "stride": [
+                1,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 80
+            }
+          ]
+        },
+        {
+          "storage_index": 36,
+          "backing_storage_bytes": 5120,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                20,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 5120
+            }
+          ]
+        },
+        {
+          "storage_index": 37,
+          "backing_storage_bytes": 5120,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                20,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 5120
+            }
+          ]
+        },
+        {
+          "storage_index": 38,
+          "backing_storage_bytes": 416,
+          "dtype": "torch.int64",
+          "saved_reference_count": 4,
+          "views": [
+            {
+              "shape": [
+                26
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 208
+            },
+            {
+              "shape": [
+                26
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 26,
+              "logical_tensor_bytes": 208
+            }
+          ]
+        },
+        {
+          "storage_index": 39,
+          "backing_storage_bytes": 6656,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                26,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 6656
+            }
+          ]
+        },
+        {
+          "storage_index": 40,
+          "backing_storage_bytes": 17576,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                26,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 17576
+            }
+          ]
+        },
+        {
+          "storage_index": 41,
+          "backing_storage_bytes": 17576,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                26,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 17576
+            }
+          ]
+        },
+        {
+          "storage_index": 42,
+          "backing_storage_bytes": 104,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                26,
+                1
+              ],
+              "stride": [
+                1,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 104
+            }
+          ]
+        },
+        {
+          "storage_index": 43,
+          "backing_storage_bytes": 6656,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                26,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 6656
+            }
+          ]
+        },
+        {
+          "storage_index": 44,
+          "backing_storage_bytes": 6656,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                26,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 6656
+            }
+          ]
+        },
+        {
+          "storage_index": 45,
+          "backing_storage_bytes": 512,
+          "dtype": "torch.int64",
+          "saved_reference_count": 4,
+          "views": [
+            {
+              "shape": [
+                32
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 256
+            },
+            {
+              "shape": [
+                32
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 32,
+              "logical_tensor_bytes": 256
+            }
+          ]
+        },
+        {
+          "storage_index": 46,
+          "backing_storage_bytes": 8192,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                32,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 8192
+            }
+          ]
+        },
+        {
+          "storage_index": 47,
+          "backing_storage_bytes": 21632,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                32,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 21632
+            }
+          ]
+        },
+        {
+          "storage_index": 48,
+          "backing_storage_bytes": 21632,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                32,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 21632
+            }
+          ]
+        },
+        {
+          "storage_index": 49,
+          "backing_storage_bytes": 128,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                32,
+                1
+              ],
+              "stride": [
+                1,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 128
+            }
+          ]
+        },
+        {
+          "storage_index": 50,
+          "backing_storage_bytes": 8192,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                32,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 8192
+            }
+          ]
+        },
+        {
+          "storage_index": 51,
+          "backing_storage_bytes": 8192,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                32,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 8192
+            }
+          ]
+        },
+        {
+          "storage_index": 52,
+          "backing_storage_bytes": 480,
+          "dtype": "torch.int64",
+          "saved_reference_count": 4,
+          "views": [
+            {
+              "shape": [
+                30
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 240
+            },
+            {
+              "shape": [
+                30
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 30,
+              "logical_tensor_bytes": 240
+            }
+          ]
+        },
+        {
+          "storage_index": 53,
+          "backing_storage_bytes": 7680,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                30,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 7680
+            }
+          ]
+        },
+        {
+          "storage_index": 54,
+          "backing_storage_bytes": 20280,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                30,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 20280
+            }
+          ]
+        },
+        {
+          "storage_index": 55,
+          "backing_storage_bytes": 20280,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                30,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 20280
+            }
+          ]
+        },
+        {
+          "storage_index": 56,
+          "backing_storage_bytes": 120,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                30,
+                1
+              ],
+              "stride": [
+                1,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 120
+            }
+          ]
+        },
+        {
+          "storage_index": 57,
+          "backing_storage_bytes": 7680,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                30,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 7680
+            }
+          ]
+        },
+        {
+          "storage_index": 58,
+          "backing_storage_bytes": 7680,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                30,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 7680
+            }
+          ]
+        },
+        {
+          "storage_index": 59,
+          "backing_storage_bytes": 496,
+          "dtype": "torch.int64",
+          "saved_reference_count": 4,
+          "views": [
+            {
+              "shape": [
+                31
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 248
+            },
+            {
+              "shape": [
+                31
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 31,
+              "logical_tensor_bytes": 248
+            }
+          ]
+        },
+        {
+          "storage_index": 60,
+          "backing_storage_bytes": 7936,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                31,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 7936
+            }
+          ]
+        },
+        {
+          "storage_index": 61,
+          "backing_storage_bytes": 20956,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                31,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 20956
+            }
+          ]
+        },
+        {
+          "storage_index": 62,
+          "backing_storage_bytes": 20956,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                31,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 20956
+            }
+          ]
+        },
+        {
+          "storage_index": 63,
+          "backing_storage_bytes": 124,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                31,
+                1
+              ],
+              "stride": [
+                1,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 124
+            }
+          ]
+        },
+        {
+          "storage_index": 64,
+          "backing_storage_bytes": 7936,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                31,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 7936
+            }
+          ]
+        },
+        {
+          "storage_index": 65,
+          "backing_storage_bytes": 7936,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                31,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 7936
+            }
+          ]
+        },
+        {
+          "storage_index": 66,
+          "backing_storage_bytes": 416,
+          "dtype": "torch.int64",
+          "saved_reference_count": 4,
+          "views": [
+            {
+              "shape": [
+                26
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 208
+            },
+            {
+              "shape": [
+                26
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 26,
+              "logical_tensor_bytes": 208
+            }
+          ]
+        },
+        {
+          "storage_index": 67,
+          "backing_storage_bytes": 6656,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                26,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 6656
+            }
+          ]
+        },
+        {
+          "storage_index": 68,
+          "backing_storage_bytes": 17576,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                26,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 17576
+            }
+          ]
+        },
+        {
+          "storage_index": 69,
+          "backing_storage_bytes": 17576,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                26,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 17576
+            }
+          ]
+        },
+        {
+          "storage_index": 70,
+          "backing_storage_bytes": 104,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                26,
+                1
+              ],
+              "stride": [
+                1,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 104
+            }
+          ]
+        },
+        {
+          "storage_index": 71,
+          "backing_storage_bytes": 6656,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                26,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 6656
+            }
+          ]
+        },
+        {
+          "storage_index": 72,
+          "backing_storage_bytes": 6656,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                26,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 6656
+            }
+          ]
+        }
+      ],
+      "selected_token_counts_by_group": [
+        23,
+        20,
+        31,
+        17,
+        20,
+        26,
+        32,
+        30,
+        31,
+        26
+      ],
+      "selected_groups_per_token": 2,
+      "saved_storage_ratio_to_original_at_same_tokens": 0.32603550295857986,
+      "saved_storage_reduction_fraction_vs_original": 0.6739644970414201
+    },
+    {
+      "variant": "routed5",
+      "tokens": 128,
+      "input_shape": [
+        1,
+        128,
+        64
+      ],
+      "dtype": "torch.float32",
+      "device": "cpu",
+      "training": true,
+      "retained_saved_tensor_storage_bytes_excluding_parameter_and_input_storages": 1387520,
+      "saved_storage_bytes_by_dtype": {
+        "torch.int64": 20480,
+        "torch.float32": 1367040
+      },
+      "saved_unique_storage_count": 73,
+      "saved_tensor_hook_calls": 126,
+      "excluded_saved_hook_calls": {
+        "parameter": 21,
+        "input": 1
+      },
+      "parameter_elements": 218724,
+      "parameter_logical_bytes": 874896,
+      "parameter_unique_storage_bytes": 874896,
+      "allocated_parameter_gradient_logical_bytes_after_backward": 874896,
+      "allocated_parameter_gradient_unique_storage_bytes_after_backward": 874896,
+      "parameters_without_gradient": [],
+      "analytical_adamw_two_moment_bytes_if_all_parameters_initialized": 1749792,
+      "analytical_adamw_two_moment_bytes_for_parameters_with_gradient": 1749792,
+      "adamw_state_instantiated": false,
+      "excluded_input_storage_bytes": 32768,
+      "excluded_input_gradient_bytes_after_backward": 32768,
+      "unsaved_output_logical_bytes": 32768,
+      "saved_storage_details": [
+        {
+          "storage_index": 0,
+          "backing_storage_bytes": 10240,
+          "dtype": "torch.int64",
+          "saved_reference_count": 2,
+          "views": [
+            {
+              "shape": [
+                128,
+                10
+              ],
+              "stride": [
+                10,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 10240
+            },
+            {
+              "shape": [
+                128,
+                5
+              ],
+              "stride": [
+                10,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 5120
+            }
+          ]
+        },
+        {
+          "storage_index": 1,
+          "backing_storage_bytes": 5120,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                128,
+                10
+              ],
+              "stride": [
+                10,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 5120
+            }
+          ]
+        },
+        {
+          "storage_index": 2,
+          "backing_storage_bytes": 2560,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                128,
+                5
+              ],
+              "stride": [
+                5,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 2560
+            }
+          ]
+        },
+        {
+          "storage_index": 3,
+          "backing_storage_bytes": 944,
+          "dtype": "torch.int64",
+          "saved_reference_count": 4,
+          "views": [
+            {
+              "shape": [
+                59
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 472
+            },
+            {
+              "shape": [
+                59
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 59,
+              "logical_tensor_bytes": 472
+            }
+          ]
+        },
+        {
+          "storage_index": 4,
+          "backing_storage_bytes": 15104,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                59,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 15104
+            }
+          ]
+        },
+        {
+          "storage_index": 5,
+          "backing_storage_bytes": 39884,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                59,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 39884
+            }
+          ]
+        },
+        {
+          "storage_index": 6,
+          "backing_storage_bytes": 39884,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                59,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 39884
+            }
+          ]
+        },
+        {
+          "storage_index": 7,
+          "backing_storage_bytes": 236,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                59,
+                1
+              ],
+              "stride": [
+                1,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 236
+            }
+          ]
+        },
+        {
+          "storage_index": 8,
+          "backing_storage_bytes": 15104,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                59,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 15104
+            }
+          ]
+        },
+        {
+          "storage_index": 9,
+          "backing_storage_bytes": 15104,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                59,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 15104
+            }
+          ]
+        },
+        {
+          "storage_index": 10,
+          "backing_storage_bytes": 1008,
+          "dtype": "torch.int64",
+          "saved_reference_count": 4,
+          "views": [
+            {
+              "shape": [
+                63
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 504
+            },
+            {
+              "shape": [
+                63
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 63,
+              "logical_tensor_bytes": 504
+            }
+          ]
+        },
+        {
+          "storage_index": 11,
+          "backing_storage_bytes": 16128,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                63,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 16128
+            }
+          ]
+        },
+        {
+          "storage_index": 12,
+          "backing_storage_bytes": 42588,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                63,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 42588
+            }
+          ]
+        },
+        {
+          "storage_index": 13,
+          "backing_storage_bytes": 42588,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                63,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 42588
+            }
+          ]
+        },
+        {
+          "storage_index": 14,
+          "backing_storage_bytes": 252,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                63,
+                1
+              ],
+              "stride": [
+                1,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 252
+            }
+          ]
+        },
+        {
+          "storage_index": 15,
+          "backing_storage_bytes": 16128,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                63,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 16128
+            }
+          ]
+        },
+        {
+          "storage_index": 16,
+          "backing_storage_bytes": 16128,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                63,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 16128
+            }
+          ]
+        },
+        {
+          "storage_index": 17,
+          "backing_storage_bytes": 1184,
+          "dtype": "torch.int64",
+          "saved_reference_count": 4,
+          "views": [
+            {
+              "shape": [
+                74
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 592
+            },
+            {
+              "shape": [
+                74
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 74,
+              "logical_tensor_bytes": 592
+            }
+          ]
+        },
+        {
+          "storage_index": 18,
+          "backing_storage_bytes": 18944,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                74,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 18944
+            }
+          ]
+        },
+        {
+          "storage_index": 19,
+          "backing_storage_bytes": 50024,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                74,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 50024
+            }
+          ]
+        },
+        {
+          "storage_index": 20,
+          "backing_storage_bytes": 50024,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                74,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 50024
+            }
+          ]
+        },
+        {
+          "storage_index": 21,
+          "backing_storage_bytes": 296,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                74,
+                1
+              ],
+              "stride": [
+                1,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 296
+            }
+          ]
+        },
+        {
+          "storage_index": 22,
+          "backing_storage_bytes": 18944,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                74,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 18944
+            }
+          ]
+        },
+        {
+          "storage_index": 23,
+          "backing_storage_bytes": 18944,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                74,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 18944
+            }
+          ]
+        },
+        {
+          "storage_index": 24,
+          "backing_storage_bytes": 864,
+          "dtype": "torch.int64",
+          "saved_reference_count": 4,
+          "views": [
+            {
+              "shape": [
+                54
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 432
+            },
+            {
+              "shape": [
+                54
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 54,
+              "logical_tensor_bytes": 432
+            }
+          ]
+        },
+        {
+          "storage_index": 25,
+          "backing_storage_bytes": 13824,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                54,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 13824
+            }
+          ]
+        },
+        {
+          "storage_index": 26,
+          "backing_storage_bytes": 36504,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                54,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 36504
+            }
+          ]
+        },
+        {
+          "storage_index": 27,
+          "backing_storage_bytes": 36504,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                54,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 36504
+            }
+          ]
+        },
+        {
+          "storage_index": 28,
+          "backing_storage_bytes": 216,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                54,
+                1
+              ],
+              "stride": [
+                1,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 216
+            }
+          ]
+        },
+        {
+          "storage_index": 29,
+          "backing_storage_bytes": 13824,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                54,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 13824
+            }
+          ]
+        },
+        {
+          "storage_index": 30,
+          "backing_storage_bytes": 13824,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                54,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 13824
+            }
+          ]
+        },
+        {
+          "storage_index": 31,
+          "backing_storage_bytes": 1072,
+          "dtype": "torch.int64",
+          "saved_reference_count": 4,
+          "views": [
+            {
+              "shape": [
+                67
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 536
+            },
+            {
+              "shape": [
+                67
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 67,
+              "logical_tensor_bytes": 536
+            }
+          ]
+        },
+        {
+          "storage_index": 32,
+          "backing_storage_bytes": 17152,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                67,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 17152
+            }
+          ]
+        },
+        {
+          "storage_index": 33,
+          "backing_storage_bytes": 45292,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                67,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 45292
+            }
+          ]
+        },
+        {
+          "storage_index": 34,
+          "backing_storage_bytes": 45292,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                67,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 45292
+            }
+          ]
+        },
+        {
+          "storage_index": 35,
+          "backing_storage_bytes": 268,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                67,
+                1
+              ],
+              "stride": [
+                1,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 268
+            }
+          ]
+        },
+        {
+          "storage_index": 36,
+          "backing_storage_bytes": 17152,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                67,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 17152
+            }
+          ]
+        },
+        {
+          "storage_index": 37,
+          "backing_storage_bytes": 17152,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                67,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 17152
+            }
+          ]
+        },
+        {
+          "storage_index": 38,
+          "backing_storage_bytes": 976,
+          "dtype": "torch.int64",
+          "saved_reference_count": 4,
+          "views": [
+            {
+              "shape": [
+                61
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 488
+            },
+            {
+              "shape": [
+                61
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 61,
+              "logical_tensor_bytes": 488
+            }
+          ]
+        },
+        {
+          "storage_index": 39,
+          "backing_storage_bytes": 15616,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                61,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 15616
+            }
+          ]
+        },
+        {
+          "storage_index": 40,
+          "backing_storage_bytes": 41236,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                61,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 41236
+            }
+          ]
+        },
+        {
+          "storage_index": 41,
+          "backing_storage_bytes": 41236,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                61,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 41236
+            }
+          ]
+        },
+        {
+          "storage_index": 42,
+          "backing_storage_bytes": 244,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                61,
+                1
+              ],
+              "stride": [
+                1,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 244
+            }
+          ]
+        },
+        {
+          "storage_index": 43,
+          "backing_storage_bytes": 15616,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                61,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 15616
+            }
+          ]
+        },
+        {
+          "storage_index": 44,
+          "backing_storage_bytes": 15616,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                61,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 15616
+            }
+          ]
+        },
+        {
+          "storage_index": 45,
+          "backing_storage_bytes": 1136,
+          "dtype": "torch.int64",
+          "saved_reference_count": 4,
+          "views": [
+            {
+              "shape": [
+                71
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 568
+            },
+            {
+              "shape": [
+                71
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 71,
+              "logical_tensor_bytes": 568
+            }
+          ]
+        },
+        {
+          "storage_index": 46,
+          "backing_storage_bytes": 18176,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                71,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 18176
+            }
+          ]
+        },
+        {
+          "storage_index": 47,
+          "backing_storage_bytes": 47996,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                71,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 47996
+            }
+          ]
+        },
+        {
+          "storage_index": 48,
+          "backing_storage_bytes": 47996,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                71,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 47996
+            }
+          ]
+        },
+        {
+          "storage_index": 49,
+          "backing_storage_bytes": 284,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                71,
+                1
+              ],
+              "stride": [
+                1,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 284
+            }
+          ]
+        },
+        {
+          "storage_index": 50,
+          "backing_storage_bytes": 18176,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                71,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 18176
+            }
+          ]
+        },
+        {
+          "storage_index": 51,
+          "backing_storage_bytes": 18176,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                71,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 18176
+            }
+          ]
+        },
+        {
+          "storage_index": 52,
+          "backing_storage_bytes": 992,
+          "dtype": "torch.int64",
+          "saved_reference_count": 4,
+          "views": [
+            {
+              "shape": [
+                62
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 496
+            },
+            {
+              "shape": [
+                62
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 62,
+              "logical_tensor_bytes": 496
+            }
+          ]
+        },
+        {
+          "storage_index": 53,
+          "backing_storage_bytes": 15872,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                62,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 15872
+            }
+          ]
+        },
+        {
+          "storage_index": 54,
+          "backing_storage_bytes": 41912,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                62,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 41912
+            }
+          ]
+        },
+        {
+          "storage_index": 55,
+          "backing_storage_bytes": 41912,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                62,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 41912
+            }
+          ]
+        },
+        {
+          "storage_index": 56,
+          "backing_storage_bytes": 248,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                62,
+                1
+              ],
+              "stride": [
+                1,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 248
+            }
+          ]
+        },
+        {
+          "storage_index": 57,
+          "backing_storage_bytes": 15872,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                62,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 15872
+            }
+          ]
+        },
+        {
+          "storage_index": 58,
+          "backing_storage_bytes": 15872,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                62,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 15872
+            }
+          ]
+        },
+        {
+          "storage_index": 59,
+          "backing_storage_bytes": 1040,
+          "dtype": "torch.int64",
+          "saved_reference_count": 4,
+          "views": [
+            {
+              "shape": [
+                65
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 520
+            },
+            {
+              "shape": [
+                65
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 65,
+              "logical_tensor_bytes": 520
+            }
+          ]
+        },
+        {
+          "storage_index": 60,
+          "backing_storage_bytes": 16640,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                65,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 16640
+            }
+          ]
+        },
+        {
+          "storage_index": 61,
+          "backing_storage_bytes": 43940,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                65,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 43940
+            }
+          ]
+        },
+        {
+          "storage_index": 62,
+          "backing_storage_bytes": 43940,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                65,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 43940
+            }
+          ]
+        },
+        {
+          "storage_index": 63,
+          "backing_storage_bytes": 260,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                65,
+                1
+              ],
+              "stride": [
+                1,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 260
+            }
+          ]
+        },
+        {
+          "storage_index": 64,
+          "backing_storage_bytes": 16640,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                65,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 16640
+            }
+          ]
+        },
+        {
+          "storage_index": 65,
+          "backing_storage_bytes": 16640,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                65,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 16640
+            }
+          ]
+        },
+        {
+          "storage_index": 66,
+          "backing_storage_bytes": 1024,
+          "dtype": "torch.int64",
+          "saved_reference_count": 4,
+          "views": [
+            {
+              "shape": [
+                64
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 512
+            },
+            {
+              "shape": [
+                64
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 64,
+              "logical_tensor_bytes": 512
+            }
+          ]
+        },
+        {
+          "storage_index": 67,
+          "backing_storage_bytes": 16384,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                64,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 16384
+            }
+          ]
+        },
+        {
+          "storage_index": 68,
+          "backing_storage_bytes": 43264,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                64,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 43264
+            }
+          ]
+        },
+        {
+          "storage_index": 69,
+          "backing_storage_bytes": 43264,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                64,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 43264
+            }
+          ]
+        },
+        {
+          "storage_index": 70,
+          "backing_storage_bytes": 256,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                64,
+                1
+              ],
+              "stride": [
+                1,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 256
+            }
+          ]
+        },
+        {
+          "storage_index": 71,
+          "backing_storage_bytes": 16384,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                64,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 16384
+            }
+          ]
+        },
+        {
+          "storage_index": 72,
+          "backing_storage_bytes": 16384,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                64,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 16384
+            }
+          ]
+        }
+      ],
+      "selected_token_counts_by_group": [
+        59,
+        63,
+        74,
+        54,
+        67,
+        61,
+        71,
+        62,
+        65,
+        64
+      ],
+      "selected_groups_per_token": 5,
+      "saved_storage_ratio_to_original_at_same_tokens": 0.8017751479289941,
+      "saved_storage_reduction_fraction_vs_original": 0.19822485207100593
+    },
+    {
+      "variant": "original",
+      "tokens": 1024,
+      "input_shape": [
+        1,
+        1024,
+        64
+      ],
+      "dtype": "torch.float32",
+      "device": "cpu",
+      "training": true,
+      "retained_saved_tensor_storage_bytes_excluding_parameter_and_input_storages": 13844480,
+      "saved_storage_bytes_by_dtype": {
+        "torch.float32": 13844480
+      },
+      "saved_unique_storage_count": 2,
+      "saved_tensor_hook_calls": 5,
+      "excluded_saved_hook_calls": {
+        "parameter": 2,
+        "input": 1
+      },
+      "parameter_elements": 218074,
+      "parameter_logical_bytes": 872296,
+      "parameter_unique_storage_bytes": 872296,
+      "allocated_parameter_gradient_logical_bytes_after_backward": 872296,
+      "allocated_parameter_gradient_unique_storage_bytes_after_backward": 872296,
+      "parameters_without_gradient": [],
+      "analytical_adamw_two_moment_bytes_if_all_parameters_initialized": 1744592,
+      "analytical_adamw_two_moment_bytes_for_parameters_with_gradient": 1744592,
+      "adamw_state_instantiated": false,
+      "excluded_input_storage_bytes": 262144,
+      "excluded_input_gradient_bytes_after_backward": 262144,
+      "unsaved_output_logical_bytes": 262144,
+      "saved_storage_details": [
+        {
+          "storage_index": 0,
+          "backing_storage_bytes": 6922240,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                1,
+                1024,
+                1690
+              ],
+              "stride": [
+                1730560,
+                1690,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 6922240
+            }
+          ]
+        },
+        {
+          "storage_index": 1,
+          "backing_storage_bytes": 6922240,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                1024,
+                1690
+              ],
+              "stride": [
+                1690,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 6922240
+            }
+          ]
+        }
+      ],
+      "saved_storage_ratio_to_original_at_same_tokens": 1.0,
+      "saved_storage_reduction_fraction_vs_original": 0.0
+    },
+    {
+      "variant": "dense",
+      "tokens": 1024,
+      "input_shape": [
+        1,
+        1024,
+        64
+      ],
+      "dtype": "torch.float32",
+      "device": "cpu",
+      "training": true,
+      "retained_saved_tensor_storage_bytes_excluding_parameter_and_input_storages": 14277120,
+      "saved_storage_bytes_by_dtype": {
+        "torch.float32": 14277120
+      },
+      "saved_unique_storage_count": 3,
+      "saved_tensor_hook_calls": 5,
+      "excluded_saved_hook_calls": {
+        "parameter": 1,
+        "input": 1
+      },
+      "parameter_elements": 218724,
+      "parameter_logical_bytes": 874896,
+      "parameter_unique_storage_bytes": 874896,
+      "allocated_parameter_gradient_logical_bytes_after_backward": 872296,
+      "allocated_parameter_gradient_unique_storage_bytes_after_backward": 872296,
+      "parameters_without_gradient": [
+        "router.weight",
+        "router.bias"
+      ],
+      "analytical_adamw_two_moment_bytes_if_all_parameters_initialized": 1749792,
+      "analytical_adamw_two_moment_bytes_for_parameters_with_gradient": 1744592,
+      "adamw_state_instantiated": false,
+      "excluded_input_storage_bytes": 262144,
+      "excluded_input_gradient_bytes_after_backward": 262144,
+      "unsaved_output_logical_bytes": 262144,
+      "saved_storage_details": [
+        {
+          "storage_index": 0,
+          "backing_storage_bytes": 6922240,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                1024,
+                1690
+              ],
+              "stride": [
+                1690,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 6922240
+            }
+          ]
+        },
+        {
+          "storage_index": 1,
+          "backing_storage_bytes": 6922240,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                1024,
+                1690
+              ],
+              "stride": [
+                1690,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 6922240
+            }
+          ]
+        },
+        {
+          "storage_index": 2,
+          "backing_storage_bytes": 432640,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                1690,
+                64
+              ],
+              "stride": [
+                1,
+                1690
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 432640
+            }
+          ]
+        }
+      ],
+      "saved_storage_ratio_to_original_at_same_tokens": 1.03125,
+      "saved_storage_reduction_fraction_vs_original": -0.03125
+    },
+    {
+      "variant": "all_groups",
+      "tokens": 1024,
+      "input_shape": [
+        1,
+        1024,
+        64
+      ],
+      "dtype": "torch.float32",
+      "device": "cpu",
+      "training": true,
+      "retained_saved_tensor_storage_bytes_excluding_parameter_and_input_storages": 13844480,
+      "saved_storage_bytes_by_dtype": {
+        "torch.float32": 13844480
+      },
+      "saved_unique_storage_count": 20,
+      "saved_tensor_hook_calls": 50,
+      "excluded_saved_hook_calls": {
+        "parameter": 20,
+        "input": 10
+      },
+      "parameter_elements": 218724,
+      "parameter_logical_bytes": 874896,
+      "parameter_unique_storage_bytes": 874896,
+      "allocated_parameter_gradient_logical_bytes_after_backward": 872296,
+      "allocated_parameter_gradient_unique_storage_bytes_after_backward": 872296,
+      "parameters_without_gradient": [
+        "router.weight",
+        "router.bias"
+      ],
+      "analytical_adamw_two_moment_bytes_if_all_parameters_initialized": 1749792,
+      "analytical_adamw_two_moment_bytes_for_parameters_with_gradient": 1744592,
+      "adamw_state_instantiated": false,
+      "excluded_input_storage_bytes": 262144,
+      "excluded_input_gradient_bytes_after_backward": 262144,
+      "unsaved_output_logical_bytes": 262144,
+      "saved_storage_details": [
+        {
+          "storage_index": 0,
+          "backing_storage_bytes": 692224,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                1024,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 692224
+            }
+          ]
+        },
+        {
+          "storage_index": 1,
+          "backing_storage_bytes": 692224,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                1024,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 692224
+            }
+          ]
+        },
+        {
+          "storage_index": 2,
+          "backing_storage_bytes": 692224,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                1024,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 692224
+            }
+          ]
+        },
+        {
+          "storage_index": 3,
+          "backing_storage_bytes": 692224,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                1024,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 692224
+            }
+          ]
+        },
+        {
+          "storage_index": 4,
+          "backing_storage_bytes": 692224,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                1024,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 692224
+            }
+          ]
+        },
+        {
+          "storage_index": 5,
+          "backing_storage_bytes": 692224,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                1024,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 692224
+            }
+          ]
+        },
+        {
+          "storage_index": 6,
+          "backing_storage_bytes": 692224,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                1024,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 692224
+            }
+          ]
+        },
+        {
+          "storage_index": 7,
+          "backing_storage_bytes": 692224,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                1024,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 692224
+            }
+          ]
+        },
+        {
+          "storage_index": 8,
+          "backing_storage_bytes": 692224,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                1024,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 692224
+            }
+          ]
+        },
+        {
+          "storage_index": 9,
+          "backing_storage_bytes": 692224,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                1024,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 692224
+            }
+          ]
+        },
+        {
+          "storage_index": 10,
+          "backing_storage_bytes": 692224,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                1024,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 692224
+            }
+          ]
+        },
+        {
+          "storage_index": 11,
+          "backing_storage_bytes": 692224,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                1024,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 692224
+            }
+          ]
+        },
+        {
+          "storage_index": 12,
+          "backing_storage_bytes": 692224,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                1024,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 692224
+            }
+          ]
+        },
+        {
+          "storage_index": 13,
+          "backing_storage_bytes": 692224,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                1024,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 692224
+            }
+          ]
+        },
+        {
+          "storage_index": 14,
+          "backing_storage_bytes": 692224,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                1024,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 692224
+            }
+          ]
+        },
+        {
+          "storage_index": 15,
+          "backing_storage_bytes": 692224,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                1024,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 692224
+            }
+          ]
+        },
+        {
+          "storage_index": 16,
+          "backing_storage_bytes": 692224,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                1024,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 692224
+            }
+          ]
+        },
+        {
+          "storage_index": 17,
+          "backing_storage_bytes": 692224,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                1024,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 692224
+            }
+          ]
+        },
+        {
+          "storage_index": 18,
+          "backing_storage_bytes": 692224,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                1024,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 692224
+            }
+          ]
+        },
+        {
+          "storage_index": 19,
+          "backing_storage_bytes": 692224,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                1024,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 692224
+            }
+          ]
+        }
+      ],
+      "saved_storage_ratio_to_original_at_same_tokens": 1.0,
+      "saved_storage_reduction_fraction_vs_original": 0.0
+    },
+    {
+      "variant": "routed2",
+      "tokens": 1024,
+      "input_shape": [
+        1,
+        1024,
+        64
+      ],
+      "dtype": "torch.float32",
+      "device": "cpu",
+      "training": true,
+      "retained_saved_tensor_storage_bytes_excluding_parameter_and_input_storages": 4513792,
+      "saved_storage_bytes_by_dtype": {
+        "torch.int64": 114688,
+        "torch.float32": 4399104
+      },
+      "saved_unique_storage_count": 73,
+      "saved_tensor_hook_calls": 126,
+      "excluded_saved_hook_calls": {
+        "parameter": 21,
+        "input": 1
+      },
+      "parameter_elements": 218724,
+      "parameter_logical_bytes": 874896,
+      "parameter_unique_storage_bytes": 874896,
+      "allocated_parameter_gradient_logical_bytes_after_backward": 874896,
+      "allocated_parameter_gradient_unique_storage_bytes_after_backward": 874896,
+      "parameters_without_gradient": [],
+      "analytical_adamw_two_moment_bytes_if_all_parameters_initialized": 1749792,
+      "analytical_adamw_two_moment_bytes_for_parameters_with_gradient": 1749792,
+      "adamw_state_instantiated": false,
+      "excluded_input_storage_bytes": 262144,
+      "excluded_input_gradient_bytes_after_backward": 262144,
+      "unsaved_output_logical_bytes": 262144,
+      "saved_storage_details": [
+        {
+          "storage_index": 0,
+          "backing_storage_bytes": 81920,
+          "dtype": "torch.int64",
+          "saved_reference_count": 2,
+          "views": [
+            {
+              "shape": [
+                1024,
+                10
+              ],
+              "stride": [
+                10,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 81920
+            },
+            {
+              "shape": [
+                1024,
+                2
+              ],
+              "stride": [
+                10,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 16384
+            }
+          ]
+        },
+        {
+          "storage_index": 1,
+          "backing_storage_bytes": 40960,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                1024,
+                10
+              ],
+              "stride": [
+                10,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 40960
+            }
+          ]
+        },
+        {
+          "storage_index": 2,
+          "backing_storage_bytes": 8192,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                1024,
+                2
+              ],
+              "stride": [
+                2,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 8192
+            }
+          ]
+        },
+        {
+          "storage_index": 3,
+          "backing_storage_bytes": 3216,
+          "dtype": "torch.int64",
+          "saved_reference_count": 4,
+          "views": [
+            {
+              "shape": [
+                201
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 1608
+            },
+            {
+              "shape": [
+                201
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 201,
+              "logical_tensor_bytes": 1608
+            }
+          ]
+        },
+        {
+          "storage_index": 4,
+          "backing_storage_bytes": 51456,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                201,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 51456
+            }
+          ]
+        },
+        {
+          "storage_index": 5,
+          "backing_storage_bytes": 135876,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                201,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 135876
+            }
+          ]
+        },
+        {
+          "storage_index": 6,
+          "backing_storage_bytes": 135876,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                201,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 135876
+            }
+          ]
+        },
+        {
+          "storage_index": 7,
+          "backing_storage_bytes": 804,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                201,
+                1
+              ],
+              "stride": [
+                1,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 804
+            }
+          ]
+        },
+        {
+          "storage_index": 8,
+          "backing_storage_bytes": 51456,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                201,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 51456
+            }
+          ]
+        },
+        {
+          "storage_index": 9,
+          "backing_storage_bytes": 51456,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                201,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 51456
+            }
+          ]
+        },
+        {
+          "storage_index": 10,
+          "backing_storage_bytes": 2832,
+          "dtype": "torch.int64",
+          "saved_reference_count": 4,
+          "views": [
+            {
+              "shape": [
+                177
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 1416
+            },
+            {
+              "shape": [
+                177
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 177,
+              "logical_tensor_bytes": 1416
+            }
+          ]
+        },
+        {
+          "storage_index": 11,
+          "backing_storage_bytes": 45312,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                177,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 45312
+            }
+          ]
+        },
+        {
+          "storage_index": 12,
+          "backing_storage_bytes": 119652,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                177,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 119652
+            }
+          ]
+        },
+        {
+          "storage_index": 13,
+          "backing_storage_bytes": 119652,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                177,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 119652
+            }
+          ]
+        },
+        {
+          "storage_index": 14,
+          "backing_storage_bytes": 708,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                177,
+                1
+              ],
+              "stride": [
+                1,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 708
+            }
+          ]
+        },
+        {
+          "storage_index": 15,
+          "backing_storage_bytes": 45312,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                177,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 45312
+            }
+          ]
+        },
+        {
+          "storage_index": 16,
+          "backing_storage_bytes": 45312,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                177,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 45312
+            }
+          ]
+        },
+        {
+          "storage_index": 17,
+          "backing_storage_bytes": 2880,
+          "dtype": "torch.int64",
+          "saved_reference_count": 4,
+          "views": [
+            {
+              "shape": [
+                180
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 1440
+            },
+            {
+              "shape": [
+                180
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 180,
+              "logical_tensor_bytes": 1440
+            }
+          ]
+        },
+        {
+          "storage_index": 18,
+          "backing_storage_bytes": 46080,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                180,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 46080
+            }
+          ]
+        },
+        {
+          "storage_index": 19,
+          "backing_storage_bytes": 121680,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                180,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 121680
+            }
+          ]
+        },
+        {
+          "storage_index": 20,
+          "backing_storage_bytes": 121680,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                180,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 121680
+            }
+          ]
+        },
+        {
+          "storage_index": 21,
+          "backing_storage_bytes": 720,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                180,
+                1
+              ],
+              "stride": [
+                1,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 720
+            }
+          ]
+        },
+        {
+          "storage_index": 22,
+          "backing_storage_bytes": 46080,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                180,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 46080
+            }
+          ]
+        },
+        {
+          "storage_index": 23,
+          "backing_storage_bytes": 46080,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                180,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 46080
+            }
+          ]
+        },
+        {
+          "storage_index": 24,
+          "backing_storage_bytes": 2800,
+          "dtype": "torch.int64",
+          "saved_reference_count": 4,
+          "views": [
+            {
+              "shape": [
+                175
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 1400
+            },
+            {
+              "shape": [
+                175
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 175,
+              "logical_tensor_bytes": 1400
+            }
+          ]
+        },
+        {
+          "storage_index": 25,
+          "backing_storage_bytes": 44800,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                175,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 44800
+            }
+          ]
+        },
+        {
+          "storage_index": 26,
+          "backing_storage_bytes": 118300,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                175,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 118300
+            }
+          ]
+        },
+        {
+          "storage_index": 27,
+          "backing_storage_bytes": 118300,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                175,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 118300
+            }
+          ]
+        },
+        {
+          "storage_index": 28,
+          "backing_storage_bytes": 700,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                175,
+                1
+              ],
+              "stride": [
+                1,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 700
+            }
+          ]
+        },
+        {
+          "storage_index": 29,
+          "backing_storage_bytes": 44800,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                175,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 44800
+            }
+          ]
+        },
+        {
+          "storage_index": 30,
+          "backing_storage_bytes": 44800,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                175,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 44800
+            }
+          ]
+        },
+        {
+          "storage_index": 31,
+          "backing_storage_bytes": 3744,
+          "dtype": "torch.int64",
+          "saved_reference_count": 4,
+          "views": [
+            {
+              "shape": [
+                234
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 1872
+            },
+            {
+              "shape": [
+                234
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 234,
+              "logical_tensor_bytes": 1872
+            }
+          ]
+        },
+        {
+          "storage_index": 32,
+          "backing_storage_bytes": 59904,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                234,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 59904
+            }
+          ]
+        },
+        {
+          "storage_index": 33,
+          "backing_storage_bytes": 158184,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                234,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 158184
+            }
+          ]
+        },
+        {
+          "storage_index": 34,
+          "backing_storage_bytes": 158184,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                234,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 158184
+            }
+          ]
+        },
+        {
+          "storage_index": 35,
+          "backing_storage_bytes": 936,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                234,
+                1
+              ],
+              "stride": [
+                1,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 936
+            }
+          ]
+        },
+        {
+          "storage_index": 36,
+          "backing_storage_bytes": 59904,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                234,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 59904
+            }
+          ]
+        },
+        {
+          "storage_index": 37,
+          "backing_storage_bytes": 59904,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                234,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 59904
+            }
+          ]
+        },
+        {
+          "storage_index": 38,
+          "backing_storage_bytes": 3504,
+          "dtype": "torch.int64",
+          "saved_reference_count": 4,
+          "views": [
+            {
+              "shape": [
+                219
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 1752
+            },
+            {
+              "shape": [
+                219
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 219,
+              "logical_tensor_bytes": 1752
+            }
+          ]
+        },
+        {
+          "storage_index": 39,
+          "backing_storage_bytes": 56064,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                219,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 56064
+            }
+          ]
+        },
+        {
+          "storage_index": 40,
+          "backing_storage_bytes": 148044,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                219,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 148044
+            }
+          ]
+        },
+        {
+          "storage_index": 41,
+          "backing_storage_bytes": 148044,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                219,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 148044
+            }
+          ]
+        },
+        {
+          "storage_index": 42,
+          "backing_storage_bytes": 876,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                219,
+                1
+              ],
+              "stride": [
+                1,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 876
+            }
+          ]
+        },
+        {
+          "storage_index": 43,
+          "backing_storage_bytes": 56064,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                219,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 56064
+            }
+          ]
+        },
+        {
+          "storage_index": 44,
+          "backing_storage_bytes": 56064,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                219,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 56064
+            }
+          ]
+        },
+        {
+          "storage_index": 45,
+          "backing_storage_bytes": 3168,
+          "dtype": "torch.int64",
+          "saved_reference_count": 4,
+          "views": [
+            {
+              "shape": [
+                198
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 1584
+            },
+            {
+              "shape": [
+                198
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 198,
+              "logical_tensor_bytes": 1584
+            }
+          ]
+        },
+        {
+          "storage_index": 46,
+          "backing_storage_bytes": 50688,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                198,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 50688
+            }
+          ]
+        },
+        {
+          "storage_index": 47,
+          "backing_storage_bytes": 133848,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                198,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 133848
+            }
+          ]
+        },
+        {
+          "storage_index": 48,
+          "backing_storage_bytes": 133848,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                198,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 133848
+            }
+          ]
+        },
+        {
+          "storage_index": 49,
+          "backing_storage_bytes": 792,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                198,
+                1
+              ],
+              "stride": [
+                1,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 792
+            }
+          ]
+        },
+        {
+          "storage_index": 50,
+          "backing_storage_bytes": 50688,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                198,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 50688
+            }
+          ]
+        },
+        {
+          "storage_index": 51,
+          "backing_storage_bytes": 50688,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                198,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 50688
+            }
+          ]
+        },
+        {
+          "storage_index": 52,
+          "backing_storage_bytes": 3776,
+          "dtype": "torch.int64",
+          "saved_reference_count": 4,
+          "views": [
+            {
+              "shape": [
+                236
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 1888
+            },
+            {
+              "shape": [
+                236
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 236,
+              "logical_tensor_bytes": 1888
+            }
+          ]
+        },
+        {
+          "storage_index": 53,
+          "backing_storage_bytes": 60416,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                236,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 60416
+            }
+          ]
+        },
+        {
+          "storage_index": 54,
+          "backing_storage_bytes": 159536,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                236,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 159536
+            }
+          ]
+        },
+        {
+          "storage_index": 55,
+          "backing_storage_bytes": 159536,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                236,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 159536
+            }
+          ]
+        },
+        {
+          "storage_index": 56,
+          "backing_storage_bytes": 944,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                236,
+                1
+              ],
+              "stride": [
+                1,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 944
+            }
+          ]
+        },
+        {
+          "storage_index": 57,
+          "backing_storage_bytes": 60416,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                236,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 60416
+            }
+          ]
+        },
+        {
+          "storage_index": 58,
+          "backing_storage_bytes": 60416,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                236,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 60416
+            }
+          ]
+        },
+        {
+          "storage_index": 59,
+          "backing_storage_bytes": 3472,
+          "dtype": "torch.int64",
+          "saved_reference_count": 4,
+          "views": [
+            {
+              "shape": [
+                217
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 1736
+            },
+            {
+              "shape": [
+                217
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 217,
+              "logical_tensor_bytes": 1736
+            }
+          ]
+        },
+        {
+          "storage_index": 60,
+          "backing_storage_bytes": 55552,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                217,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 55552
+            }
+          ]
+        },
+        {
+          "storage_index": 61,
+          "backing_storage_bytes": 146692,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                217,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 146692
+            }
+          ]
+        },
+        {
+          "storage_index": 62,
+          "backing_storage_bytes": 146692,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                217,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 146692
+            }
+          ]
+        },
+        {
+          "storage_index": 63,
+          "backing_storage_bytes": 868,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                217,
+                1
+              ],
+              "stride": [
+                1,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 868
+            }
+          ]
+        },
+        {
+          "storage_index": 64,
+          "backing_storage_bytes": 55552,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                217,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 55552
+            }
+          ]
+        },
+        {
+          "storage_index": 65,
+          "backing_storage_bytes": 55552,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                217,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 55552
+            }
+          ]
+        },
+        {
+          "storage_index": 66,
+          "backing_storage_bytes": 3376,
+          "dtype": "torch.int64",
+          "saved_reference_count": 4,
+          "views": [
+            {
+              "shape": [
+                211
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 1688
+            },
+            {
+              "shape": [
+                211
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 211,
+              "logical_tensor_bytes": 1688
+            }
+          ]
+        },
+        {
+          "storage_index": 67,
+          "backing_storage_bytes": 54016,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                211,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 54016
+            }
+          ]
+        },
+        {
+          "storage_index": 68,
+          "backing_storage_bytes": 142636,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                211,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 142636
+            }
+          ]
+        },
+        {
+          "storage_index": 69,
+          "backing_storage_bytes": 142636,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                211,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 142636
+            }
+          ]
+        },
+        {
+          "storage_index": 70,
+          "backing_storage_bytes": 844,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                211,
+                1
+              ],
+              "stride": [
+                1,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 844
+            }
+          ]
+        },
+        {
+          "storage_index": 71,
+          "backing_storage_bytes": 54016,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                211,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 54016
+            }
+          ]
+        },
+        {
+          "storage_index": 72,
+          "backing_storage_bytes": 54016,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                211,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 54016
+            }
+          ]
+        }
+      ],
+      "selected_token_counts_by_group": [
+        201,
+        177,
+        180,
+        175,
+        234,
+        219,
+        198,
+        236,
+        217,
+        211
+      ],
+      "selected_groups_per_token": 2,
+      "saved_storage_ratio_to_original_at_same_tokens": 0.32603550295857986,
+      "saved_storage_reduction_fraction_vs_original": 0.6739644970414201
+    },
+    {
+      "variant": "routed5",
+      "tokens": 1024,
+      "input_shape": [
+        1,
+        1024,
+        64
+      ],
+      "dtype": "torch.float32",
+      "device": "cpu",
+      "training": true,
+      "retained_saved_tensor_storage_bytes_excluding_parameter_and_input_storages": 11100160,
+      "saved_storage_bytes_by_dtype": {
+        "torch.int64": 163840,
+        "torch.float32": 10936320
+      },
+      "saved_unique_storage_count": 73,
+      "saved_tensor_hook_calls": 126,
+      "excluded_saved_hook_calls": {
+        "parameter": 21,
+        "input": 1
+      },
+      "parameter_elements": 218724,
+      "parameter_logical_bytes": 874896,
+      "parameter_unique_storage_bytes": 874896,
+      "allocated_parameter_gradient_logical_bytes_after_backward": 874896,
+      "allocated_parameter_gradient_unique_storage_bytes_after_backward": 874896,
+      "parameters_without_gradient": [],
+      "analytical_adamw_two_moment_bytes_if_all_parameters_initialized": 1749792,
+      "analytical_adamw_two_moment_bytes_for_parameters_with_gradient": 1749792,
+      "adamw_state_instantiated": false,
+      "excluded_input_storage_bytes": 262144,
+      "excluded_input_gradient_bytes_after_backward": 262144,
+      "unsaved_output_logical_bytes": 262144,
+      "saved_storage_details": [
+        {
+          "storage_index": 0,
+          "backing_storage_bytes": 81920,
+          "dtype": "torch.int64",
+          "saved_reference_count": 2,
+          "views": [
+            {
+              "shape": [
+                1024,
+                10
+              ],
+              "stride": [
+                10,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 81920
+            },
+            {
+              "shape": [
+                1024,
+                5
+              ],
+              "stride": [
+                10,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 40960
+            }
+          ]
+        },
+        {
+          "storage_index": 1,
+          "backing_storage_bytes": 40960,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                1024,
+                10
+              ],
+              "stride": [
+                10,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 40960
+            }
+          ]
+        },
+        {
+          "storage_index": 2,
+          "backing_storage_bytes": 20480,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                1024,
+                5
+              ],
+              "stride": [
+                5,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 20480
+            }
+          ]
+        },
+        {
+          "storage_index": 3,
+          "backing_storage_bytes": 7504,
+          "dtype": "torch.int64",
+          "saved_reference_count": 4,
+          "views": [
+            {
+              "shape": [
+                469
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 3752
+            },
+            {
+              "shape": [
+                469
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 469,
+              "logical_tensor_bytes": 3752
+            }
+          ]
+        },
+        {
+          "storage_index": 4,
+          "backing_storage_bytes": 120064,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                469,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 120064
+            }
+          ]
+        },
+        {
+          "storage_index": 5,
+          "backing_storage_bytes": 317044,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                469,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 317044
+            }
+          ]
+        },
+        {
+          "storage_index": 6,
+          "backing_storage_bytes": 317044,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                469,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 317044
+            }
+          ]
+        },
+        {
+          "storage_index": 7,
+          "backing_storage_bytes": 1876,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                469,
+                1
+              ],
+              "stride": [
+                1,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 1876
+            }
+          ]
+        },
+        {
+          "storage_index": 8,
+          "backing_storage_bytes": 120064,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                469,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 120064
+            }
+          ]
+        },
+        {
+          "storage_index": 9,
+          "backing_storage_bytes": 120064,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                469,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 120064
+            }
+          ]
+        },
+        {
+          "storage_index": 10,
+          "backing_storage_bytes": 8320,
+          "dtype": "torch.int64",
+          "saved_reference_count": 4,
+          "views": [
+            {
+              "shape": [
+                520
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 4160
+            },
+            {
+              "shape": [
+                520
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 520,
+              "logical_tensor_bytes": 4160
+            }
+          ]
+        },
+        {
+          "storage_index": 11,
+          "backing_storage_bytes": 133120,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                520,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 133120
+            }
+          ]
+        },
+        {
+          "storage_index": 12,
+          "backing_storage_bytes": 351520,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                520,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 351520
+            }
+          ]
+        },
+        {
+          "storage_index": 13,
+          "backing_storage_bytes": 351520,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                520,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 351520
+            }
+          ]
+        },
+        {
+          "storage_index": 14,
+          "backing_storage_bytes": 2080,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                520,
+                1
+              ],
+              "stride": [
+                1,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 2080
+            }
+          ]
+        },
+        {
+          "storage_index": 15,
+          "backing_storage_bytes": 133120,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                520,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 133120
+            }
+          ]
+        },
+        {
+          "storage_index": 16,
+          "backing_storage_bytes": 133120,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                520,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 133120
+            }
+          ]
+        },
+        {
+          "storage_index": 17,
+          "backing_storage_bytes": 7824,
+          "dtype": "torch.int64",
+          "saved_reference_count": 4,
+          "views": [
+            {
+              "shape": [
+                489
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 3912
+            },
+            {
+              "shape": [
+                489
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 489,
+              "logical_tensor_bytes": 3912
+            }
+          ]
+        },
+        {
+          "storage_index": 18,
+          "backing_storage_bytes": 125184,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                489,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 125184
+            }
+          ]
+        },
+        {
+          "storage_index": 19,
+          "backing_storage_bytes": 330564,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                489,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 330564
+            }
+          ]
+        },
+        {
+          "storage_index": 20,
+          "backing_storage_bytes": 330564,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                489,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 330564
+            }
+          ]
+        },
+        {
+          "storage_index": 21,
+          "backing_storage_bytes": 1956,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                489,
+                1
+              ],
+              "stride": [
+                1,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 1956
+            }
+          ]
+        },
+        {
+          "storage_index": 22,
+          "backing_storage_bytes": 125184,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                489,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 125184
+            }
+          ]
+        },
+        {
+          "storage_index": 23,
+          "backing_storage_bytes": 125184,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                489,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 125184
+            }
+          ]
+        },
+        {
+          "storage_index": 24,
+          "backing_storage_bytes": 8448,
+          "dtype": "torch.int64",
+          "saved_reference_count": 4,
+          "views": [
+            {
+              "shape": [
+                528
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 4224
+            },
+            {
+              "shape": [
+                528
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 528,
+              "logical_tensor_bytes": 4224
+            }
+          ]
+        },
+        {
+          "storage_index": 25,
+          "backing_storage_bytes": 135168,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                528,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 135168
+            }
+          ]
+        },
+        {
+          "storage_index": 26,
+          "backing_storage_bytes": 356928,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                528,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 356928
+            }
+          ]
+        },
+        {
+          "storage_index": 27,
+          "backing_storage_bytes": 356928,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                528,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 356928
+            }
+          ]
+        },
+        {
+          "storage_index": 28,
+          "backing_storage_bytes": 2112,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                528,
+                1
+              ],
+              "stride": [
+                1,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 2112
+            }
+          ]
+        },
+        {
+          "storage_index": 29,
+          "backing_storage_bytes": 135168,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                528,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 135168
+            }
+          ]
+        },
+        {
+          "storage_index": 30,
+          "backing_storage_bytes": 135168,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                528,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 135168
+            }
+          ]
+        },
+        {
+          "storage_index": 31,
+          "backing_storage_bytes": 8416,
+          "dtype": "torch.int64",
+          "saved_reference_count": 4,
+          "views": [
+            {
+              "shape": [
+                526
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 4208
+            },
+            {
+              "shape": [
+                526
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 526,
+              "logical_tensor_bytes": 4208
+            }
+          ]
+        },
+        {
+          "storage_index": 32,
+          "backing_storage_bytes": 134656,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                526,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 134656
+            }
+          ]
+        },
+        {
+          "storage_index": 33,
+          "backing_storage_bytes": 355576,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                526,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 355576
+            }
+          ]
+        },
+        {
+          "storage_index": 34,
+          "backing_storage_bytes": 355576,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                526,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 355576
+            }
+          ]
+        },
+        {
+          "storage_index": 35,
+          "backing_storage_bytes": 2104,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                526,
+                1
+              ],
+              "stride": [
+                1,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 2104
+            }
+          ]
+        },
+        {
+          "storage_index": 36,
+          "backing_storage_bytes": 134656,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                526,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 134656
+            }
+          ]
+        },
+        {
+          "storage_index": 37,
+          "backing_storage_bytes": 134656,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                526,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 134656
+            }
+          ]
+        },
+        {
+          "storage_index": 38,
+          "backing_storage_bytes": 8064,
+          "dtype": "torch.int64",
+          "saved_reference_count": 4,
+          "views": [
+            {
+              "shape": [
+                504
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 4032
+            },
+            {
+              "shape": [
+                504
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 504,
+              "logical_tensor_bytes": 4032
+            }
+          ]
+        },
+        {
+          "storage_index": 39,
+          "backing_storage_bytes": 129024,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                504,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 129024
+            }
+          ]
+        },
+        {
+          "storage_index": 40,
+          "backing_storage_bytes": 340704,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                504,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 340704
+            }
+          ]
+        },
+        {
+          "storage_index": 41,
+          "backing_storage_bytes": 340704,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                504,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 340704
+            }
+          ]
+        },
+        {
+          "storage_index": 42,
+          "backing_storage_bytes": 2016,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                504,
+                1
+              ],
+              "stride": [
+                1,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 2016
+            }
+          ]
+        },
+        {
+          "storage_index": 43,
+          "backing_storage_bytes": 129024,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                504,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 129024
+            }
+          ]
+        },
+        {
+          "storage_index": 44,
+          "backing_storage_bytes": 129024,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                504,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 129024
+            }
+          ]
+        },
+        {
+          "storage_index": 45,
+          "backing_storage_bytes": 8512,
+          "dtype": "torch.int64",
+          "saved_reference_count": 4,
+          "views": [
+            {
+              "shape": [
+                532
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 4256
+            },
+            {
+              "shape": [
+                532
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 532,
+              "logical_tensor_bytes": 4256
+            }
+          ]
+        },
+        {
+          "storage_index": 46,
+          "backing_storage_bytes": 136192,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                532,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 136192
+            }
+          ]
+        },
+        {
+          "storage_index": 47,
+          "backing_storage_bytes": 359632,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                532,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 359632
+            }
+          ]
+        },
+        {
+          "storage_index": 48,
+          "backing_storage_bytes": 359632,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                532,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 359632
+            }
+          ]
+        },
+        {
+          "storage_index": 49,
+          "backing_storage_bytes": 2128,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                532,
+                1
+              ],
+              "stride": [
+                1,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 2128
+            }
+          ]
+        },
+        {
+          "storage_index": 50,
+          "backing_storage_bytes": 136192,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                532,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 136192
+            }
+          ]
+        },
+        {
+          "storage_index": 51,
+          "backing_storage_bytes": 136192,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                532,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 136192
+            }
+          ]
+        },
+        {
+          "storage_index": 52,
+          "backing_storage_bytes": 8112,
+          "dtype": "torch.int64",
+          "saved_reference_count": 4,
+          "views": [
+            {
+              "shape": [
+                507
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 4056
+            },
+            {
+              "shape": [
+                507
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 507,
+              "logical_tensor_bytes": 4056
+            }
+          ]
+        },
+        {
+          "storage_index": 53,
+          "backing_storage_bytes": 129792,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                507,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 129792
+            }
+          ]
+        },
+        {
+          "storage_index": 54,
+          "backing_storage_bytes": 342732,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                507,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 342732
+            }
+          ]
+        },
+        {
+          "storage_index": 55,
+          "backing_storage_bytes": 342732,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                507,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 342732
+            }
+          ]
+        },
+        {
+          "storage_index": 56,
+          "backing_storage_bytes": 2028,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                507,
+                1
+              ],
+              "stride": [
+                1,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 2028
+            }
+          ]
+        },
+        {
+          "storage_index": 57,
+          "backing_storage_bytes": 129792,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                507,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 129792
+            }
+          ]
+        },
+        {
+          "storage_index": 58,
+          "backing_storage_bytes": 129792,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                507,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 129792
+            }
+          ]
+        },
+        {
+          "storage_index": 59,
+          "backing_storage_bytes": 8096,
+          "dtype": "torch.int64",
+          "saved_reference_count": 4,
+          "views": [
+            {
+              "shape": [
+                506
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 4048
+            },
+            {
+              "shape": [
+                506
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 506,
+              "logical_tensor_bytes": 4048
+            }
+          ]
+        },
+        {
+          "storage_index": 60,
+          "backing_storage_bytes": 129536,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                506,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 129536
+            }
+          ]
+        },
+        {
+          "storage_index": 61,
+          "backing_storage_bytes": 342056,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                506,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 342056
+            }
+          ]
+        },
+        {
+          "storage_index": 62,
+          "backing_storage_bytes": 342056,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                506,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 342056
+            }
+          ]
+        },
+        {
+          "storage_index": 63,
+          "backing_storage_bytes": 2024,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                506,
+                1
+              ],
+              "stride": [
+                1,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 2024
+            }
+          ]
+        },
+        {
+          "storage_index": 64,
+          "backing_storage_bytes": 129536,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                506,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 129536
+            }
+          ]
+        },
+        {
+          "storage_index": 65,
+          "backing_storage_bytes": 129536,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                506,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 129536
+            }
+          ]
+        },
+        {
+          "storage_index": 66,
+          "backing_storage_bytes": 8624,
+          "dtype": "torch.int64",
+          "saved_reference_count": 4,
+          "views": [
+            {
+              "shape": [
+                539
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 4312
+            },
+            {
+              "shape": [
+                539
+              ],
+              "stride": [
+                1
+              ],
+              "storage_offset": 539,
+              "logical_tensor_bytes": 4312
+            }
+          ]
+        },
+        {
+          "storage_index": 67,
+          "backing_storage_bytes": 137984,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                539,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 137984
+            }
+          ]
+        },
+        {
+          "storage_index": 68,
+          "backing_storage_bytes": 364364,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                539,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 364364
+            }
+          ]
+        },
+        {
+          "storage_index": 69,
+          "backing_storage_bytes": 364364,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                539,
+                169
+              ],
+              "stride": [
+                169,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 364364
+            }
+          ]
+        },
+        {
+          "storage_index": 70,
+          "backing_storage_bytes": 2156,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                539,
+                1
+              ],
+              "stride": [
+                1,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 2156
+            }
+          ]
+        },
+        {
+          "storage_index": 71,
+          "backing_storage_bytes": 137984,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                539,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 137984
+            }
+          ]
+        },
+        {
+          "storage_index": 72,
+          "backing_storage_bytes": 137984,
+          "dtype": "torch.float32",
+          "saved_reference_count": 1,
+          "views": [
+            {
+              "shape": [
+                539,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "storage_offset": 0,
+              "logical_tensor_bytes": 137984
+            }
+          ]
+        }
+      ],
+      "selected_token_counts_by_group": [
+        469,
+        520,
+        489,
+        528,
+        526,
+        504,
+        532,
+        507,
+        506,
+        539
+      ],
+      "selected_groups_per_token": 5,
+      "saved_storage_ratio_to_original_at_same_tokens": 0.8017751479289941,
+      "saved_storage_reduction_fraction_vs_original": 0.19822485207100593
+    }
+  ]
+}
