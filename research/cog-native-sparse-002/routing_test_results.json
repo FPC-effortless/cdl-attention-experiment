@@ -1,0 +1,196 @@
+{
+  "engineering_only": true,
+  "scientific_fits": 0,
+  "torch": "2.5.1+cpu",
+  "tests_run": 8,
+  "failures": 0,
+  "errors": 0,
+  "passed": true,
+  "routing_source_sha256": "818f6bfb79860358fe9f4916cf2c692998fbcad6c3df4d5d634c471b562a2cb4",
+  "test_source_sha256": "b552d560f03fde78522c802a39850ae5c2a6e8bf1f84fcd02fcea557383568f1",
+  "records": [
+    {
+      "name": "uniform_amplitude",
+      "k": 2,
+      "selected_coefficient": 5.0,
+      "full_coefficient": 1.0,
+      "selected_total": 10.0,
+      "full_total": 2.0
+    },
+    {
+      "name": "uniform_amplitude",
+      "k": 5,
+      "selected_coefficient": 2.0,
+      "full_coefficient": 1.0,
+      "selected_total": 10.0,
+      "full_total": 5.0
+    },
+    {
+      "name": "uniform_amplitude",
+      "k": 10,
+      "selected_coefficient": 1.0,
+      "full_coefficient": 1.0,
+      "selected_total": 10.0,
+      "full_total": 10.0
+    },
+    {
+      "name": "full_k_all_nonuniform_is_not_unit_weight_dense",
+      "coefficients": [
+        [
+          2.5756570395518894,
+          0.9475312723596406,
+          0.3485772749681303,
+          0.12823441312033995
+        ]
+      ]
+    },
+    {
+      "name": "analytic_task_gradient",
+      "mode": "selected_softmax",
+      "k": 2,
+      "max_absolute_error": 4.440892098500626e-16
+    },
+    {
+      "name": "analytic_task_gradient",
+      "mode": "selected_softmax",
+      "k": 4,
+      "max_absolute_error": 1.1102230246251565e-16
+    },
+    {
+      "name": "analytic_task_gradient",
+      "mode": "full_softmax",
+      "k": 1,
+      "max_absolute_error": 3.3306690738754696e-16
+    },
+    {
+      "name": "analytic_task_gradient",
+      "mode": "full_softmax",
+      "k": 2,
+      "max_absolute_error": 4.440892098500626e-16
+    },
+    {
+      "name": "analytic_task_gradient",
+      "mode": "full_softmax",
+      "k": 5,
+      "max_absolute_error": 4.440892098500626e-16
+    },
+    {
+      "name": "balance_derivative",
+      "loss": 0.20898064711756947,
+      "max_absolute_error": 1.3877787807814457e-17
+    },
+    {
+      "name": "soft_balance_counterexample_without_ties",
+      "hard_counts": [
+        9,
+        1
+      ],
+      "loss": 2.220446049250313e-16,
+      "max_gradient": 2.2759572004815714e-17
+    },
+    {
+      "name": "uniform_tie_counterexample",
+      "hard_counts": [
+        10,
+        10,
+        0,
+        0
+      ],
+      "loss": 0
+    },
+    {
+      "name": "full_softmax_finite_difference",
+      "k": 1,
+      "max_absolute_error": 2.934174569979575e-10
+    },
+    {
+      "name": "full_softmax_finite_difference",
+      "k": 2,
+      "max_absolute_error": 2.41749537055469e-10
+    },
+    {
+      "name": "selected_matches_001",
+      "dtype": "torch.float32",
+      "k": 2,
+      "exact": true
+    },
+    {
+      "name": "selected_matches_001",
+      "dtype": "torch.float32",
+      "k": 5,
+      "exact": true
+    },
+    {
+      "name": "selected_matches_001",
+      "dtype": "torch.float32",
+      "k": 10,
+      "exact": true
+    },
+    {
+      "name": "selected_matches_001",
+      "dtype": "torch.float64",
+      "k": 2,
+      "exact": true
+    },
+    {
+      "name": "selected_matches_001",
+      "dtype": "torch.float64",
+      "k": 5,
+      "exact": true
+    },
+    {
+      "name": "selected_matches_001",
+      "dtype": "torch.float64",
+      "k": 10,
+      "exact": true
+    },
+    {
+      "name": "dtype_stability",
+      "dtype": "torch.float16",
+      "passed": true
+    },
+    {
+      "name": "dtype_stability",
+      "dtype": "torch.bfloat16",
+      "passed": true
+    },
+    {
+      "name": "dtype_stability",
+      "dtype": "torch.float32",
+      "passed": true
+    },
+    {
+      "name": "dtype_stability",
+      "dtype": "torch.float64",
+      "passed": true
+    },
+    {
+      "name": "shape_empty_and_invalid_arguments",
+      "passed": true
+    },
+    {
+      "name": "unselected_group_values_receive_no_task_gradient",
+      "score_gradient": [
+        [
+          0.7902935312889344,
+          -0.12073553938364628,
+          -0.40085610748336886,
+          -0.268701884421919
+        ]
+      ],
+      "group_value_gradient": [
+        [
+          2.220300575476616,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    }
+  ],
+  "limits": [
+    "CPU only; no model quality/training fit/benchmark.",
+    "Task derivatives are checked within fixed top-K support, away from selection boundaries.",
+    "Group-output credit test uses explicit differentiable group values, not executed FFN projections."
+  ]
+}

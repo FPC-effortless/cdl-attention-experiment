@@ -1,0 +1,267 @@
+{
+  "engineering_only": true,
+  "torch": "2.5.1+cpu",
+  "tests_run": 2,
+  "failures": 0,
+  "errors": 0,
+  "passed": true,
+  "module_sha256": "88c46312a77699a6a91a9d11c197e962099c8ddc7f9775c1d9b5d79730598458",
+  "parity_cases": [
+    {
+      "dtype": "torch.float32",
+      "n": 1,
+      "k": 2,
+      "dispatch": "singleton_bmm",
+      "max_forward_error": 4.76837158203125e-07,
+      "max_input_gradient_error": 1.7881393432617188e-07,
+      "max_parameter_gradient_errors": {
+        "w1": 7.748603820800781e-07,
+        "w2": 3.814697265625e-06,
+        "b1": 3.5762786865234375e-07,
+        "b2": 0.0,
+        "router.weight": 1.0728836059570312e-06,
+        "router.bias": 5.364418029785156e-07
+      }
+    },
+    {
+      "dtype": "torch.float32",
+      "n": 1,
+      "k": 2,
+      "dispatch": "singleton_linear",
+      "max_forward_error": 3.5762786865234375e-07,
+      "max_input_gradient_error": 2.384185791015625e-07,
+      "max_parameter_gradient_errors": {
+        "w1": 5.960464477539063e-08,
+        "w2": 8.344650268554688e-07,
+        "b1": 2.9802322387695312e-08,
+        "b2": 0.0,
+        "router.weight": 8.344650268554688e-07,
+        "router.bias": 4.172325134277344e-07
+      }
+    },
+    {
+      "dtype": "torch.float32",
+      "n": 1,
+      "k": 5,
+      "dispatch": "singleton_bmm",
+      "max_forward_error": 2.4586915969848633e-07,
+      "max_input_gradient_error": 1.1920928955078125e-07,
+      "max_parameter_gradient_errors": {
+        "w1": 2.980232238769531e-07,
+        "w2": 1.9073486328125e-06,
+        "b1": 1.4156103134155273e-07,
+        "b2": 0.0,
+        "router.weight": 5.662441253662109e-07,
+        "router.bias": 2.682209014892578e-07
+      }
+    },
+    {
+      "dtype": "torch.float32",
+      "n": 1,
+      "k": 5,
+      "dispatch": "singleton_linear",
+      "max_forward_error": 1.6391277313232422e-07,
+      "max_input_gradient_error": 4.76837158203125e-07,
+      "max_parameter_gradient_errors": {
+        "w1": 2.9802322387695312e-08,
+        "w2": 3.5762786865234375e-07,
+        "b1": 1.4901161193847656e-08,
+        "b2": 0.0,
+        "router.weight": 5.960464477539062e-07,
+        "router.bias": 2.980232238769531e-07
+      }
+    },
+    {
+      "dtype": "torch.float32",
+      "n": 128,
+      "k": 2,
+      "dispatch": "singleton_bmm",
+      "max_forward_error": 0.0,
+      "max_input_gradient_error": 0.0,
+      "max_parameter_gradient_errors": {
+        "w1": 0.0,
+        "w2": 0.0,
+        "b1": 0.0,
+        "b2": 0.0,
+        "router.weight": 0.0,
+        "router.bias": 0.0
+      }
+    },
+    {
+      "dtype": "torch.float32",
+      "n": 128,
+      "k": 2,
+      "dispatch": "singleton_linear",
+      "max_forward_error": 0.0,
+      "max_input_gradient_error": 0.0,
+      "max_parameter_gradient_errors": {
+        "w1": 0.0,
+        "w2": 0.0,
+        "b1": 0.0,
+        "b2": 0.0,
+        "router.weight": 0.0,
+        "router.bias": 0.0
+      }
+    },
+    {
+      "dtype": "torch.float32",
+      "n": 128,
+      "k": 5,
+      "dispatch": "singleton_bmm",
+      "max_forward_error": 0.0,
+      "max_input_gradient_error": 0.0,
+      "max_parameter_gradient_errors": {
+        "w1": 0.0,
+        "w2": 0.0,
+        "b1": 0.0,
+        "b2": 0.0,
+        "router.weight": 0.0,
+        "router.bias": 0.0
+      }
+    },
+    {
+      "dtype": "torch.float32",
+      "n": 128,
+      "k": 5,
+      "dispatch": "singleton_linear",
+      "max_forward_error": 0.0,
+      "max_input_gradient_error": 0.0,
+      "max_parameter_gradient_errors": {
+        "w1": 0.0,
+        "w2": 0.0,
+        "b1": 0.0,
+        "b2": 0.0,
+        "router.weight": 0.0,
+        "router.bias": 0.0
+      }
+    },
+    {
+      "dtype": "torch.float64",
+      "n": 1,
+      "k": 2,
+      "dispatch": "singleton_bmm",
+      "max_forward_error": 7.771561172376096e-16,
+      "max_input_gradient_error": 4.996003610813204e-16,
+      "max_parameter_gradient_errors": {
+        "w1": 1.3322676295501878e-15,
+        "w2": 1.0658141036401503e-14,
+        "b1": 4.440892098500626e-16,
+        "b2": 0.0,
+        "router.weight": 8.881784197001252e-16,
+        "router.bias": 2.220446049250313e-16
+      }
+    },
+    {
+      "dtype": "torch.float64",
+      "n": 1,
+      "k": 2,
+      "dispatch": "singleton_linear",
+      "max_forward_error": 8.881784197001252e-16,
+      "max_input_gradient_error": 6.661338147750939e-16,
+      "max_parameter_gradient_errors": {
+        "w1": 8.326672684688674e-17,
+        "w2": 3.552713678800501e-15,
+        "b1": 2.7755575615628914e-17,
+        "b2": 0.0,
+        "router.weight": 2.6645352591003757e-15,
+        "router.bias": 8.881784197001252e-16
+      }
+    },
+    {
+      "dtype": "torch.float64",
+      "n": 1,
+      "k": 5,
+      "dispatch": "singleton_bmm",
+      "max_forward_error": 5.551115123125783e-16,
+      "max_input_gradient_error": 3.3306690738754696e-16,
+      "max_parameter_gradient_errors": {
+        "w1": 4.996003610813204e-16,
+        "w2": 4.440892098500626e-15,
+        "b1": 1.6653345369377348e-16,
+        "b2": 0.0,
+        "router.weight": 9.853229343548264e-16,
+        "router.bias": 3.3306690738754696e-16
+      }
+    },
+    {
+      "dtype": "torch.float64",
+      "n": 1,
+      "k": 5,
+      "dispatch": "singleton_linear",
+      "max_forward_error": 3.885780586188048e-16,
+      "max_input_gradient_error": 1.1102230246251565e-15,
+      "max_parameter_gradient_errors": {
+        "w1": 1.1102230246251565e-16,
+        "w2": 1.7763568394002505e-15,
+        "b1": 5.551115123125783e-17,
+        "b2": 0.0,
+        "router.weight": 7.216449660063518e-16,
+        "router.bias": 2.636779683484747e-16
+      }
+    },
+    {
+      "dtype": "torch.float64",
+      "n": 128,
+      "k": 2,
+      "dispatch": "singleton_bmm",
+      "max_forward_error": 0.0,
+      "max_input_gradient_error": 0.0,
+      "max_parameter_gradient_errors": {
+        "w1": 0.0,
+        "w2": 0.0,
+        "b1": 0.0,
+        "b2": 0.0,
+        "router.weight": 0.0,
+        "router.bias": 0.0
+      }
+    },
+    {
+      "dtype": "torch.float64",
+      "n": 128,
+      "k": 2,
+      "dispatch": "singleton_linear",
+      "max_forward_error": 0.0,
+      "max_input_gradient_error": 0.0,
+      "max_parameter_gradient_errors": {
+        "w1": 0.0,
+        "w2": 0.0,
+        "b1": 0.0,
+        "b2": 0.0,
+        "router.weight": 0.0,
+        "router.bias": 0.0
+      }
+    },
+    {
+      "dtype": "torch.float64",
+      "n": 128,
+      "k": 5,
+      "dispatch": "singleton_bmm",
+      "max_forward_error": 0.0,
+      "max_input_gradient_error": 0.0,
+      "max_parameter_gradient_errors": {
+        "w1": 0.0,
+        "w2": 0.0,
+        "b1": 0.0,
+        "b2": 0.0,
+        "router.weight": 0.0,
+        "router.bias": 0.0
+      }
+    },
+    {
+      "dtype": "torch.float64",
+      "n": 128,
+      "k": 5,
+      "dispatch": "singleton_linear",
+      "max_forward_error": 0.0,
+      "max_input_gradient_error": 0.0,
+      "max_parameter_gradient_errors": {
+        "w1": 0.0,
+        "w2": 0.0,
+        "b1": 0.0,
+        "b2": 0.0,
+        "router.weight": 0.0,
+        "router.bias": 0.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+Full-model parity checks passed
+ffn_singleton {'original': 0.0529, 'reference_k2': 0.1956, 'singleton_bmm_k2': 0.1497, 'singleton_linear_k2': 0.131, 'reference_k5': 0.3477, 'singleton_bmm_k5': 0.2243, 'singleton_linear_k5': 0.1892}
+decode_batch1_compacted {'original': 1.8777, 'reference_k2': 2.2459, 'singleton_bmm_k2': 2.1248, 'singleton_linear_k2': 2.0907, 'reference_k5': 2.6268, 'singleton_bmm_k5': 2.3692, 'singleton_linear_k5': 2.2166}
+decode_batch8_compacted {'original': 4.2666, 'reference_k2': 4.4178, 'singleton_linear_k2': 4.3888}
+serving_prefill128_compacted {'original': 5.2953, 'reference_k2': 5.2268, 'singleton_bmm_k2': 5.2583, 'singleton_linear_k2': 5.2095}
+serving_prefill512_compacted {'original': 15.2709, 'reference_k2': 12.0427, 'singleton_bmm_k2': 12.2072, 'singleton_linear_k2': 12.2261}
+compaction_only_after128 {'compact': 0.0079}
+original_prefill128_boundary_cost {'without_compaction': 5.0658, 'with_compaction': 5.0775}
+full_forward_backward_batch2x32 {'original': 48.0223, 'reference_k2': 50.8697, 'singleton_bmm_k2': 51.9318, 'singleton_linear_k2': 49.3315}
