@@ -1,0 +1,76 @@
+{
+  "identity": {
+    "study": "native-memory-comparison-003-continuation-v1",
+    "arm": "original",
+    "continuation_seed": 9401,
+    "initialization_seed": 41040,
+    "source_checkpoint": {
+      "identity": {
+        "tape": "6f77f51e4a9f1bbfe1a9ee43c57af97ad5e7f3a819a2ed324510f5ce63894915",
+        "manifest": "cc686a89e123bd8c6e0f6ddb0b6efab64655a1e2f35909d14f328c4dc10106e0",
+        "source": "855d84840e1f69b298535bf90217939972084db681abf0ae0225668400ac2e87",
+        "port_source": "846d3298cd10546548bea7a65c66ed4e3f6f4a0e50ab2290b3872f38397156ff",
+        "backend": "cuda_fp32_no_tf32",
+        "accelerator": "Tesla T4",
+        "config": "ff74c30d5ebb5ab1da0f2ea479adf7197c504b42b5522a858c334ab91ed4958c",
+        "seed": 8242,
+        "model": "cog",
+        "threads": 3,
+        "torch": "2.11.0+cu130",
+        "order": "ab4068e4c65a07b8992dc05d19e329e28b0d455f45bc1c396dc48bba8d76e3ab",
+        "family_source": "20782865cf7b591f2a5bf5f55f9775d27c8543a8348dd35f6d9a31919a1622a0",
+        "backbone_source": "eaf5ae7973957bc68330fe754a8aa6cdb1199189413fee6995aa749f809e75c8",
+        "layer_patch_source": "f3e96aa736252b48c7b21ed127360f9578f394420b4bed099e854084ce931315"
+      },
+      "steps": 28217,
+      "exposure": 115576832,
+      "checkpoint_sha256": "54f5195d2f7f9b09055810f10a1f4eb1e2d81ce983939ec1bccb0963093305e9"
+    },
+    "sources": {
+      "train.py": "305906acfbe362b668866cc30e64e05864a115d3e2ac1c9307fbd22cca31cd97",
+      "model.py": "88a4890b504d6b996964b3ff4a1f2687e716cc0e68cc5b1a365fed581589d9d9",
+      "comparison.py": "5ba310131b0aa27e21181d8ee70d8096c73b6873c11195e241ee73317d0fb754",
+      "multiread.py": "5f44eee26968de4b26f226648579c2e8b0487a01c26c38eef105c03475e1964c",
+      "reference/checkpoint_adapter.py": "0b1a0ddb1e2b06dfc98b26557c9b86dbce83c0d50d578ec65fda1e3ebf7de746"
+    },
+    "tape_sha256": "6f77f51e4a9f1bbfe1a9ee43c57af97ad5e7f3a819a2ed324510f5ce63894915",
+    "manifest_sha256": "cc686a89e123bd8c6e0f6ddb0b6efab64655a1e2f35909d14f328c4dc10106e0",
+    "development_sha256": "988970f0dd53bc8b4b80bc045d749d0e3f3a761e1c9dfa12aaa0acf1139a1d91",
+    "window_order_sha256": "a014e71812fef2639801cb9e0ca2a4f39b2e0c048c60e4e0f408805838a2969e",
+    "full_window_count": 3611675,
+    "omitted_final_partial_targets": 38,
+    "budget_targets": 33554432,
+    "budget_steps": 8192,
+    "batch": 32,
+    "context": 128,
+    "microbatch": 4,
+    "head_chunk": 128,
+    "optimizer": "fresh AdamW",
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "weight_decay": 0.01,
+    "gradient_clip_norm": 1.0,
+    "lr_peak": 0.0003,
+    "lr_floor": 3e-05,
+    "warmup_fraction": 0.02,
+    "schedule": "cosine after linear warmup",
+    "all_parameters_trainable": true,
+    "state_reset": "every independent 128-token training window",
+    "pair_projection": "factorized",
+    "validation_every_steps": 1024,
+    "parameters": 3745866,
+    "runtime": {
+      "torch": "2.11.0+cu130",
+      "numpy": "2.1.3",
+      "device": "cuda",
+      "device_name": "Tesla T4",
+      "dtype": "float32",
+      "threads": 3,
+      "tf32": false,
+      "deterministic": true
+    }
+  },
+  "identity_sha256": "5ebb24ce66cd372c8cf255dc553ce9436e134e4ec98006f0a2f2b82b3023ce94"
+}

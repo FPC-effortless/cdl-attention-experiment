@@ -1,3 +1,5 @@
+> **Final results available:** all four matched fits completed. Independent memory reads and pair comparisons are effectively tied; pair comparisons cost more. See [the completed study and diagnostics](COG_Memory_Comparison_003_Final_Report.md). The text below preserves the implementation and submission record.
+
 # Native COG memory comparison: implemented, checked, trained study submitted
 
 **The attached proposal is implemented as a native COG read extension.** It constructs four simultaneous views of the existing fixed memory, compares directed pairs, and feeds the result into the existing prediction path. It adds no token-history cache or external sequence block. Correctness and initialization compatibility pass. It has a measurable runtime and training-memory cost; learned quality benefit remains unknown while the submitted Kaggle study is pending results.

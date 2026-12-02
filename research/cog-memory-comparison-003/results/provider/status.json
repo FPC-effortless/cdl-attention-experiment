@@ -1,0 +1,200 @@
+{
+  "study": "cog-native-memory-compare-003-9401",
+  "phase": "complete",
+  "source_payload_sha256": "1ef72a92bd1b04ea04eee90c7d078c1c4cd4e914aa2106919d0cca0318c80b8b",
+  "start_unix": 1796176633.5934713,
+  "provider_timeout_seconds": 16200,
+  "soft_deadline_seconds": 15300,
+  "hard_deadline_seconds": 15900,
+  "arms": [
+    "original",
+    "independent",
+    "pairs",
+    "wider"
+  ],
+  "continuation_seed": 9401,
+  "pretraining_seeds": [
+    8242
+  ],
+  "steps_per_arm": 8192,
+  "targets_per_arm": 33554432,
+  "stage_steps": 2048,
+  "pair_projection": "factorized",
+  "schedule": {
+    "gpu0": [
+      "original",
+      "pairs"
+    ],
+    "gpu1": [
+      "independent",
+      "wider"
+    ]
+  },
+  "workers": {
+    "gpu0": {
+      "phase": "all_stages_complete"
+    },
+    "gpu1": {
+      "phase": "all_stages_complete"
+    }
+  },
+  "jobs_launched_by_this_kernel": 16,
+  "wall_seconds": 12488.830606299,
+  "torch": "2.11.0+cu130",
+  "cuda": "13.0",
+  "accelerators": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "source_checkpoint_mount": "/kaggle/input/notebooks/eweewee2/cog040-tinystories-replication-8242-001/cog040-current-tinystories/cog-8242.resume.pt",
+  "source_checkpoint_sha256": "54f5195d2f7f9b09055810f10a1f4eb1e2d81ce983939ec1bccb0963093305e9",
+  "final_evaluation": {
+    "phase": "complete",
+    "result_path": "fits/final_results.json",
+    "result_sha256": "1ea4e90bdc50ac126a4971dd1d888b4774a24050d29cfb0c437dd3ddf2564599"
+  },
+  "receipts": {
+    "original": {
+      "identity_sha256": "5ebb24ce66cd372c8cf255dc553ce9436e134e4ec98006f0a2f2b82b3023ce94",
+      "arm": "original",
+      "continuation_seed": 9401,
+      "steps": 8192,
+      "exposure": 33554432,
+      "budget_targets": 33554432,
+      "training_complete": true,
+      "checkpoint_sha256": "33b92ca5f740d9f5359af4c2676b26dbd63a42a03920c51a16f6b7ca09f7347f",
+      "retained_milestone": {
+        "file": "original-9401.step-008192.pt",
+        "sha256": "33b92ca5f740d9f5359af4c2676b26dbd63a42a03920c51a16f6b7ca09f7347f",
+        "step": 8192,
+        "exposure": 33554432,
+        "identity_sha256": "5ebb24ce66cd372c8cf255dc553ce9436e134e4ec98006f0a2f2b82b3023ce94"
+      },
+      "train_seconds": 5232.981608905957,
+      "validation_seconds": 9.635921608998046,
+      "train_targets_per_second": 6412.105852406219,
+      "last_training_nats": 2.301395535469055,
+      "last_development": {
+        "step": 8192,
+        "exposure": 33554432,
+        "development_nats": 2.39659591888388,
+        "targets": 24576,
+        "selection_use": "none"
+      },
+      "fresh_confirmation": false,
+      "pretraining_seeds": [
+        8242
+      ],
+      "stopped_because": null,
+      "wall_seconds_this_invocation": 1324.208771525,
+      "cuda_peak_allocated_bytes_during_training": 247052800
+    },
+    "independent": {
+      "identity_sha256": "175cc85ab728b75961121269520917b6c2919fa226958ca4ba21542ad7d8235e",
+      "arm": "independent",
+      "continuation_seed": 9401,
+      "steps": 8192,
+      "exposure": 33554432,
+      "budget_targets": 33554432,
+      "training_complete": true,
+      "checkpoint_sha256": "1f270d330cf1857f7579ce69e191bb4f10e6011f12cc3905e3929e9165031138",
+      "retained_milestone": {
+        "file": "independent-9401.step-008192.pt",
+        "sha256": "1f270d330cf1857f7579ce69e191bb4f10e6011f12cc3905e3929e9165031138",
+        "step": 8192,
+        "exposure": 33554432,
+        "identity_sha256": "175cc85ab728b75961121269520917b6c2919fa226958ca4ba21542ad7d8235e"
+      },
+      "train_seconds": 6153.842040618027,
+      "validation_seconds": 11.867633301001547,
+      "train_targets_per_second": 5452.598844514727,
+      "last_training_nats": 2.2985657453536987,
+      "last_development": {
+        "step": 8192,
+        "exposure": 33554432,
+        "development_nats": 2.393759584054351,
+        "targets": 24576,
+        "selection_use": "none"
+      },
+      "fresh_confirmation": false,
+      "pretraining_seeds": [
+        8242
+      ],
+      "stopped_because": null,
+      "wall_seconds_this_invocation": 1543.275618650001,
+      "cuda_peak_allocated_bytes_during_training": 253586944
+    },
+    "pairs": {
+      "identity_sha256": "dba7958e9ee54a81eaf1012b01ad02a9bbae027649f50b07de546a7ace7df9e0",
+      "arm": "pairs",
+      "continuation_seed": 9401,
+      "steps": 8192,
+      "exposure": 33554432,
+      "budget_targets": 33554432,
+      "training_complete": true,
+      "checkpoint_sha256": "99ba8656275be83a0fda565c11a72600c2696eddfcc4d978bd3f3013a85e0726",
+      "retained_milestone": {
+        "file": "pairs-9401.step-008192.pt",
+        "sha256": "99ba8656275be83a0fda565c11a72600c2696eddfcc4d978bd3f3013a85e0726",
+        "step": 8192,
+        "exposure": 33554432,
+        "identity_sha256": "dba7958e9ee54a81eaf1012b01ad02a9bbae027649f50b07de546a7ace7df9e0"
+      },
+      "train_seconds": 6620.61472718107,
+      "validation_seconds": 12.642752492999534,
+      "train_targets_per_second": 5068.17469112673,
+      "last_training_nats": 2.298570692539215,
+      "last_development": {
+        "step": 8192,
+        "exposure": 33554432,
+        "development_nats": 2.3937797229737043,
+        "targets": 24576,
+        "selection_use": "none"
+      },
+      "fresh_confirmation": false,
+      "pretraining_seeds": [
+        8242
+      ],
+      "stopped_because": null,
+      "wall_seconds_this_invocation": 1675.8013142090003,
+      "cuda_peak_allocated_bytes_during_training": 259407360
+    },
+    "wider": {
+      "identity_sha256": "3552fc2e76bfc3a214498455a388a0aeb89ee8a222dfdce4c78cd1b7a0dfcc05",
+      "arm": "wider",
+      "continuation_seed": 9401,
+      "steps": 8192,
+      "exposure": 33554432,
+      "budget_targets": 33554432,
+      "training_complete": true,
+      "checkpoint_sha256": "ab2f282ac6529e0f137b7475b43c0189d02776fdc6cdc2566fa02001e87b600e",
+      "retained_milestone": {
+        "file": "wider-9401.step-008192.pt",
+        "sha256": "ab2f282ac6529e0f137b7475b43c0189d02776fdc6cdc2566fa02001e87b600e",
+        "step": 8192,
+        "exposure": 33554432,
+        "identity_sha256": "3552fc2e76bfc3a214498455a388a0aeb89ee8a222dfdce4c78cd1b7a0dfcc05"
+      },
+      "train_seconds": 5254.128176094976,
+      "validation_seconds": 9.768995762002305,
+      "train_targets_per_second": 6386.298711299931,
+      "last_training_nats": 2.3009733259677887,
+      "last_development": {
+        "step": 8192,
+        "exposure": 33554432,
+        "development_nats": 2.3962529407193265,
+        "targets": 24576,
+        "selection_use": "none"
+      },
+      "fresh_confirmation": false,
+      "pretraining_seeds": [
+        8242
+      ],
+      "stopped_because": null,
+      "wall_seconds_this_invocation": 1329.0381262969986,
+      "cuda_peak_allocated_bytes_during_training": 249162240
+    }
+  },
+  "all_four_complete": true,
+  "comparison_rule": "Use only common retained exposure across arms; partial fits are not full-budget results."
+}

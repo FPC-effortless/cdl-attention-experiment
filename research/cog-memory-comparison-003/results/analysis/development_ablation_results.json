@@ -1,0 +1,104 @@
+{
+  "study": "COG-Memory-Comparison-003-posthoc-development-ablation",
+  "script_sha256": "c77b8212315d86737c59dd66cf7e603eda561474d5197c34872c62f27f396650",
+  "development_sha256": "988970f0dd53bc8b4b80bc045d749d0e3f3a761e1c9dfa12aaa0acf1139a1d91",
+  "panel_status": "previously reused development panel; exploratory",
+  "stories": 192,
+  "targets": 24576,
+  "training_updates": 0,
+  "reserved_panel_read": false,
+  "runtime": {
+    "torch": "2.15.0+cpu",
+    "numpy": "2.1.3",
+    "device": "cpu",
+    "dtype": "float32",
+    "threads": 2
+  },
+  "arms": {
+    "independent": {
+      "checkpoint_sha256": "1f270d330cf1857f7579ce69e191bb4f10e6011f12cc3905e3929e9165031138",
+      "identity_sha256": "175cc85ab728b75961121269520917b6c2919fa226958ca4ba21542ad7d8235e",
+      "official_cuda_development_nats": 2.393759584054351,
+      "output_head_norms": [
+        {
+          "layer": 0,
+          "read_out_frobenius": 0.894212543964386,
+          "read_out_max_abs": 0.05971430614590645,
+          "nonlinear_out_frobenius": 0.6611121296882629,
+          "nonlinear_out_max_abs": 0.05393914505839348
+        },
+        {
+          "layer": 1,
+          "read_out_frobenius": 1.4227170944213867,
+          "read_out_max_abs": 0.08754891157150269,
+          "nonlinear_out_frobenius": 0.8041808605194092,
+          "nonlinear_out_max_abs": 0.060832008719444275
+        }
+      ],
+      "conditions": {
+        "intact": {
+          "nats_per_target": 2.3937502515812716,
+          "delta_from_intact_nats": 0.0,
+          "evaluation_seconds": 6.071427637999932
+        },
+        "all_added_outputs_zero": {
+          "nats_per_target": 2.399457480137547,
+          "delta_from_intact_nats": 0.005707228556275368,
+          "evaluation_seconds": 5.719753212000114
+        }
+      }
+    },
+    "pairs": {
+      "checkpoint_sha256": "99ba8656275be83a0fda565c11a72600c2696eddfcc4d978bd3f3013a85e0726",
+      "identity_sha256": "dba7958e9ee54a81eaf1012b01ad02a9bbae027649f50b07de546a7ace7df9e0",
+      "official_cuda_development_nats": 2.3937797229737043,
+      "output_head_norms": [
+        {
+          "layer": 0,
+          "read_out_frobenius": 0.8950505256652832,
+          "read_out_max_abs": 0.06033021956682205,
+          "nonlinear_out_frobenius": 0.5304991602897644,
+          "nonlinear_out_max_abs": 0.052277255803346634
+        },
+        {
+          "layer": 1,
+          "read_out_frobenius": 1.4098646640777588,
+          "read_out_max_abs": 0.0845692902803421,
+          "nonlinear_out_frobenius": 0.9269145131111145,
+          "nonlinear_out_max_abs": 0.07044666260480881
+        }
+      ],
+      "conditions": {
+        "intact": {
+          "nats_per_target": 2.393770386775335,
+          "delta_from_intact_nats": 0.0,
+          "evaluation_seconds": 4.316775374000144
+        },
+        "relation_output_zero": {
+          "nats_per_target": 2.394018148382505,
+          "delta_from_intact_nats": 0.000247761607170105,
+          "evaluation_seconds": 4.002099153000017
+        },
+        "raw_content_output_zero": {
+          "nats_per_target": 2.3990605225165686,
+          "delta_from_intact_nats": 0.005290135741233826,
+          "evaluation_seconds": 4.126890247000119
+        },
+        "all_added_outputs_zero": {
+          "nats_per_target": 2.399481672172745,
+          "delta_from_intact_nats": 0.005711285397410393,
+          "evaluation_seconds": 4.2871030569999675
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Post hoc residual removal diagnoses dependence of these trained checkpoints; it is not retraining an ablated architecture.",
+    "Removing all added residuals does not restore the continued-original checkpoint because the backbone co-adapted.",
+    "A nonzero relation-path effect does not establish relational reasoning or useful cross-read interaction.",
+    "Development data are reused; these results are not fresh confirmation.",
+    "CPU FP32 evaluation may differ slightly from original CUDA FP32 arithmetic.",
+    "Output weight norms alone do not measure functional importance."
+  ],
+  "status": "completed"
+}

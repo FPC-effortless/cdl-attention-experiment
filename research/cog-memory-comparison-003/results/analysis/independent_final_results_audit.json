@@ -1,0 +1,125 @@
+{
+  "status": "independently_recomputed_from_published_per_story_losses",
+  "source_sha256": "1ea4e90bdc50ac126a4971dd1d888b4774a24050d29cfb0c437dd3ddf2564599",
+  "source_path": "/workspace/scratch/95791f922ef6/cog003_followup/output/cog-memory-compare-003/fits/final_results.json",
+  "raw_reserved_panel_accessed": false,
+  "models_reexecuted": false,
+  "numpy_version": "2.3.5",
+  "means": {
+    "original": {
+      "recomputed_mean_nats": 2.450234144323846,
+      "reported_mean_nats": 2.450234144323846,
+      "difference": 0.0,
+      "recomputed_perplexity": 11.591060382512483,
+      "parameters": 3745866
+    },
+    "independent": {
+      "recomputed_mean_nats": 2.44783113248289,
+      "reported_mean_nats": 2.44783113248289,
+      "difference": 0.0,
+      "recomputed_perplexity": 11.563240366465202,
+      "parameters": 3785898
+    },
+    "pairs": {
+      "recomputed_mean_nats": 2.4478449490044527,
+      "reported_mean_nats": 2.4478449490044527,
+      "difference": 0.0,
+      "recomputed_perplexity": 11.563400131328756,
+      "parameters": 3792298
+    },
+    "wider": {
+      "recomputed_mean_nats": 2.4498643555641024,
+      "reported_mean_nats": 2.4498643555641024,
+      "difference": 0.0,
+      "recomputed_perplexity": 11.586774931074244,
+      "parameters": 3792306
+    }
+  },
+  "comparisons": {
+    "pairs_minus_original": {
+      "mean_delta_nats": -0.0023891953193933,
+      "percentile_95_interval": [
+        -0.002909272223474838,
+        -0.0018537108920254123
+      ],
+      "stories_lower_pairs": 269,
+      "matches_reported_mean_exactly": true,
+      "matches_reported_interval_exactly": true,
+      "perplexity_relative_change_percent": -0.23863434639215686
+    },
+    "pairs_minus_independent": {
+      "mean_delta_nats": 1.3816521562589243e-05,
+      "percentile_95_interval": [
+        -4.300665780252732e-05,
+        6.996064857513566e-05
+      ],
+      "stories_lower_pairs": 191,
+      "matches_reported_mean_exactly": true,
+      "matches_reported_interval_exactly": true,
+      "perplexity_relative_change_percent": 0.0013816617011162876
+    },
+    "pairs_minus_wider": {
+      "mean_delta_nats": -0.002019406559649791,
+      "percentile_95_interval": [
+        -0.0025542117405507603,
+        -0.0014792924325852633
+      ],
+      "stories_lower_pairs": 252,
+      "matches_reported_mean_exactly": true,
+      "matches_reported_interval_exactly": true,
+      "perplexity_relative_change_percent": -0.20173689300548567
+    }
+  },
+  "interpretation": {
+    "pairs_vs_original": "small favorable story-bootstrap signal on this seed",
+    "pairs_vs_wider": "small favorable story-bootstrap signal on this seed",
+    "pairs_vs_independent": "no observed advantage; independent point estimate is slightly lower",
+    "recommendation": "Prioritize independent multiread as the simpler candidate for targeted memory tasks; retain original for serving and do not promote pairs on these results.",
+    "limitations": [
+      "One pretrained seed and one continuation seed",
+      "Three unadjusted predeclared intervals; no seed uncertainty",
+      "Language loss does not prove relational memory use",
+      "TinyStories 128-token windows do not establish broader language or long-context capability"
+    ]
+  },
+  "training_receipts": {
+    "original": {
+      "train_seconds": 5232.981608905957,
+      "train_targets_per_second": 6412.105852406219,
+      "cuda_peak_allocated_bytes_during_training": 247052800,
+      "peak_MiB": 235.60791015625,
+      "development_nats": 2.39659591888388,
+      "train_time_change_vs_original_percent": 0.0,
+      "peak_change_vs_original_percent": 0.0
+    },
+    "independent": {
+      "train_seconds": 6153.842040618027,
+      "train_targets_per_second": 5452.598844514727,
+      "cuda_peak_allocated_bytes_during_training": 253586944,
+      "peak_MiB": 241.83935546875,
+      "development_nats": 2.393759584054351,
+      "train_time_change_vs_original_percent": 17.59724188873255,
+      "peak_change_vs_original_percent": 2.6448370550748557
+    },
+    "pairs": {
+      "train_seconds": 6620.61472718107,
+      "train_targets_per_second": 5068.17469112673,
+      "cuda_peak_allocated_bytes_during_training": 259407360,
+      "peak_MiB": 247.39013671875,
+      "development_nats": 2.3937797229737043,
+      "train_time_change_vs_original_percent": 26.517064686669546,
+      "peak_change_vs_original_percent": 5.000777161805092
+    },
+    "wider": {
+      "train_seconds": 5254.128176094976,
+      "train_targets_per_second": 6386.298711299931,
+      "cuda_peak_allocated_bytes_during_training": 249162240,
+      "peak_MiB": 237.61962890625,
+      "development_nats": 2.3962529407193265,
+      "train_time_change_vs_original_percent": 0.4041016913384432,
+      "peak_change_vs_original_percent": 0.8538417698564782
+    }
+  },
+  "metadata_completeness_gate": "All four identities, receipts, exposures and recorded checkpoint digests agree with final_results.json; this metadata audit does not independently hash checkpoint tensor files.",
+  "training_cost_scope": "Cumulative timed training steps; excludes setup, evaluation and checkpointing. PyTorch CUDA allocated peak during training, not process RSS, allocator-reserved bytes or full serving memory."
+}

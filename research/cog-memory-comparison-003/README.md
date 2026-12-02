@@ -1,3 +1,5 @@
+> **Final results available:** all four matched fits completed. Independent memory reads and pair comparisons are effectively tied; pair comparisons cost more. See [the completed study and diagnostics](COG_Memory_Comparison_003_Final_Report.md). The text below preserves the implementation and submission record.
+
 # Native COG memory comparison 003
 
 Implements the attached four-read memory-comparison proposal inside COG's existing HH blocks. The old FFNs and write equations remain intact. No growing token cache or separate sequence architecture is added.
