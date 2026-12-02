@@ -1,0 +1,117 @@
+{
+  "passed": true,
+  "parity_cases": 21,
+  "max_forward_error": 3.3306690738754696e-15,
+  "max_gradient_error": 4.263256414560601e-14,
+  "indexed_equivalence": {
+    "passed": true,
+    "length": 97,
+    "off_address_bitwise_checks": 194,
+    "scan_forward_max_abs": 4.440892098500626e-16,
+    "scan_state_max_abs": 4.440892098500626e-16,
+    "decode_forward_max_abs": 4.440892098500626e-16,
+    "interpretation": "one-hot structural specialization; not a trained routing result"
+  },
+  "benchmark": {
+    "batch": 2,
+    "length": 128,
+    "keys": 24,
+    "values": 32,
+    "dtype": "float32",
+    "warmups": 3,
+    "repeats": 15,
+    "cpu_threads": 1,
+    "rows": [
+      {
+        "implementation": "native_chunk32",
+        "median_forward_seconds": 0.00024058500002865912,
+        "all_forward_seconds": [
+          0.00024714400024095085,
+          0.00024058500002865912,
+          0.00023845200030336855,
+          0.00026675300068745855,
+          0.00024155600021913415,
+          0.0002383820001341519,
+          0.00023879200034571113,
+          0.0002894469998864224,
+          0.00024320900047314353,
+          0.00023945300017658155,
+          0.0002388519997111871,
+          0.0002794330002870993,
+          0.00024387000030401396,
+          0.00023760100066283485,
+          0.00023664000036660582
+        ],
+        "saved_tensors": {
+          "saved_tensor_count": 72,
+          "saved_tensor_logical_bytes": 452608,
+          "unique_saved_backing_storage_bytes": 238592,
+          "scope": "forward graph saved tensors only; excludes outputs/other allocations and is not peak RAM"
+        }
+      },
+      {
+        "implementation": "pair_free_serial",
+        "median_forward_seconds": 0.002626747000249452,
+        "all_forward_seconds": [
+          0.002674948999811022,
+          0.002571114999227575,
+          0.0026592760004859883,
+          0.0027285579999443144,
+          0.004042397000375786,
+          0.0026286100001016166,
+          0.0025591779995011166,
+          0.00261574100022699,
+          0.002589411999906588,
+          0.002554491000410053,
+          0.0026273579996995977,
+          0.002499119999811228,
+          0.002626747000249452,
+          0.0026299219998691115,
+          0.0024768769999354845
+        ],
+        "saved_tensors": {
+          "saved_tensor_count": 1024,
+          "saved_tensor_logical_bytes": 1713152,
+          "unique_saved_backing_storage_bytes": 908288,
+          "scope": "forward graph saved tensors only; excludes outputs/other allocations and is not peak RAM"
+        }
+      },
+      {
+        "implementation": "pair_free_affine32",
+        "median_forward_seconds": 0.002652125000167871,
+        "all_forward_seconds": [
+          0.002652125000167871,
+          0.0027353180003046873,
+          0.0026554200003374717,
+          0.0026542779996816535,
+          0.0026439630000822945,
+          0.002660717999788176,
+          0.00264735800010385,
+          0.002619996999783325,
+          0.002622310999868205,
+          0.0027876950007339474,
+          0.002621219000502606,
+          0.0026233320004394045,
+          0.0026282089993401314,
+          0.0026698909996412112,
+          0.0027814360000775196
+        ],
+        "saved_tensors": {
+          "saved_tensor_count": 128,
+          "saved_tensor_logical_bytes": 12648448,
+          "unique_saved_backing_storage_bytes": 12598272,
+          "scope": "forward graph saved tensors only; excludes outputs/other allocations and is not peak RAM"
+        }
+      }
+    ],
+    "persistent_state_bytes": 6144,
+    "outputs_bytes": 32768,
+    "scientific_training_updates": 0,
+    "scope": "CPU engineering microbenchmark; not GPU or production serving evidence"
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "torch": "2.15.0+cpu",
+    "cpu": "AMD EPYC 9V74 80-Core Processor"
+  }
+}

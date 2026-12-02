@@ -1,0 +1,48 @@
+{
+  "study": "008_loss_only",
+  "status": "prepared_not_launched",
+  "arms": [
+    "cog",
+    "gru"
+  ],
+  "loss_regimes": [
+    "original",
+    "balanced_payload"
+  ],
+  "future_fits": [
+    "cog_balanced",
+    "gru_balanced"
+  ],
+  "reuse_completed_006_original_controls_only_after_qualification": true,
+  "initialize": "from_scratch",
+  "seed": 60601,
+  "decisions_per_arm": 2097152,
+  "batch_size": 16,
+  "tbptt": 128,
+  "learning_rate": 0.001,
+  "betas": [
+    0.9,
+    0.95
+  ],
+  "weight_decay": 0.01,
+  "clip_norm": 1.0,
+  "data_seed": 60601000,
+  "train_delays": [
+    0,
+    16,
+    64
+  ],
+  "train_families": [
+    0,
+    1
+  ],
+  "payload_group_coefficients": {
+    "update_copy": 0.5,
+    "action_scope": 0.5
+  },
+  "class_weights": null,
+  "new_features": null,
+  "panel_sha256": "7552916b52f5c3ead5ba5625b21c5a5c718f260961e1051edb862c17a5a161a6",
+  "optimizer_updates_performed": 0,
+  "scientific_fits_performed": 0
+}

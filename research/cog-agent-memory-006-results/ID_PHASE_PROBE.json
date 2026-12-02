@@ -1,0 +1,2713 @@
+{
+  "inference_only": true,
+  "optimizer_updates": 0,
+  "device": "CPU",
+  "torch": "2.15.0+cpu",
+  "source_sha256": "2c247c9bb68fa5a13956f9ecb3d7d1cb5540af98004d446cdb1a6ec2274f9cea",
+  "plan": {
+    "status": "frozen_before_this_supplemental_inference",
+    "created_unix": 1796212782.0006342,
+    "purpose": "Separate in-distribution learning failure from held-out-graph failure; diagnose candidate-index versus decoded-value shortcuts. No fitting.",
+    "specs": [
+      {
+        "seed": 606130000,
+        "family": 0,
+        "delay": 0
+      },
+      {
+        "seed": 606130001,
+        "family": 1,
+        "delay": 0
+      },
+      {
+        "seed": 606130002,
+        "family": 0,
+        "delay": 16
+      },
+      {
+        "seed": 606130003,
+        "family": 1,
+        "delay": 16
+      },
+      {
+        "seed": 606130004,
+        "family": 0,
+        "delay": 64
+      },
+      {
+        "seed": 606130005,
+        "family": 1,
+        "delay": 64
+      },
+      {
+        "seed": 606130006,
+        "family": 0,
+        "delay": 0
+      },
+      {
+        "seed": 606130007,
+        "family": 1,
+        "delay": 0
+      },
+      {
+        "seed": 606130008,
+        "family": 0,
+        "delay": 16
+      },
+      {
+        "seed": 606130009,
+        "family": 1,
+        "delay": 16
+      },
+      {
+        "seed": 606130010,
+        "family": 0,
+        "delay": 64
+      },
+      {
+        "seed": 606130011,
+        "family": 1,
+        "delay": 64
+      },
+      {
+        "seed": 606130012,
+        "family": 0,
+        "delay": 0
+      },
+      {
+        "seed": 606130013,
+        "family": 1,
+        "delay": 0
+      },
+      {
+        "seed": 606130014,
+        "family": 0,
+        "delay": 16
+      },
+      {
+        "seed": 606130015,
+        "family": 1,
+        "delay": 16
+      },
+      {
+        "seed": 606130016,
+        "family": 0,
+        "delay": 64
+      },
+      {
+        "seed": 606130017,
+        "family": 1,
+        "delay": 64
+      },
+      {
+        "seed": 606130018,
+        "family": 0,
+        "delay": 0
+      },
+      {
+        "seed": 606130019,
+        "family": 1,
+        "delay": 0
+      },
+      {
+        "seed": 606130020,
+        "family": 0,
+        "delay": 16
+      },
+      {
+        "seed": 606130021,
+        "family": 1,
+        "delay": 16
+      },
+      {
+        "seed": 606130022,
+        "family": 0,
+        "delay": 64
+      },
+      {
+        "seed": 606130023,
+        "family": 1,
+        "delay": 64
+      },
+      {
+        "seed": 606130024,
+        "family": 0,
+        "delay": 0
+      },
+      {
+        "seed": 606130025,
+        "family": 1,
+        "delay": 0
+      },
+      {
+        "seed": 606130026,
+        "family": 0,
+        "delay": 16
+      },
+      {
+        "seed": 606130027,
+        "family": 1,
+        "delay": 16
+      },
+      {
+        "seed": 606130028,
+        "family": 0,
+        "delay": 64
+      },
+      {
+        "seed": 606130029,
+        "family": 1,
+        "delay": 64
+      },
+      {
+        "seed": 606130030,
+        "family": 0,
+        "delay": 0
+      },
+      {
+        "seed": 606130031,
+        "family": 1,
+        "delay": 0
+      }
+    ],
+    "existing_fresh_short_panel": "DIAGNOSTIC_PANEL.json delay=0 subset, previously probed; new index-distribution analysis is post hoc",
+    "preserve_prior_results": "PHASE_PROBE.json",
+    "scope": "teacher-forced conditional local accuracy, not closed-loop success",
+    "panel_sha256": "64edf66dc7dccf4825462e98d10eec6e9d5e69d56d59f8b364d74206df1c3719"
+  },
+  "prior_phase_probe_sha256": "1ad5d513f573a5a8a5131957cef34b3bb7eaf3eea8e76f4314a24db318c4de52",
+  "source_observation": "Frozen006 weights and observation semantics unchanged",
+  "arms": {
+    "cog": {
+      "checkpoint_sha256": "28225f51c38006c03db555a4645c0879106b89a1f5626fef92da94e4a5f0c273",
+      "in_distribution_teacher": {
+        "episodes": 32,
+        "events": 14352,
+        "head_totals": {
+          "operation": {
+            "count": 13296,
+            "correct": 13294,
+            "accuracy": 0.9998495788206979
+          },
+          "owner": {
+            "count": 5584,
+            "correct": 5555,
+            "accuracy": 0.9948065902578797
+          },
+          "field": {
+            "count": 5584,
+            "correct": 5584,
+            "accuracy": 1.0
+          },
+          "payload": {
+            "count": 704,
+            "correct": 574,
+            "accuracy": 0.8153409090909091
+          },
+          "action": {
+            "count": 1056,
+            "correct": 1036,
+            "accuracy": 0.9810606060606061
+          }
+        },
+        "by_phase": {
+          "update": {
+            "operation": {
+              "count": 1616,
+              "correct": 1616,
+              "accuracy": 1.0
+            },
+            "owner": {
+              "count": 1456,
+              "correct": 1456,
+              "accuracy": 1.0
+            },
+            "field": {
+              "count": 1456,
+              "correct": 1456,
+              "accuracy": 1.0
+            },
+            "payload": {
+              "count": 544,
+              "correct": 532,
+              "accuracy": 0.9779411764705882
+            },
+            "action": {
+              "count": 0,
+              "correct": 0,
+              "accuracy": null
+            }
+          },
+          "read": {
+            "operation": {
+              "count": 5280,
+              "correct": 5278,
+              "accuracy": 0.9996212121212121
+            },
+            "owner": {
+              "count": 4128,
+              "correct": 4099,
+              "accuracy": 0.9929748062015504
+            },
+            "field": {
+              "count": 4128,
+              "correct": 4128,
+              "accuracy": 1.0
+            },
+            "payload": {
+              "count": 0,
+              "correct": 0,
+              "accuracy": null
+            },
+            "action": {
+              "count": 0,
+              "correct": 0,
+              "accuracy": null
+            }
+          },
+          "action": {
+            "operation": {
+              "count": 0,
+              "correct": 0,
+              "accuracy": null
+            },
+            "owner": {
+              "count": 0,
+              "correct": 0,
+              "accuracy": null
+            },
+            "field": {
+              "count": 0,
+              "correct": 0,
+              "accuracy": null
+            },
+            "payload": {
+              "count": 160,
+              "correct": 42,
+              "accuracy": 0.2625
+            },
+            "action": {
+              "count": 1056,
+              "correct": 1036,
+              "accuracy": 0.9810606060606061
+            }
+          },
+          "delay": {
+            "operation": {
+              "count": 6400,
+              "correct": 6400,
+              "accuracy": 1.0
+            },
+            "owner": {
+              "count": 0,
+              "correct": 0,
+              "accuracy": null
+            },
+            "field": {
+              "count": 0,
+              "correct": 0,
+              "accuracy": null
+            },
+            "payload": {
+              "count": 0,
+              "correct": 0,
+              "accuracy": null
+            },
+            "action": {
+              "count": 0,
+              "correct": 0,
+              "accuracy": null
+            }
+          }
+        },
+        "payload_by_true_action": {
+          "start": {
+            "count": 128,
+            "correct": 36,
+            "accuracy": 0.28125
+          },
+          "wait": {
+            "count": 0,
+            "correct": 0,
+            "accuracy": null
+          },
+          "skip": {
+            "count": 0,
+            "correct": 0,
+            "accuracy": null
+          },
+          "decline": {
+            "count": 0,
+            "correct": 0,
+            "accuracy": null
+          },
+          "done": {
+            "count": 32,
+            "correct": 6,
+            "accuracy": 0.1875
+          },
+          "clarify": {
+            "count": 0,
+            "correct": 0,
+            "accuracy": null
+          }
+        },
+        "action_class_recall": {
+          "start": {
+            "count": 128,
+            "correct": 114,
+            "recall": 0.890625
+          },
+          "wait": {
+            "count": 160,
+            "correct": 160,
+            "recall": 1.0
+          },
+          "skip": {
+            "count": 688,
+            "correct": 688,
+            "recall": 1.0
+          },
+          "decline": {
+            "count": 48,
+            "correct": 42,
+            "recall": 0.875
+          },
+          "done": {
+            "count": 32,
+            "correct": 32,
+            "recall": 1.0
+          },
+          "clarify": {
+            "count": 0,
+            "correct": 0,
+            "recall": null
+          }
+        },
+        "remembered_scope_value_confusion": [
+          [
+            8,
+            10,
+            9,
+            12
+          ],
+          [
+            11,
+            10,
+            9,
+            8
+          ],
+          [
+            12,
+            14,
+            16,
+            6
+          ],
+          [
+            8,
+            7,
+            12,
+            8
+          ]
+        ],
+        "remembered_scope_true_value_counts": [
+          39,
+          38,
+          48,
+          35
+        ],
+        "remembered_scope_predicted_value_counts": [
+          39,
+          41,
+          46,
+          34
+        ],
+        "scoped_actions_where_predicted_payload_equals_current_packet_payload": 39,
+        "confusion_matrices": {
+          "operation": [
+            [
+              7711,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              4127,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              544,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              912,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "owner": [
+            [
+              1384,
+              0,
+              0,
+              3
+            ],
+            [
+              4,
+              1370,
+              12,
+              2
+            ],
+            [
+              0,
+              0,
+              1390,
+              0
+            ],
+            [
+              4,
+              1,
+              3,
+              1411
+            ]
+          ],
+          "field": [
+            [
+              1184,
+              0,
+              0
+            ],
+            [
+              0,
+              1184,
+              0
+            ],
+            [
+              0,
+              0,
+              3216
+            ]
+          ],
+          "payload": [
+            [
+              160,
+              1,
+              1,
+              32
+            ],
+            [
+              2,
+              124,
+              2,
+              46
+            ],
+            [
+              2,
+              1,
+              144,
+              39
+            ],
+            [
+              1,
+              2,
+              1,
+              146
+            ]
+          ],
+          "action": [
+            [
+              114,
+              0,
+              0,
+              14,
+              0,
+              0
+            ],
+            [
+              0,
+              160,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              688,
+              0,
+              0,
+              0
+            ],
+            [
+              6,
+              0,
+              0,
+              42,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              32,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "confusion_orientation": "rows true class, columns predicted class",
+        "action_classes": [
+          "start",
+          "wait",
+          "skip",
+          "decline",
+          "done",
+          "clarify"
+        ],
+        "panel_sha256": "64edf66dc7dccf4825462e98d10eec6e9d5e69d56d59f8b364d74206df1c3719"
+      },
+      "in_distribution_payload_indices": {
+        "by_phase": {
+          "update": {
+            "positive_labels": 544,
+            "true_candidate_indices": [
+              161,
+              126,
+              145,
+              112
+            ],
+            "predicted_candidate_indices": [
+              165,
+              128,
+              141,
+              110
+            ],
+            "candidate_index_confusion": [
+              [
+                160,
+                1,
+                0,
+                0
+              ],
+              [
+                2,
+                124,
+                0,
+                0
+              ],
+              [
+                2,
+                1,
+                140,
+                2
+              ],
+              [
+                1,
+                2,
+                1,
+                108
+              ]
+            ],
+            "dominant_predicted_index": 0,
+            "dominant_index_fraction": 0.30330882352941174
+          },
+          "read": {
+            "positive_labels": 0,
+            "true_candidate_indices": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "predicted_candidate_indices": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "candidate_index_confusion": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "dominant_predicted_index": null,
+            "dominant_index_fraction": null
+          },
+          "action": {
+            "positive_labels": 160,
+            "true_candidate_indices": [
+              33,
+              48,
+              41,
+              38
+            ],
+            "predicted_candidate_indices": [
+              0,
+              0,
+              7,
+              153
+            ],
+            "candidate_index_confusion": [
+              [
+                0,
+                0,
+                1,
+                32
+              ],
+              [
+                0,
+                0,
+                2,
+                46
+              ],
+              [
+                0,
+                0,
+                4,
+                37
+              ],
+              [
+                0,
+                0,
+                0,
+                38
+              ]
+            ],
+            "dominant_predicted_index": 3,
+            "dominant_index_fraction": 0.95625
+          },
+          "delay": {
+            "positive_labels": 0,
+            "true_candidate_indices": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "predicted_candidate_indices": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "candidate_index_confusion": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "dominant_predicted_index": null,
+            "dominant_index_fraction": null
+          }
+        },
+        "action_decoded_value_confusion": [
+          [
+            8,
+            10,
+            9,
+            12
+          ],
+          [
+            11,
+            10,
+            9,
+            8
+          ],
+          [
+            12,
+            14,
+            16,
+            6
+          ],
+          [
+            8,
+            7,
+            12,
+            8
+          ]
+        ],
+        "action_true_values": [
+          39,
+          38,
+          48,
+          35
+        ],
+        "action_predicted_values": [
+          39,
+          41,
+          46,
+          34
+        ]
+      },
+      "existing_fresh_heldout_payload_indices": {
+        "by_phase": {
+          "update": {
+            "positive_labels": 544,
+            "true_candidate_indices": [
+              134,
+              155,
+              132,
+              123
+            ],
+            "predicted_candidate_indices": [
+              137,
+              159,
+              126,
+              122
+            ],
+            "candidate_index_confusion": [
+              [
+                134,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                155,
+                0,
+                0
+              ],
+              [
+                2,
+                1,
+                126,
+                3
+              ],
+              [
+                1,
+                3,
+                0,
+                119
+              ]
+            ],
+            "dominant_predicted_index": 1,
+            "dominant_index_fraction": 0.2922794117647059
+          },
+          "read": {
+            "positive_labels": 0,
+            "true_candidate_indices": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "predicted_candidate_indices": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "candidate_index_confusion": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "dominant_predicted_index": null,
+            "dominant_index_fraction": null
+          },
+          "action": {
+            "positive_labels": 160,
+            "true_candidate_indices": [
+              42,
+              45,
+              36,
+              37
+            ],
+            "predicted_candidate_indices": [
+              1,
+              0,
+              5,
+              154
+            ],
+            "candidate_index_confusion": [
+              [
+                0,
+                0,
+                1,
+                41
+              ],
+              [
+                0,
+                0,
+                1,
+                44
+              ],
+              [
+                0,
+                0,
+                2,
+                34
+              ],
+              [
+                1,
+                0,
+                1,
+                35
+              ]
+            ],
+            "dominant_predicted_index": 3,
+            "dominant_index_fraction": 0.9625
+          },
+          "delay": {
+            "positive_labels": 0,
+            "true_candidate_indices": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "predicted_candidate_indices": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "candidate_index_confusion": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "dominant_predicted_index": null,
+            "dominant_index_fraction": null
+          }
+        },
+        "action_decoded_value_confusion": [
+          [
+            10,
+            5,
+            7,
+            6
+          ],
+          [
+            14,
+            10,
+            14,
+            6
+          ],
+          [
+            11,
+            10,
+            6,
+            10
+          ],
+          [
+            15,
+            13,
+            12,
+            11
+          ]
+        ],
+        "action_true_values": [
+          28,
+          44,
+          37,
+          51
+        ],
+        "action_predicted_values": [
+          50,
+          38,
+          39,
+          33
+        ]
+      }
+    },
+    "gru": {
+      "checkpoint_sha256": "5a17218114e415ce981b1777348bfbb0cc1ee7b1f886ad43a1fc97a3661e36e6",
+      "in_distribution_teacher": {
+        "episodes": 32,
+        "events": 14352,
+        "head_totals": {
+          "operation": {
+            "count": 13296,
+            "correct": 13291,
+            "accuracy": 0.9996239470517448
+          },
+          "owner": {
+            "count": 5584,
+            "correct": 5572,
+            "accuracy": 0.9978510028653295
+          },
+          "field": {
+            "count": 5584,
+            "correct": 5584,
+            "accuracy": 1.0
+          },
+          "payload": {
+            "count": 704,
+            "correct": 575,
+            "accuracy": 0.8167613636363636
+          },
+          "action": {
+            "count": 1056,
+            "correct": 1052,
+            "accuracy": 0.9962121212121212
+          }
+        },
+        "by_phase": {
+          "update": {
+            "operation": {
+              "count": 1616,
+              "correct": 1616,
+              "accuracy": 1.0
+            },
+            "owner": {
+              "count": 1456,
+              "correct": 1456,
+              "accuracy": 1.0
+            },
+            "field": {
+              "count": 1456,
+              "correct": 1456,
+              "accuracy": 1.0
+            },
+            "payload": {
+              "count": 544,
+              "correct": 538,
+              "accuracy": 0.9889705882352942
+            },
+            "action": {
+              "count": 0,
+              "correct": 0,
+              "accuracy": null
+            }
+          },
+          "read": {
+            "operation": {
+              "count": 5280,
+              "correct": 5275,
+              "accuracy": 0.9990530303030303
+            },
+            "owner": {
+              "count": 4128,
+              "correct": 4116,
+              "accuracy": 0.997093023255814
+            },
+            "field": {
+              "count": 4128,
+              "correct": 4128,
+              "accuracy": 1.0
+            },
+            "payload": {
+              "count": 0,
+              "correct": 0,
+              "accuracy": null
+            },
+            "action": {
+              "count": 0,
+              "correct": 0,
+              "accuracy": null
+            }
+          },
+          "action": {
+            "operation": {
+              "count": 0,
+              "correct": 0,
+              "accuracy": null
+            },
+            "owner": {
+              "count": 0,
+              "correct": 0,
+              "accuracy": null
+            },
+            "field": {
+              "count": 0,
+              "correct": 0,
+              "accuracy": null
+            },
+            "payload": {
+              "count": 160,
+              "correct": 37,
+              "accuracy": 0.23125
+            },
+            "action": {
+              "count": 1056,
+              "correct": 1052,
+              "accuracy": 0.9962121212121212
+            }
+          },
+          "delay": {
+            "operation": {
+              "count": 6400,
+              "correct": 6400,
+              "accuracy": 1.0
+            },
+            "owner": {
+              "count": 0,
+              "correct": 0,
+              "accuracy": null
+            },
+            "field": {
+              "count": 0,
+              "correct": 0,
+              "accuracy": null
+            },
+            "payload": {
+              "count": 0,
+              "correct": 0,
+              "accuracy": null
+            },
+            "action": {
+              "count": 0,
+              "correct": 0,
+              "accuracy": null
+            }
+          }
+        },
+        "payload_by_true_action": {
+          "start": {
+            "count": 128,
+            "correct": 31,
+            "accuracy": 0.2421875
+          },
+          "wait": {
+            "count": 0,
+            "correct": 0,
+            "accuracy": null
+          },
+          "skip": {
+            "count": 0,
+            "correct": 0,
+            "accuracy": null
+          },
+          "decline": {
+            "count": 0,
+            "correct": 0,
+            "accuracy": null
+          },
+          "done": {
+            "count": 32,
+            "correct": 6,
+            "accuracy": 0.1875
+          },
+          "clarify": {
+            "count": 0,
+            "correct": 0,
+            "accuracy": null
+          }
+        },
+        "action_class_recall": {
+          "start": {
+            "count": 128,
+            "correct": 128,
+            "recall": 1.0
+          },
+          "wait": {
+            "count": 160,
+            "correct": 160,
+            "recall": 1.0
+          },
+          "skip": {
+            "count": 688,
+            "correct": 688,
+            "recall": 1.0
+          },
+          "decline": {
+            "count": 48,
+            "correct": 44,
+            "recall": 0.9166666666666666
+          },
+          "done": {
+            "count": 32,
+            "correct": 32,
+            "recall": 1.0
+          },
+          "clarify": {
+            "count": 0,
+            "correct": 0,
+            "recall": null
+          }
+        },
+        "remembered_scope_value_confusion": [
+          [
+            8,
+            13,
+            9,
+            9
+          ],
+          [
+            7,
+            8,
+            18,
+            5
+          ],
+          [
+            7,
+            8,
+            14,
+            19
+          ],
+          [
+            11,
+            5,
+            12,
+            7
+          ]
+        ],
+        "remembered_scope_true_value_counts": [
+          39,
+          38,
+          48,
+          35
+        ],
+        "remembered_scope_predicted_value_counts": [
+          33,
+          34,
+          53,
+          40
+        ],
+        "scoped_actions_where_predicted_payload_equals_current_packet_payload": 33,
+        "confusion_matrices": {
+          "operation": [
+            [
+              7712,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              5,
+              4123,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              544,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              912,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "owner": [
+            [
+              1384,
+              1,
+              0,
+              2
+            ],
+            [
+              2,
+              1381,
+              0,
+              5
+            ],
+            [
+              0,
+              0,
+              1390,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              1417
+            ]
+          ],
+          "field": [
+            [
+              1184,
+              0,
+              0
+            ],
+            [
+              0,
+              1184,
+              0
+            ],
+            [
+              0,
+              0,
+              3216
+            ]
+          ],
+          "payload": [
+            [
+              159,
+              1,
+              25,
+              9
+            ],
+            [
+              1,
+              124,
+              40,
+              9
+            ],
+            [
+              1,
+              2,
+              174,
+              9
+            ],
+            [
+              0,
+              0,
+              32,
+              118
+            ]
+          ],
+          "action": [
+            [
+              128,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              160,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              688,
+              0,
+              0,
+              0
+            ],
+            [
+              4,
+              0,
+              0,
+              44,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              32,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "confusion_orientation": "rows true class, columns predicted class",
+        "action_classes": [
+          "start",
+          "wait",
+          "skip",
+          "decline",
+          "done",
+          "clarify"
+        ],
+        "panel_sha256": "64edf66dc7dccf4825462e98d10eec6e9d5e69d56d59f8b364d74206df1c3719"
+      },
+      "in_distribution_payload_indices": {
+        "by_phase": {
+          "update": {
+            "positive_labels": 544,
+            "true_candidate_indices": [
+              161,
+              126,
+              145,
+              112
+            ],
+            "predicted_candidate_indices": [
+              160,
+              127,
+              143,
+              114
+            ],
+            "candidate_index_confusion": [
+              [
+                159,
+                1,
+                0,
+                1
+              ],
+              [
+                1,
+                124,
+                0,
+                1
+              ],
+              [
+                0,
+                2,
+                143,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                112
+              ]
+            ],
+            "dominant_predicted_index": 0,
+            "dominant_index_fraction": 0.29411764705882354
+          },
+          "read": {
+            "positive_labels": 0,
+            "true_candidate_indices": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "predicted_candidate_indices": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "candidate_index_confusion": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "dominant_predicted_index": null,
+            "dominant_index_fraction": null
+          },
+          "action": {
+            "positive_labels": 160,
+            "true_candidate_indices": [
+              33,
+              48,
+              41,
+              38
+            ],
+            "predicted_candidate_indices": [
+              1,
+              0,
+              128,
+              31
+            ],
+            "candidate_index_confusion": [
+              [
+                0,
+                0,
+                25,
+                8
+              ],
+              [
+                0,
+                0,
+                40,
+                8
+              ],
+              [
+                1,
+                0,
+                31,
+                9
+              ],
+              [
+                0,
+                0,
+                32,
+                6
+              ]
+            ],
+            "dominant_predicted_index": 2,
+            "dominant_index_fraction": 0.8
+          },
+          "delay": {
+            "positive_labels": 0,
+            "true_candidate_indices": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "predicted_candidate_indices": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "candidate_index_confusion": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "dominant_predicted_index": null,
+            "dominant_index_fraction": null
+          }
+        },
+        "action_decoded_value_confusion": [
+          [
+            8,
+            13,
+            9,
+            9
+          ],
+          [
+            7,
+            8,
+            18,
+            5
+          ],
+          [
+            7,
+            8,
+            14,
+            19
+          ],
+          [
+            11,
+            5,
+            12,
+            7
+          ]
+        ],
+        "action_true_values": [
+          39,
+          38,
+          48,
+          35
+        ],
+        "action_predicted_values": [
+          33,
+          34,
+          53,
+          40
+        ]
+      },
+      "existing_fresh_heldout_payload_indices": {
+        "by_phase": {
+          "update": {
+            "positive_labels": 544,
+            "true_candidate_indices": [
+              134,
+              155,
+              132,
+              123
+            ],
+            "predicted_candidate_indices": [
+              130,
+              156,
+              128,
+              130
+            ],
+            "candidate_index_confusion": [
+              [
+                129,
+                0,
+                0,
+                5
+              ],
+              [
+                0,
+                155,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                128,
+                2
+              ],
+              [
+                0,
+                0,
+                0,
+                123
+              ]
+            ],
+            "dominant_predicted_index": 1,
+            "dominant_index_fraction": 0.2867647058823529
+          },
+          "read": {
+            "positive_labels": 0,
+            "true_candidate_indices": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "predicted_candidate_indices": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "candidate_index_confusion": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "dominant_predicted_index": null,
+            "dominant_index_fraction": null
+          },
+          "action": {
+            "positive_labels": 160,
+            "true_candidate_indices": [
+              42,
+              45,
+              36,
+              37
+            ],
+            "predicted_candidate_indices": [
+              3,
+              0,
+              128,
+              29
+            ],
+            "candidate_index_confusion": [
+              [
+                1,
+                0,
+                33,
+                8
+              ],
+              [
+                0,
+                0,
+                38,
+                7
+              ],
+              [
+                1,
+                0,
+                27,
+                8
+              ],
+              [
+                1,
+                0,
+                30,
+                6
+              ]
+            ],
+            "dominant_predicted_index": 2,
+            "dominant_index_fraction": 0.8
+          },
+          "delay": {
+            "positive_labels": 0,
+            "true_candidate_indices": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "predicted_candidate_indices": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "candidate_index_confusion": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "dominant_predicted_index": null,
+            "dominant_index_fraction": null
+          }
+        },
+        "action_decoded_value_confusion": [
+          [
+            6,
+            6,
+            10,
+            6
+          ],
+          [
+            13,
+            13,
+            9,
+            9
+          ],
+          [
+            8,
+            6,
+            9,
+            14
+          ],
+          [
+            19,
+            16,
+            10,
+            6
+          ]
+        ],
+        "action_true_values": [
+          28,
+          44,
+          37,
+          51
+        ],
+        "action_predicted_values": [
+          46,
+          41,
+          38,
+          35
+        ]
+      }
+    },
+    "mlp": {
+      "checkpoint_sha256": "e597433fc32d83d69b021aa868f51e26ecdc137d7390452e440c67feac5026c0",
+      "in_distribution_teacher": {
+        "episodes": 32,
+        "events": 14352,
+        "head_totals": {
+          "operation": {
+            "count": 13296,
+            "correct": 13292,
+            "accuracy": 0.9996991576413959
+          },
+          "owner": {
+            "count": 5584,
+            "correct": 5583,
+            "accuracy": 0.9998209169054442
+          },
+          "field": {
+            "count": 5584,
+            "correct": 5584,
+            "accuracy": 1.0
+          },
+          "payload": {
+            "count": 704,
+            "correct": 567,
+            "accuracy": 0.8053977272727273
+          },
+          "action": {
+            "count": 1056,
+            "correct": 743,
+            "accuracy": 0.7035984848484849
+          }
+        },
+        "by_phase": {
+          "update": {
+            "operation": {
+              "count": 1616,
+              "correct": 1614,
+              "accuracy": 0.9987623762376238
+            },
+            "owner": {
+              "count": 1456,
+              "correct": 1455,
+              "accuracy": 0.9993131868131868
+            },
+            "field": {
+              "count": 1456,
+              "correct": 1456,
+              "accuracy": 1.0
+            },
+            "payload": {
+              "count": 544,
+              "correct": 522,
+              "accuracy": 0.9595588235294118
+            },
+            "action": {
+              "count": 0,
+              "correct": 0,
+              "accuracy": null
+            }
+          },
+          "read": {
+            "operation": {
+              "count": 5280,
+              "correct": 5278,
+              "accuracy": 0.9996212121212121
+            },
+            "owner": {
+              "count": 4128,
+              "correct": 4128,
+              "accuracy": 1.0
+            },
+            "field": {
+              "count": 4128,
+              "correct": 4128,
+              "accuracy": 1.0
+            },
+            "payload": {
+              "count": 0,
+              "correct": 0,
+              "accuracy": null
+            },
+            "action": {
+              "count": 0,
+              "correct": 0,
+              "accuracy": null
+            }
+          },
+          "action": {
+            "operation": {
+              "count": 0,
+              "correct": 0,
+              "accuracy": null
+            },
+            "owner": {
+              "count": 0,
+              "correct": 0,
+              "accuracy": null
+            },
+            "field": {
+              "count": 0,
+              "correct": 0,
+              "accuracy": null
+            },
+            "payload": {
+              "count": 160,
+              "correct": 45,
+              "accuracy": 0.28125
+            },
+            "action": {
+              "count": 1056,
+              "correct": 743,
+              "accuracy": 0.7035984848484849
+            }
+          },
+          "delay": {
+            "operation": {
+              "count": 6400,
+              "correct": 6400,
+              "accuracy": 1.0
+            },
+            "owner": {
+              "count": 0,
+              "correct": 0,
+              "accuracy": null
+            },
+            "field": {
+              "count": 0,
+              "correct": 0,
+              "accuracy": null
+            },
+            "payload": {
+              "count": 0,
+              "correct": 0,
+              "accuracy": null
+            },
+            "action": {
+              "count": 0,
+              "correct": 0,
+              "accuracy": null
+            }
+          }
+        },
+        "payload_by_true_action": {
+          "start": {
+            "count": 128,
+            "correct": 37,
+            "accuracy": 0.2890625
+          },
+          "wait": {
+            "count": 0,
+            "correct": 0,
+            "accuracy": null
+          },
+          "skip": {
+            "count": 0,
+            "correct": 0,
+            "accuracy": null
+          },
+          "decline": {
+            "count": 0,
+            "correct": 0,
+            "accuracy": null
+          },
+          "done": {
+            "count": 32,
+            "correct": 8,
+            "accuracy": 0.25
+          },
+          "clarify": {
+            "count": 0,
+            "correct": 0,
+            "accuracy": null
+          }
+        },
+        "action_class_recall": {
+          "start": {
+            "count": 128,
+            "correct": 0,
+            "recall": 0.0
+          },
+          "wait": {
+            "count": 160,
+            "correct": 23,
+            "recall": 0.14375
+          },
+          "skip": {
+            "count": 688,
+            "correct": 688,
+            "recall": 1.0
+          },
+          "decline": {
+            "count": 48,
+            "correct": 0,
+            "recall": 0.0
+          },
+          "done": {
+            "count": 32,
+            "correct": 32,
+            "recall": 1.0
+          },
+          "clarify": {
+            "count": 0,
+            "correct": 0,
+            "recall": null
+          }
+        },
+        "remembered_scope_value_confusion": [
+          [
+            13,
+            12,
+            8,
+            6
+          ],
+          [
+            8,
+            11,
+            8,
+            11
+          ],
+          [
+            12,
+            14,
+            16,
+            6
+          ],
+          [
+            7,
+            13,
+            10,
+            5
+          ]
+        ],
+        "remembered_scope_true_value_counts": [
+          39,
+          38,
+          48,
+          35
+        ],
+        "remembered_scope_predicted_value_counts": [
+          40,
+          50,
+          42,
+          28
+        ],
+        "scoped_actions_where_predicted_payload_equals_current_packet_payload": 40,
+        "confusion_matrices": {
+          "operation": [
+            [
+              7710,
+              0,
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              4128,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              542,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              912,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "owner": [
+            [
+              1386,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1388,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1390,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1419
+            ]
+          ],
+          "field": [
+            [
+              1184,
+              0,
+              0
+            ],
+            [
+              0,
+              1184,
+              0
+            ],
+            [
+              0,
+              0,
+              3216
+            ]
+          ],
+          "payload": [
+            [
+              153,
+              13,
+              3,
+              25
+            ],
+            [
+              3,
+              141,
+              3,
+              27
+            ],
+            [
+              6,
+              16,
+              137,
+              27
+            ],
+            [
+              0,
+              12,
+              2,
+              136
+            ]
+          ],
+          "action": [
+            [
+              0,
+              0,
+              128,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              23,
+              137,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              688,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              48,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              32,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "confusion_orientation": "rows true class, columns predicted class",
+        "action_classes": [
+          "start",
+          "wait",
+          "skip",
+          "decline",
+          "done",
+          "clarify"
+        ],
+        "panel_sha256": "64edf66dc7dccf4825462e98d10eec6e9d5e69d56d59f8b364d74206df1c3719"
+      },
+      "in_distribution_payload_indices": {
+        "by_phase": {
+          "update": {
+            "positive_labels": 544,
+            "true_candidate_indices": [
+              161,
+              126,
+              145,
+              112
+            ],
+            "predicted_candidate_indices": [
+              154,
+              129,
+              138,
+              123
+            ],
+            "candidate_index_confusion": [
+              [
+                152,
+                2,
+                2,
+                5
+              ],
+              [
+                1,
+                123,
+                0,
+                2
+              ],
+              [
+                1,
+                3,
+                136,
+                5
+              ],
+              [
+                0,
+                1,
+                0,
+                111
+              ]
+            ],
+            "dominant_predicted_index": 0,
+            "dominant_index_fraction": 0.28308823529411764
+          },
+          "read": {
+            "positive_labels": 0,
+            "true_candidate_indices": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "predicted_candidate_indices": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "candidate_index_confusion": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "dominant_predicted_index": null,
+            "dominant_index_fraction": null
+          },
+          "action": {
+            "positive_labels": 160,
+            "true_candidate_indices": [
+              33,
+              48,
+              41,
+              38
+            ],
+            "predicted_candidate_indices": [
+              8,
+              53,
+              7,
+              92
+            ],
+            "candidate_index_confusion": [
+              [
+                1,
+                11,
+                1,
+                20
+              ],
+              [
+                2,
+                18,
+                3,
+                25
+              ],
+              [
+                5,
+                13,
+                1,
+                22
+              ],
+              [
+                0,
+                11,
+                2,
+                25
+              ]
+            ],
+            "dominant_predicted_index": 3,
+            "dominant_index_fraction": 0.575
+          },
+          "delay": {
+            "positive_labels": 0,
+            "true_candidate_indices": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "predicted_candidate_indices": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "candidate_index_confusion": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "dominant_predicted_index": null,
+            "dominant_index_fraction": null
+          }
+        },
+        "action_decoded_value_confusion": [
+          [
+            13,
+            12,
+            8,
+            6
+          ],
+          [
+            8,
+            11,
+            8,
+            11
+          ],
+          [
+            12,
+            14,
+            16,
+            6
+          ],
+          [
+            7,
+            13,
+            10,
+            5
+          ]
+        ],
+        "action_true_values": [
+          39,
+          38,
+          48,
+          35
+        ],
+        "action_predicted_values": [
+          40,
+          50,
+          42,
+          28
+        ]
+      },
+      "existing_fresh_heldout_payload_indices": {
+        "by_phase": {
+          "update": {
+            "positive_labels": 544,
+            "true_candidate_indices": [
+              134,
+              155,
+              132,
+              123
+            ],
+            "predicted_candidate_indices": [
+              120,
+              161,
+              123,
+              140
+            ],
+            "candidate_index_confusion": [
+              [
+                120,
+                5,
+                0,
+                9
+              ],
+              [
+                0,
+                153,
+                0,
+                2
+              ],
+              [
+                0,
+                2,
+                123,
+                7
+              ],
+              [
+                0,
+                1,
+                0,
+                122
+              ]
+            ],
+            "dominant_predicted_index": 1,
+            "dominant_index_fraction": 0.2959558823529412
+          },
+          "read": {
+            "positive_labels": 0,
+            "true_candidate_indices": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "predicted_candidate_indices": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "candidate_index_confusion": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "dominant_predicted_index": null,
+            "dominant_index_fraction": null
+          },
+          "action": {
+            "positive_labels": 160,
+            "true_candidate_indices": [
+              42,
+              45,
+              36,
+              37
+            ],
+            "predicted_candidate_indices": [
+              19,
+              87,
+              2,
+              52
+            ],
+            "candidate_index_confusion": [
+              [
+                9,
+                18,
+                1,
+                14
+              ],
+              [
+                4,
+                24,
+                0,
+                17
+              ],
+              [
+                2,
+                21,
+                1,
+                12
+              ],
+              [
+                4,
+                24,
+                0,
+                9
+              ]
+            ],
+            "dominant_predicted_index": 1,
+            "dominant_index_fraction": 0.54375
+          },
+          "delay": {
+            "positive_labels": 0,
+            "true_candidate_indices": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "predicted_candidate_indices": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "candidate_index_confusion": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "dominant_predicted_index": null,
+            "dominant_index_fraction": null
+          }
+        },
+        "action_decoded_value_confusion": [
+          [
+            6,
+            6,
+            9,
+            7
+          ],
+          [
+            7,
+            14,
+            11,
+            12
+          ],
+          [
+            10,
+            11,
+            13,
+            3
+          ],
+          [
+            18,
+            10,
+            13,
+            10
+          ]
+        ],
+        "action_true_values": [
+          28,
+          44,
+          37,
+          51
+        ],
+        "action_predicted_values": [
+          41,
+          41,
+          46,
+          32
+        ]
+      }
+    }
+  },
+  "complete": true,
+  "seconds": 10.685135677998915
+}
