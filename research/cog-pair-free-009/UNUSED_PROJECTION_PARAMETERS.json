@@ -1,0 +1,71 @@
+{
+  "nominal_cog_parameters": 132028,
+  "structurally_unused_parameters": 2080,
+  "operational_cog_parameters_assuming_no_other_dead_parameters": 129948,
+  "nominal_gru_parameters": 132643,
+  "nominal_cog_minus_gru": -615,
+  "operational_cog_minus_gru": -2695,
+  "operational_cog_percent_smaller_than_gru": 2.031769486516439,
+  "unused_percent_of_nominal_cog": 1.5754233950374164,
+  "projection_rows": [
+    {
+      "block": 0,
+      "projection": "address",
+      "input_width": 64,
+      "output_width": 32,
+      "discarded_rows": 8,
+      "unused_weight_parameters": 512,
+      "unused_bias_parameters": 8
+    },
+    {
+      "block": 0,
+      "projection": "readaddr",
+      "input_width": 64,
+      "output_width": 32,
+      "discarded_rows": 8,
+      "unused_weight_parameters": 512,
+      "unused_bias_parameters": 8
+    },
+    {
+      "block": 1,
+      "projection": "address",
+      "input_width": 64,
+      "output_width": 32,
+      "discarded_rows": 8,
+      "unused_weight_parameters": 512,
+      "unused_bias_parameters": 8
+    },
+    {
+      "block": 1,
+      "projection": "readaddr",
+      "input_width": 64,
+      "output_width": 32,
+      "discarded_rows": 8,
+      "unused_weight_parameters": 512,
+      "unused_bias_parameters": 8
+    }
+  ],
+  "trained_checkpoint_sha256": "28225f51c38006c03db555a4645c0879106b89a1f5626fef92da94e4a5f0c273",
+  "deterministic_parameter_perturbation_check": {
+    "seed": 91041,
+    "shape": [
+      2,
+      7,
+      123
+    ],
+    "unused_weights_added": 7.0,
+    "unused_biases_subtracted": 11.0,
+    "head_logits_bitwise_unchanged": {
+      "operation": true,
+      "owner": true,
+      "field": true,
+      "payload": true,
+      "action": true
+    },
+    "carried_state_bitwise_unchanged": true
+  },
+  "device": "CPU",
+  "optimizer_updates": 0,
+  "scientific_model_fits": 0,
+  "scope": "source/factory parameter accounting and one deterministic unused-row intervention; no accuracy/performance claim"
+}

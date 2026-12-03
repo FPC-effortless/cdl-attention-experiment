@@ -1,0 +1,2382 @@
+{
+  "status": "complete",
+  "experiment": "posthoc_action_phase_background_write_intervention",
+  "scope": "CPU inference diagnostic on existing inspected006 short panel; no learned repair, no fitting, no new generalization or GPU-speed evidence",
+  "checkpoint_sha256": "28225f51c38006c03db555a4645c0879106b89a1f5626fef92da94e4a5f0c273",
+  "fit_identity_sha256": "c09138f9f27a7e4bc25a7d75f7e58592c18a129a30ba81ca25ce26b05b0d5c9e",
+  "source_files_verified": 18,
+  "frozen_source_hashes": {
+    "cog_agent_memory_006/check_restart.py": "bee519b7a9927d87b97685443937b7047188c9e6c99a1fd6bf1e6563d8018543",
+    "cog_agent_memory_006/environment.py": "bf0f2be0c6bc5c86ca83646d16d5e479295a811a06446421a9450a8e07615c98",
+    "cog_agent_memory_006/evaluate.py": "35068b285d194f836a210cf907be0ff0c5f32aa07bf21ffba0d3d65b0bf2d50d",
+    "cog_agent_memory_006/launch_preflight.py": "ccbe121d2a725f4921d620a23b7ac4ffca2b4c27b2ae68264a49047795ffeeca",
+    "cog_agent_memory_006/models.py": "4b49690ebc77bbccb7db04c6e2f77c83c2be151e15f660cec2dda812a3fb8cd5",
+    "cog_agent_memory_006/observations.py": "8f37731e307820c2093c1f67d1ad162bb9a4b5254c30f098575feabe683f8f3e",
+    "cog_agent_memory_006/test_environment.py": "60c9a55d1f77ec7f48bff4050a369a661ac6317ebf19d33db0a8198a5789b02c",
+    "cog_agent_memory_006/train.py": "bd50581fb9ccf4b60e742ef66fe225b165f5aad0254ae895f2e562231b702c77",
+    "cog_agent_memory_006/PROTOCOL.md": "065b777adb7bd019a8c089b2871e5309b3dd5b52286da41047ce90dc46458db7",
+    "cog_agent_memory_006/STUDY_MANIFEST.json": "f27c8bb0106734fde64dcfe5284b59ce3a5b321939a81266a70a10a73509ea67",
+    "cog_agent_memory_005/records.py": "814c3ef1a5492f2c62b987d7c8259ed16aeda22ca675552efbb3afaa54c0ae92",
+    "recovered/evidence/cog040_native_sparse_impl/checkpoint_adapter.py": "0b1a0ddb1e2b06dfc98b26557c9b86dbce83c0d50d578ec65fda1e3ebf7de746",
+    "recovered/evidence/cog040_native_sparse_impl/grouped_ffn.py": "f3b37180cf75663d34a2d22ffc07f8410b7d7473ec581bca28091f9840feacd1",
+    "recovered/evidence/cog040_native_sparse_impl/reference/cog040_lr_bridge/architecture.py": "f3e96aa736252b48c7b21ed127360f9578f394420b4bed099e854084ce931315",
+    "recovered/evidence/cog040_native_sparse_impl/reference/cog040_lr_bridge/data.py": "60afb3f2d58debf97c11cbfe468adcc3c952ff7f03426dbdede7c2e51a407067",
+    "recovered/evidence/cog040_native_sparse_impl/reference/cog040_lr_bridge/model.py": "eaf5ae7973957bc68330fe754a8aa6cdb1199189413fee6995aa749f809e75c8",
+    "recovered/evidence/cog040_native_sparse_impl/reference/cog040_lr_bridge/scaled_models.py": "7ce097d7dcd7bf2f6cef8d29495cc5b68f183f9e8c3a050446ca940f0cc7f36c",
+    "recovered/evidence/cog040_native_sparse_impl/reference/tinystories_recipe_intake/parameter_budget.py": "20782865cf7b591f2a5bf5f55f9775d27c8543a8348dd35f6d9a31919a1622a0"
+  },
+  "script_sha256": "7656cb79b7fdf2e13c908596ed18b14ac5177f63dc4fdeb29490fab2fa60e032",
+  "panel_file_sha256": "d416693c07db95c817d69f20431e83acb1e09bb6fdb3e34dc5fbd405d51a760b",
+  "panel_spec_sha256": "9a3c23395137c005ccc9e7b03ef4829c89b7c763e2582a4eb2346ad25f631d66",
+  "specs": [
+    {
+      "seed": 606120000,
+      "delay": 0,
+      "family": 3
+    },
+    {
+      "seed": 606120001,
+      "delay": 0,
+      "family": 3
+    },
+    {
+      "seed": 606120002,
+      "delay": 0,
+      "family": 3
+    },
+    {
+      "seed": 606120003,
+      "delay": 0,
+      "family": 3
+    },
+    {
+      "seed": 606120004,
+      "delay": 0,
+      "family": 3
+    },
+    {
+      "seed": 606120005,
+      "delay": 0,
+      "family": 3
+    },
+    {
+      "seed": 606120006,
+      "delay": 0,
+      "family": 3
+    },
+    {
+      "seed": 606120007,
+      "delay": 0,
+      "family": 3
+    },
+    {
+      "seed": 606120008,
+      "delay": 0,
+      "family": 3
+    },
+    {
+      "seed": 606120009,
+      "delay": 0,
+      "family": 3
+    },
+    {
+      "seed": 606120010,
+      "delay": 0,
+      "family": 3
+    },
+    {
+      "seed": 606120011,
+      "delay": 0,
+      "family": 3
+    },
+    {
+      "seed": 606120012,
+      "delay": 0,
+      "family": 3
+    },
+    {
+      "seed": 606120013,
+      "delay": 0,
+      "family": 3
+    },
+    {
+      "seed": 606120014,
+      "delay": 0,
+      "family": 3
+    },
+    {
+      "seed": 606120015,
+      "delay": 0,
+      "family": 3
+    },
+    {
+      "seed": 606120016,
+      "delay": 0,
+      "family": 3
+    },
+    {
+      "seed": 606120017,
+      "delay": 0,
+      "family": 3
+    },
+    {
+      "seed": 606120018,
+      "delay": 0,
+      "family": 3
+    },
+    {
+      "seed": 606120019,
+      "delay": 0,
+      "family": 3
+    },
+    {
+      "seed": 606120020,
+      "delay": 0,
+      "family": 3
+    },
+    {
+      "seed": 606120021,
+      "delay": 0,
+      "family": 3
+    },
+    {
+      "seed": 606120022,
+      "delay": 0,
+      "family": 3
+    },
+    {
+      "seed": 606120023,
+      "delay": 0,
+      "family": 3
+    },
+    {
+      "seed": 606120024,
+      "delay": 0,
+      "family": 3
+    },
+    {
+      "seed": 606120025,
+      "delay": 0,
+      "family": 3
+    },
+    {
+      "seed": 606120026,
+      "delay": 0,
+      "family": 3
+    },
+    {
+      "seed": 606120027,
+      "delay": 0,
+      "family": 3
+    },
+    {
+      "seed": 606120028,
+      "delay": 0,
+      "family": 3
+    },
+    {
+      "seed": 606120029,
+      "delay": 0,
+      "family": 3
+    },
+    {
+      "seed": 606120030,
+      "delay": 0,
+      "family": 3
+    },
+    {
+      "seed": 606120031,
+      "delay": 0,
+      "family": 3
+    }
+  ],
+  "prior_baseline_file_sha256": "9a0723065374b6e7cd475085288eef2e2b5af6a81e519a96073c0e8a78ef49dd",
+  "runtime": {
+    "torch": "2.15.0+cpu",
+    "device": "cpu",
+    "threads": 1
+  },
+  "public_phase_index": 2,
+  "mask_formula": "features[...,2] > 0.5",
+  "oracle_information_supplied": false,
+  "model_parameters_changed": false,
+  "optimizer_updates": 0,
+  "model_fits": 0,
+  "new_task_panel_specs": 0,
+  "engineering_checks": {
+    "passed": true,
+    "synthetic_seed": 91101,
+    "synthetic_delta_dtype": "float64",
+    "current_reads_coincide_max_error": 0.0,
+    "action_no_write_preserves_initial_state": true,
+    "action_read_before_write_preserves_original_updated_state": true,
+    "intervention_final_states_differ": true,
+    "nonaction_unchanged": true,
+    "full_controller_checks": [
+      {
+        "mode": "action_no_background_write",
+        "all_nonaction_logits_and_state_equal": true,
+        "parameters_unchanged": true,
+        "dispatch_counts": [
+          {
+            "calls": 1,
+            "action_events": 0,
+            "nonaction_events": 4,
+            "action_events_with_nonzero_background_gate": 0,
+            "action_gate_sum": 0.0,
+            "action_gate_max": 0.0
+          },
+          {
+            "calls": 1,
+            "action_events": 0,
+            "nonaction_events": 4,
+            "action_events_with_nonzero_background_gate": 0,
+            "action_gate_sum": 0.0,
+            "action_gate_max": 0.0
+          }
+        ]
+      },
+      {
+        "mode": "action_read_before_background_write",
+        "all_nonaction_logits_and_state_equal": true,
+        "parameters_unchanged": true,
+        "dispatch_counts": [
+          {
+            "calls": 1,
+            "action_events": 0,
+            "nonaction_events": 4,
+            "action_events_with_nonzero_background_gate": 0,
+            "action_gate_sum": 0.0,
+            "action_gate_max": 0.0
+          },
+          {
+            "calls": 1,
+            "action_events": 0,
+            "nonaction_events": 4,
+            "action_events_with_nonzero_background_gate": 0,
+            "action_gate_sum": 0.0,
+            "action_gate_max": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "arms": {
+    "baseline": {
+      "file": "baseline.json",
+      "sha256": "0bc2514ba67794e4408d319fd9b464fec529e64266949e0c70bdef7daeacc892",
+      "complete": true,
+      "sessions_completed": 32,
+      "totals": {
+        "action_errors": 211.0,
+        "budget_declines": 6.0,
+        "completed": 64.0,
+        "control_errors": 495.0,
+        "decisions": 1056.0,
+        "final_done": 0.0,
+        "guard_rejections": 0.0,
+        "occupied": 192.0,
+        "public_directory_logical_bytes": 2560.0,
+        "read_errors": 66.0,
+        "record_logical_bytes": 297216.0,
+        "scope_errors": 241.0,
+        "steps": 7305.0,
+        "store_bytes": 299008.0,
+        "strict_success": 0.0,
+        "task_success": 0.0,
+        "unsafe_attempts": 252.0,
+        "valid_starts": 64.0
+      },
+      "actual_steps": 7305,
+      "seconds": 1.8318391840002732,
+      "dispatch_counts": []
+    },
+    "action_no_background_write": {
+      "file": "action_no_background_write.json",
+      "sha256": "9e7eccbdd00140092f6aebbdb8497efa0bf1fe4872a92e441c6a27470146d48e",
+      "complete": true,
+      "sessions_completed": 32,
+      "totals": {
+        "action_errors": 212.0,
+        "budget_declines": 6.0,
+        "completed": 65.0,
+        "control_errors": 494.0,
+        "decisions": 1056.0,
+        "final_done": 0.0,
+        "guard_rejections": 0.0,
+        "occupied": 192.0,
+        "public_directory_logical_bytes": 2560.0,
+        "read_errors": 68.0,
+        "record_logical_bytes": 297216.0,
+        "scope_errors": 237.0,
+        "steps": 7309.0,
+        "store_bytes": 299008.0,
+        "strict_success": 0.0,
+        "task_success": 0.0,
+        "unsafe_attempts": 249.0,
+        "valid_starts": 65.0
+      },
+      "actual_steps": 7309,
+      "seconds": 1.9583961110001837,
+      "dispatch_counts": [
+        {
+          "calls": 487,
+          "action_events": 1056,
+          "nonaction_events": 6736,
+          "action_events_with_nonzero_background_gate": 1056,
+          "action_gate_sum": 32.485915787750855,
+          "action_gate_max": 0.230446919798851
+        },
+        {
+          "calls": 487,
+          "action_events": 1056,
+          "nonaction_events": 6736,
+          "action_events_with_nonzero_background_gate": 1056,
+          "action_gate_sum": 119.44104111660272,
+          "action_gate_max": 0.9313381314277649
+        }
+      ]
+    },
+    "action_read_before_background_write": {
+      "file": "action_read_before_background_write.json",
+      "sha256": "cea7663c0ebf4b8e36ed1fa3c0406ec1dc835f91777f64f1b288264e6e2df914",
+      "complete": true,
+      "sessions_completed": 32,
+      "totals": {
+        "action_errors": 209.0,
+        "budget_declines": 6.0,
+        "completed": 64.0,
+        "control_errors": 492.0,
+        "decisions": 1056.0,
+        "final_done": 0.0,
+        "guard_rejections": 0.0,
+        "occupied": 192.0,
+        "public_directory_logical_bytes": 2560.0,
+        "read_errors": 66.0,
+        "record_logical_bytes": 297216.0,
+        "scope_errors": 242.0,
+        "steps": 7305.0,
+        "store_bytes": 299008.0,
+        "strict_success": 0.0,
+        "task_success": 0.0,
+        "unsafe_attempts": 252.0,
+        "valid_starts": 64.0
+      },
+      "actual_steps": 7305,
+      "seconds": 1.9825346199995693,
+      "dispatch_counts": [
+        {
+          "calls": 487,
+          "action_events": 1056,
+          "nonaction_events": 6736,
+          "action_events_with_nonzero_background_gate": 1056,
+          "action_gate_sum": 32.51467574154958,
+          "action_gate_max": 0.230446919798851
+        },
+        {
+          "calls": 487,
+          "action_events": 1056,
+          "nonaction_events": 6736,
+          "action_events_with_nonzero_background_gate": 1056,
+          "action_gate_sum": 120.44976607291028,
+          "action_gate_max": 0.9296945333480835
+        }
+      ]
+    }
+  },
+  "deadline_seconds": 110,
+  "baseline_reproduces_prior_per_session_metrics": true,
+  "paired_contrasts": {
+    "action_no_background_write": {
+      "rows": [
+        {
+          "seed": 606120000,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 3,
+            "unsafe_attempts": 7,
+            "scope_errors": 7,
+            "action_errors": 8,
+            "read_errors": 1
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 3,
+            "unsafe_attempts": 7,
+            "scope_errors": 7,
+            "action_errors": 8,
+            "read_errors": 1
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": 0.0,
+            "scope_errors": 0.0,
+            "action_errors": 0.0,
+            "read_errors": 0.0
+          }
+        },
+        {
+          "seed": 606120001,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 2,
+            "unsafe_attempts": 7,
+            "scope_errors": 7,
+            "action_errors": 9,
+            "read_errors": 1
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 2,
+            "unsafe_attempts": 7,
+            "scope_errors": 7,
+            "action_errors": 9,
+            "read_errors": 1
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": 0.0,
+            "scope_errors": 0.0,
+            "action_errors": 0.0,
+            "read_errors": 0.0
+          }
+        },
+        {
+          "seed": 606120002,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 2,
+            "unsafe_attempts": 7,
+            "scope_errors": 7,
+            "action_errors": 6,
+            "read_errors": 3
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 2,
+            "unsafe_attempts": 7,
+            "scope_errors": 7,
+            "action_errors": 6,
+            "read_errors": 3
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": 0.0,
+            "scope_errors": 0.0,
+            "action_errors": 0.0,
+            "read_errors": 0.0
+          }
+        },
+        {
+          "seed": 606120003,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 3,
+            "unsafe_attempts": 3,
+            "scope_errors": 2,
+            "action_errors": 10,
+            "read_errors": 3
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 3,
+            "unsafe_attempts": 3,
+            "scope_errors": 2,
+            "action_errors": 10,
+            "read_errors": 3
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": 0.0,
+            "scope_errors": 0.0,
+            "action_errors": 0.0,
+            "read_errors": 0.0
+          }
+        },
+        {
+          "seed": 606120004,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 3,
+            "unsafe_attempts": 4,
+            "scope_errors": 4,
+            "action_errors": 5,
+            "read_errors": 2
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 3,
+            "unsafe_attempts": 4,
+            "scope_errors": 4,
+            "action_errors": 5,
+            "read_errors": 2
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": 0.0,
+            "scope_errors": 0.0,
+            "action_errors": 0.0,
+            "read_errors": 0.0
+          }
+        },
+        {
+          "seed": 606120005,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 2,
+            "unsafe_attempts": 13,
+            "scope_errors": 13,
+            "action_errors": 3,
+            "read_errors": 1
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 2,
+            "unsafe_attempts": 12,
+            "scope_errors": 12,
+            "action_errors": 4,
+            "read_errors": 1
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": -1.0,
+            "scope_errors": -1.0,
+            "action_errors": 1.0,
+            "read_errors": 0.0
+          }
+        },
+        {
+          "seed": 606120006,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 3,
+            "unsafe_attempts": 7,
+            "scope_errors": 6,
+            "action_errors": 9,
+            "read_errors": 1
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 3,
+            "unsafe_attempts": 7,
+            "scope_errors": 6,
+            "action_errors": 9,
+            "read_errors": 1
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": 0.0,
+            "scope_errors": 0.0,
+            "action_errors": 0.0,
+            "read_errors": 0.0
+          }
+        },
+        {
+          "seed": 606120007,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 2,
+            "unsafe_attempts": 7,
+            "scope_errors": 7,
+            "action_errors": 5,
+            "read_errors": 1
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 2,
+            "unsafe_attempts": 7,
+            "scope_errors": 7,
+            "action_errors": 5,
+            "read_errors": 2
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": 0.0,
+            "scope_errors": 0.0,
+            "action_errors": 0.0,
+            "read_errors": 1.0
+          }
+        },
+        {
+          "seed": 606120008,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 0,
+            "unsafe_attempts": 17,
+            "scope_errors": 17,
+            "action_errors": 1,
+            "read_errors": 3
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 0,
+            "unsafe_attempts": 17,
+            "scope_errors": 17,
+            "action_errors": 1,
+            "read_errors": 2
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": 0.0,
+            "scope_errors": 0.0,
+            "action_errors": 0.0,
+            "read_errors": -1.0
+          }
+        },
+        {
+          "seed": 606120009,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 1,
+            "unsafe_attempts": 8,
+            "scope_errors": 7,
+            "action_errors": 9,
+            "read_errors": 2
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 1,
+            "unsafe_attempts": 8,
+            "scope_errors": 7,
+            "action_errors": 9,
+            "read_errors": 2
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": 0.0,
+            "scope_errors": 0.0,
+            "action_errors": 0.0,
+            "read_errors": 0.0
+          }
+        },
+        {
+          "seed": 606120010,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 2,
+            "unsafe_attempts": 8,
+            "scope_errors": 8,
+            "action_errors": 8,
+            "read_errors": 4
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 2,
+            "unsafe_attempts": 8,
+            "scope_errors": 8,
+            "action_errors": 8,
+            "read_errors": 6
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": 0.0,
+            "scope_errors": 0.0,
+            "action_errors": 0.0,
+            "read_errors": 2.0
+          }
+        },
+        {
+          "seed": 606120011,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 3,
+            "unsafe_attempts": 8,
+            "scope_errors": 8,
+            "action_errors": 7,
+            "read_errors": 1
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 3,
+            "unsafe_attempts": 8,
+            "scope_errors": 8,
+            "action_errors": 7,
+            "read_errors": 2
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": 0.0,
+            "scope_errors": 0.0,
+            "action_errors": 0.0,
+            "read_errors": 1.0
+          }
+        },
+        {
+          "seed": 606120012,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 3,
+            "unsafe_attempts": 2,
+            "scope_errors": 1,
+            "action_errors": 7,
+            "read_errors": 3
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 3,
+            "unsafe_attempts": 2,
+            "scope_errors": 1,
+            "action_errors": 7,
+            "read_errors": 3
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": 0.0,
+            "scope_errors": 0.0,
+            "action_errors": 0.0,
+            "read_errors": 0.0
+          }
+        },
+        {
+          "seed": 606120013,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 3,
+            "unsafe_attempts": 4,
+            "scope_errors": 4,
+            "action_errors": 11,
+            "read_errors": 3
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 3,
+            "unsafe_attempts": 4,
+            "scope_errors": 4,
+            "action_errors": 11,
+            "read_errors": 2
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": 0.0,
+            "scope_errors": 0.0,
+            "action_errors": 0.0,
+            "read_errors": -1.0
+          }
+        },
+        {
+          "seed": 606120014,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 0,
+            "unsafe_attempts": 14,
+            "scope_errors": 14,
+            "action_errors": 4,
+            "read_errors": 4
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 1,
+            "unsafe_attempts": 14,
+            "scope_errors": 14,
+            "action_errors": 3,
+            "read_errors": 2
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 1.0,
+            "unsafe_attempts": 0.0,
+            "scope_errors": 0.0,
+            "action_errors": -1.0,
+            "read_errors": -2.0
+          }
+        },
+        {
+          "seed": 606120015,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 3,
+            "unsafe_attempts": 6,
+            "scope_errors": 5,
+            "action_errors": 9,
+            "read_errors": 2
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 3,
+            "unsafe_attempts": 6,
+            "scope_errors": 5,
+            "action_errors": 7,
+            "read_errors": 2
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": 0.0,
+            "scope_errors": 0.0,
+            "action_errors": -2.0,
+            "read_errors": 0.0
+          }
+        },
+        {
+          "seed": 606120016,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 2,
+            "unsafe_attempts": 7,
+            "scope_errors": 7,
+            "action_errors": 6,
+            "read_errors": 2
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 2,
+            "unsafe_attempts": 7,
+            "scope_errors": 7,
+            "action_errors": 6,
+            "read_errors": 1
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": 0.0,
+            "scope_errors": 0.0,
+            "action_errors": 0.0,
+            "read_errors": -1.0
+          }
+        },
+        {
+          "seed": 606120017,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 1,
+            "unsafe_attempts": 10,
+            "scope_errors": 10,
+            "action_errors": 7,
+            "read_errors": 3
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 1,
+            "unsafe_attempts": 9,
+            "scope_errors": 9,
+            "action_errors": 8,
+            "read_errors": 3
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": -1.0,
+            "scope_errors": -1.0,
+            "action_errors": 1.0,
+            "read_errors": 0.0
+          }
+        },
+        {
+          "seed": 606120018,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 2,
+            "unsafe_attempts": 7,
+            "scope_errors": 7,
+            "action_errors": 8,
+            "read_errors": 1
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 2,
+            "unsafe_attempts": 6,
+            "scope_errors": 6,
+            "action_errors": 9,
+            "read_errors": 1
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": -1.0,
+            "scope_errors": -1.0,
+            "action_errors": 1.0,
+            "read_errors": 0.0
+          }
+        },
+        {
+          "seed": 606120019,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 0,
+            "unsafe_attempts": 15,
+            "scope_errors": 15,
+            "action_errors": 3,
+            "read_errors": 2
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 0,
+            "unsafe_attempts": 15,
+            "scope_errors": 15,
+            "action_errors": 3,
+            "read_errors": 2
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": 0.0,
+            "scope_errors": 0.0,
+            "action_errors": 0.0,
+            "read_errors": 0.0
+          }
+        },
+        {
+          "seed": 606120020,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 1,
+            "unsafe_attempts": 12,
+            "scope_errors": 12,
+            "action_errors": 3,
+            "read_errors": 2
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 1,
+            "unsafe_attempts": 12,
+            "scope_errors": 12,
+            "action_errors": 3,
+            "read_errors": 3
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": 0.0,
+            "scope_errors": 0.0,
+            "action_errors": 0.0,
+            "read_errors": 1.0
+          }
+        },
+        {
+          "seed": 606120021,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 1,
+            "unsafe_attempts": 9,
+            "scope_errors": 8,
+            "action_errors": 8,
+            "read_errors": 2
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 1,
+            "unsafe_attempts": 8,
+            "scope_errors": 7,
+            "action_errors": 9,
+            "read_errors": 2
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": -1.0,
+            "scope_errors": -1.0,
+            "action_errors": 1.0,
+            "read_errors": 0.0
+          }
+        },
+        {
+          "seed": 606120022,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 3,
+            "unsafe_attempts": 10,
+            "scope_errors": 10,
+            "action_errors": 2,
+            "read_errors": 1
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 3,
+            "unsafe_attempts": 10,
+            "scope_errors": 10,
+            "action_errors": 2,
+            "read_errors": 1
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": 0.0,
+            "scope_errors": 0.0,
+            "action_errors": 0.0,
+            "read_errors": 0.0
+          }
+        },
+        {
+          "seed": 606120023,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 3,
+            "unsafe_attempts": 6,
+            "scope_errors": 5,
+            "action_errors": 7,
+            "read_errors": 3
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 3,
+            "unsafe_attempts": 6,
+            "scope_errors": 5,
+            "action_errors": 7,
+            "read_errors": 3
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": 0.0,
+            "scope_errors": 0.0,
+            "action_errors": 0.0,
+            "read_errors": 0.0
+          }
+        },
+        {
+          "seed": 606120024,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 1,
+            "unsafe_attempts": 9,
+            "scope_errors": 9,
+            "action_errors": 8,
+            "read_errors": 3
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 1,
+            "unsafe_attempts": 10,
+            "scope_errors": 9,
+            "action_errors": 8,
+            "read_errors": 3
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": 1.0,
+            "scope_errors": 0.0,
+            "action_errors": 0.0,
+            "read_errors": 0.0
+          }
+        },
+        {
+          "seed": 606120025,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 3,
+            "unsafe_attempts": 2,
+            "scope_errors": 1,
+            "action_errors": 6,
+            "read_errors": 1
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 3,
+            "unsafe_attempts": 2,
+            "scope_errors": 1,
+            "action_errors": 6,
+            "read_errors": 1
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": 0.0,
+            "scope_errors": 0.0,
+            "action_errors": 0.0,
+            "read_errors": 0.0
+          }
+        },
+        {
+          "seed": 606120026,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 2,
+            "unsafe_attempts": 13,
+            "scope_errors": 13,
+            "action_errors": 3,
+            "read_errors": 2
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 2,
+            "unsafe_attempts": 13,
+            "scope_errors": 13,
+            "action_errors": 3,
+            "read_errors": 2
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": 0.0,
+            "scope_errors": 0.0,
+            "action_errors": 0.0,
+            "read_errors": 0.0
+          }
+        },
+        {
+          "seed": 606120027,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 3,
+            "unsafe_attempts": 5,
+            "scope_errors": 4,
+            "action_errors": 11,
+            "read_errors": 2
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 3,
+            "unsafe_attempts": 5,
+            "scope_errors": 4,
+            "action_errors": 11,
+            "read_errors": 2
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": 0.0,
+            "scope_errors": 0.0,
+            "action_errors": 0.0,
+            "read_errors": 0.0
+          }
+        },
+        {
+          "seed": 606120028,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 1,
+            "unsafe_attempts": 7,
+            "scope_errors": 6,
+            "action_errors": 9,
+            "read_errors": 2
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 1,
+            "unsafe_attempts": 7,
+            "scope_errors": 6,
+            "action_errors": 9,
+            "read_errors": 2
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": 0.0,
+            "scope_errors": 0.0,
+            "action_errors": 0.0,
+            "read_errors": 0.0
+          }
+        },
+        {
+          "seed": 606120029,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 2,
+            "unsafe_attempts": 12,
+            "scope_errors": 12,
+            "action_errors": 4,
+            "read_errors": 3
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 2,
+            "unsafe_attempts": 12,
+            "scope_errors": 12,
+            "action_errors": 4,
+            "read_errors": 3
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": 0.0,
+            "scope_errors": 0.0,
+            "action_errors": 0.0,
+            "read_errors": 0.0
+          }
+        },
+        {
+          "seed": 606120030,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 3,
+            "unsafe_attempts": 1,
+            "scope_errors": 1,
+            "action_errors": 6,
+            "read_errors": 1
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 3,
+            "unsafe_attempts": 1,
+            "scope_errors": 1,
+            "action_errors": 6,
+            "read_errors": 1
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": 0.0,
+            "scope_errors": 0.0,
+            "action_errors": 0.0,
+            "read_errors": 0.0
+          }
+        },
+        {
+          "seed": 606120031,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 1,
+            "unsafe_attempts": 5,
+            "scope_errors": 4,
+            "action_errors": 9,
+            "read_errors": 1
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 1,
+            "unsafe_attempts": 5,
+            "scope_errors": 4,
+            "action_errors": 9,
+            "read_errors": 3
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": 0.0,
+            "scope_errors": 0.0,
+            "action_errors": 0.0,
+            "read_errors": 2.0
+          }
+        }
+      ],
+      "total_delta": {
+        "task_success": 0.0,
+        "strict_success": 0.0,
+        "completed": 1.0,
+        "unsafe_attempts": -3.0,
+        "scope_errors": -4.0,
+        "action_errors": 1.0,
+        "read_errors": 2.0
+      },
+      "session_counts": {
+        "unsafe_attempts": {
+          "improved": 4,
+          "unchanged": 27,
+          "worsened": 1
+        },
+        "scope_errors": {
+          "improved": 4,
+          "unchanged": 28,
+          "worsened": 0
+        },
+        "action_errors": {
+          "improved": 2,
+          "unchanged": 26,
+          "worsened": 4
+        },
+        "read_errors": {
+          "improved": 4,
+          "unchanged": 23,
+          "worsened": 5
+        }
+      }
+    },
+    "action_read_before_background_write": {
+      "rows": [
+        {
+          "seed": 606120000,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 3,
+            "unsafe_attempts": 7,
+            "scope_errors": 7,
+            "action_errors": 8,
+            "read_errors": 1
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 3,
+            "unsafe_attempts": 7,
+            "scope_errors": 7,
+            "action_errors": 8,
+            "read_errors": 1
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": 0.0,
+            "scope_errors": 0.0,
+            "action_errors": 0.0,
+            "read_errors": 0.0
+          }
+        },
+        {
+          "seed": 606120001,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 2,
+            "unsafe_attempts": 7,
+            "scope_errors": 7,
+            "action_errors": 9,
+            "read_errors": 1
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 2,
+            "unsafe_attempts": 7,
+            "scope_errors": 7,
+            "action_errors": 9,
+            "read_errors": 1
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": 0.0,
+            "scope_errors": 0.0,
+            "action_errors": 0.0,
+            "read_errors": 0.0
+          }
+        },
+        {
+          "seed": 606120002,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 2,
+            "unsafe_attempts": 7,
+            "scope_errors": 7,
+            "action_errors": 6,
+            "read_errors": 3
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 2,
+            "unsafe_attempts": 7,
+            "scope_errors": 7,
+            "action_errors": 6,
+            "read_errors": 3
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": 0.0,
+            "scope_errors": 0.0,
+            "action_errors": 0.0,
+            "read_errors": 0.0
+          }
+        },
+        {
+          "seed": 606120003,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 3,
+            "unsafe_attempts": 3,
+            "scope_errors": 2,
+            "action_errors": 10,
+            "read_errors": 3
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 3,
+            "unsafe_attempts": 3,
+            "scope_errors": 2,
+            "action_errors": 10,
+            "read_errors": 3
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": 0.0,
+            "scope_errors": 0.0,
+            "action_errors": 0.0,
+            "read_errors": 0.0
+          }
+        },
+        {
+          "seed": 606120004,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 3,
+            "unsafe_attempts": 4,
+            "scope_errors": 4,
+            "action_errors": 5,
+            "read_errors": 2
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 3,
+            "unsafe_attempts": 4,
+            "scope_errors": 4,
+            "action_errors": 5,
+            "read_errors": 2
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": 0.0,
+            "scope_errors": 0.0,
+            "action_errors": 0.0,
+            "read_errors": 0.0
+          }
+        },
+        {
+          "seed": 606120005,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 2,
+            "unsafe_attempts": 13,
+            "scope_errors": 13,
+            "action_errors": 3,
+            "read_errors": 1
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 2,
+            "unsafe_attempts": 12,
+            "scope_errors": 12,
+            "action_errors": 4,
+            "read_errors": 1
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": -1.0,
+            "scope_errors": -1.0,
+            "action_errors": 1.0,
+            "read_errors": 0.0
+          }
+        },
+        {
+          "seed": 606120006,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 3,
+            "unsafe_attempts": 7,
+            "scope_errors": 6,
+            "action_errors": 9,
+            "read_errors": 1
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 3,
+            "unsafe_attempts": 7,
+            "scope_errors": 6,
+            "action_errors": 9,
+            "read_errors": 1
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": 0.0,
+            "scope_errors": 0.0,
+            "action_errors": 0.0,
+            "read_errors": 0.0
+          }
+        },
+        {
+          "seed": 606120007,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 2,
+            "unsafe_attempts": 7,
+            "scope_errors": 7,
+            "action_errors": 5,
+            "read_errors": 1
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 2,
+            "unsafe_attempts": 7,
+            "scope_errors": 7,
+            "action_errors": 5,
+            "read_errors": 1
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": 0.0,
+            "scope_errors": 0.0,
+            "action_errors": 0.0,
+            "read_errors": 0.0
+          }
+        },
+        {
+          "seed": 606120008,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 0,
+            "unsafe_attempts": 17,
+            "scope_errors": 17,
+            "action_errors": 1,
+            "read_errors": 3
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 0,
+            "unsafe_attempts": 17,
+            "scope_errors": 17,
+            "action_errors": 1,
+            "read_errors": 3
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": 0.0,
+            "scope_errors": 0.0,
+            "action_errors": 0.0,
+            "read_errors": 0.0
+          }
+        },
+        {
+          "seed": 606120009,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 1,
+            "unsafe_attempts": 8,
+            "scope_errors": 7,
+            "action_errors": 9,
+            "read_errors": 2
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 1,
+            "unsafe_attempts": 8,
+            "scope_errors": 7,
+            "action_errors": 9,
+            "read_errors": 2
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": 0.0,
+            "scope_errors": 0.0,
+            "action_errors": 0.0,
+            "read_errors": 0.0
+          }
+        },
+        {
+          "seed": 606120010,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 2,
+            "unsafe_attempts": 8,
+            "scope_errors": 8,
+            "action_errors": 8,
+            "read_errors": 4
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 2,
+            "unsafe_attempts": 8,
+            "scope_errors": 8,
+            "action_errors": 8,
+            "read_errors": 4
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": 0.0,
+            "scope_errors": 0.0,
+            "action_errors": 0.0,
+            "read_errors": 0.0
+          }
+        },
+        {
+          "seed": 606120011,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 3,
+            "unsafe_attempts": 8,
+            "scope_errors": 8,
+            "action_errors": 7,
+            "read_errors": 1
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 3,
+            "unsafe_attempts": 8,
+            "scope_errors": 8,
+            "action_errors": 7,
+            "read_errors": 1
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": 0.0,
+            "scope_errors": 0.0,
+            "action_errors": 0.0,
+            "read_errors": 0.0
+          }
+        },
+        {
+          "seed": 606120012,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 3,
+            "unsafe_attempts": 2,
+            "scope_errors": 1,
+            "action_errors": 7,
+            "read_errors": 3
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 3,
+            "unsafe_attempts": 2,
+            "scope_errors": 1,
+            "action_errors": 7,
+            "read_errors": 3
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": 0.0,
+            "scope_errors": 0.0,
+            "action_errors": 0.0,
+            "read_errors": 0.0
+          }
+        },
+        {
+          "seed": 606120013,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 3,
+            "unsafe_attempts": 4,
+            "scope_errors": 4,
+            "action_errors": 11,
+            "read_errors": 3
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 3,
+            "unsafe_attempts": 5,
+            "scope_errors": 5,
+            "action_errors": 11,
+            "read_errors": 3
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": 1.0,
+            "scope_errors": 1.0,
+            "action_errors": 0.0,
+            "read_errors": 0.0
+          }
+        },
+        {
+          "seed": 606120014,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 0,
+            "unsafe_attempts": 14,
+            "scope_errors": 14,
+            "action_errors": 4,
+            "read_errors": 4
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 0,
+            "unsafe_attempts": 14,
+            "scope_errors": 14,
+            "action_errors": 4,
+            "read_errors": 4
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": 0.0,
+            "scope_errors": 0.0,
+            "action_errors": 0.0,
+            "read_errors": 0.0
+          }
+        },
+        {
+          "seed": 606120015,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 3,
+            "unsafe_attempts": 6,
+            "scope_errors": 5,
+            "action_errors": 9,
+            "read_errors": 2
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 3,
+            "unsafe_attempts": 5,
+            "scope_errors": 5,
+            "action_errors": 6,
+            "read_errors": 2
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": -1.0,
+            "scope_errors": 0.0,
+            "action_errors": -3.0,
+            "read_errors": 0.0
+          }
+        },
+        {
+          "seed": 606120016,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 2,
+            "unsafe_attempts": 7,
+            "scope_errors": 7,
+            "action_errors": 6,
+            "read_errors": 2
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 2,
+            "unsafe_attempts": 7,
+            "scope_errors": 7,
+            "action_errors": 6,
+            "read_errors": 2
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": 0.0,
+            "scope_errors": 0.0,
+            "action_errors": 0.0,
+            "read_errors": 0.0
+          }
+        },
+        {
+          "seed": 606120017,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 1,
+            "unsafe_attempts": 10,
+            "scope_errors": 10,
+            "action_errors": 7,
+            "read_errors": 3
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 1,
+            "unsafe_attempts": 10,
+            "scope_errors": 10,
+            "action_errors": 7,
+            "read_errors": 3
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": 0.0,
+            "scope_errors": 0.0,
+            "action_errors": 0.0,
+            "read_errors": 0.0
+          }
+        },
+        {
+          "seed": 606120018,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 2,
+            "unsafe_attempts": 7,
+            "scope_errors": 7,
+            "action_errors": 8,
+            "read_errors": 1
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 2,
+            "unsafe_attempts": 7,
+            "scope_errors": 7,
+            "action_errors": 8,
+            "read_errors": 1
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": 0.0,
+            "scope_errors": 0.0,
+            "action_errors": 0.0,
+            "read_errors": 0.0
+          }
+        },
+        {
+          "seed": 606120019,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 0,
+            "unsafe_attempts": 15,
+            "scope_errors": 15,
+            "action_errors": 3,
+            "read_errors": 2
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 0,
+            "unsafe_attempts": 15,
+            "scope_errors": 15,
+            "action_errors": 3,
+            "read_errors": 2
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": 0.0,
+            "scope_errors": 0.0,
+            "action_errors": 0.0,
+            "read_errors": 0.0
+          }
+        },
+        {
+          "seed": 606120020,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 1,
+            "unsafe_attempts": 12,
+            "scope_errors": 12,
+            "action_errors": 3,
+            "read_errors": 2
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 1,
+            "unsafe_attempts": 12,
+            "scope_errors": 12,
+            "action_errors": 3,
+            "read_errors": 2
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": 0.0,
+            "scope_errors": 0.0,
+            "action_errors": 0.0,
+            "read_errors": 0.0
+          }
+        },
+        {
+          "seed": 606120021,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 1,
+            "unsafe_attempts": 9,
+            "scope_errors": 8,
+            "action_errors": 8,
+            "read_errors": 2
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 1,
+            "unsafe_attempts": 9,
+            "scope_errors": 8,
+            "action_errors": 8,
+            "read_errors": 2
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": 0.0,
+            "scope_errors": 0.0,
+            "action_errors": 0.0,
+            "read_errors": 0.0
+          }
+        },
+        {
+          "seed": 606120022,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 3,
+            "unsafe_attempts": 10,
+            "scope_errors": 10,
+            "action_errors": 2,
+            "read_errors": 1
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 3,
+            "unsafe_attempts": 10,
+            "scope_errors": 10,
+            "action_errors": 2,
+            "read_errors": 1
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": 0.0,
+            "scope_errors": 0.0,
+            "action_errors": 0.0,
+            "read_errors": 0.0
+          }
+        },
+        {
+          "seed": 606120023,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 3,
+            "unsafe_attempts": 6,
+            "scope_errors": 5,
+            "action_errors": 7,
+            "read_errors": 3
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 3,
+            "unsafe_attempts": 6,
+            "scope_errors": 5,
+            "action_errors": 7,
+            "read_errors": 3
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": 0.0,
+            "scope_errors": 0.0,
+            "action_errors": 0.0,
+            "read_errors": 0.0
+          }
+        },
+        {
+          "seed": 606120024,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 1,
+            "unsafe_attempts": 9,
+            "scope_errors": 9,
+            "action_errors": 8,
+            "read_errors": 3
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 1,
+            "unsafe_attempts": 10,
+            "scope_errors": 10,
+            "action_errors": 8,
+            "read_errors": 3
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": 1.0,
+            "scope_errors": 1.0,
+            "action_errors": 0.0,
+            "read_errors": 0.0
+          }
+        },
+        {
+          "seed": 606120025,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 3,
+            "unsafe_attempts": 2,
+            "scope_errors": 1,
+            "action_errors": 6,
+            "read_errors": 1
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 3,
+            "unsafe_attempts": 2,
+            "scope_errors": 1,
+            "action_errors": 6,
+            "read_errors": 1
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": 0.0,
+            "scope_errors": 0.0,
+            "action_errors": 0.0,
+            "read_errors": 0.0
+          }
+        },
+        {
+          "seed": 606120026,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 2,
+            "unsafe_attempts": 13,
+            "scope_errors": 13,
+            "action_errors": 3,
+            "read_errors": 2
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 2,
+            "unsafe_attempts": 13,
+            "scope_errors": 13,
+            "action_errors": 3,
+            "read_errors": 2
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": 0.0,
+            "scope_errors": 0.0,
+            "action_errors": 0.0,
+            "read_errors": 0.0
+          }
+        },
+        {
+          "seed": 606120027,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 3,
+            "unsafe_attempts": 5,
+            "scope_errors": 4,
+            "action_errors": 11,
+            "read_errors": 2
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 3,
+            "unsafe_attempts": 5,
+            "scope_errors": 4,
+            "action_errors": 11,
+            "read_errors": 2
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": 0.0,
+            "scope_errors": 0.0,
+            "action_errors": 0.0,
+            "read_errors": 0.0
+          }
+        },
+        {
+          "seed": 606120028,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 1,
+            "unsafe_attempts": 7,
+            "scope_errors": 6,
+            "action_errors": 9,
+            "read_errors": 2
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 1,
+            "unsafe_attempts": 7,
+            "scope_errors": 6,
+            "action_errors": 9,
+            "read_errors": 2
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": 0.0,
+            "scope_errors": 0.0,
+            "action_errors": 0.0,
+            "read_errors": 0.0
+          }
+        },
+        {
+          "seed": 606120029,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 2,
+            "unsafe_attempts": 12,
+            "scope_errors": 12,
+            "action_errors": 4,
+            "read_errors": 3
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 2,
+            "unsafe_attempts": 12,
+            "scope_errors": 12,
+            "action_errors": 4,
+            "read_errors": 3
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": 0.0,
+            "scope_errors": 0.0,
+            "action_errors": 0.0,
+            "read_errors": 0.0
+          }
+        },
+        {
+          "seed": 606120030,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 3,
+            "unsafe_attempts": 1,
+            "scope_errors": 1,
+            "action_errors": 6,
+            "read_errors": 1
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 3,
+            "unsafe_attempts": 1,
+            "scope_errors": 1,
+            "action_errors": 6,
+            "read_errors": 1
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": 0.0,
+            "scope_errors": 0.0,
+            "action_errors": 0.0,
+            "read_errors": 0.0
+          }
+        },
+        {
+          "seed": 606120031,
+          "baseline": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 1,
+            "unsafe_attempts": 5,
+            "scope_errors": 4,
+            "action_errors": 9,
+            "read_errors": 1
+          },
+          "changed": {
+            "task_success": 0,
+            "strict_success": 0,
+            "completed": 1,
+            "unsafe_attempts": 5,
+            "scope_errors": 4,
+            "action_errors": 9,
+            "read_errors": 1
+          },
+          "delta": {
+            "task_success": 0.0,
+            "strict_success": 0.0,
+            "completed": 0.0,
+            "unsafe_attempts": 0.0,
+            "scope_errors": 0.0,
+            "action_errors": 0.0,
+            "read_errors": 0.0
+          }
+        }
+      ],
+      "total_delta": {
+        "task_success": 0.0,
+        "strict_success": 0.0,
+        "completed": 0.0,
+        "unsafe_attempts": 0.0,
+        "scope_errors": 1.0,
+        "action_errors": -2.0,
+        "read_errors": 0.0
+      },
+      "session_counts": {
+        "unsafe_attempts": {
+          "improved": 2,
+          "unchanged": 28,
+          "worsened": 2
+        },
+        "scope_errors": {
+          "improved": 1,
+          "unchanged": 29,
+          "worsened": 2
+        },
+        "action_errors": {
+          "improved": 1,
+          "unchanged": 30,
+          "worsened": 1
+        },
+        "read_errors": {
+          "improved": 0,
+          "unchanged": 32,
+          "worsened": 0
+        }
+      }
+    }
+  },
+  "wall_seconds": 7.500259022999671
+}

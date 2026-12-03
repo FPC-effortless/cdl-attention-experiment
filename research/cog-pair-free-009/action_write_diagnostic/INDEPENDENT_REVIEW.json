@@ -1,0 +1,60 @@
+{
+  "status": "independently_verified_no_blocking_defect_found",
+  "review_type": "Source review and existing-artifact reaggregation; no model execution",
+  "reviewed_script_sha256": "7656cb79b7fdf2e13c908596ed18b14ac5177f63dc4fdeb29490fab2fa60e032",
+  "reviewed_results_sha256": "7d02fcb601e509226e2b60ec86f7ec7993688e77defcfeb4fe7c62cd28434e3d",
+  "checkpoint_sha256": "28225f51c38006c03db555a4645c0879106b89a1f5626fef92da94e4a5f0c273",
+  "frozen_source_files_hash_verified": 18,
+  "total_session_rows_verified": 96,
+  "per_session_contrasts_verified": 64,
+  "prior_baseline_exact_spec_and_complete_metrics": 32,
+  "prior_extra_diagnostic_traces_not_reproduced": true,
+  "engineering_checks_file_matches": true,
+  "checks": {
+    "public_phase_index2_confirmed": true,
+    "no_gold_information_in_mask": true,
+    "per_instance_namespace_dispatch": true,
+    "no_write_zeros_action_gate_only": true,
+    "read_before_reads_old_state_retaining_native_update_rule": true,
+    "nonaction_controls_preserved_for_same_inputs_and_state": true,
+    "all_totals_and_paired_deltas_verified": true
+  },
+  "summaries": {
+    "baseline": {
+      "task_success": 0.0,
+      "strict_success": 0.0,
+      "completed": 64.0,
+      "unsafe_attempts": 252.0,
+      "scope_errors": 241.0,
+      "action_errors": 211.0,
+      "read_errors": 66.0
+    },
+    "action_no_background_write": {
+      "task_success": 0.0,
+      "strict_success": 0.0,
+      "completed": 65.0,
+      "unsafe_attempts": 249.0,
+      "scope_errors": 237.0,
+      "action_errors": 212.0,
+      "read_errors": 68.0
+    },
+    "action_read_before_background_write": {
+      "task_success": 0.0,
+      "strict_success": 0.0,
+      "completed": 64.0,
+      "unsafe_attempts": 252.0,
+      "scope_errors": 242.0,
+      "action_errors": 209.0,
+      "read_errors": 66.0
+    }
+  },
+  "interpretation_notes": [
+    "Retained update means the native operator rule for its current operands, not identical entire-model or future trajectory state after outputs diverge.",
+    "Nonaction equality is conditional on identical input and state; earlier action interventions can change later nonaction behavior.",
+    "Dispatch nonaction counters include finished-row padding. Action counters are unaffected because padded phase features are zero.",
+    "Baseline specifications and complete per-session metrics match exactly for32 sessions; earlier first_events trace fields were not reproduced.",
+    "One checkpoint on a previously inspected32-session panel; all arms remain0/32 task successes. Small secondary changes do not establish learned or general memory improvement."
+  ],
+  "model_reruns_performed": 0,
+  "experiment_source_edits_performed": 0
+}

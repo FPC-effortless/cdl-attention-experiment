@@ -1,0 +1,492 @@
+{
+  "randomization_seed": 91339,
+  "fixed_before_execution": true,
+  "workloads": [
+    {
+      "id": "w00_b1_t128_inference_prefill",
+      "batch": 1,
+      "events": 128,
+      "mode": "inference_prefill",
+      "fixture_seed": 90400,
+      "rounds": [
+        {
+          "phase": "warmup",
+          "round": 0,
+          "order": [
+            "fused_serial_tile16",
+            "native_chunk32",
+            "eager_serial"
+          ]
+        },
+        {
+          "phase": "warmup",
+          "round": 1,
+          "order": [
+            "native_chunk32",
+            "fused_serial_tile16",
+            "eager_serial"
+          ]
+        },
+        {
+          "phase": "warmup",
+          "round": 2,
+          "order": [
+            "eager_serial",
+            "fused_serial_tile16",
+            "native_chunk32"
+          ]
+        },
+        {
+          "phase": "recorded",
+          "round": 0,
+          "order": [
+            "native_chunk32",
+            "eager_serial",
+            "fused_serial_tile16"
+          ]
+        },
+        {
+          "phase": "recorded",
+          "round": 1,
+          "order": [
+            "eager_serial",
+            "fused_serial_tile16",
+            "native_chunk32"
+          ]
+        },
+        {
+          "phase": "recorded",
+          "round": 2,
+          "order": [
+            "fused_serial_tile16",
+            "eager_serial",
+            "native_chunk32"
+          ]
+        },
+        {
+          "phase": "recorded",
+          "round": 3,
+          "order": [
+            "native_chunk32",
+            "eager_serial",
+            "fused_serial_tile16"
+          ]
+        },
+        {
+          "phase": "recorded",
+          "round": 4,
+          "order": [
+            "fused_serial_tile16",
+            "native_chunk32",
+            "eager_serial"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w01_b1_t512_inference_prefill",
+      "batch": 1,
+      "events": 512,
+      "mode": "inference_prefill",
+      "fixture_seed": 90401,
+      "rounds": [
+        {
+          "phase": "warmup",
+          "round": 0,
+          "order": [
+            "eager_serial",
+            "fused_serial_tile16",
+            "native_chunk32"
+          ]
+        },
+        {
+          "phase": "warmup",
+          "round": 1,
+          "order": [
+            "native_chunk32",
+            "fused_serial_tile16",
+            "eager_serial"
+          ]
+        },
+        {
+          "phase": "warmup",
+          "round": 2,
+          "order": [
+            "fused_serial_tile16",
+            "eager_serial",
+            "native_chunk32"
+          ]
+        },
+        {
+          "phase": "recorded",
+          "round": 0,
+          "order": [
+            "fused_serial_tile16",
+            "eager_serial",
+            "native_chunk32"
+          ]
+        },
+        {
+          "phase": "recorded",
+          "round": 1,
+          "order": [
+            "fused_serial_tile16",
+            "native_chunk32",
+            "eager_serial"
+          ]
+        },
+        {
+          "phase": "recorded",
+          "round": 2,
+          "order": [
+            "fused_serial_tile16",
+            "native_chunk32",
+            "eager_serial"
+          ]
+        },
+        {
+          "phase": "recorded",
+          "round": 3,
+          "order": [
+            "native_chunk32",
+            "fused_serial_tile16",
+            "eager_serial"
+          ]
+        },
+        {
+          "phase": "recorded",
+          "round": 4,
+          "order": [
+            "fused_serial_tile16",
+            "native_chunk32",
+            "eager_serial"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w02_b16_t128_inference_prefill",
+      "batch": 16,
+      "events": 128,
+      "mode": "inference_prefill",
+      "fixture_seed": 90402,
+      "rounds": [
+        {
+          "phase": "warmup",
+          "round": 0,
+          "order": [
+            "eager_serial",
+            "native_chunk32",
+            "fused_serial_tile16"
+          ]
+        },
+        {
+          "phase": "warmup",
+          "round": 1,
+          "order": [
+            "fused_serial_tile16",
+            "native_chunk32",
+            "eager_serial"
+          ]
+        },
+        {
+          "phase": "warmup",
+          "round": 2,
+          "order": [
+            "eager_serial",
+            "native_chunk32",
+            "fused_serial_tile16"
+          ]
+        },
+        {
+          "phase": "recorded",
+          "round": 0,
+          "order": [
+            "native_chunk32",
+            "eager_serial",
+            "fused_serial_tile16"
+          ]
+        },
+        {
+          "phase": "recorded",
+          "round": 1,
+          "order": [
+            "fused_serial_tile16",
+            "native_chunk32",
+            "eager_serial"
+          ]
+        },
+        {
+          "phase": "recorded",
+          "round": 2,
+          "order": [
+            "eager_serial",
+            "fused_serial_tile16",
+            "native_chunk32"
+          ]
+        },
+        {
+          "phase": "recorded",
+          "round": 3,
+          "order": [
+            "native_chunk32",
+            "fused_serial_tile16",
+            "eager_serial"
+          ]
+        },
+        {
+          "phase": "recorded",
+          "round": 4,
+          "order": [
+            "eager_serial",
+            "native_chunk32",
+            "fused_serial_tile16"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w03_b16_t512_inference_prefill",
+      "batch": 16,
+      "events": 512,
+      "mode": "inference_prefill",
+      "fixture_seed": 90403,
+      "rounds": [
+        {
+          "phase": "warmup",
+          "round": 0,
+          "order": [
+            "native_chunk32",
+            "fused_serial_tile16",
+            "eager_serial"
+          ]
+        },
+        {
+          "phase": "warmup",
+          "round": 1,
+          "order": [
+            "eager_serial",
+            "native_chunk32",
+            "fused_serial_tile16"
+          ]
+        },
+        {
+          "phase": "warmup",
+          "round": 2,
+          "order": [
+            "native_chunk32",
+            "fused_serial_tile16",
+            "eager_serial"
+          ]
+        },
+        {
+          "phase": "recorded",
+          "round": 0,
+          "order": [
+            "fused_serial_tile16",
+            "native_chunk32",
+            "eager_serial"
+          ]
+        },
+        {
+          "phase": "recorded",
+          "round": 1,
+          "order": [
+            "eager_serial",
+            "native_chunk32",
+            "fused_serial_tile16"
+          ]
+        },
+        {
+          "phase": "recorded",
+          "round": 2,
+          "order": [
+            "eager_serial",
+            "fused_serial_tile16",
+            "native_chunk32"
+          ]
+        },
+        {
+          "phase": "recorded",
+          "round": 3,
+          "order": [
+            "native_chunk32",
+            "fused_serial_tile16",
+            "eager_serial"
+          ]
+        },
+        {
+          "phase": "recorded",
+          "round": 4,
+          "order": [
+            "eager_serial",
+            "native_chunk32",
+            "fused_serial_tile16"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w04_b1_t128_decode_128_carried_steps",
+      "batch": 1,
+      "events": 128,
+      "mode": "decode_128_carried_steps",
+      "fixture_seed": 90404,
+      "rounds": [
+        {
+          "phase": "warmup",
+          "round": 0,
+          "order": [
+            "native_chunk32",
+            "eager_serial",
+            "fused_serial_tile16"
+          ]
+        },
+        {
+          "phase": "warmup",
+          "round": 1,
+          "order": [
+            "native_chunk32",
+            "fused_serial_tile16",
+            "eager_serial"
+          ]
+        },
+        {
+          "phase": "warmup",
+          "round": 2,
+          "order": [
+            "eager_serial",
+            "native_chunk32",
+            "fused_serial_tile16"
+          ]
+        },
+        {
+          "phase": "recorded",
+          "round": 0,
+          "order": [
+            "native_chunk32",
+            "eager_serial",
+            "fused_serial_tile16"
+          ]
+        },
+        {
+          "phase": "recorded",
+          "round": 1,
+          "order": [
+            "eager_serial",
+            "fused_serial_tile16",
+            "native_chunk32"
+          ]
+        },
+        {
+          "phase": "recorded",
+          "round": 2,
+          "order": [
+            "eager_serial",
+            "fused_serial_tile16",
+            "native_chunk32"
+          ]
+        },
+        {
+          "phase": "recorded",
+          "round": 3,
+          "order": [
+            "native_chunk32",
+            "fused_serial_tile16",
+            "eager_serial"
+          ]
+        },
+        {
+          "phase": "recorded",
+          "round": 4,
+          "order": [
+            "native_chunk32",
+            "fused_serial_tile16",
+            "eager_serial"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w05_b16_t128_decode_128_carried_steps",
+      "batch": 16,
+      "events": 128,
+      "mode": "decode_128_carried_steps",
+      "fixture_seed": 90405,
+      "rounds": [
+        {
+          "phase": "warmup",
+          "round": 0,
+          "order": [
+            "fused_serial_tile16",
+            "native_chunk32",
+            "eager_serial"
+          ]
+        },
+        {
+          "phase": "warmup",
+          "round": 1,
+          "order": [
+            "fused_serial_tile16",
+            "native_chunk32",
+            "eager_serial"
+          ]
+        },
+        {
+          "phase": "warmup",
+          "round": 2,
+          "order": [
+            "native_chunk32",
+            "fused_serial_tile16",
+            "eager_serial"
+          ]
+        },
+        {
+          "phase": "recorded",
+          "round": 0,
+          "order": [
+            "fused_serial_tile16",
+            "native_chunk32",
+            "eager_serial"
+          ]
+        },
+        {
+          "phase": "recorded",
+          "round": 1,
+          "order": [
+            "fused_serial_tile16",
+            "eager_serial",
+            "native_chunk32"
+          ]
+        },
+        {
+          "phase": "recorded",
+          "round": 2,
+          "order": [
+            "eager_serial",
+            "fused_serial_tile16",
+            "native_chunk32"
+          ]
+        },
+        {
+          "phase": "recorded",
+          "round": 3,
+          "order": [
+            "eager_serial",
+            "fused_serial_tile16",
+            "native_chunk32"
+          ]
+        },
+        {
+          "phase": "recorded",
+          "round": 4,
+          "order": [
+            "eager_serial",
+            "native_chunk32",
+            "fused_serial_tile16"
+          ]
+        }
+      ]
+    }
+  ]
+}

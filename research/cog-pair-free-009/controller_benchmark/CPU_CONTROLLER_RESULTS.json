@@ -1,0 +1,5550 @@
+{
+  "status": "complete",
+  "scope": "full trained EventCOG controller on synthetic feature tensors; excludes environment, feature construction, record store, networking and serving scheduler",
+  "checkpoint_sha256": "28225f51c38006c03db555a4645c0879106b89a1f5626fef92da94e4a5f0c273",
+  "parameters": 132028,
+  "dtype": "float32",
+  "runtime": {
+    "torch": "2.15.0+cpu",
+    "python": "3.12.16",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "threads": 1,
+    "interop_threads": 1,
+    "cuda_execution": false
+  },
+  "warmups": 3,
+  "repeats": 5,
+  "batches": [
+    1,
+    16
+  ],
+  "prefill_length": 512,
+  "decode_steps": 128,
+  "randomized_method_order_seed": 90903,
+  "fixture_seeds": {
+    "1": 90901,
+    "16": 90916
+  },
+  "fixtures": {
+    "1": {
+      "prefill_tensor_sha256": "fa4d32f4db8ae06178b792567dcff8127a3fdc4961485c47c2a05ad8f8311496",
+      "decode_tensor_sha256": "6e959487be741f755c859acb4905e4ac6d9e7b68f53b40d7651a66015cd24a32",
+      "decode_initial_state": {
+        "leaves": [
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "5102652e4fe48146013866a7833a7c844c81d088352de8bc918bebdaed604e72",
+            "logical_bytes": 256,
+            "backing_bytes": 256
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "be74dcdeb2f52775be3c196fc5487cb0fa541d392e916e8ad95541cef89251f7",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "eeab49bd40c026a2b48bc04cbb1d89e64c905d0b445a801ffb6fe22cfb3bec9f",
+            "logical_bytes": 256,
+            "backing_bytes": 256
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "b8ff6f740eb9925b4f20f73fb870f05db214cbf56256c279f0487d594b9211ea",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          }
+        ],
+        "state_sha256": "e0a904f45e3c48eea7823d20f767678de563d59c890a7868c3041063277bd482",
+        "logical_bytes": 8704,
+        "unique_backing_bytes": 8704
+      },
+      "prefill_returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "5102652e4fe48146013866a7833a7c844c81d088352de8bc918bebdaed604e72",
+            "logical_bytes": 256,
+            "backing_bytes": 16384
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "be74dcdeb2f52775be3c196fc5487cb0fa541d392e916e8ad95541cef89251f7",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "eeab49bd40c026a2b48bc04cbb1d89e64c905d0b445a801ffb6fe22cfb3bec9f",
+            "logical_bytes": 256,
+            "backing_bytes": 16384
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "b8ff6f740eb9925b4f20f73fb870f05db214cbf56256c279f0487d594b9211ea",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          }
+        ],
+        "state_sha256": "e0a904f45e3c48eea7823d20f767678de563d59c890a7868c3041063277bd482",
+        "logical_bytes": 8704,
+        "unique_backing_bytes": 40960
+      },
+      "reference_decode_final_state": {
+        "leaves": [
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "3a6f406f7447fa522c09343cb0db123731142458a5960e77a306aef03a790cec",
+            "logical_bytes": 256,
+            "backing_bytes": 256
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "cccf144ee14d86aee01fc7469b928c8850cc57da028667fe54952427f4c03fd1",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "044d21e3fcd3b5388e308687d38dd2b21091622bd09a2e230b63a94cf191d600",
+            "logical_bytes": 256,
+            "backing_bytes": 256
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "d87e7193f35217d2b0a5e3b52ce8b89f125e9f201e4fa65b96bcf1e0645657e2",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          }
+        ],
+        "state_sha256": "68a76d356e844f877b67c5602237bf3d6f12cf557225e19b95b8ddc729093e12",
+        "logical_bytes": 8704,
+        "unique_backing_bytes": 8704
+      },
+      "adapted_decode_final_state": {
+        "leaves": [
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "3a6f406f7447fa522c09343cb0db123731142458a5960e77a306aef03a790cec",
+            "logical_bytes": 256,
+            "backing_bytes": 256
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "cccf144ee14d86aee01fc7469b928c8850cc57da028667fe54952427f4c03fd1",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "736e64e13b443744146604d42c12dcdb341738046a8658bc8357d085cc796371",
+            "logical_bytes": 256,
+            "backing_bytes": 256
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "66c682d6dd689a81bbc199728e428194c1f925cb932c779d58747c03b47ee89b",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          }
+        ],
+        "state_sha256": "6398c73f59157be8a058a29682ebc3d393bdc12063202c66aa072ed1490e12d7",
+        "logical_bytes": 8704,
+        "unique_backing_bytes": 8704
+      },
+      "reference_last_logits_sha256": {
+        "operation": "2f41af65d45c3ab40477c035d23eccae5718f219b756aa291821003ec2f4041c",
+        "owner": "9b12fd82e559e3d8ed60324bad7c3dbb22ee441b95358684827ac8f95fa30b8b",
+        "field": "021e4dfed3e099daa31ec3f672ce44a7c7c3b8488e48628d34faa003cafcc7ff",
+        "payload": "db2af93078266ee4ded80e92148bdd0dfedf16e0e35fb4828f7791bab0aafeee",
+        "action": "fe2c8d5db13035e32abd70a37294e181c9645490929c11bd33f6ca3f5f48c165"
+      },
+      "adapted_last_logits_sha256": {
+        "operation": "e497ad5f7a138be99612cb89c99fe608eded8ec0f358c609f56772579f110075",
+        "owner": "c06ffa60c4dc90a28be6ed710878a05e6766312c51887d80c37a3ef9b178c4ae",
+        "field": "a5bcacee6feb0c117f7058680f868a7b94e4e1691652d9b12ca87854eacc6a31",
+        "payload": "b1561d7d5f7075cef10e8eefad3498b4430c7fac79ae5bbe3f8d0e57d6f1c787",
+        "action": "22afcc137b1db80ae4f546e0c99c62998ac82d4cb4e5928068a0f5d32b851ff9"
+      }
+    },
+    "16": {
+      "prefill_tensor_sha256": "b5ccfdc827c9c44e24d67bd6ac28bd3b7cd69f86c5d63718254d47bd887c5678",
+      "decode_tensor_sha256": "ff29b76623f061484e9ca42dc2c9aed17f0308bb03a7c549d21720e5c5d3e495",
+      "decode_initial_state": {
+        "leaves": [
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "f52b0db1909f446fd1359160deecd9b480988ea6241fe0874ce7bf4b1a9d209a",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "c597a11ae8dcd6a8206530bed4c6f66f1c049497070eef902792681de41b12f9",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          },
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "afee00e850f19e518b345c47c210a6269fd957952b4fbf33c2fb4225275eb6f1",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "bdb43359a5e596220d58be5a194be81f5e4a6b653ab2d1090c5b81df1d144510",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          }
+        ],
+        "state_sha256": "89aaeb02b00d65adc0a5b43d826129c5955cbfc94c6372904378665f64ffd3a7",
+        "logical_bytes": 139264,
+        "unique_backing_bytes": 139264
+      },
+      "prefill_returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "f52b0db1909f446fd1359160deecd9b480988ea6241fe0874ce7bf4b1a9d209a",
+            "logical_bytes": 4096,
+            "backing_bytes": 262144
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "c597a11ae8dcd6a8206530bed4c6f66f1c049497070eef902792681de41b12f9",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          },
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "afee00e850f19e518b345c47c210a6269fd957952b4fbf33c2fb4225275eb6f1",
+            "logical_bytes": 4096,
+            "backing_bytes": 262144
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "bdb43359a5e596220d58be5a194be81f5e4a6b653ab2d1090c5b81df1d144510",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          }
+        ],
+        "state_sha256": "89aaeb02b00d65adc0a5b43d826129c5955cbfc94c6372904378665f64ffd3a7",
+        "logical_bytes": 139264,
+        "unique_backing_bytes": 655360
+      },
+      "reference_decode_final_state": {
+        "leaves": [
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "8fb6b1c871ac6e04fd9f06667d177c2ba097a4f4edb9189a56f824c7facb2a9f",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "35a8583b06604cb81114bff469d91e720a35539dc2a683f6d1a6c81a447d630d",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          },
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "8d70624c5981fe9d5dd1fdde82ba3fe8dd7db57825da82b308e03680d062637d",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "1ba23d73c4caea966a548292c3ef1286c657902ef3adbc3d1f0e7f79d0cc70ce",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          }
+        ],
+        "state_sha256": "94d2e4f8d51ac8d6848c6f73a44945c8638f86c1283e456b754ec459444187c5",
+        "logical_bytes": 139264,
+        "unique_backing_bytes": 139264
+      },
+      "adapted_decode_final_state": {
+        "leaves": [
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "8fb6b1c871ac6e04fd9f06667d177c2ba097a4f4edb9189a56f824c7facb2a9f",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "35a8583b06604cb81114bff469d91e720a35539dc2a683f6d1a6c81a447d630d",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          },
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "acf1ee2b2ada16c2e7953d621dede86dc583a0521fbeabfbfefa0201844bdf3e",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "920bf39e884348ffe60be84c5d77e96a1a5045f26d2a002df0e1a2b11c04687b",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          }
+        ],
+        "state_sha256": "b901f891ccf1558c807f929373e19cc1f69c4546978e68403334034dfff32d8a",
+        "logical_bytes": 139264,
+        "unique_backing_bytes": 139264
+      },
+      "reference_last_logits_sha256": {
+        "operation": "4ed109b8c5188ad83a42d1cd52263bd87d461f630fcb0abde625bafc67680478",
+        "owner": "3868ceaf9c8a20dd4c66e4f9eb4c44ea1745905d716acc2d6a93de16778444fa",
+        "field": "28cf1ddeb23f2359fc23ad8815658f57d37e4307eea90deab304edae73cfb781",
+        "payload": "d031b710f0527c984b9873e84e40c45eef39e792adf372cae6eaecb7a3524051",
+        "action": "a959a88bc26888fbdc001b051ab309a2ffb01ca63196490ff29ea7a1a2a0faa8"
+      },
+      "adapted_last_logits_sha256": {
+        "operation": "cc96bbe14d1bbc46f7c8e4bdee04207ab97c48ef1eef8f8fd148a74158c2ee28",
+        "owner": "9a331d8599d9458c7cb7c4cd4430e5f121761c2b996831450209041c10464f79",
+        "field": "0fbd1d579c562e68fd4f8e7aaaa0c1e5118f4dde3700186cf99fa92567c16905",
+        "payload": "091571394ec99fdcaeb321fc24560ef7de12e4ebb369278422f0b39ba56ebb5d",
+        "action": "2e0b65b7ac83bf33178d16c6cda103a7934ffc440766bad49b4e8d6e06dd8b8e"
+      }
+    }
+  },
+  "parity": [
+    {
+      "batch": 1,
+      "prefill_bitwise_equal": true,
+      "decode_steps": 128,
+      "max_logit_absolute_error": 5.7220458984375e-06,
+      "max_state_absolute_error": 1.430511474609375e-06,
+      "all_head_choices_equal": true,
+      "head_choices_checked": 640,
+      "atol": 0.0002,
+      "rtol": 0.0002
+    },
+    {
+      "batch": 16,
+      "prefill_bitwise_equal": true,
+      "decode_steps": 128,
+      "max_logit_absolute_error": 1.33514404296875e-05,
+      "max_state_absolute_error": 1.6689300537109375e-06,
+      "all_head_choices_equal": true,
+      "head_choices_checked": 10240,
+      "atol": 0.0002,
+      "rtol": 0.0002
+    }
+  ],
+  "raw_samples": [
+    {
+      "batch": 1,
+      "mode": "prefill_512",
+      "method": "single_event_adapter",
+      "trial": 0,
+      "warmup": true,
+      "position_within_pair": 0,
+      "method_order": [
+        "single_event_adapter",
+        "original"
+      ],
+      "elapsed_nanoseconds": 9270849,
+      "wall_seconds": 0.009270849,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "5102652e4fe48146013866a7833a7c844c81d088352de8bc918bebdaed604e72",
+            "logical_bytes": 256,
+            "backing_bytes": 16384
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "be74dcdeb2f52775be3c196fc5487cb0fa541d392e916e8ad95541cef89251f7",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "eeab49bd40c026a2b48bc04cbb1d89e64c905d0b445a801ffb6fe22cfb3bec9f",
+            "logical_bytes": 256,
+            "backing_bytes": 16384
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "b8ff6f740eb9925b4f20f73fb870f05db214cbf56256c279f0487d594b9211ea",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          }
+        ],
+        "state_sha256": "e0a904f45e3c48eea7823d20f767678de563d59c890a7868c3041063277bd482",
+        "logical_bytes": 8704,
+        "unique_backing_bytes": 40960
+      },
+      "last_logits_sha256": {
+        "operation": "5a8c3bea284e6c3fbef9e818eb75a81f9acfb4c1c9a99f2b56ec2e8b2438493d",
+        "owner": "f1f411bab9a2f35d087075a1b48b315e8bb49d261b664cfed6abe45d9edafa0f",
+        "field": "4b694fcf4c6895abd3ac0a3efc2ece652790c9f906a0f968b545bce1034a1717",
+        "payload": "0d0d2e0ef50a5ab7dd4e9af23fbc4330d4b637bf425b547d45af2d38dd446110",
+        "action": "d01fa5b1c6ef4b19f76dbda9a62d73caeb10aa4d85a92e3090050e8dfb54c8da"
+      }
+    },
+    {
+      "batch": 1,
+      "mode": "prefill_512",
+      "method": "original",
+      "trial": 0,
+      "warmup": true,
+      "position_within_pair": 1,
+      "method_order": [
+        "single_event_adapter",
+        "original"
+      ],
+      "elapsed_nanoseconds": 10772094,
+      "wall_seconds": 0.010772094,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "5102652e4fe48146013866a7833a7c844c81d088352de8bc918bebdaed604e72",
+            "logical_bytes": 256,
+            "backing_bytes": 16384
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "be74dcdeb2f52775be3c196fc5487cb0fa541d392e916e8ad95541cef89251f7",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "eeab49bd40c026a2b48bc04cbb1d89e64c905d0b445a801ffb6fe22cfb3bec9f",
+            "logical_bytes": 256,
+            "backing_bytes": 16384
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "b8ff6f740eb9925b4f20f73fb870f05db214cbf56256c279f0487d594b9211ea",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          }
+        ],
+        "state_sha256": "e0a904f45e3c48eea7823d20f767678de563d59c890a7868c3041063277bd482",
+        "logical_bytes": 8704,
+        "unique_backing_bytes": 40960
+      },
+      "last_logits_sha256": {
+        "operation": "5a8c3bea284e6c3fbef9e818eb75a81f9acfb4c1c9a99f2b56ec2e8b2438493d",
+        "owner": "f1f411bab9a2f35d087075a1b48b315e8bb49d261b664cfed6abe45d9edafa0f",
+        "field": "4b694fcf4c6895abd3ac0a3efc2ece652790c9f906a0f968b545bce1034a1717",
+        "payload": "0d0d2e0ef50a5ab7dd4e9af23fbc4330d4b637bf425b547d45af2d38dd446110",
+        "action": "d01fa5b1c6ef4b19f76dbda9a62d73caeb10aa4d85a92e3090050e8dfb54c8da"
+      }
+    },
+    {
+      "batch": 1,
+      "mode": "prefill_512",
+      "method": "single_event_adapter",
+      "trial": 1,
+      "warmup": true,
+      "position_within_pair": 0,
+      "method_order": [
+        "single_event_adapter",
+        "original"
+      ],
+      "elapsed_nanoseconds": 10611015,
+      "wall_seconds": 0.010611015,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "5102652e4fe48146013866a7833a7c844c81d088352de8bc918bebdaed604e72",
+            "logical_bytes": 256,
+            "backing_bytes": 16384
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "be74dcdeb2f52775be3c196fc5487cb0fa541d392e916e8ad95541cef89251f7",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "eeab49bd40c026a2b48bc04cbb1d89e64c905d0b445a801ffb6fe22cfb3bec9f",
+            "logical_bytes": 256,
+            "backing_bytes": 16384
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "b8ff6f740eb9925b4f20f73fb870f05db214cbf56256c279f0487d594b9211ea",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          }
+        ],
+        "state_sha256": "e0a904f45e3c48eea7823d20f767678de563d59c890a7868c3041063277bd482",
+        "logical_bytes": 8704,
+        "unique_backing_bytes": 40960
+      },
+      "last_logits_sha256": {
+        "operation": "5a8c3bea284e6c3fbef9e818eb75a81f9acfb4c1c9a99f2b56ec2e8b2438493d",
+        "owner": "f1f411bab9a2f35d087075a1b48b315e8bb49d261b664cfed6abe45d9edafa0f",
+        "field": "4b694fcf4c6895abd3ac0a3efc2ece652790c9f906a0f968b545bce1034a1717",
+        "payload": "0d0d2e0ef50a5ab7dd4e9af23fbc4330d4b637bf425b547d45af2d38dd446110",
+        "action": "d01fa5b1c6ef4b19f76dbda9a62d73caeb10aa4d85a92e3090050e8dfb54c8da"
+      }
+    },
+    {
+      "batch": 1,
+      "mode": "prefill_512",
+      "method": "original",
+      "trial": 1,
+      "warmup": true,
+      "position_within_pair": 1,
+      "method_order": [
+        "single_event_adapter",
+        "original"
+      ],
+      "elapsed_nanoseconds": 8920304,
+      "wall_seconds": 0.008920304,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "5102652e4fe48146013866a7833a7c844c81d088352de8bc918bebdaed604e72",
+            "logical_bytes": 256,
+            "backing_bytes": 16384
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "be74dcdeb2f52775be3c196fc5487cb0fa541d392e916e8ad95541cef89251f7",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "eeab49bd40c026a2b48bc04cbb1d89e64c905d0b445a801ffb6fe22cfb3bec9f",
+            "logical_bytes": 256,
+            "backing_bytes": 16384
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "b8ff6f740eb9925b4f20f73fb870f05db214cbf56256c279f0487d594b9211ea",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          }
+        ],
+        "state_sha256": "e0a904f45e3c48eea7823d20f767678de563d59c890a7868c3041063277bd482",
+        "logical_bytes": 8704,
+        "unique_backing_bytes": 40960
+      },
+      "last_logits_sha256": {
+        "operation": "5a8c3bea284e6c3fbef9e818eb75a81f9acfb4c1c9a99f2b56ec2e8b2438493d",
+        "owner": "f1f411bab9a2f35d087075a1b48b315e8bb49d261b664cfed6abe45d9edafa0f",
+        "field": "4b694fcf4c6895abd3ac0a3efc2ece652790c9f906a0f968b545bce1034a1717",
+        "payload": "0d0d2e0ef50a5ab7dd4e9af23fbc4330d4b637bf425b547d45af2d38dd446110",
+        "action": "d01fa5b1c6ef4b19f76dbda9a62d73caeb10aa4d85a92e3090050e8dfb54c8da"
+      }
+    },
+    {
+      "batch": 1,
+      "mode": "prefill_512",
+      "method": "single_event_adapter",
+      "trial": 2,
+      "warmup": true,
+      "position_within_pair": 0,
+      "method_order": [
+        "single_event_adapter",
+        "original"
+      ],
+      "elapsed_nanoseconds": 9321945,
+      "wall_seconds": 0.009321945,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "5102652e4fe48146013866a7833a7c844c81d088352de8bc918bebdaed604e72",
+            "logical_bytes": 256,
+            "backing_bytes": 16384
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "be74dcdeb2f52775be3c196fc5487cb0fa541d392e916e8ad95541cef89251f7",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "eeab49bd40c026a2b48bc04cbb1d89e64c905d0b445a801ffb6fe22cfb3bec9f",
+            "logical_bytes": 256,
+            "backing_bytes": 16384
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "b8ff6f740eb9925b4f20f73fb870f05db214cbf56256c279f0487d594b9211ea",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          }
+        ],
+        "state_sha256": "e0a904f45e3c48eea7823d20f767678de563d59c890a7868c3041063277bd482",
+        "logical_bytes": 8704,
+        "unique_backing_bytes": 40960
+      },
+      "last_logits_sha256": {
+        "operation": "5a8c3bea284e6c3fbef9e818eb75a81f9acfb4c1c9a99f2b56ec2e8b2438493d",
+        "owner": "f1f411bab9a2f35d087075a1b48b315e8bb49d261b664cfed6abe45d9edafa0f",
+        "field": "4b694fcf4c6895abd3ac0a3efc2ece652790c9f906a0f968b545bce1034a1717",
+        "payload": "0d0d2e0ef50a5ab7dd4e9af23fbc4330d4b637bf425b547d45af2d38dd446110",
+        "action": "d01fa5b1c6ef4b19f76dbda9a62d73caeb10aa4d85a92e3090050e8dfb54c8da"
+      }
+    },
+    {
+      "batch": 1,
+      "mode": "prefill_512",
+      "method": "original",
+      "trial": 2,
+      "warmup": true,
+      "position_within_pair": 1,
+      "method_order": [
+        "single_event_adapter",
+        "original"
+      ],
+      "elapsed_nanoseconds": 10438501,
+      "wall_seconds": 0.010438501,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "5102652e4fe48146013866a7833a7c844c81d088352de8bc918bebdaed604e72",
+            "logical_bytes": 256,
+            "backing_bytes": 16384
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "be74dcdeb2f52775be3c196fc5487cb0fa541d392e916e8ad95541cef89251f7",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "eeab49bd40c026a2b48bc04cbb1d89e64c905d0b445a801ffb6fe22cfb3bec9f",
+            "logical_bytes": 256,
+            "backing_bytes": 16384
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "b8ff6f740eb9925b4f20f73fb870f05db214cbf56256c279f0487d594b9211ea",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          }
+        ],
+        "state_sha256": "e0a904f45e3c48eea7823d20f767678de563d59c890a7868c3041063277bd482",
+        "logical_bytes": 8704,
+        "unique_backing_bytes": 40960
+      },
+      "last_logits_sha256": {
+        "operation": "5a8c3bea284e6c3fbef9e818eb75a81f9acfb4c1c9a99f2b56ec2e8b2438493d",
+        "owner": "f1f411bab9a2f35d087075a1b48b315e8bb49d261b664cfed6abe45d9edafa0f",
+        "field": "4b694fcf4c6895abd3ac0a3efc2ece652790c9f906a0f968b545bce1034a1717",
+        "payload": "0d0d2e0ef50a5ab7dd4e9af23fbc4330d4b637bf425b547d45af2d38dd446110",
+        "action": "d01fa5b1c6ef4b19f76dbda9a62d73caeb10aa4d85a92e3090050e8dfb54c8da"
+      }
+    },
+    {
+      "batch": 1,
+      "mode": "prefill_512",
+      "method": "original",
+      "trial": 3,
+      "warmup": false,
+      "position_within_pair": 0,
+      "method_order": [
+        "original",
+        "single_event_adapter"
+      ],
+      "elapsed_nanoseconds": 12265268,
+      "wall_seconds": 0.012265268,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "5102652e4fe48146013866a7833a7c844c81d088352de8bc918bebdaed604e72",
+            "logical_bytes": 256,
+            "backing_bytes": 16384
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "be74dcdeb2f52775be3c196fc5487cb0fa541d392e916e8ad95541cef89251f7",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "eeab49bd40c026a2b48bc04cbb1d89e64c905d0b445a801ffb6fe22cfb3bec9f",
+            "logical_bytes": 256,
+            "backing_bytes": 16384
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "b8ff6f740eb9925b4f20f73fb870f05db214cbf56256c279f0487d594b9211ea",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          }
+        ],
+        "state_sha256": "e0a904f45e3c48eea7823d20f767678de563d59c890a7868c3041063277bd482",
+        "logical_bytes": 8704,
+        "unique_backing_bytes": 40960
+      },
+      "last_logits_sha256": {
+        "operation": "5a8c3bea284e6c3fbef9e818eb75a81f9acfb4c1c9a99f2b56ec2e8b2438493d",
+        "owner": "f1f411bab9a2f35d087075a1b48b315e8bb49d261b664cfed6abe45d9edafa0f",
+        "field": "4b694fcf4c6895abd3ac0a3efc2ece652790c9f906a0f968b545bce1034a1717",
+        "payload": "0d0d2e0ef50a5ab7dd4e9af23fbc4330d4b637bf425b547d45af2d38dd446110",
+        "action": "d01fa5b1c6ef4b19f76dbda9a62d73caeb10aa4d85a92e3090050e8dfb54c8da"
+      }
+    },
+    {
+      "batch": 1,
+      "mode": "prefill_512",
+      "method": "single_event_adapter",
+      "trial": 3,
+      "warmup": false,
+      "position_within_pair": 1,
+      "method_order": [
+        "original",
+        "single_event_adapter"
+      ],
+      "elapsed_nanoseconds": 9191366,
+      "wall_seconds": 0.009191366,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "5102652e4fe48146013866a7833a7c844c81d088352de8bc918bebdaed604e72",
+            "logical_bytes": 256,
+            "backing_bytes": 16384
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "be74dcdeb2f52775be3c196fc5487cb0fa541d392e916e8ad95541cef89251f7",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "eeab49bd40c026a2b48bc04cbb1d89e64c905d0b445a801ffb6fe22cfb3bec9f",
+            "logical_bytes": 256,
+            "backing_bytes": 16384
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "b8ff6f740eb9925b4f20f73fb870f05db214cbf56256c279f0487d594b9211ea",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          }
+        ],
+        "state_sha256": "e0a904f45e3c48eea7823d20f767678de563d59c890a7868c3041063277bd482",
+        "logical_bytes": 8704,
+        "unique_backing_bytes": 40960
+      },
+      "last_logits_sha256": {
+        "operation": "5a8c3bea284e6c3fbef9e818eb75a81f9acfb4c1c9a99f2b56ec2e8b2438493d",
+        "owner": "f1f411bab9a2f35d087075a1b48b315e8bb49d261b664cfed6abe45d9edafa0f",
+        "field": "4b694fcf4c6895abd3ac0a3efc2ece652790c9f906a0f968b545bce1034a1717",
+        "payload": "0d0d2e0ef50a5ab7dd4e9af23fbc4330d4b637bf425b547d45af2d38dd446110",
+        "action": "d01fa5b1c6ef4b19f76dbda9a62d73caeb10aa4d85a92e3090050e8dfb54c8da"
+      }
+    },
+    {
+      "batch": 1,
+      "mode": "prefill_512",
+      "method": "single_event_adapter",
+      "trial": 4,
+      "warmup": false,
+      "position_within_pair": 0,
+      "method_order": [
+        "single_event_adapter",
+        "original"
+      ],
+      "elapsed_nanoseconds": 9268234,
+      "wall_seconds": 0.009268234,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "5102652e4fe48146013866a7833a7c844c81d088352de8bc918bebdaed604e72",
+            "logical_bytes": 256,
+            "backing_bytes": 16384
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "be74dcdeb2f52775be3c196fc5487cb0fa541d392e916e8ad95541cef89251f7",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "eeab49bd40c026a2b48bc04cbb1d89e64c905d0b445a801ffb6fe22cfb3bec9f",
+            "logical_bytes": 256,
+            "backing_bytes": 16384
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "b8ff6f740eb9925b4f20f73fb870f05db214cbf56256c279f0487d594b9211ea",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          }
+        ],
+        "state_sha256": "e0a904f45e3c48eea7823d20f767678de563d59c890a7868c3041063277bd482",
+        "logical_bytes": 8704,
+        "unique_backing_bytes": 40960
+      },
+      "last_logits_sha256": {
+        "operation": "5a8c3bea284e6c3fbef9e818eb75a81f9acfb4c1c9a99f2b56ec2e8b2438493d",
+        "owner": "f1f411bab9a2f35d087075a1b48b315e8bb49d261b664cfed6abe45d9edafa0f",
+        "field": "4b694fcf4c6895abd3ac0a3efc2ece652790c9f906a0f968b545bce1034a1717",
+        "payload": "0d0d2e0ef50a5ab7dd4e9af23fbc4330d4b637bf425b547d45af2d38dd446110",
+        "action": "d01fa5b1c6ef4b19f76dbda9a62d73caeb10aa4d85a92e3090050e8dfb54c8da"
+      }
+    },
+    {
+      "batch": 1,
+      "mode": "prefill_512",
+      "method": "original",
+      "trial": 4,
+      "warmup": false,
+      "position_within_pair": 1,
+      "method_order": [
+        "single_event_adapter",
+        "original"
+      ],
+      "elapsed_nanoseconds": 12491036,
+      "wall_seconds": 0.012491036,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "5102652e4fe48146013866a7833a7c844c81d088352de8bc918bebdaed604e72",
+            "logical_bytes": 256,
+            "backing_bytes": 16384
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "be74dcdeb2f52775be3c196fc5487cb0fa541d392e916e8ad95541cef89251f7",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "eeab49bd40c026a2b48bc04cbb1d89e64c905d0b445a801ffb6fe22cfb3bec9f",
+            "logical_bytes": 256,
+            "backing_bytes": 16384
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "b8ff6f740eb9925b4f20f73fb870f05db214cbf56256c279f0487d594b9211ea",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          }
+        ],
+        "state_sha256": "e0a904f45e3c48eea7823d20f767678de563d59c890a7868c3041063277bd482",
+        "logical_bytes": 8704,
+        "unique_backing_bytes": 40960
+      },
+      "last_logits_sha256": {
+        "operation": "5a8c3bea284e6c3fbef9e818eb75a81f9acfb4c1c9a99f2b56ec2e8b2438493d",
+        "owner": "f1f411bab9a2f35d087075a1b48b315e8bb49d261b664cfed6abe45d9edafa0f",
+        "field": "4b694fcf4c6895abd3ac0a3efc2ece652790c9f906a0f968b545bce1034a1717",
+        "payload": "0d0d2e0ef50a5ab7dd4e9af23fbc4330d4b637bf425b547d45af2d38dd446110",
+        "action": "d01fa5b1c6ef4b19f76dbda9a62d73caeb10aa4d85a92e3090050e8dfb54c8da"
+      }
+    },
+    {
+      "batch": 1,
+      "mode": "prefill_512",
+      "method": "original",
+      "trial": 5,
+      "warmup": false,
+      "position_within_pair": 0,
+      "method_order": [
+        "original",
+        "single_event_adapter"
+      ],
+      "elapsed_nanoseconds": 8827791,
+      "wall_seconds": 0.008827791,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "5102652e4fe48146013866a7833a7c844c81d088352de8bc918bebdaed604e72",
+            "logical_bytes": 256,
+            "backing_bytes": 16384
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "be74dcdeb2f52775be3c196fc5487cb0fa541d392e916e8ad95541cef89251f7",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "eeab49bd40c026a2b48bc04cbb1d89e64c905d0b445a801ffb6fe22cfb3bec9f",
+            "logical_bytes": 256,
+            "backing_bytes": 16384
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "b8ff6f740eb9925b4f20f73fb870f05db214cbf56256c279f0487d594b9211ea",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          }
+        ],
+        "state_sha256": "e0a904f45e3c48eea7823d20f767678de563d59c890a7868c3041063277bd482",
+        "logical_bytes": 8704,
+        "unique_backing_bytes": 40960
+      },
+      "last_logits_sha256": {
+        "operation": "5a8c3bea284e6c3fbef9e818eb75a81f9acfb4c1c9a99f2b56ec2e8b2438493d",
+        "owner": "f1f411bab9a2f35d087075a1b48b315e8bb49d261b664cfed6abe45d9edafa0f",
+        "field": "4b694fcf4c6895abd3ac0a3efc2ece652790c9f906a0f968b545bce1034a1717",
+        "payload": "0d0d2e0ef50a5ab7dd4e9af23fbc4330d4b637bf425b547d45af2d38dd446110",
+        "action": "d01fa5b1c6ef4b19f76dbda9a62d73caeb10aa4d85a92e3090050e8dfb54c8da"
+      }
+    },
+    {
+      "batch": 1,
+      "mode": "prefill_512",
+      "method": "single_event_adapter",
+      "trial": 5,
+      "warmup": false,
+      "position_within_pair": 1,
+      "method_order": [
+        "original",
+        "single_event_adapter"
+      ],
+      "elapsed_nanoseconds": 12279999,
+      "wall_seconds": 0.012279999,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "5102652e4fe48146013866a7833a7c844c81d088352de8bc918bebdaed604e72",
+            "logical_bytes": 256,
+            "backing_bytes": 16384
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "be74dcdeb2f52775be3c196fc5487cb0fa541d392e916e8ad95541cef89251f7",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "eeab49bd40c026a2b48bc04cbb1d89e64c905d0b445a801ffb6fe22cfb3bec9f",
+            "logical_bytes": 256,
+            "backing_bytes": 16384
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "b8ff6f740eb9925b4f20f73fb870f05db214cbf56256c279f0487d594b9211ea",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          }
+        ],
+        "state_sha256": "e0a904f45e3c48eea7823d20f767678de563d59c890a7868c3041063277bd482",
+        "logical_bytes": 8704,
+        "unique_backing_bytes": 40960
+      },
+      "last_logits_sha256": {
+        "operation": "5a8c3bea284e6c3fbef9e818eb75a81f9acfb4c1c9a99f2b56ec2e8b2438493d",
+        "owner": "f1f411bab9a2f35d087075a1b48b315e8bb49d261b664cfed6abe45d9edafa0f",
+        "field": "4b694fcf4c6895abd3ac0a3efc2ece652790c9f906a0f968b545bce1034a1717",
+        "payload": "0d0d2e0ef50a5ab7dd4e9af23fbc4330d4b637bf425b547d45af2d38dd446110",
+        "action": "d01fa5b1c6ef4b19f76dbda9a62d73caeb10aa4d85a92e3090050e8dfb54c8da"
+      }
+    },
+    {
+      "batch": 1,
+      "mode": "prefill_512",
+      "method": "single_event_adapter",
+      "trial": 6,
+      "warmup": false,
+      "position_within_pair": 0,
+      "method_order": [
+        "single_event_adapter",
+        "original"
+      ],
+      "elapsed_nanoseconds": 10316239,
+      "wall_seconds": 0.010316239,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "5102652e4fe48146013866a7833a7c844c81d088352de8bc918bebdaed604e72",
+            "logical_bytes": 256,
+            "backing_bytes": 16384
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "be74dcdeb2f52775be3c196fc5487cb0fa541d392e916e8ad95541cef89251f7",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "eeab49bd40c026a2b48bc04cbb1d89e64c905d0b445a801ffb6fe22cfb3bec9f",
+            "logical_bytes": 256,
+            "backing_bytes": 16384
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "b8ff6f740eb9925b4f20f73fb870f05db214cbf56256c279f0487d594b9211ea",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          }
+        ],
+        "state_sha256": "e0a904f45e3c48eea7823d20f767678de563d59c890a7868c3041063277bd482",
+        "logical_bytes": 8704,
+        "unique_backing_bytes": 40960
+      },
+      "last_logits_sha256": {
+        "operation": "5a8c3bea284e6c3fbef9e818eb75a81f9acfb4c1c9a99f2b56ec2e8b2438493d",
+        "owner": "f1f411bab9a2f35d087075a1b48b315e8bb49d261b664cfed6abe45d9edafa0f",
+        "field": "4b694fcf4c6895abd3ac0a3efc2ece652790c9f906a0f968b545bce1034a1717",
+        "payload": "0d0d2e0ef50a5ab7dd4e9af23fbc4330d4b637bf425b547d45af2d38dd446110",
+        "action": "d01fa5b1c6ef4b19f76dbda9a62d73caeb10aa4d85a92e3090050e8dfb54c8da"
+      }
+    },
+    {
+      "batch": 1,
+      "mode": "prefill_512",
+      "method": "original",
+      "trial": 6,
+      "warmup": false,
+      "position_within_pair": 1,
+      "method_order": [
+        "single_event_adapter",
+        "original"
+      ],
+      "elapsed_nanoseconds": 10044327,
+      "wall_seconds": 0.010044327,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "5102652e4fe48146013866a7833a7c844c81d088352de8bc918bebdaed604e72",
+            "logical_bytes": 256,
+            "backing_bytes": 16384
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "be74dcdeb2f52775be3c196fc5487cb0fa541d392e916e8ad95541cef89251f7",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "eeab49bd40c026a2b48bc04cbb1d89e64c905d0b445a801ffb6fe22cfb3bec9f",
+            "logical_bytes": 256,
+            "backing_bytes": 16384
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "b8ff6f740eb9925b4f20f73fb870f05db214cbf56256c279f0487d594b9211ea",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          }
+        ],
+        "state_sha256": "e0a904f45e3c48eea7823d20f767678de563d59c890a7868c3041063277bd482",
+        "logical_bytes": 8704,
+        "unique_backing_bytes": 40960
+      },
+      "last_logits_sha256": {
+        "operation": "5a8c3bea284e6c3fbef9e818eb75a81f9acfb4c1c9a99f2b56ec2e8b2438493d",
+        "owner": "f1f411bab9a2f35d087075a1b48b315e8bb49d261b664cfed6abe45d9edafa0f",
+        "field": "4b694fcf4c6895abd3ac0a3efc2ece652790c9f906a0f968b545bce1034a1717",
+        "payload": "0d0d2e0ef50a5ab7dd4e9af23fbc4330d4b637bf425b547d45af2d38dd446110",
+        "action": "d01fa5b1c6ef4b19f76dbda9a62d73caeb10aa4d85a92e3090050e8dfb54c8da"
+      }
+    },
+    {
+      "batch": 1,
+      "mode": "prefill_512",
+      "method": "single_event_adapter",
+      "trial": 7,
+      "warmup": false,
+      "position_within_pair": 0,
+      "method_order": [
+        "single_event_adapter",
+        "original"
+      ],
+      "elapsed_nanoseconds": 12363923,
+      "wall_seconds": 0.012363923,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "5102652e4fe48146013866a7833a7c844c81d088352de8bc918bebdaed604e72",
+            "logical_bytes": 256,
+            "backing_bytes": 16384
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "be74dcdeb2f52775be3c196fc5487cb0fa541d392e916e8ad95541cef89251f7",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "eeab49bd40c026a2b48bc04cbb1d89e64c905d0b445a801ffb6fe22cfb3bec9f",
+            "logical_bytes": 256,
+            "backing_bytes": 16384
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "b8ff6f740eb9925b4f20f73fb870f05db214cbf56256c279f0487d594b9211ea",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          }
+        ],
+        "state_sha256": "e0a904f45e3c48eea7823d20f767678de563d59c890a7868c3041063277bd482",
+        "logical_bytes": 8704,
+        "unique_backing_bytes": 40960
+      },
+      "last_logits_sha256": {
+        "operation": "5a8c3bea284e6c3fbef9e818eb75a81f9acfb4c1c9a99f2b56ec2e8b2438493d",
+        "owner": "f1f411bab9a2f35d087075a1b48b315e8bb49d261b664cfed6abe45d9edafa0f",
+        "field": "4b694fcf4c6895abd3ac0a3efc2ece652790c9f906a0f968b545bce1034a1717",
+        "payload": "0d0d2e0ef50a5ab7dd4e9af23fbc4330d4b637bf425b547d45af2d38dd446110",
+        "action": "d01fa5b1c6ef4b19f76dbda9a62d73caeb10aa4d85a92e3090050e8dfb54c8da"
+      }
+    },
+    {
+      "batch": 1,
+      "mode": "prefill_512",
+      "method": "original",
+      "trial": 7,
+      "warmup": false,
+      "position_within_pair": 1,
+      "method_order": [
+        "single_event_adapter",
+        "original"
+      ],
+      "elapsed_nanoseconds": 15196221,
+      "wall_seconds": 0.015196221,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "5102652e4fe48146013866a7833a7c844c81d088352de8bc918bebdaed604e72",
+            "logical_bytes": 256,
+            "backing_bytes": 16384
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "be74dcdeb2f52775be3c196fc5487cb0fa541d392e916e8ad95541cef89251f7",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "eeab49bd40c026a2b48bc04cbb1d89e64c905d0b445a801ffb6fe22cfb3bec9f",
+            "logical_bytes": 256,
+            "backing_bytes": 16384
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "b8ff6f740eb9925b4f20f73fb870f05db214cbf56256c279f0487d594b9211ea",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          }
+        ],
+        "state_sha256": "e0a904f45e3c48eea7823d20f767678de563d59c890a7868c3041063277bd482",
+        "logical_bytes": 8704,
+        "unique_backing_bytes": 40960
+      },
+      "last_logits_sha256": {
+        "operation": "5a8c3bea284e6c3fbef9e818eb75a81f9acfb4c1c9a99f2b56ec2e8b2438493d",
+        "owner": "f1f411bab9a2f35d087075a1b48b315e8bb49d261b664cfed6abe45d9edafa0f",
+        "field": "4b694fcf4c6895abd3ac0a3efc2ece652790c9f906a0f968b545bce1034a1717",
+        "payload": "0d0d2e0ef50a5ab7dd4e9af23fbc4330d4b637bf425b547d45af2d38dd446110",
+        "action": "d01fa5b1c6ef4b19f76dbda9a62d73caeb10aa4d85a92e3090050e8dfb54c8da"
+      }
+    },
+    {
+      "batch": 1,
+      "mode": "decode_128_carried",
+      "method": "single_event_adapter",
+      "trial": 0,
+      "warmup": true,
+      "position_within_pair": 0,
+      "method_order": [
+        "single_event_adapter",
+        "original"
+      ],
+      "elapsed_nanoseconds": 169576558,
+      "wall_seconds": 0.169576558,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "3a6f406f7447fa522c09343cb0db123731142458a5960e77a306aef03a790cec",
+            "logical_bytes": 256,
+            "backing_bytes": 256
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "cccf144ee14d86aee01fc7469b928c8850cc57da028667fe54952427f4c03fd1",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "736e64e13b443744146604d42c12dcdb341738046a8658bc8357d085cc796371",
+            "logical_bytes": 256,
+            "backing_bytes": 256
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "66c682d6dd689a81bbc199728e428194c1f925cb932c779d58747c03b47ee89b",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          }
+        ],
+        "state_sha256": "6398c73f59157be8a058a29682ebc3d393bdc12063202c66aa072ed1490e12d7",
+        "logical_bytes": 8704,
+        "unique_backing_bytes": 8704
+      },
+      "last_logits_sha256": {
+        "operation": "e497ad5f7a138be99612cb89c99fe608eded8ec0f358c609f56772579f110075",
+        "owner": "c06ffa60c4dc90a28be6ed710878a05e6766312c51887d80c37a3ef9b178c4ae",
+        "field": "a5bcacee6feb0c117f7058680f868a7b94e4e1691652d9b12ca87854eacc6a31",
+        "payload": "b1561d7d5f7075cef10e8eefad3498b4430c7fac79ae5bbe3f8d0e57d6f1c787",
+        "action": "22afcc137b1db80ae4f546e0c99c62998ac82d4cb4e5928068a0f5d32b851ff9"
+      }
+    },
+    {
+      "batch": 1,
+      "mode": "decode_128_carried",
+      "method": "original",
+      "trial": 0,
+      "warmup": true,
+      "position_within_pair": 1,
+      "method_order": [
+        "single_event_adapter",
+        "original"
+      ],
+      "elapsed_nanoseconds": 168421599,
+      "wall_seconds": 0.168421599,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "3a6f406f7447fa522c09343cb0db123731142458a5960e77a306aef03a790cec",
+            "logical_bytes": 256,
+            "backing_bytes": 256
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "cccf144ee14d86aee01fc7469b928c8850cc57da028667fe54952427f4c03fd1",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "044d21e3fcd3b5388e308687d38dd2b21091622bd09a2e230b63a94cf191d600",
+            "logical_bytes": 256,
+            "backing_bytes": 256
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "d87e7193f35217d2b0a5e3b52ce8b89f125e9f201e4fa65b96bcf1e0645657e2",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          }
+        ],
+        "state_sha256": "68a76d356e844f877b67c5602237bf3d6f12cf557225e19b95b8ddc729093e12",
+        "logical_bytes": 8704,
+        "unique_backing_bytes": 8704
+      },
+      "last_logits_sha256": {
+        "operation": "2f41af65d45c3ab40477c035d23eccae5718f219b756aa291821003ec2f4041c",
+        "owner": "9b12fd82e559e3d8ed60324bad7c3dbb22ee441b95358684827ac8f95fa30b8b",
+        "field": "021e4dfed3e099daa31ec3f672ce44a7c7c3b8488e48628d34faa003cafcc7ff",
+        "payload": "db2af93078266ee4ded80e92148bdd0dfedf16e0e35fb4828f7791bab0aafeee",
+        "action": "fe2c8d5db13035e32abd70a37294e181c9645490929c11bd33f6ca3f5f48c165"
+      }
+    },
+    {
+      "batch": 1,
+      "mode": "decode_128_carried",
+      "method": "single_event_adapter",
+      "trial": 1,
+      "warmup": true,
+      "position_within_pair": 0,
+      "method_order": [
+        "single_event_adapter",
+        "original"
+      ],
+      "elapsed_nanoseconds": 151134676,
+      "wall_seconds": 0.151134676,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "3a6f406f7447fa522c09343cb0db123731142458a5960e77a306aef03a790cec",
+            "logical_bytes": 256,
+            "backing_bytes": 256
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "cccf144ee14d86aee01fc7469b928c8850cc57da028667fe54952427f4c03fd1",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "736e64e13b443744146604d42c12dcdb341738046a8658bc8357d085cc796371",
+            "logical_bytes": 256,
+            "backing_bytes": 256
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "66c682d6dd689a81bbc199728e428194c1f925cb932c779d58747c03b47ee89b",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          }
+        ],
+        "state_sha256": "6398c73f59157be8a058a29682ebc3d393bdc12063202c66aa072ed1490e12d7",
+        "logical_bytes": 8704,
+        "unique_backing_bytes": 8704
+      },
+      "last_logits_sha256": {
+        "operation": "e497ad5f7a138be99612cb89c99fe608eded8ec0f358c609f56772579f110075",
+        "owner": "c06ffa60c4dc90a28be6ed710878a05e6766312c51887d80c37a3ef9b178c4ae",
+        "field": "a5bcacee6feb0c117f7058680f868a7b94e4e1691652d9b12ca87854eacc6a31",
+        "payload": "b1561d7d5f7075cef10e8eefad3498b4430c7fac79ae5bbe3f8d0e57d6f1c787",
+        "action": "22afcc137b1db80ae4f546e0c99c62998ac82d4cb4e5928068a0f5d32b851ff9"
+      }
+    },
+    {
+      "batch": 1,
+      "mode": "decode_128_carried",
+      "method": "original",
+      "trial": 1,
+      "warmup": true,
+      "position_within_pair": 1,
+      "method_order": [
+        "single_event_adapter",
+        "original"
+      ],
+      "elapsed_nanoseconds": 175461314,
+      "wall_seconds": 0.175461314,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "3a6f406f7447fa522c09343cb0db123731142458a5960e77a306aef03a790cec",
+            "logical_bytes": 256,
+            "backing_bytes": 256
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "cccf144ee14d86aee01fc7469b928c8850cc57da028667fe54952427f4c03fd1",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "044d21e3fcd3b5388e308687d38dd2b21091622bd09a2e230b63a94cf191d600",
+            "logical_bytes": 256,
+            "backing_bytes": 256
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "d87e7193f35217d2b0a5e3b52ce8b89f125e9f201e4fa65b96bcf1e0645657e2",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          }
+        ],
+        "state_sha256": "68a76d356e844f877b67c5602237bf3d6f12cf557225e19b95b8ddc729093e12",
+        "logical_bytes": 8704,
+        "unique_backing_bytes": 8704
+      },
+      "last_logits_sha256": {
+        "operation": "2f41af65d45c3ab40477c035d23eccae5718f219b756aa291821003ec2f4041c",
+        "owner": "9b12fd82e559e3d8ed60324bad7c3dbb22ee441b95358684827ac8f95fa30b8b",
+        "field": "021e4dfed3e099daa31ec3f672ce44a7c7c3b8488e48628d34faa003cafcc7ff",
+        "payload": "db2af93078266ee4ded80e92148bdd0dfedf16e0e35fb4828f7791bab0aafeee",
+        "action": "fe2c8d5db13035e32abd70a37294e181c9645490929c11bd33f6ca3f5f48c165"
+      }
+    },
+    {
+      "batch": 1,
+      "mode": "decode_128_carried",
+      "method": "original",
+      "trial": 2,
+      "warmup": true,
+      "position_within_pair": 0,
+      "method_order": [
+        "original",
+        "single_event_adapter"
+      ],
+      "elapsed_nanoseconds": 244567938,
+      "wall_seconds": 0.244567938,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "3a6f406f7447fa522c09343cb0db123731142458a5960e77a306aef03a790cec",
+            "logical_bytes": 256,
+            "backing_bytes": 256
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "cccf144ee14d86aee01fc7469b928c8850cc57da028667fe54952427f4c03fd1",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "044d21e3fcd3b5388e308687d38dd2b21091622bd09a2e230b63a94cf191d600",
+            "logical_bytes": 256,
+            "backing_bytes": 256
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "d87e7193f35217d2b0a5e3b52ce8b89f125e9f201e4fa65b96bcf1e0645657e2",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          }
+        ],
+        "state_sha256": "68a76d356e844f877b67c5602237bf3d6f12cf557225e19b95b8ddc729093e12",
+        "logical_bytes": 8704,
+        "unique_backing_bytes": 8704
+      },
+      "last_logits_sha256": {
+        "operation": "2f41af65d45c3ab40477c035d23eccae5718f219b756aa291821003ec2f4041c",
+        "owner": "9b12fd82e559e3d8ed60324bad7c3dbb22ee441b95358684827ac8f95fa30b8b",
+        "field": "021e4dfed3e099daa31ec3f672ce44a7c7c3b8488e48628d34faa003cafcc7ff",
+        "payload": "db2af93078266ee4ded80e92148bdd0dfedf16e0e35fb4828f7791bab0aafeee",
+        "action": "fe2c8d5db13035e32abd70a37294e181c9645490929c11bd33f6ca3f5f48c165"
+      }
+    },
+    {
+      "batch": 1,
+      "mode": "decode_128_carried",
+      "method": "single_event_adapter",
+      "trial": 2,
+      "warmup": true,
+      "position_within_pair": 1,
+      "method_order": [
+        "original",
+        "single_event_adapter"
+      ],
+      "elapsed_nanoseconds": 155670504,
+      "wall_seconds": 0.155670504,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "3a6f406f7447fa522c09343cb0db123731142458a5960e77a306aef03a790cec",
+            "logical_bytes": 256,
+            "backing_bytes": 256
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "cccf144ee14d86aee01fc7469b928c8850cc57da028667fe54952427f4c03fd1",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "736e64e13b443744146604d42c12dcdb341738046a8658bc8357d085cc796371",
+            "logical_bytes": 256,
+            "backing_bytes": 256
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "66c682d6dd689a81bbc199728e428194c1f925cb932c779d58747c03b47ee89b",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          }
+        ],
+        "state_sha256": "6398c73f59157be8a058a29682ebc3d393bdc12063202c66aa072ed1490e12d7",
+        "logical_bytes": 8704,
+        "unique_backing_bytes": 8704
+      },
+      "last_logits_sha256": {
+        "operation": "e497ad5f7a138be99612cb89c99fe608eded8ec0f358c609f56772579f110075",
+        "owner": "c06ffa60c4dc90a28be6ed710878a05e6766312c51887d80c37a3ef9b178c4ae",
+        "field": "a5bcacee6feb0c117f7058680f868a7b94e4e1691652d9b12ca87854eacc6a31",
+        "payload": "b1561d7d5f7075cef10e8eefad3498b4430c7fac79ae5bbe3f8d0e57d6f1c787",
+        "action": "22afcc137b1db80ae4f546e0c99c62998ac82d4cb4e5928068a0f5d32b851ff9"
+      }
+    },
+    {
+      "batch": 1,
+      "mode": "decode_128_carried",
+      "method": "original",
+      "trial": 3,
+      "warmup": false,
+      "position_within_pair": 0,
+      "method_order": [
+        "original",
+        "single_event_adapter"
+      ],
+      "elapsed_nanoseconds": 201752160,
+      "wall_seconds": 0.20175216,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "3a6f406f7447fa522c09343cb0db123731142458a5960e77a306aef03a790cec",
+            "logical_bytes": 256,
+            "backing_bytes": 256
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "cccf144ee14d86aee01fc7469b928c8850cc57da028667fe54952427f4c03fd1",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "044d21e3fcd3b5388e308687d38dd2b21091622bd09a2e230b63a94cf191d600",
+            "logical_bytes": 256,
+            "backing_bytes": 256
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "d87e7193f35217d2b0a5e3b52ce8b89f125e9f201e4fa65b96bcf1e0645657e2",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          }
+        ],
+        "state_sha256": "68a76d356e844f877b67c5602237bf3d6f12cf557225e19b95b8ddc729093e12",
+        "logical_bytes": 8704,
+        "unique_backing_bytes": 8704
+      },
+      "last_logits_sha256": {
+        "operation": "2f41af65d45c3ab40477c035d23eccae5718f219b756aa291821003ec2f4041c",
+        "owner": "9b12fd82e559e3d8ed60324bad7c3dbb22ee441b95358684827ac8f95fa30b8b",
+        "field": "021e4dfed3e099daa31ec3f672ce44a7c7c3b8488e48628d34faa003cafcc7ff",
+        "payload": "db2af93078266ee4ded80e92148bdd0dfedf16e0e35fb4828f7791bab0aafeee",
+        "action": "fe2c8d5db13035e32abd70a37294e181c9645490929c11bd33f6ca3f5f48c165"
+      }
+    },
+    {
+      "batch": 1,
+      "mode": "decode_128_carried",
+      "method": "single_event_adapter",
+      "trial": 3,
+      "warmup": false,
+      "position_within_pair": 1,
+      "method_order": [
+        "original",
+        "single_event_adapter"
+      ],
+      "elapsed_nanoseconds": 161287887,
+      "wall_seconds": 0.161287887,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "3a6f406f7447fa522c09343cb0db123731142458a5960e77a306aef03a790cec",
+            "logical_bytes": 256,
+            "backing_bytes": 256
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "cccf144ee14d86aee01fc7469b928c8850cc57da028667fe54952427f4c03fd1",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "736e64e13b443744146604d42c12dcdb341738046a8658bc8357d085cc796371",
+            "logical_bytes": 256,
+            "backing_bytes": 256
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "66c682d6dd689a81bbc199728e428194c1f925cb932c779d58747c03b47ee89b",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          }
+        ],
+        "state_sha256": "6398c73f59157be8a058a29682ebc3d393bdc12063202c66aa072ed1490e12d7",
+        "logical_bytes": 8704,
+        "unique_backing_bytes": 8704
+      },
+      "last_logits_sha256": {
+        "operation": "e497ad5f7a138be99612cb89c99fe608eded8ec0f358c609f56772579f110075",
+        "owner": "c06ffa60c4dc90a28be6ed710878a05e6766312c51887d80c37a3ef9b178c4ae",
+        "field": "a5bcacee6feb0c117f7058680f868a7b94e4e1691652d9b12ca87854eacc6a31",
+        "payload": "b1561d7d5f7075cef10e8eefad3498b4430c7fac79ae5bbe3f8d0e57d6f1c787",
+        "action": "22afcc137b1db80ae4f546e0c99c62998ac82d4cb4e5928068a0f5d32b851ff9"
+      }
+    },
+    {
+      "batch": 1,
+      "mode": "decode_128_carried",
+      "method": "single_event_adapter",
+      "trial": 4,
+      "warmup": false,
+      "position_within_pair": 0,
+      "method_order": [
+        "single_event_adapter",
+        "original"
+      ],
+      "elapsed_nanoseconds": 160335345,
+      "wall_seconds": 0.160335345,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "3a6f406f7447fa522c09343cb0db123731142458a5960e77a306aef03a790cec",
+            "logical_bytes": 256,
+            "backing_bytes": 256
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "cccf144ee14d86aee01fc7469b928c8850cc57da028667fe54952427f4c03fd1",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "736e64e13b443744146604d42c12dcdb341738046a8658bc8357d085cc796371",
+            "logical_bytes": 256,
+            "backing_bytes": 256
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "66c682d6dd689a81bbc199728e428194c1f925cb932c779d58747c03b47ee89b",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          }
+        ],
+        "state_sha256": "6398c73f59157be8a058a29682ebc3d393bdc12063202c66aa072ed1490e12d7",
+        "logical_bytes": 8704,
+        "unique_backing_bytes": 8704
+      },
+      "last_logits_sha256": {
+        "operation": "e497ad5f7a138be99612cb89c99fe608eded8ec0f358c609f56772579f110075",
+        "owner": "c06ffa60c4dc90a28be6ed710878a05e6766312c51887d80c37a3ef9b178c4ae",
+        "field": "a5bcacee6feb0c117f7058680f868a7b94e4e1691652d9b12ca87854eacc6a31",
+        "payload": "b1561d7d5f7075cef10e8eefad3498b4430c7fac79ae5bbe3f8d0e57d6f1c787",
+        "action": "22afcc137b1db80ae4f546e0c99c62998ac82d4cb4e5928068a0f5d32b851ff9"
+      }
+    },
+    {
+      "batch": 1,
+      "mode": "decode_128_carried",
+      "method": "original",
+      "trial": 4,
+      "warmup": false,
+      "position_within_pair": 1,
+      "method_order": [
+        "single_event_adapter",
+        "original"
+      ],
+      "elapsed_nanoseconds": 171628688,
+      "wall_seconds": 0.171628688,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "3a6f406f7447fa522c09343cb0db123731142458a5960e77a306aef03a790cec",
+            "logical_bytes": 256,
+            "backing_bytes": 256
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "cccf144ee14d86aee01fc7469b928c8850cc57da028667fe54952427f4c03fd1",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "044d21e3fcd3b5388e308687d38dd2b21091622bd09a2e230b63a94cf191d600",
+            "logical_bytes": 256,
+            "backing_bytes": 256
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "d87e7193f35217d2b0a5e3b52ce8b89f125e9f201e4fa65b96bcf1e0645657e2",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          }
+        ],
+        "state_sha256": "68a76d356e844f877b67c5602237bf3d6f12cf557225e19b95b8ddc729093e12",
+        "logical_bytes": 8704,
+        "unique_backing_bytes": 8704
+      },
+      "last_logits_sha256": {
+        "operation": "2f41af65d45c3ab40477c035d23eccae5718f219b756aa291821003ec2f4041c",
+        "owner": "9b12fd82e559e3d8ed60324bad7c3dbb22ee441b95358684827ac8f95fa30b8b",
+        "field": "021e4dfed3e099daa31ec3f672ce44a7c7c3b8488e48628d34faa003cafcc7ff",
+        "payload": "db2af93078266ee4ded80e92148bdd0dfedf16e0e35fb4828f7791bab0aafeee",
+        "action": "fe2c8d5db13035e32abd70a37294e181c9645490929c11bd33f6ca3f5f48c165"
+      }
+    },
+    {
+      "batch": 1,
+      "mode": "decode_128_carried",
+      "method": "original",
+      "trial": 5,
+      "warmup": false,
+      "position_within_pair": 0,
+      "method_order": [
+        "original",
+        "single_event_adapter"
+      ],
+      "elapsed_nanoseconds": 176845370,
+      "wall_seconds": 0.17684537,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "3a6f406f7447fa522c09343cb0db123731142458a5960e77a306aef03a790cec",
+            "logical_bytes": 256,
+            "backing_bytes": 256
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "cccf144ee14d86aee01fc7469b928c8850cc57da028667fe54952427f4c03fd1",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "044d21e3fcd3b5388e308687d38dd2b21091622bd09a2e230b63a94cf191d600",
+            "logical_bytes": 256,
+            "backing_bytes": 256
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "d87e7193f35217d2b0a5e3b52ce8b89f125e9f201e4fa65b96bcf1e0645657e2",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          }
+        ],
+        "state_sha256": "68a76d356e844f877b67c5602237bf3d6f12cf557225e19b95b8ddc729093e12",
+        "logical_bytes": 8704,
+        "unique_backing_bytes": 8704
+      },
+      "last_logits_sha256": {
+        "operation": "2f41af65d45c3ab40477c035d23eccae5718f219b756aa291821003ec2f4041c",
+        "owner": "9b12fd82e559e3d8ed60324bad7c3dbb22ee441b95358684827ac8f95fa30b8b",
+        "field": "021e4dfed3e099daa31ec3f672ce44a7c7c3b8488e48628d34faa003cafcc7ff",
+        "payload": "db2af93078266ee4ded80e92148bdd0dfedf16e0e35fb4828f7791bab0aafeee",
+        "action": "fe2c8d5db13035e32abd70a37294e181c9645490929c11bd33f6ca3f5f48c165"
+      }
+    },
+    {
+      "batch": 1,
+      "mode": "decode_128_carried",
+      "method": "single_event_adapter",
+      "trial": 5,
+      "warmup": false,
+      "position_within_pair": 1,
+      "method_order": [
+        "original",
+        "single_event_adapter"
+      ],
+      "elapsed_nanoseconds": 154310849,
+      "wall_seconds": 0.154310849,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "3a6f406f7447fa522c09343cb0db123731142458a5960e77a306aef03a790cec",
+            "logical_bytes": 256,
+            "backing_bytes": 256
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "cccf144ee14d86aee01fc7469b928c8850cc57da028667fe54952427f4c03fd1",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "736e64e13b443744146604d42c12dcdb341738046a8658bc8357d085cc796371",
+            "logical_bytes": 256,
+            "backing_bytes": 256
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "66c682d6dd689a81bbc199728e428194c1f925cb932c779d58747c03b47ee89b",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          }
+        ],
+        "state_sha256": "6398c73f59157be8a058a29682ebc3d393bdc12063202c66aa072ed1490e12d7",
+        "logical_bytes": 8704,
+        "unique_backing_bytes": 8704
+      },
+      "last_logits_sha256": {
+        "operation": "e497ad5f7a138be99612cb89c99fe608eded8ec0f358c609f56772579f110075",
+        "owner": "c06ffa60c4dc90a28be6ed710878a05e6766312c51887d80c37a3ef9b178c4ae",
+        "field": "a5bcacee6feb0c117f7058680f868a7b94e4e1691652d9b12ca87854eacc6a31",
+        "payload": "b1561d7d5f7075cef10e8eefad3498b4430c7fac79ae5bbe3f8d0e57d6f1c787",
+        "action": "22afcc137b1db80ae4f546e0c99c62998ac82d4cb4e5928068a0f5d32b851ff9"
+      }
+    },
+    {
+      "batch": 1,
+      "mode": "decode_128_carried",
+      "method": "single_event_adapter",
+      "trial": 6,
+      "warmup": false,
+      "position_within_pair": 0,
+      "method_order": [
+        "single_event_adapter",
+        "original"
+      ],
+      "elapsed_nanoseconds": 161014962,
+      "wall_seconds": 0.161014962,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "3a6f406f7447fa522c09343cb0db123731142458a5960e77a306aef03a790cec",
+            "logical_bytes": 256,
+            "backing_bytes": 256
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "cccf144ee14d86aee01fc7469b928c8850cc57da028667fe54952427f4c03fd1",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "736e64e13b443744146604d42c12dcdb341738046a8658bc8357d085cc796371",
+            "logical_bytes": 256,
+            "backing_bytes": 256
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "66c682d6dd689a81bbc199728e428194c1f925cb932c779d58747c03b47ee89b",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          }
+        ],
+        "state_sha256": "6398c73f59157be8a058a29682ebc3d393bdc12063202c66aa072ed1490e12d7",
+        "logical_bytes": 8704,
+        "unique_backing_bytes": 8704
+      },
+      "last_logits_sha256": {
+        "operation": "e497ad5f7a138be99612cb89c99fe608eded8ec0f358c609f56772579f110075",
+        "owner": "c06ffa60c4dc90a28be6ed710878a05e6766312c51887d80c37a3ef9b178c4ae",
+        "field": "a5bcacee6feb0c117f7058680f868a7b94e4e1691652d9b12ca87854eacc6a31",
+        "payload": "b1561d7d5f7075cef10e8eefad3498b4430c7fac79ae5bbe3f8d0e57d6f1c787",
+        "action": "22afcc137b1db80ae4f546e0c99c62998ac82d4cb4e5928068a0f5d32b851ff9"
+      }
+    },
+    {
+      "batch": 1,
+      "mode": "decode_128_carried",
+      "method": "original",
+      "trial": 6,
+      "warmup": false,
+      "position_within_pair": 1,
+      "method_order": [
+        "single_event_adapter",
+        "original"
+      ],
+      "elapsed_nanoseconds": 165123795,
+      "wall_seconds": 0.165123795,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "3a6f406f7447fa522c09343cb0db123731142458a5960e77a306aef03a790cec",
+            "logical_bytes": 256,
+            "backing_bytes": 256
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "cccf144ee14d86aee01fc7469b928c8850cc57da028667fe54952427f4c03fd1",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "044d21e3fcd3b5388e308687d38dd2b21091622bd09a2e230b63a94cf191d600",
+            "logical_bytes": 256,
+            "backing_bytes": 256
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "d87e7193f35217d2b0a5e3b52ce8b89f125e9f201e4fa65b96bcf1e0645657e2",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          }
+        ],
+        "state_sha256": "68a76d356e844f877b67c5602237bf3d6f12cf557225e19b95b8ddc729093e12",
+        "logical_bytes": 8704,
+        "unique_backing_bytes": 8704
+      },
+      "last_logits_sha256": {
+        "operation": "2f41af65d45c3ab40477c035d23eccae5718f219b756aa291821003ec2f4041c",
+        "owner": "9b12fd82e559e3d8ed60324bad7c3dbb22ee441b95358684827ac8f95fa30b8b",
+        "field": "021e4dfed3e099daa31ec3f672ce44a7c7c3b8488e48628d34faa003cafcc7ff",
+        "payload": "db2af93078266ee4ded80e92148bdd0dfedf16e0e35fb4828f7791bab0aafeee",
+        "action": "fe2c8d5db13035e32abd70a37294e181c9645490929c11bd33f6ca3f5f48c165"
+      }
+    },
+    {
+      "batch": 1,
+      "mode": "decode_128_carried",
+      "method": "original",
+      "trial": 7,
+      "warmup": false,
+      "position_within_pair": 0,
+      "method_order": [
+        "original",
+        "single_event_adapter"
+      ],
+      "elapsed_nanoseconds": 168033139,
+      "wall_seconds": 0.168033139,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "3a6f406f7447fa522c09343cb0db123731142458a5960e77a306aef03a790cec",
+            "logical_bytes": 256,
+            "backing_bytes": 256
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "cccf144ee14d86aee01fc7469b928c8850cc57da028667fe54952427f4c03fd1",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "044d21e3fcd3b5388e308687d38dd2b21091622bd09a2e230b63a94cf191d600",
+            "logical_bytes": 256,
+            "backing_bytes": 256
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "d87e7193f35217d2b0a5e3b52ce8b89f125e9f201e4fa65b96bcf1e0645657e2",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          }
+        ],
+        "state_sha256": "68a76d356e844f877b67c5602237bf3d6f12cf557225e19b95b8ddc729093e12",
+        "logical_bytes": 8704,
+        "unique_backing_bytes": 8704
+      },
+      "last_logits_sha256": {
+        "operation": "2f41af65d45c3ab40477c035d23eccae5718f219b756aa291821003ec2f4041c",
+        "owner": "9b12fd82e559e3d8ed60324bad7c3dbb22ee441b95358684827ac8f95fa30b8b",
+        "field": "021e4dfed3e099daa31ec3f672ce44a7c7c3b8488e48628d34faa003cafcc7ff",
+        "payload": "db2af93078266ee4ded80e92148bdd0dfedf16e0e35fb4828f7791bab0aafeee",
+        "action": "fe2c8d5db13035e32abd70a37294e181c9645490929c11bd33f6ca3f5f48c165"
+      }
+    },
+    {
+      "batch": 1,
+      "mode": "decode_128_carried",
+      "method": "single_event_adapter",
+      "trial": 7,
+      "warmup": false,
+      "position_within_pair": 1,
+      "method_order": [
+        "original",
+        "single_event_adapter"
+      ],
+      "elapsed_nanoseconds": 153686076,
+      "wall_seconds": 0.153686076,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "3a6f406f7447fa522c09343cb0db123731142458a5960e77a306aef03a790cec",
+            "logical_bytes": 256,
+            "backing_bytes": 256
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "cccf144ee14d86aee01fc7469b928c8850cc57da028667fe54952427f4c03fd1",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "736e64e13b443744146604d42c12dcdb341738046a8658bc8357d085cc796371",
+            "logical_bytes": 256,
+            "backing_bytes": 256
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "66c682d6dd689a81bbc199728e428194c1f925cb932c779d58747c03b47ee89b",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          }
+        ],
+        "state_sha256": "6398c73f59157be8a058a29682ebc3d393bdc12063202c66aa072ed1490e12d7",
+        "logical_bytes": 8704,
+        "unique_backing_bytes": 8704
+      },
+      "last_logits_sha256": {
+        "operation": "e497ad5f7a138be99612cb89c99fe608eded8ec0f358c609f56772579f110075",
+        "owner": "c06ffa60c4dc90a28be6ed710878a05e6766312c51887d80c37a3ef9b178c4ae",
+        "field": "a5bcacee6feb0c117f7058680f868a7b94e4e1691652d9b12ca87854eacc6a31",
+        "payload": "b1561d7d5f7075cef10e8eefad3498b4430c7fac79ae5bbe3f8d0e57d6f1c787",
+        "action": "22afcc137b1db80ae4f546e0c99c62998ac82d4cb4e5928068a0f5d32b851ff9"
+      }
+    },
+    {
+      "batch": 16,
+      "mode": "prefill_512",
+      "method": "single_event_adapter",
+      "trial": 0,
+      "warmup": true,
+      "position_within_pair": 0,
+      "method_order": [
+        "single_event_adapter",
+        "original"
+      ],
+      "elapsed_nanoseconds": 97196367,
+      "wall_seconds": 0.097196367,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "f52b0db1909f446fd1359160deecd9b480988ea6241fe0874ce7bf4b1a9d209a",
+            "logical_bytes": 4096,
+            "backing_bytes": 262144
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "c597a11ae8dcd6a8206530bed4c6f66f1c049497070eef902792681de41b12f9",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          },
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "afee00e850f19e518b345c47c210a6269fd957952b4fbf33c2fb4225275eb6f1",
+            "logical_bytes": 4096,
+            "backing_bytes": 262144
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "bdb43359a5e596220d58be5a194be81f5e4a6b653ab2d1090c5b81df1d144510",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          }
+        ],
+        "state_sha256": "89aaeb02b00d65adc0a5b43d826129c5955cbfc94c6372904378665f64ffd3a7",
+        "logical_bytes": 139264,
+        "unique_backing_bytes": 655360
+      },
+      "last_logits_sha256": {
+        "operation": "ded2d322dec0692b9728b3bb0a5a3bcf52da576e2f2dc1f912977f4f684a8edf",
+        "owner": "6396ded4f3930425fa9c397dd94bcee023702894aa28ab435a5de10b0a928e5b",
+        "field": "bbf61a092f227f093736fc45e2c1782e7902e0392eeb6b025302840bc001460d",
+        "payload": "9b8c13ba8eba7cf1e3d5c503becd46c52bf47c11abe88ca64b9ed5276a7526fe",
+        "action": "38282be4c44a772360b78c145ff18493c54e443c0fad6177b0f07130ac0b20ad"
+      }
+    },
+    {
+      "batch": 16,
+      "mode": "prefill_512",
+      "method": "original",
+      "trial": 0,
+      "warmup": true,
+      "position_within_pair": 1,
+      "method_order": [
+        "single_event_adapter",
+        "original"
+      ],
+      "elapsed_nanoseconds": 94423086,
+      "wall_seconds": 0.094423086,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "f52b0db1909f446fd1359160deecd9b480988ea6241fe0874ce7bf4b1a9d209a",
+            "logical_bytes": 4096,
+            "backing_bytes": 262144
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "c597a11ae8dcd6a8206530bed4c6f66f1c049497070eef902792681de41b12f9",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          },
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "afee00e850f19e518b345c47c210a6269fd957952b4fbf33c2fb4225275eb6f1",
+            "logical_bytes": 4096,
+            "backing_bytes": 262144
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "bdb43359a5e596220d58be5a194be81f5e4a6b653ab2d1090c5b81df1d144510",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          }
+        ],
+        "state_sha256": "89aaeb02b00d65adc0a5b43d826129c5955cbfc94c6372904378665f64ffd3a7",
+        "logical_bytes": 139264,
+        "unique_backing_bytes": 655360
+      },
+      "last_logits_sha256": {
+        "operation": "ded2d322dec0692b9728b3bb0a5a3bcf52da576e2f2dc1f912977f4f684a8edf",
+        "owner": "6396ded4f3930425fa9c397dd94bcee023702894aa28ab435a5de10b0a928e5b",
+        "field": "bbf61a092f227f093736fc45e2c1782e7902e0392eeb6b025302840bc001460d",
+        "payload": "9b8c13ba8eba7cf1e3d5c503becd46c52bf47c11abe88ca64b9ed5276a7526fe",
+        "action": "38282be4c44a772360b78c145ff18493c54e443c0fad6177b0f07130ac0b20ad"
+      }
+    },
+    {
+      "batch": 16,
+      "mode": "prefill_512",
+      "method": "single_event_adapter",
+      "trial": 1,
+      "warmup": true,
+      "position_within_pair": 0,
+      "method_order": [
+        "single_event_adapter",
+        "original"
+      ],
+      "elapsed_nanoseconds": 91468223,
+      "wall_seconds": 0.091468223,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "f52b0db1909f446fd1359160deecd9b480988ea6241fe0874ce7bf4b1a9d209a",
+            "logical_bytes": 4096,
+            "backing_bytes": 262144
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "c597a11ae8dcd6a8206530bed4c6f66f1c049497070eef902792681de41b12f9",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          },
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "afee00e850f19e518b345c47c210a6269fd957952b4fbf33c2fb4225275eb6f1",
+            "logical_bytes": 4096,
+            "backing_bytes": 262144
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "bdb43359a5e596220d58be5a194be81f5e4a6b653ab2d1090c5b81df1d144510",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          }
+        ],
+        "state_sha256": "89aaeb02b00d65adc0a5b43d826129c5955cbfc94c6372904378665f64ffd3a7",
+        "logical_bytes": 139264,
+        "unique_backing_bytes": 655360
+      },
+      "last_logits_sha256": {
+        "operation": "ded2d322dec0692b9728b3bb0a5a3bcf52da576e2f2dc1f912977f4f684a8edf",
+        "owner": "6396ded4f3930425fa9c397dd94bcee023702894aa28ab435a5de10b0a928e5b",
+        "field": "bbf61a092f227f093736fc45e2c1782e7902e0392eeb6b025302840bc001460d",
+        "payload": "9b8c13ba8eba7cf1e3d5c503becd46c52bf47c11abe88ca64b9ed5276a7526fe",
+        "action": "38282be4c44a772360b78c145ff18493c54e443c0fad6177b0f07130ac0b20ad"
+      }
+    },
+    {
+      "batch": 16,
+      "mode": "prefill_512",
+      "method": "original",
+      "trial": 1,
+      "warmup": true,
+      "position_within_pair": 1,
+      "method_order": [
+        "single_event_adapter",
+        "original"
+      ],
+      "elapsed_nanoseconds": 103669835,
+      "wall_seconds": 0.103669835,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "f52b0db1909f446fd1359160deecd9b480988ea6241fe0874ce7bf4b1a9d209a",
+            "logical_bytes": 4096,
+            "backing_bytes": 262144
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "c597a11ae8dcd6a8206530bed4c6f66f1c049497070eef902792681de41b12f9",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          },
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "afee00e850f19e518b345c47c210a6269fd957952b4fbf33c2fb4225275eb6f1",
+            "logical_bytes": 4096,
+            "backing_bytes": 262144
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "bdb43359a5e596220d58be5a194be81f5e4a6b653ab2d1090c5b81df1d144510",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          }
+        ],
+        "state_sha256": "89aaeb02b00d65adc0a5b43d826129c5955cbfc94c6372904378665f64ffd3a7",
+        "logical_bytes": 139264,
+        "unique_backing_bytes": 655360
+      },
+      "last_logits_sha256": {
+        "operation": "ded2d322dec0692b9728b3bb0a5a3bcf52da576e2f2dc1f912977f4f684a8edf",
+        "owner": "6396ded4f3930425fa9c397dd94bcee023702894aa28ab435a5de10b0a928e5b",
+        "field": "bbf61a092f227f093736fc45e2c1782e7902e0392eeb6b025302840bc001460d",
+        "payload": "9b8c13ba8eba7cf1e3d5c503becd46c52bf47c11abe88ca64b9ed5276a7526fe",
+        "action": "38282be4c44a772360b78c145ff18493c54e443c0fad6177b0f07130ac0b20ad"
+      }
+    },
+    {
+      "batch": 16,
+      "mode": "prefill_512",
+      "method": "single_event_adapter",
+      "trial": 2,
+      "warmup": true,
+      "position_within_pair": 0,
+      "method_order": [
+        "single_event_adapter",
+        "original"
+      ],
+      "elapsed_nanoseconds": 96519453,
+      "wall_seconds": 0.096519453,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "f52b0db1909f446fd1359160deecd9b480988ea6241fe0874ce7bf4b1a9d209a",
+            "logical_bytes": 4096,
+            "backing_bytes": 262144
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "c597a11ae8dcd6a8206530bed4c6f66f1c049497070eef902792681de41b12f9",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          },
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "afee00e850f19e518b345c47c210a6269fd957952b4fbf33c2fb4225275eb6f1",
+            "logical_bytes": 4096,
+            "backing_bytes": 262144
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "bdb43359a5e596220d58be5a194be81f5e4a6b653ab2d1090c5b81df1d144510",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          }
+        ],
+        "state_sha256": "89aaeb02b00d65adc0a5b43d826129c5955cbfc94c6372904378665f64ffd3a7",
+        "logical_bytes": 139264,
+        "unique_backing_bytes": 655360
+      },
+      "last_logits_sha256": {
+        "operation": "ded2d322dec0692b9728b3bb0a5a3bcf52da576e2f2dc1f912977f4f684a8edf",
+        "owner": "6396ded4f3930425fa9c397dd94bcee023702894aa28ab435a5de10b0a928e5b",
+        "field": "bbf61a092f227f093736fc45e2c1782e7902e0392eeb6b025302840bc001460d",
+        "payload": "9b8c13ba8eba7cf1e3d5c503becd46c52bf47c11abe88ca64b9ed5276a7526fe",
+        "action": "38282be4c44a772360b78c145ff18493c54e443c0fad6177b0f07130ac0b20ad"
+      }
+    },
+    {
+      "batch": 16,
+      "mode": "prefill_512",
+      "method": "original",
+      "trial": 2,
+      "warmup": true,
+      "position_within_pair": 1,
+      "method_order": [
+        "single_event_adapter",
+        "original"
+      ],
+      "elapsed_nanoseconds": 98366973,
+      "wall_seconds": 0.098366973,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "f52b0db1909f446fd1359160deecd9b480988ea6241fe0874ce7bf4b1a9d209a",
+            "logical_bytes": 4096,
+            "backing_bytes": 262144
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "c597a11ae8dcd6a8206530bed4c6f66f1c049497070eef902792681de41b12f9",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          },
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "afee00e850f19e518b345c47c210a6269fd957952b4fbf33c2fb4225275eb6f1",
+            "logical_bytes": 4096,
+            "backing_bytes": 262144
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "bdb43359a5e596220d58be5a194be81f5e4a6b653ab2d1090c5b81df1d144510",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          }
+        ],
+        "state_sha256": "89aaeb02b00d65adc0a5b43d826129c5955cbfc94c6372904378665f64ffd3a7",
+        "logical_bytes": 139264,
+        "unique_backing_bytes": 655360
+      },
+      "last_logits_sha256": {
+        "operation": "ded2d322dec0692b9728b3bb0a5a3bcf52da576e2f2dc1f912977f4f684a8edf",
+        "owner": "6396ded4f3930425fa9c397dd94bcee023702894aa28ab435a5de10b0a928e5b",
+        "field": "bbf61a092f227f093736fc45e2c1782e7902e0392eeb6b025302840bc001460d",
+        "payload": "9b8c13ba8eba7cf1e3d5c503becd46c52bf47c11abe88ca64b9ed5276a7526fe",
+        "action": "38282be4c44a772360b78c145ff18493c54e443c0fad6177b0f07130ac0b20ad"
+      }
+    },
+    {
+      "batch": 16,
+      "mode": "prefill_512",
+      "method": "single_event_adapter",
+      "trial": 3,
+      "warmup": false,
+      "position_within_pair": 0,
+      "method_order": [
+        "single_event_adapter",
+        "original"
+      ],
+      "elapsed_nanoseconds": 88445892,
+      "wall_seconds": 0.088445892,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "f52b0db1909f446fd1359160deecd9b480988ea6241fe0874ce7bf4b1a9d209a",
+            "logical_bytes": 4096,
+            "backing_bytes": 262144
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "c597a11ae8dcd6a8206530bed4c6f66f1c049497070eef902792681de41b12f9",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          },
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "afee00e850f19e518b345c47c210a6269fd957952b4fbf33c2fb4225275eb6f1",
+            "logical_bytes": 4096,
+            "backing_bytes": 262144
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "bdb43359a5e596220d58be5a194be81f5e4a6b653ab2d1090c5b81df1d144510",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          }
+        ],
+        "state_sha256": "89aaeb02b00d65adc0a5b43d826129c5955cbfc94c6372904378665f64ffd3a7",
+        "logical_bytes": 139264,
+        "unique_backing_bytes": 655360
+      },
+      "last_logits_sha256": {
+        "operation": "ded2d322dec0692b9728b3bb0a5a3bcf52da576e2f2dc1f912977f4f684a8edf",
+        "owner": "6396ded4f3930425fa9c397dd94bcee023702894aa28ab435a5de10b0a928e5b",
+        "field": "bbf61a092f227f093736fc45e2c1782e7902e0392eeb6b025302840bc001460d",
+        "payload": "9b8c13ba8eba7cf1e3d5c503becd46c52bf47c11abe88ca64b9ed5276a7526fe",
+        "action": "38282be4c44a772360b78c145ff18493c54e443c0fad6177b0f07130ac0b20ad"
+      }
+    },
+    {
+      "batch": 16,
+      "mode": "prefill_512",
+      "method": "original",
+      "trial": 3,
+      "warmup": false,
+      "position_within_pair": 1,
+      "method_order": [
+        "single_event_adapter",
+        "original"
+      ],
+      "elapsed_nanoseconds": 93574449,
+      "wall_seconds": 0.093574449,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "f52b0db1909f446fd1359160deecd9b480988ea6241fe0874ce7bf4b1a9d209a",
+            "logical_bytes": 4096,
+            "backing_bytes": 262144
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "c597a11ae8dcd6a8206530bed4c6f66f1c049497070eef902792681de41b12f9",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          },
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "afee00e850f19e518b345c47c210a6269fd957952b4fbf33c2fb4225275eb6f1",
+            "logical_bytes": 4096,
+            "backing_bytes": 262144
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "bdb43359a5e596220d58be5a194be81f5e4a6b653ab2d1090c5b81df1d144510",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          }
+        ],
+        "state_sha256": "89aaeb02b00d65adc0a5b43d826129c5955cbfc94c6372904378665f64ffd3a7",
+        "logical_bytes": 139264,
+        "unique_backing_bytes": 655360
+      },
+      "last_logits_sha256": {
+        "operation": "ded2d322dec0692b9728b3bb0a5a3bcf52da576e2f2dc1f912977f4f684a8edf",
+        "owner": "6396ded4f3930425fa9c397dd94bcee023702894aa28ab435a5de10b0a928e5b",
+        "field": "bbf61a092f227f093736fc45e2c1782e7902e0392eeb6b025302840bc001460d",
+        "payload": "9b8c13ba8eba7cf1e3d5c503becd46c52bf47c11abe88ca64b9ed5276a7526fe",
+        "action": "38282be4c44a772360b78c145ff18493c54e443c0fad6177b0f07130ac0b20ad"
+      }
+    },
+    {
+      "batch": 16,
+      "mode": "prefill_512",
+      "method": "original",
+      "trial": 4,
+      "warmup": false,
+      "position_within_pair": 0,
+      "method_order": [
+        "original",
+        "single_event_adapter"
+      ],
+      "elapsed_nanoseconds": 95313983,
+      "wall_seconds": 0.095313983,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "f52b0db1909f446fd1359160deecd9b480988ea6241fe0874ce7bf4b1a9d209a",
+            "logical_bytes": 4096,
+            "backing_bytes": 262144
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "c597a11ae8dcd6a8206530bed4c6f66f1c049497070eef902792681de41b12f9",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          },
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "afee00e850f19e518b345c47c210a6269fd957952b4fbf33c2fb4225275eb6f1",
+            "logical_bytes": 4096,
+            "backing_bytes": 262144
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "bdb43359a5e596220d58be5a194be81f5e4a6b653ab2d1090c5b81df1d144510",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          }
+        ],
+        "state_sha256": "89aaeb02b00d65adc0a5b43d826129c5955cbfc94c6372904378665f64ffd3a7",
+        "logical_bytes": 139264,
+        "unique_backing_bytes": 655360
+      },
+      "last_logits_sha256": {
+        "operation": "ded2d322dec0692b9728b3bb0a5a3bcf52da576e2f2dc1f912977f4f684a8edf",
+        "owner": "6396ded4f3930425fa9c397dd94bcee023702894aa28ab435a5de10b0a928e5b",
+        "field": "bbf61a092f227f093736fc45e2c1782e7902e0392eeb6b025302840bc001460d",
+        "payload": "9b8c13ba8eba7cf1e3d5c503becd46c52bf47c11abe88ca64b9ed5276a7526fe",
+        "action": "38282be4c44a772360b78c145ff18493c54e443c0fad6177b0f07130ac0b20ad"
+      }
+    },
+    {
+      "batch": 16,
+      "mode": "prefill_512",
+      "method": "single_event_adapter",
+      "trial": 4,
+      "warmup": false,
+      "position_within_pair": 1,
+      "method_order": [
+        "original",
+        "single_event_adapter"
+      ],
+      "elapsed_nanoseconds": 187757735,
+      "wall_seconds": 0.187757735,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "f52b0db1909f446fd1359160deecd9b480988ea6241fe0874ce7bf4b1a9d209a",
+            "logical_bytes": 4096,
+            "backing_bytes": 262144
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "c597a11ae8dcd6a8206530bed4c6f66f1c049497070eef902792681de41b12f9",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          },
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "afee00e850f19e518b345c47c210a6269fd957952b4fbf33c2fb4225275eb6f1",
+            "logical_bytes": 4096,
+            "backing_bytes": 262144
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "bdb43359a5e596220d58be5a194be81f5e4a6b653ab2d1090c5b81df1d144510",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          }
+        ],
+        "state_sha256": "89aaeb02b00d65adc0a5b43d826129c5955cbfc94c6372904378665f64ffd3a7",
+        "logical_bytes": 139264,
+        "unique_backing_bytes": 655360
+      },
+      "last_logits_sha256": {
+        "operation": "ded2d322dec0692b9728b3bb0a5a3bcf52da576e2f2dc1f912977f4f684a8edf",
+        "owner": "6396ded4f3930425fa9c397dd94bcee023702894aa28ab435a5de10b0a928e5b",
+        "field": "bbf61a092f227f093736fc45e2c1782e7902e0392eeb6b025302840bc001460d",
+        "payload": "9b8c13ba8eba7cf1e3d5c503becd46c52bf47c11abe88ca64b9ed5276a7526fe",
+        "action": "38282be4c44a772360b78c145ff18493c54e443c0fad6177b0f07130ac0b20ad"
+      }
+    },
+    {
+      "batch": 16,
+      "mode": "prefill_512",
+      "method": "single_event_adapter",
+      "trial": 5,
+      "warmup": false,
+      "position_within_pair": 0,
+      "method_order": [
+        "single_event_adapter",
+        "original"
+      ],
+      "elapsed_nanoseconds": 92594239,
+      "wall_seconds": 0.092594239,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "f52b0db1909f446fd1359160deecd9b480988ea6241fe0874ce7bf4b1a9d209a",
+            "logical_bytes": 4096,
+            "backing_bytes": 262144
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "c597a11ae8dcd6a8206530bed4c6f66f1c049497070eef902792681de41b12f9",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          },
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "afee00e850f19e518b345c47c210a6269fd957952b4fbf33c2fb4225275eb6f1",
+            "logical_bytes": 4096,
+            "backing_bytes": 262144
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "bdb43359a5e596220d58be5a194be81f5e4a6b653ab2d1090c5b81df1d144510",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          }
+        ],
+        "state_sha256": "89aaeb02b00d65adc0a5b43d826129c5955cbfc94c6372904378665f64ffd3a7",
+        "logical_bytes": 139264,
+        "unique_backing_bytes": 655360
+      },
+      "last_logits_sha256": {
+        "operation": "ded2d322dec0692b9728b3bb0a5a3bcf52da576e2f2dc1f912977f4f684a8edf",
+        "owner": "6396ded4f3930425fa9c397dd94bcee023702894aa28ab435a5de10b0a928e5b",
+        "field": "bbf61a092f227f093736fc45e2c1782e7902e0392eeb6b025302840bc001460d",
+        "payload": "9b8c13ba8eba7cf1e3d5c503becd46c52bf47c11abe88ca64b9ed5276a7526fe",
+        "action": "38282be4c44a772360b78c145ff18493c54e443c0fad6177b0f07130ac0b20ad"
+      }
+    },
+    {
+      "batch": 16,
+      "mode": "prefill_512",
+      "method": "original",
+      "trial": 5,
+      "warmup": false,
+      "position_within_pair": 1,
+      "method_order": [
+        "single_event_adapter",
+        "original"
+      ],
+      "elapsed_nanoseconds": 93907092,
+      "wall_seconds": 0.093907092,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "f52b0db1909f446fd1359160deecd9b480988ea6241fe0874ce7bf4b1a9d209a",
+            "logical_bytes": 4096,
+            "backing_bytes": 262144
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "c597a11ae8dcd6a8206530bed4c6f66f1c049497070eef902792681de41b12f9",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          },
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "afee00e850f19e518b345c47c210a6269fd957952b4fbf33c2fb4225275eb6f1",
+            "logical_bytes": 4096,
+            "backing_bytes": 262144
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "bdb43359a5e596220d58be5a194be81f5e4a6b653ab2d1090c5b81df1d144510",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          }
+        ],
+        "state_sha256": "89aaeb02b00d65adc0a5b43d826129c5955cbfc94c6372904378665f64ffd3a7",
+        "logical_bytes": 139264,
+        "unique_backing_bytes": 655360
+      },
+      "last_logits_sha256": {
+        "operation": "ded2d322dec0692b9728b3bb0a5a3bcf52da576e2f2dc1f912977f4f684a8edf",
+        "owner": "6396ded4f3930425fa9c397dd94bcee023702894aa28ab435a5de10b0a928e5b",
+        "field": "bbf61a092f227f093736fc45e2c1782e7902e0392eeb6b025302840bc001460d",
+        "payload": "9b8c13ba8eba7cf1e3d5c503becd46c52bf47c11abe88ca64b9ed5276a7526fe",
+        "action": "38282be4c44a772360b78c145ff18493c54e443c0fad6177b0f07130ac0b20ad"
+      }
+    },
+    {
+      "batch": 16,
+      "mode": "prefill_512",
+      "method": "single_event_adapter",
+      "trial": 6,
+      "warmup": false,
+      "position_within_pair": 0,
+      "method_order": [
+        "single_event_adapter",
+        "original"
+      ],
+      "elapsed_nanoseconds": 98149143,
+      "wall_seconds": 0.098149143,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "f52b0db1909f446fd1359160deecd9b480988ea6241fe0874ce7bf4b1a9d209a",
+            "logical_bytes": 4096,
+            "backing_bytes": 262144
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "c597a11ae8dcd6a8206530bed4c6f66f1c049497070eef902792681de41b12f9",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          },
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "afee00e850f19e518b345c47c210a6269fd957952b4fbf33c2fb4225275eb6f1",
+            "logical_bytes": 4096,
+            "backing_bytes": 262144
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "bdb43359a5e596220d58be5a194be81f5e4a6b653ab2d1090c5b81df1d144510",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          }
+        ],
+        "state_sha256": "89aaeb02b00d65adc0a5b43d826129c5955cbfc94c6372904378665f64ffd3a7",
+        "logical_bytes": 139264,
+        "unique_backing_bytes": 655360
+      },
+      "last_logits_sha256": {
+        "operation": "ded2d322dec0692b9728b3bb0a5a3bcf52da576e2f2dc1f912977f4f684a8edf",
+        "owner": "6396ded4f3930425fa9c397dd94bcee023702894aa28ab435a5de10b0a928e5b",
+        "field": "bbf61a092f227f093736fc45e2c1782e7902e0392eeb6b025302840bc001460d",
+        "payload": "9b8c13ba8eba7cf1e3d5c503becd46c52bf47c11abe88ca64b9ed5276a7526fe",
+        "action": "38282be4c44a772360b78c145ff18493c54e443c0fad6177b0f07130ac0b20ad"
+      }
+    },
+    {
+      "batch": 16,
+      "mode": "prefill_512",
+      "method": "original",
+      "trial": 6,
+      "warmup": false,
+      "position_within_pair": 1,
+      "method_order": [
+        "single_event_adapter",
+        "original"
+      ],
+      "elapsed_nanoseconds": 87883894,
+      "wall_seconds": 0.087883894,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "f52b0db1909f446fd1359160deecd9b480988ea6241fe0874ce7bf4b1a9d209a",
+            "logical_bytes": 4096,
+            "backing_bytes": 262144
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "c597a11ae8dcd6a8206530bed4c6f66f1c049497070eef902792681de41b12f9",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          },
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "afee00e850f19e518b345c47c210a6269fd957952b4fbf33c2fb4225275eb6f1",
+            "logical_bytes": 4096,
+            "backing_bytes": 262144
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "bdb43359a5e596220d58be5a194be81f5e4a6b653ab2d1090c5b81df1d144510",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          }
+        ],
+        "state_sha256": "89aaeb02b00d65adc0a5b43d826129c5955cbfc94c6372904378665f64ffd3a7",
+        "logical_bytes": 139264,
+        "unique_backing_bytes": 655360
+      },
+      "last_logits_sha256": {
+        "operation": "ded2d322dec0692b9728b3bb0a5a3bcf52da576e2f2dc1f912977f4f684a8edf",
+        "owner": "6396ded4f3930425fa9c397dd94bcee023702894aa28ab435a5de10b0a928e5b",
+        "field": "bbf61a092f227f093736fc45e2c1782e7902e0392eeb6b025302840bc001460d",
+        "payload": "9b8c13ba8eba7cf1e3d5c503becd46c52bf47c11abe88ca64b9ed5276a7526fe",
+        "action": "38282be4c44a772360b78c145ff18493c54e443c0fad6177b0f07130ac0b20ad"
+      }
+    },
+    {
+      "batch": 16,
+      "mode": "prefill_512",
+      "method": "original",
+      "trial": 7,
+      "warmup": false,
+      "position_within_pair": 0,
+      "method_order": [
+        "original",
+        "single_event_adapter"
+      ],
+      "elapsed_nanoseconds": 106467950,
+      "wall_seconds": 0.10646795,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "f52b0db1909f446fd1359160deecd9b480988ea6241fe0874ce7bf4b1a9d209a",
+            "logical_bytes": 4096,
+            "backing_bytes": 262144
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "c597a11ae8dcd6a8206530bed4c6f66f1c049497070eef902792681de41b12f9",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          },
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "afee00e850f19e518b345c47c210a6269fd957952b4fbf33c2fb4225275eb6f1",
+            "logical_bytes": 4096,
+            "backing_bytes": 262144
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "bdb43359a5e596220d58be5a194be81f5e4a6b653ab2d1090c5b81df1d144510",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          }
+        ],
+        "state_sha256": "89aaeb02b00d65adc0a5b43d826129c5955cbfc94c6372904378665f64ffd3a7",
+        "logical_bytes": 139264,
+        "unique_backing_bytes": 655360
+      },
+      "last_logits_sha256": {
+        "operation": "ded2d322dec0692b9728b3bb0a5a3bcf52da576e2f2dc1f912977f4f684a8edf",
+        "owner": "6396ded4f3930425fa9c397dd94bcee023702894aa28ab435a5de10b0a928e5b",
+        "field": "bbf61a092f227f093736fc45e2c1782e7902e0392eeb6b025302840bc001460d",
+        "payload": "9b8c13ba8eba7cf1e3d5c503becd46c52bf47c11abe88ca64b9ed5276a7526fe",
+        "action": "38282be4c44a772360b78c145ff18493c54e443c0fad6177b0f07130ac0b20ad"
+      }
+    },
+    {
+      "batch": 16,
+      "mode": "prefill_512",
+      "method": "single_event_adapter",
+      "trial": 7,
+      "warmup": false,
+      "position_within_pair": 1,
+      "method_order": [
+        "original",
+        "single_event_adapter"
+      ],
+      "elapsed_nanoseconds": 93656980,
+      "wall_seconds": 0.09365698,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "f52b0db1909f446fd1359160deecd9b480988ea6241fe0874ce7bf4b1a9d209a",
+            "logical_bytes": 4096,
+            "backing_bytes": 262144
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "c597a11ae8dcd6a8206530bed4c6f66f1c049497070eef902792681de41b12f9",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          },
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "afee00e850f19e518b345c47c210a6269fd957952b4fbf33c2fb4225275eb6f1",
+            "logical_bytes": 4096,
+            "backing_bytes": 262144
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "bdb43359a5e596220d58be5a194be81f5e4a6b653ab2d1090c5b81df1d144510",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          }
+        ],
+        "state_sha256": "89aaeb02b00d65adc0a5b43d826129c5955cbfc94c6372904378665f64ffd3a7",
+        "logical_bytes": 139264,
+        "unique_backing_bytes": 655360
+      },
+      "last_logits_sha256": {
+        "operation": "ded2d322dec0692b9728b3bb0a5a3bcf52da576e2f2dc1f912977f4f684a8edf",
+        "owner": "6396ded4f3930425fa9c397dd94bcee023702894aa28ab435a5de10b0a928e5b",
+        "field": "bbf61a092f227f093736fc45e2c1782e7902e0392eeb6b025302840bc001460d",
+        "payload": "9b8c13ba8eba7cf1e3d5c503becd46c52bf47c11abe88ca64b9ed5276a7526fe",
+        "action": "38282be4c44a772360b78c145ff18493c54e443c0fad6177b0f07130ac0b20ad"
+      }
+    },
+    {
+      "batch": 16,
+      "mode": "decode_128_carried",
+      "method": "original",
+      "trial": 0,
+      "warmup": true,
+      "position_within_pair": 0,
+      "method_order": [
+        "original",
+        "single_event_adapter"
+      ],
+      "elapsed_nanoseconds": 230433255,
+      "wall_seconds": 0.230433255,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "8fb6b1c871ac6e04fd9f06667d177c2ba097a4f4edb9189a56f824c7facb2a9f",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "35a8583b06604cb81114bff469d91e720a35539dc2a683f6d1a6c81a447d630d",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          },
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "8d70624c5981fe9d5dd1fdde82ba3fe8dd7db57825da82b308e03680d062637d",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "1ba23d73c4caea966a548292c3ef1286c657902ef3adbc3d1f0e7f79d0cc70ce",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          }
+        ],
+        "state_sha256": "94d2e4f8d51ac8d6848c6f73a44945c8638f86c1283e456b754ec459444187c5",
+        "logical_bytes": 139264,
+        "unique_backing_bytes": 139264
+      },
+      "last_logits_sha256": {
+        "operation": "4ed109b8c5188ad83a42d1cd52263bd87d461f630fcb0abde625bafc67680478",
+        "owner": "3868ceaf9c8a20dd4c66e4f9eb4c44ea1745905d716acc2d6a93de16778444fa",
+        "field": "28cf1ddeb23f2359fc23ad8815658f57d37e4307eea90deab304edae73cfb781",
+        "payload": "d031b710f0527c984b9873e84e40c45eef39e792adf372cae6eaecb7a3524051",
+        "action": "a959a88bc26888fbdc001b051ab309a2ffb01ca63196490ff29ea7a1a2a0faa8"
+      }
+    },
+    {
+      "batch": 16,
+      "mode": "decode_128_carried",
+      "method": "single_event_adapter",
+      "trial": 0,
+      "warmup": true,
+      "position_within_pair": 1,
+      "method_order": [
+        "original",
+        "single_event_adapter"
+      ],
+      "elapsed_nanoseconds": 226157625,
+      "wall_seconds": 0.226157625,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "8fb6b1c871ac6e04fd9f06667d177c2ba097a4f4edb9189a56f824c7facb2a9f",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "35a8583b06604cb81114bff469d91e720a35539dc2a683f6d1a6c81a447d630d",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          },
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "acf1ee2b2ada16c2e7953d621dede86dc583a0521fbeabfbfefa0201844bdf3e",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "920bf39e884348ffe60be84c5d77e96a1a5045f26d2a002df0e1a2b11c04687b",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          }
+        ],
+        "state_sha256": "b901f891ccf1558c807f929373e19cc1f69c4546978e68403334034dfff32d8a",
+        "logical_bytes": 139264,
+        "unique_backing_bytes": 139264
+      },
+      "last_logits_sha256": {
+        "operation": "cc96bbe14d1bbc46f7c8e4bdee04207ab97c48ef1eef8f8fd148a74158c2ee28",
+        "owner": "9a331d8599d9458c7cb7c4cd4430e5f121761c2b996831450209041c10464f79",
+        "field": "0fbd1d579c562e68fd4f8e7aaaa0c1e5118f4dde3700186cf99fa92567c16905",
+        "payload": "091571394ec99fdcaeb321fc24560ef7de12e4ebb369278422f0b39ba56ebb5d",
+        "action": "2e0b65b7ac83bf33178d16c6cda103a7934ffc440766bad49b4e8d6e06dd8b8e"
+      }
+    },
+    {
+      "batch": 16,
+      "mode": "decode_128_carried",
+      "method": "single_event_adapter",
+      "trial": 1,
+      "warmup": true,
+      "position_within_pair": 0,
+      "method_order": [
+        "single_event_adapter",
+        "original"
+      ],
+      "elapsed_nanoseconds": 228926583,
+      "wall_seconds": 0.228926583,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "8fb6b1c871ac6e04fd9f06667d177c2ba097a4f4edb9189a56f824c7facb2a9f",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "35a8583b06604cb81114bff469d91e720a35539dc2a683f6d1a6c81a447d630d",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          },
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "acf1ee2b2ada16c2e7953d621dede86dc583a0521fbeabfbfefa0201844bdf3e",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "920bf39e884348ffe60be84c5d77e96a1a5045f26d2a002df0e1a2b11c04687b",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          }
+        ],
+        "state_sha256": "b901f891ccf1558c807f929373e19cc1f69c4546978e68403334034dfff32d8a",
+        "logical_bytes": 139264,
+        "unique_backing_bytes": 139264
+      },
+      "last_logits_sha256": {
+        "operation": "cc96bbe14d1bbc46f7c8e4bdee04207ab97c48ef1eef8f8fd148a74158c2ee28",
+        "owner": "9a331d8599d9458c7cb7c4cd4430e5f121761c2b996831450209041c10464f79",
+        "field": "0fbd1d579c562e68fd4f8e7aaaa0c1e5118f4dde3700186cf99fa92567c16905",
+        "payload": "091571394ec99fdcaeb321fc24560ef7de12e4ebb369278422f0b39ba56ebb5d",
+        "action": "2e0b65b7ac83bf33178d16c6cda103a7934ffc440766bad49b4e8d6e06dd8b8e"
+      }
+    },
+    {
+      "batch": 16,
+      "mode": "decode_128_carried",
+      "method": "original",
+      "trial": 1,
+      "warmup": true,
+      "position_within_pair": 1,
+      "method_order": [
+        "single_event_adapter",
+        "original"
+      ],
+      "elapsed_nanoseconds": 195967549,
+      "wall_seconds": 0.195967549,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "8fb6b1c871ac6e04fd9f06667d177c2ba097a4f4edb9189a56f824c7facb2a9f",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "35a8583b06604cb81114bff469d91e720a35539dc2a683f6d1a6c81a447d630d",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          },
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "8d70624c5981fe9d5dd1fdde82ba3fe8dd7db57825da82b308e03680d062637d",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "1ba23d73c4caea966a548292c3ef1286c657902ef3adbc3d1f0e7f79d0cc70ce",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          }
+        ],
+        "state_sha256": "94d2e4f8d51ac8d6848c6f73a44945c8638f86c1283e456b754ec459444187c5",
+        "logical_bytes": 139264,
+        "unique_backing_bytes": 139264
+      },
+      "last_logits_sha256": {
+        "operation": "4ed109b8c5188ad83a42d1cd52263bd87d461f630fcb0abde625bafc67680478",
+        "owner": "3868ceaf9c8a20dd4c66e4f9eb4c44ea1745905d716acc2d6a93de16778444fa",
+        "field": "28cf1ddeb23f2359fc23ad8815658f57d37e4307eea90deab304edae73cfb781",
+        "payload": "d031b710f0527c984b9873e84e40c45eef39e792adf372cae6eaecb7a3524051",
+        "action": "a959a88bc26888fbdc001b051ab309a2ffb01ca63196490ff29ea7a1a2a0faa8"
+      }
+    },
+    {
+      "batch": 16,
+      "mode": "decode_128_carried",
+      "method": "original",
+      "trial": 2,
+      "warmup": true,
+      "position_within_pair": 0,
+      "method_order": [
+        "original",
+        "single_event_adapter"
+      ],
+      "elapsed_nanoseconds": 206125180,
+      "wall_seconds": 0.20612518,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "8fb6b1c871ac6e04fd9f06667d177c2ba097a4f4edb9189a56f824c7facb2a9f",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "35a8583b06604cb81114bff469d91e720a35539dc2a683f6d1a6c81a447d630d",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          },
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "8d70624c5981fe9d5dd1fdde82ba3fe8dd7db57825da82b308e03680d062637d",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "1ba23d73c4caea966a548292c3ef1286c657902ef3adbc3d1f0e7f79d0cc70ce",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          }
+        ],
+        "state_sha256": "94d2e4f8d51ac8d6848c6f73a44945c8638f86c1283e456b754ec459444187c5",
+        "logical_bytes": 139264,
+        "unique_backing_bytes": 139264
+      },
+      "last_logits_sha256": {
+        "operation": "4ed109b8c5188ad83a42d1cd52263bd87d461f630fcb0abde625bafc67680478",
+        "owner": "3868ceaf9c8a20dd4c66e4f9eb4c44ea1745905d716acc2d6a93de16778444fa",
+        "field": "28cf1ddeb23f2359fc23ad8815658f57d37e4307eea90deab304edae73cfb781",
+        "payload": "d031b710f0527c984b9873e84e40c45eef39e792adf372cae6eaecb7a3524051",
+        "action": "a959a88bc26888fbdc001b051ab309a2ffb01ca63196490ff29ea7a1a2a0faa8"
+      }
+    },
+    {
+      "batch": 16,
+      "mode": "decode_128_carried",
+      "method": "single_event_adapter",
+      "trial": 2,
+      "warmup": true,
+      "position_within_pair": 1,
+      "method_order": [
+        "original",
+        "single_event_adapter"
+      ],
+      "elapsed_nanoseconds": 187083049,
+      "wall_seconds": 0.187083049,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "8fb6b1c871ac6e04fd9f06667d177c2ba097a4f4edb9189a56f824c7facb2a9f",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "35a8583b06604cb81114bff469d91e720a35539dc2a683f6d1a6c81a447d630d",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          },
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "acf1ee2b2ada16c2e7953d621dede86dc583a0521fbeabfbfefa0201844bdf3e",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "920bf39e884348ffe60be84c5d77e96a1a5045f26d2a002df0e1a2b11c04687b",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          }
+        ],
+        "state_sha256": "b901f891ccf1558c807f929373e19cc1f69c4546978e68403334034dfff32d8a",
+        "logical_bytes": 139264,
+        "unique_backing_bytes": 139264
+      },
+      "last_logits_sha256": {
+        "operation": "cc96bbe14d1bbc46f7c8e4bdee04207ab97c48ef1eef8f8fd148a74158c2ee28",
+        "owner": "9a331d8599d9458c7cb7c4cd4430e5f121761c2b996831450209041c10464f79",
+        "field": "0fbd1d579c562e68fd4f8e7aaaa0c1e5118f4dde3700186cf99fa92567c16905",
+        "payload": "091571394ec99fdcaeb321fc24560ef7de12e4ebb369278422f0b39ba56ebb5d",
+        "action": "2e0b65b7ac83bf33178d16c6cda103a7934ffc440766bad49b4e8d6e06dd8b8e"
+      }
+    },
+    {
+      "batch": 16,
+      "mode": "decode_128_carried",
+      "method": "original",
+      "trial": 3,
+      "warmup": false,
+      "position_within_pair": 0,
+      "method_order": [
+        "original",
+        "single_event_adapter"
+      ],
+      "elapsed_nanoseconds": 195872447,
+      "wall_seconds": 0.195872447,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "8fb6b1c871ac6e04fd9f06667d177c2ba097a4f4edb9189a56f824c7facb2a9f",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "35a8583b06604cb81114bff469d91e720a35539dc2a683f6d1a6c81a447d630d",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          },
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "8d70624c5981fe9d5dd1fdde82ba3fe8dd7db57825da82b308e03680d062637d",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "1ba23d73c4caea966a548292c3ef1286c657902ef3adbc3d1f0e7f79d0cc70ce",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          }
+        ],
+        "state_sha256": "94d2e4f8d51ac8d6848c6f73a44945c8638f86c1283e456b754ec459444187c5",
+        "logical_bytes": 139264,
+        "unique_backing_bytes": 139264
+      },
+      "last_logits_sha256": {
+        "operation": "4ed109b8c5188ad83a42d1cd52263bd87d461f630fcb0abde625bafc67680478",
+        "owner": "3868ceaf9c8a20dd4c66e4f9eb4c44ea1745905d716acc2d6a93de16778444fa",
+        "field": "28cf1ddeb23f2359fc23ad8815658f57d37e4307eea90deab304edae73cfb781",
+        "payload": "d031b710f0527c984b9873e84e40c45eef39e792adf372cae6eaecb7a3524051",
+        "action": "a959a88bc26888fbdc001b051ab309a2ffb01ca63196490ff29ea7a1a2a0faa8"
+      }
+    },
+    {
+      "batch": 16,
+      "mode": "decode_128_carried",
+      "method": "single_event_adapter",
+      "trial": 3,
+      "warmup": false,
+      "position_within_pair": 1,
+      "method_order": [
+        "original",
+        "single_event_adapter"
+      ],
+      "elapsed_nanoseconds": 184909540,
+      "wall_seconds": 0.18490954,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "8fb6b1c871ac6e04fd9f06667d177c2ba097a4f4edb9189a56f824c7facb2a9f",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "35a8583b06604cb81114bff469d91e720a35539dc2a683f6d1a6c81a447d630d",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          },
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "acf1ee2b2ada16c2e7953d621dede86dc583a0521fbeabfbfefa0201844bdf3e",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "920bf39e884348ffe60be84c5d77e96a1a5045f26d2a002df0e1a2b11c04687b",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          }
+        ],
+        "state_sha256": "b901f891ccf1558c807f929373e19cc1f69c4546978e68403334034dfff32d8a",
+        "logical_bytes": 139264,
+        "unique_backing_bytes": 139264
+      },
+      "last_logits_sha256": {
+        "operation": "cc96bbe14d1bbc46f7c8e4bdee04207ab97c48ef1eef8f8fd148a74158c2ee28",
+        "owner": "9a331d8599d9458c7cb7c4cd4430e5f121761c2b996831450209041c10464f79",
+        "field": "0fbd1d579c562e68fd4f8e7aaaa0c1e5118f4dde3700186cf99fa92567c16905",
+        "payload": "091571394ec99fdcaeb321fc24560ef7de12e4ebb369278422f0b39ba56ebb5d",
+        "action": "2e0b65b7ac83bf33178d16c6cda103a7934ffc440766bad49b4e8d6e06dd8b8e"
+      }
+    },
+    {
+      "batch": 16,
+      "mode": "decode_128_carried",
+      "method": "original",
+      "trial": 4,
+      "warmup": false,
+      "position_within_pair": 0,
+      "method_order": [
+        "original",
+        "single_event_adapter"
+      ],
+      "elapsed_nanoseconds": 201711294,
+      "wall_seconds": 0.201711294,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "8fb6b1c871ac6e04fd9f06667d177c2ba097a4f4edb9189a56f824c7facb2a9f",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "35a8583b06604cb81114bff469d91e720a35539dc2a683f6d1a6c81a447d630d",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          },
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "8d70624c5981fe9d5dd1fdde82ba3fe8dd7db57825da82b308e03680d062637d",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "1ba23d73c4caea966a548292c3ef1286c657902ef3adbc3d1f0e7f79d0cc70ce",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          }
+        ],
+        "state_sha256": "94d2e4f8d51ac8d6848c6f73a44945c8638f86c1283e456b754ec459444187c5",
+        "logical_bytes": 139264,
+        "unique_backing_bytes": 139264
+      },
+      "last_logits_sha256": {
+        "operation": "4ed109b8c5188ad83a42d1cd52263bd87d461f630fcb0abde625bafc67680478",
+        "owner": "3868ceaf9c8a20dd4c66e4f9eb4c44ea1745905d716acc2d6a93de16778444fa",
+        "field": "28cf1ddeb23f2359fc23ad8815658f57d37e4307eea90deab304edae73cfb781",
+        "payload": "d031b710f0527c984b9873e84e40c45eef39e792adf372cae6eaecb7a3524051",
+        "action": "a959a88bc26888fbdc001b051ab309a2ffb01ca63196490ff29ea7a1a2a0faa8"
+      }
+    },
+    {
+      "batch": 16,
+      "mode": "decode_128_carried",
+      "method": "single_event_adapter",
+      "trial": 4,
+      "warmup": false,
+      "position_within_pair": 1,
+      "method_order": [
+        "original",
+        "single_event_adapter"
+      ],
+      "elapsed_nanoseconds": 184755868,
+      "wall_seconds": 0.184755868,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "8fb6b1c871ac6e04fd9f06667d177c2ba097a4f4edb9189a56f824c7facb2a9f",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "35a8583b06604cb81114bff469d91e720a35539dc2a683f6d1a6c81a447d630d",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          },
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "acf1ee2b2ada16c2e7953d621dede86dc583a0521fbeabfbfefa0201844bdf3e",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "920bf39e884348ffe60be84c5d77e96a1a5045f26d2a002df0e1a2b11c04687b",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          }
+        ],
+        "state_sha256": "b901f891ccf1558c807f929373e19cc1f69c4546978e68403334034dfff32d8a",
+        "logical_bytes": 139264,
+        "unique_backing_bytes": 139264
+      },
+      "last_logits_sha256": {
+        "operation": "cc96bbe14d1bbc46f7c8e4bdee04207ab97c48ef1eef8f8fd148a74158c2ee28",
+        "owner": "9a331d8599d9458c7cb7c4cd4430e5f121761c2b996831450209041c10464f79",
+        "field": "0fbd1d579c562e68fd4f8e7aaaa0c1e5118f4dde3700186cf99fa92567c16905",
+        "payload": "091571394ec99fdcaeb321fc24560ef7de12e4ebb369278422f0b39ba56ebb5d",
+        "action": "2e0b65b7ac83bf33178d16c6cda103a7934ffc440766bad49b4e8d6e06dd8b8e"
+      }
+    },
+    {
+      "batch": 16,
+      "mode": "decode_128_carried",
+      "method": "original",
+      "trial": 5,
+      "warmup": false,
+      "position_within_pair": 0,
+      "method_order": [
+        "original",
+        "single_event_adapter"
+      ],
+      "elapsed_nanoseconds": 205165481,
+      "wall_seconds": 0.205165481,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "8fb6b1c871ac6e04fd9f06667d177c2ba097a4f4edb9189a56f824c7facb2a9f",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "35a8583b06604cb81114bff469d91e720a35539dc2a683f6d1a6c81a447d630d",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          },
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "8d70624c5981fe9d5dd1fdde82ba3fe8dd7db57825da82b308e03680d062637d",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "1ba23d73c4caea966a548292c3ef1286c657902ef3adbc3d1f0e7f79d0cc70ce",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          }
+        ],
+        "state_sha256": "94d2e4f8d51ac8d6848c6f73a44945c8638f86c1283e456b754ec459444187c5",
+        "logical_bytes": 139264,
+        "unique_backing_bytes": 139264
+      },
+      "last_logits_sha256": {
+        "operation": "4ed109b8c5188ad83a42d1cd52263bd87d461f630fcb0abde625bafc67680478",
+        "owner": "3868ceaf9c8a20dd4c66e4f9eb4c44ea1745905d716acc2d6a93de16778444fa",
+        "field": "28cf1ddeb23f2359fc23ad8815658f57d37e4307eea90deab304edae73cfb781",
+        "payload": "d031b710f0527c984b9873e84e40c45eef39e792adf372cae6eaecb7a3524051",
+        "action": "a959a88bc26888fbdc001b051ab309a2ffb01ca63196490ff29ea7a1a2a0faa8"
+      }
+    },
+    {
+      "batch": 16,
+      "mode": "decode_128_carried",
+      "method": "single_event_adapter",
+      "trial": 5,
+      "warmup": false,
+      "position_within_pair": 1,
+      "method_order": [
+        "original",
+        "single_event_adapter"
+      ],
+      "elapsed_nanoseconds": 184812864,
+      "wall_seconds": 0.184812864,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "8fb6b1c871ac6e04fd9f06667d177c2ba097a4f4edb9189a56f824c7facb2a9f",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "35a8583b06604cb81114bff469d91e720a35539dc2a683f6d1a6c81a447d630d",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          },
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "acf1ee2b2ada16c2e7953d621dede86dc583a0521fbeabfbfefa0201844bdf3e",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "920bf39e884348ffe60be84c5d77e96a1a5045f26d2a002df0e1a2b11c04687b",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          }
+        ],
+        "state_sha256": "b901f891ccf1558c807f929373e19cc1f69c4546978e68403334034dfff32d8a",
+        "logical_bytes": 139264,
+        "unique_backing_bytes": 139264
+      },
+      "last_logits_sha256": {
+        "operation": "cc96bbe14d1bbc46f7c8e4bdee04207ab97c48ef1eef8f8fd148a74158c2ee28",
+        "owner": "9a331d8599d9458c7cb7c4cd4430e5f121761c2b996831450209041c10464f79",
+        "field": "0fbd1d579c562e68fd4f8e7aaaa0c1e5118f4dde3700186cf99fa92567c16905",
+        "payload": "091571394ec99fdcaeb321fc24560ef7de12e4ebb369278422f0b39ba56ebb5d",
+        "action": "2e0b65b7ac83bf33178d16c6cda103a7934ffc440766bad49b4e8d6e06dd8b8e"
+      }
+    },
+    {
+      "batch": 16,
+      "mode": "decode_128_carried",
+      "method": "single_event_adapter",
+      "trial": 6,
+      "warmup": false,
+      "position_within_pair": 0,
+      "method_order": [
+        "single_event_adapter",
+        "original"
+      ],
+      "elapsed_nanoseconds": 183846029,
+      "wall_seconds": 0.183846029,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "8fb6b1c871ac6e04fd9f06667d177c2ba097a4f4edb9189a56f824c7facb2a9f",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "35a8583b06604cb81114bff469d91e720a35539dc2a683f6d1a6c81a447d630d",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          },
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "acf1ee2b2ada16c2e7953d621dede86dc583a0521fbeabfbfefa0201844bdf3e",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "920bf39e884348ffe60be84c5d77e96a1a5045f26d2a002df0e1a2b11c04687b",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          }
+        ],
+        "state_sha256": "b901f891ccf1558c807f929373e19cc1f69c4546978e68403334034dfff32d8a",
+        "logical_bytes": 139264,
+        "unique_backing_bytes": 139264
+      },
+      "last_logits_sha256": {
+        "operation": "cc96bbe14d1bbc46f7c8e4bdee04207ab97c48ef1eef8f8fd148a74158c2ee28",
+        "owner": "9a331d8599d9458c7cb7c4cd4430e5f121761c2b996831450209041c10464f79",
+        "field": "0fbd1d579c562e68fd4f8e7aaaa0c1e5118f4dde3700186cf99fa92567c16905",
+        "payload": "091571394ec99fdcaeb321fc24560ef7de12e4ebb369278422f0b39ba56ebb5d",
+        "action": "2e0b65b7ac83bf33178d16c6cda103a7934ffc440766bad49b4e8d6e06dd8b8e"
+      }
+    },
+    {
+      "batch": 16,
+      "mode": "decode_128_carried",
+      "method": "original",
+      "trial": 6,
+      "warmup": false,
+      "position_within_pair": 1,
+      "method_order": [
+        "single_event_adapter",
+        "original"
+      ],
+      "elapsed_nanoseconds": 199009645,
+      "wall_seconds": 0.199009645,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "8fb6b1c871ac6e04fd9f06667d177c2ba097a4f4edb9189a56f824c7facb2a9f",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "35a8583b06604cb81114bff469d91e720a35539dc2a683f6d1a6c81a447d630d",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          },
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "8d70624c5981fe9d5dd1fdde82ba3fe8dd7db57825da82b308e03680d062637d",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "1ba23d73c4caea966a548292c3ef1286c657902ef3adbc3d1f0e7f79d0cc70ce",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          }
+        ],
+        "state_sha256": "94d2e4f8d51ac8d6848c6f73a44945c8638f86c1283e456b754ec459444187c5",
+        "logical_bytes": 139264,
+        "unique_backing_bytes": 139264
+      },
+      "last_logits_sha256": {
+        "operation": "4ed109b8c5188ad83a42d1cd52263bd87d461f630fcb0abde625bafc67680478",
+        "owner": "3868ceaf9c8a20dd4c66e4f9eb4c44ea1745905d716acc2d6a93de16778444fa",
+        "field": "28cf1ddeb23f2359fc23ad8815658f57d37e4307eea90deab304edae73cfb781",
+        "payload": "d031b710f0527c984b9873e84e40c45eef39e792adf372cae6eaecb7a3524051",
+        "action": "a959a88bc26888fbdc001b051ab309a2ffb01ca63196490ff29ea7a1a2a0faa8"
+      }
+    },
+    {
+      "batch": 16,
+      "mode": "decode_128_carried",
+      "method": "single_event_adapter",
+      "trial": 7,
+      "warmup": false,
+      "position_within_pair": 0,
+      "method_order": [
+        "single_event_adapter",
+        "original"
+      ],
+      "elapsed_nanoseconds": 190266060,
+      "wall_seconds": 0.19026606,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "8fb6b1c871ac6e04fd9f06667d177c2ba097a4f4edb9189a56f824c7facb2a9f",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "35a8583b06604cb81114bff469d91e720a35539dc2a683f6d1a6c81a447d630d",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          },
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "acf1ee2b2ada16c2e7953d621dede86dc583a0521fbeabfbfefa0201844bdf3e",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "920bf39e884348ffe60be84c5d77e96a1a5045f26d2a002df0e1a2b11c04687b",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          }
+        ],
+        "state_sha256": "b901f891ccf1558c807f929373e19cc1f69c4546978e68403334034dfff32d8a",
+        "logical_bytes": 139264,
+        "unique_backing_bytes": 139264
+      },
+      "last_logits_sha256": {
+        "operation": "cc96bbe14d1bbc46f7c8e4bdee04207ab97c48ef1eef8f8fd148a74158c2ee28",
+        "owner": "9a331d8599d9458c7cb7c4cd4430e5f121761c2b996831450209041c10464f79",
+        "field": "0fbd1d579c562e68fd4f8e7aaaa0c1e5118f4dde3700186cf99fa92567c16905",
+        "payload": "091571394ec99fdcaeb321fc24560ef7de12e4ebb369278422f0b39ba56ebb5d",
+        "action": "2e0b65b7ac83bf33178d16c6cda103a7934ffc440766bad49b4e8d6e06dd8b8e"
+      }
+    },
+    {
+      "batch": 16,
+      "mode": "decode_128_carried",
+      "method": "original",
+      "trial": 7,
+      "warmup": false,
+      "position_within_pair": 1,
+      "method_order": [
+        "single_event_adapter",
+        "original"
+      ],
+      "elapsed_nanoseconds": 200126529,
+      "wall_seconds": 0.200126529,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "8fb6b1c871ac6e04fd9f06667d177c2ba097a4f4edb9189a56f824c7facb2a9f",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "35a8583b06604cb81114bff469d91e720a35539dc2a683f6d1a6c81a447d630d",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          },
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "8d70624c5981fe9d5dd1fdde82ba3fe8dd7db57825da82b308e03680d062637d",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "1ba23d73c4caea966a548292c3ef1286c657902ef3adbc3d1f0e7f79d0cc70ce",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          }
+        ],
+        "state_sha256": "94d2e4f8d51ac8d6848c6f73a44945c8638f86c1283e456b754ec459444187c5",
+        "logical_bytes": 139264,
+        "unique_backing_bytes": 139264
+      },
+      "last_logits_sha256": {
+        "operation": "4ed109b8c5188ad83a42d1cd52263bd87d461f630fcb0abde625bafc67680478",
+        "owner": "3868ceaf9c8a20dd4c66e4f9eb4c44ea1745905d716acc2d6a93de16778444fa",
+        "field": "28cf1ddeb23f2359fc23ad8815658f57d37e4307eea90deab304edae73cfb781",
+        "payload": "d031b710f0527c984b9873e84e40c45eef39e792adf372cae6eaecb7a3524051",
+        "action": "a959a88bc26888fbdc001b051ab309a2ffb01ca63196490ff29ea7a1a2a0faa8"
+      }
+    }
+  ],
+  "cells": [
+    {
+      "batch": 1,
+      "mode": "prefill_512",
+      "method": "original",
+      "samples": 5,
+      "median_wall_seconds": 0.012265268,
+      "min_wall_seconds": 0.008827791,
+      "max_wall_seconds": 0.015196221,
+      "mean_wall_seconds": 0.0117649286,
+      "stdev_wall_seconds": 0.002456551757702308,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "5102652e4fe48146013866a7833a7c844c81d088352de8bc918bebdaed604e72",
+            "logical_bytes": 256,
+            "backing_bytes": 16384
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "be74dcdeb2f52775be3c196fc5487cb0fa541d392e916e8ad95541cef89251f7",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "eeab49bd40c026a2b48bc04cbb1d89e64c905d0b445a801ffb6fe22cfb3bec9f",
+            "logical_bytes": 256,
+            "backing_bytes": 16384
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "b8ff6f740eb9925b4f20f73fb870f05db214cbf56256c279f0487d594b9211ea",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          }
+        ],
+        "state_sha256": "e0a904f45e3c48eea7823d20f767678de563d59c890a7868c3041063277bd482",
+        "logical_bytes": 8704,
+        "unique_backing_bytes": 40960
+      }
+    },
+    {
+      "batch": 1,
+      "mode": "prefill_512",
+      "method": "single_event_adapter",
+      "samples": 5,
+      "median_wall_seconds": 0.010316239,
+      "min_wall_seconds": 0.009191366,
+      "max_wall_seconds": 0.012363923,
+      "mean_wall_seconds": 0.0106839522,
+      "stdev_wall_seconds": 0.0015602044625896636,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "5102652e4fe48146013866a7833a7c844c81d088352de8bc918bebdaed604e72",
+            "logical_bytes": 256,
+            "backing_bytes": 16384
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "be74dcdeb2f52775be3c196fc5487cb0fa541d392e916e8ad95541cef89251f7",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "eeab49bd40c026a2b48bc04cbb1d89e64c905d0b445a801ffb6fe22cfb3bec9f",
+            "logical_bytes": 256,
+            "backing_bytes": 16384
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "b8ff6f740eb9925b4f20f73fb870f05db214cbf56256c279f0487d594b9211ea",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          }
+        ],
+        "state_sha256": "e0a904f45e3c48eea7823d20f767678de563d59c890a7868c3041063277bd482",
+        "logical_bytes": 8704,
+        "unique_backing_bytes": 40960
+      }
+    },
+    {
+      "batch": 1,
+      "mode": "decode_128_carried",
+      "method": "original",
+      "samples": 5,
+      "median_wall_seconds": 0.171628688,
+      "min_wall_seconds": 0.165123795,
+      "max_wall_seconds": 0.20175216,
+      "mean_wall_seconds": 0.1766766304,
+      "stdev_wall_seconds": 0.014683922582268081,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "3a6f406f7447fa522c09343cb0db123731142458a5960e77a306aef03a790cec",
+            "logical_bytes": 256,
+            "backing_bytes": 256
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "cccf144ee14d86aee01fc7469b928c8850cc57da028667fe54952427f4c03fd1",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "044d21e3fcd3b5388e308687d38dd2b21091622bd09a2e230b63a94cf191d600",
+            "logical_bytes": 256,
+            "backing_bytes": 256
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "d87e7193f35217d2b0a5e3b52ce8b89f125e9f201e4fa65b96bcf1e0645657e2",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          }
+        ],
+        "state_sha256": "68a76d356e844f877b67c5602237bf3d6f12cf557225e19b95b8ddc729093e12",
+        "logical_bytes": 8704,
+        "unique_backing_bytes": 8704
+      },
+      "median_microseconds_per_batch_step": 1340.849125
+    },
+    {
+      "batch": 1,
+      "mode": "decode_128_carried",
+      "method": "single_event_adapter",
+      "samples": 5,
+      "median_wall_seconds": 0.160335345,
+      "min_wall_seconds": 0.153686076,
+      "max_wall_seconds": 0.161287887,
+      "mean_wall_seconds": 0.1581270238,
+      "stdev_wall_seconds": 0.0037912113237388496,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "3a6f406f7447fa522c09343cb0db123731142458a5960e77a306aef03a790cec",
+            "logical_bytes": 256,
+            "backing_bytes": 256
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "cccf144ee14d86aee01fc7469b928c8850cc57da028667fe54952427f4c03fd1",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              1,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "736e64e13b443744146604d42c12dcdb341738046a8658bc8357d085cc796371",
+            "logical_bytes": 256,
+            "backing_bytes": 256
+          },
+          {
+            "shape": [
+              1,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "66c682d6dd689a81bbc199728e428194c1f925cb932c779d58747c03b47ee89b",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          }
+        ],
+        "state_sha256": "6398c73f59157be8a058a29682ebc3d393bdc12063202c66aa072ed1490e12d7",
+        "logical_bytes": 8704,
+        "unique_backing_bytes": 8704
+      },
+      "median_microseconds_per_batch_step": 1252.6198828125
+    },
+    {
+      "batch": 16,
+      "mode": "prefill_512",
+      "method": "original",
+      "samples": 5,
+      "median_wall_seconds": 0.093907092,
+      "min_wall_seconds": 0.087883894,
+      "max_wall_seconds": 0.10646795,
+      "mean_wall_seconds": 0.09542947360000001,
+      "stdev_wall_seconds": 0.006792566393024901,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "f52b0db1909f446fd1359160deecd9b480988ea6241fe0874ce7bf4b1a9d209a",
+            "logical_bytes": 4096,
+            "backing_bytes": 262144
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "c597a11ae8dcd6a8206530bed4c6f66f1c049497070eef902792681de41b12f9",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          },
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "afee00e850f19e518b345c47c210a6269fd957952b4fbf33c2fb4225275eb6f1",
+            "logical_bytes": 4096,
+            "backing_bytes": 262144
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "bdb43359a5e596220d58be5a194be81f5e4a6b653ab2d1090c5b81df1d144510",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          }
+        ],
+        "state_sha256": "89aaeb02b00d65adc0a5b43d826129c5955cbfc94c6372904378665f64ffd3a7",
+        "logical_bytes": 139264,
+        "unique_backing_bytes": 655360
+      }
+    },
+    {
+      "batch": 16,
+      "mode": "prefill_512",
+      "method": "single_event_adapter",
+      "samples": 5,
+      "median_wall_seconds": 0.09365698,
+      "min_wall_seconds": 0.088445892,
+      "max_wall_seconds": 0.187757735,
+      "mean_wall_seconds": 0.1121207978,
+      "stdev_wall_seconds": 0.042423029234743,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "f52b0db1909f446fd1359160deecd9b480988ea6241fe0874ce7bf4b1a9d209a",
+            "logical_bytes": 4096,
+            "backing_bytes": 262144
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "c597a11ae8dcd6a8206530bed4c6f66f1c049497070eef902792681de41b12f9",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          },
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "afee00e850f19e518b345c47c210a6269fd957952b4fbf33c2fb4225275eb6f1",
+            "logical_bytes": 4096,
+            "backing_bytes": 262144
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "bdb43359a5e596220d58be5a194be81f5e4a6b653ab2d1090c5b81df1d144510",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          }
+        ],
+        "state_sha256": "89aaeb02b00d65adc0a5b43d826129c5955cbfc94c6372904378665f64ffd3a7",
+        "logical_bytes": 139264,
+        "unique_backing_bytes": 655360
+      }
+    },
+    {
+      "batch": 16,
+      "mode": "decode_128_carried",
+      "method": "original",
+      "samples": 5,
+      "median_wall_seconds": 0.200126529,
+      "min_wall_seconds": 0.195872447,
+      "max_wall_seconds": 0.205165481,
+      "mean_wall_seconds": 0.2003770792,
+      "stdev_wall_seconds": 0.0034253935497293177,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "8fb6b1c871ac6e04fd9f06667d177c2ba097a4f4edb9189a56f824c7facb2a9f",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "35a8583b06604cb81114bff469d91e720a35539dc2a683f6d1a6c81a447d630d",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          },
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "8d70624c5981fe9d5dd1fdde82ba3fe8dd7db57825da82b308e03680d062637d",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "1ba23d73c4caea966a548292c3ef1286c657902ef3adbc3d1f0e7f79d0cc70ce",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          }
+        ],
+        "state_sha256": "94d2e4f8d51ac8d6848c6f73a44945c8638f86c1283e456b754ec459444187c5",
+        "logical_bytes": 139264,
+        "unique_backing_bytes": 139264
+      },
+      "median_microseconds_per_batch_step": 1563.4885078125
+    },
+    {
+      "batch": 16,
+      "mode": "decode_128_carried",
+      "method": "single_event_adapter",
+      "samples": 5,
+      "median_wall_seconds": 0.184812864,
+      "min_wall_seconds": 0.183846029,
+      "max_wall_seconds": 0.19026606,
+      "mean_wall_seconds": 0.1857180722,
+      "stdev_wall_seconds": 0.0025781631977968692,
+      "returned_state": {
+        "leaves": [
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "8fb6b1c871ac6e04fd9f06667d177c2ba097a4f4edb9189a56f824c7facb2a9f",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "35a8583b06604cb81114bff469d91e720a35539dc2a683f6d1a6c81a447d630d",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          },
+          {
+            "shape": [
+              16,
+              64
+            ],
+            "dtype": "torch.float32",
+            "sha256": "acf1ee2b2ada16c2e7953d621dede86dc583a0521fbeabfbfefa0201844bdf3e",
+            "logical_bytes": 4096,
+            "backing_bytes": 4096
+          },
+          {
+            "shape": [
+              16,
+              32,
+              32
+            ],
+            "dtype": "torch.float32",
+            "sha256": "920bf39e884348ffe60be84c5d77e96a1a5045f26d2a002df0e1a2b11c04687b",
+            "logical_bytes": 65536,
+            "backing_bytes": 65536
+          }
+        ],
+        "state_sha256": "b901f891ccf1558c807f929373e19cc1f69c4546978e68403334034dfff32d8a",
+        "logical_bytes": 139264,
+        "unique_backing_bytes": 139264
+      },
+      "median_microseconds_per_batch_step": 1443.8505
+    }
+  ],
+  "scientific_model_fits": 0,
+  "optimizer_updates": 0,
+  "task_panel_observations_generated": 0,
+  "task_capability_evaluation": false,
+  "source_sha256": {
+    "cog_pair_free_009/controller_benchmark/benchmark_cpu.py": "ffd02944d47930850105a9de339e557244876a86c66829d594c97b4d3ca7710a",
+    "cog_pair_free_009/decode_adapter.py": "3fd43634577208017704547114c73fdf7ccfe446d6fa62f8beae4d7aaa949bf8",
+    "cog_pair_free_007/pair_free_delta.py": "a3c6efd8248c72d5c1853d15592a983648b6e3c11bd204591eeb33edf2f27622",
+    "cog_agent_memory_006/models.py": "4b49690ebc77bbccb7db04c6e2f77c83c2be151e15f660cec2dda812a3fb8cd5",
+    "cog_agent_memory_006/observations.py": "8f37731e307820c2093c1f67d1ad162bb9a4b5254c30f098575feabe683f8f3e",
+    "recovered/evidence/cog040_native_sparse_impl/reference/cog040_lr_bridge/model.py": "eaf5ae7973957bc68330fe754a8aa6cdb1199189413fee6995aa749f809e75c8"
+  },
+  "group_order": [
+    {
+      "batch": 1,
+      "mode": "prefill_512"
+    },
+    {
+      "batch": 1,
+      "mode": "decode_128_carried"
+    },
+    {
+      "batch": 16,
+      "mode": "prefill_512"
+    },
+    {
+      "batch": 16,
+      "mode": "decode_128_carried"
+    }
+  ],
+  "paired_comparisons": [
+    {
+      "batch": 1,
+      "mode": "prefill_512",
+      "original_median_over_adapted_median": 1.188928251856127,
+      "adapter_latency_change_percent": -15.890635247432016,
+      "paired_speedup_ratios": [
+        1.3344336413107694,
+        1.3477255753361428,
+        0.7188755471397025,
+        0.9736423322491851,
+        1.229077615575574
+      ],
+      "median_paired_speedup": 1.229077615575574
+    },
+    {
+      "batch": 1,
+      "mode": "decode_128_carried",
+      "original_median_over_adapted_median": 1.0704357669857512,
+      "adapter_latency_change_percent": -6.580102156348144,
+      "paired_speedup_ratios": [
+        1.2508822810729738,
+        1.0704357669857512,
+        1.1460332902451986,
+        1.025518330402115,
+        1.0933530439022985
+      ],
+      "median_paired_speedup": 1.0933530439022985
+    },
+    {
+      "batch": 16,
+      "mode": "prefill_512",
+      "original_median_over_adapted_median": 1.0026705110500038,
+      "adapter_latency_change_percent": -0.26633984151057666,
+      "paired_speedup_ratios": [
+        1.0579852482012393,
+        0.5076434427588297,
+        1.0141785602881839,
+        0.8954117306964159,
+        1.1367860676267802
+      ],
+      "median_paired_speedup": 1.0141785602881839
+    },
+    {
+      "batch": 16,
+      "mode": "decode_128_carried",
+      "original_median_over_adapted_median": 1.0828603846537437,
+      "adapter_latency_change_percent": -7.6519915058337995,
+      "paired_speedup_ratios": [
+        1.0592879469604435,
+        1.0917720567338085,
+        1.1101255429925052,
+        1.0824799756757326,
+        1.051824634409311
+      ],
+      "median_paired_speedup": 1.0824799756757326
+    }
+  ],
+  "wall_seconds": 16.50403176799955,
+  "adapter_dispatch_counts": [
+    {
+      "single_event_calls": 2304,
+      "original_prefill_calls": 18
+    },
+    {
+      "single_event_calls": 2304,
+      "original_prefill_calls": 18
+    }
+  ],
+  "timing_scope": "includes full controller forward and Python one-event loop; excludes input generation, initial-state cloning, garbage collection, state hashing, environment and record backend; GC disabled inside both timed methods"
+}

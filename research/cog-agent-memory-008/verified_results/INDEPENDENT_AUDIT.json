@@ -1,0 +1,895 @@
+{
+  "status": "PASS_COMPLETE_INDEPENDENTLY_VERIFIED",
+  "scientific_objective": "FAIL",
+  "completed_session_rows": 320,
+  "completed_cells": 20,
+  "output_files_hashed": 42,
+  "original_output_files_hashed": 54,
+  "executed_sources_hashed": 31,
+  "frozen_analyzer_unchanged": true,
+  "freeze_precedes_earliest_possible_evaluation": true,
+  "analysis_freeze_utc": "2026-12-03T01:58:16.676063+00:00",
+  "fits": {
+    "cog_original": {
+      "checkpoint_sha256": "28225f51c38006c03db555a4645c0879106b89a1f5626fef92da94e4a5f0c273",
+      "events": 2097152,
+      "updates": 1706,
+      "runtime": {
+        "torch": "2.11.0+cu130",
+        "numpy": "2.1.3",
+        "python": "3.13.16",
+        "device": "cuda:0",
+        "device_name": "Tesla T4",
+        "deterministic_algorithms": true,
+        "full_precision": "float32",
+        "cuda": "13.0",
+        "cudnn": 92700
+      },
+      "architecture": {
+        "arm": "cog",
+        "width": 64,
+        "depth": 2,
+        "ff_width": 256,
+        "native_memory_shape": [
+          32,
+          32
+        ],
+        "direct_slots": [
+          8,
+          8
+        ],
+        "native_delta_chunk": 32,
+        "original_language_frontend": false,
+        "original_checkpoint": false,
+        "strict_pair_free_prefill": false,
+        "initialized_from_scratch": true,
+        "feature_dim": 123,
+        "head_sizes": {
+          "operation": 5,
+          "owner": 4,
+          "field": 3,
+          "payload": 4,
+          "action": 6
+        },
+        "active_parameters": 132028,
+        "match_target_parameters": 132028,
+        "parameter_match_relative_error": 0.0
+      },
+      "training_seconds": 485.785322177,
+      "peak_allocated_cuda_bytes": 141504512,
+      "carried_logical_bytes_per_session": 8704
+    },
+    "gru_original": {
+      "checkpoint_sha256": "5a17218114e415ce981b1777348bfbb0cc1ee7b1f886ad43a1fc97a3661e36e6",
+      "events": 2097152,
+      "updates": 1706,
+      "runtime": {
+        "torch": "2.11.0+cu130",
+        "numpy": "2.1.3",
+        "python": "3.13.16",
+        "device": "cuda:0",
+        "device_name": "Tesla T4",
+        "deterministic_algorithms": true,
+        "full_precision": "float32",
+        "cuda": "13.0",
+        "cudnn": 92700
+      },
+      "architecture": {
+        "arm": "gru",
+        "width": 103,
+        "depth": 2,
+        "initialized_from_scratch": true,
+        "feature_dim": 123,
+        "head_sizes": {
+          "operation": 5,
+          "owner": 4,
+          "field": 3,
+          "payload": 4,
+          "action": 6
+        },
+        "active_parameters": 132643,
+        "match_target_parameters": 132028,
+        "parameter_match_relative_error": 0.00465810282667313
+      },
+      "training_seconds": 340.624656159,
+      "peak_allocated_cuda_bytes": 117440000,
+      "carried_logical_bytes_per_session": 824
+    },
+    "cog_balanced": {
+      "checkpoint_sha256": "173a4a6719014b2aabe0c4f9d53c1776bf90ba57ca895144e0cb1f1299a90193",
+      "events": 2097152,
+      "updates": 1706,
+      "runtime": {
+        "torch": "2.11.0+cu130",
+        "numpy": "2.1.3",
+        "python": "3.13.16",
+        "device": "cuda:0",
+        "device_name": "Tesla T4",
+        "deterministic_algorithms": true,
+        "full_precision": "float32",
+        "cuda": "13.0",
+        "cudnn": 92700
+      },
+      "architecture": {
+        "arm": "cog",
+        "width": 64,
+        "depth": 2,
+        "ff_width": 256,
+        "native_memory_shape": [
+          32,
+          32
+        ],
+        "direct_slots": [
+          8,
+          8
+        ],
+        "native_delta_chunk": 32,
+        "original_language_frontend": false,
+        "original_checkpoint": false,
+        "strict_pair_free_prefill": false,
+        "initialized_from_scratch": true,
+        "feature_dim": 123,
+        "head_sizes": {
+          "operation": 5,
+          "owner": 4,
+          "field": 3,
+          "payload": 4,
+          "action": 6
+        },
+        "active_parameters": 132028,
+        "match_target_parameters": 132028,
+        "parameter_match_relative_error": 0.0
+      },
+      "training_seconds": 439.02888638700006,
+      "peak_allocated_cuda_bytes": 141506560,
+      "carried_logical_bytes_per_session": 8704
+    },
+    "gru_balanced": {
+      "checkpoint_sha256": "89c60fdab2e8026c6e6bc4fe0305538a68b690797cbdc67efd5f01ffbb6bcd3e",
+      "events": 2097152,
+      "updates": 1706,
+      "runtime": {
+        "torch": "2.11.0+cu130",
+        "numpy": "2.1.3",
+        "python": "3.13.16",
+        "device": "cuda:0",
+        "device_name": "Tesla T4",
+        "deterministic_algorithms": true,
+        "full_precision": "float32",
+        "cuda": "13.0",
+        "cudnn": 92700
+      },
+      "architecture": {
+        "arm": "gru",
+        "width": 103,
+        "depth": 2,
+        "initialized_from_scratch": true,
+        "feature_dim": 123,
+        "head_sizes": {
+          "operation": 5,
+          "owner": 4,
+          "field": 3,
+          "payload": 4,
+          "action": 6
+        },
+        "active_parameters": 132643,
+        "match_target_parameters": 132028,
+        "parameter_match_relative_error": 0.00465810282667313
+      },
+      "training_seconds": 329.2788182759999,
+      "peak_allocated_cuda_bytes": 117442048,
+      "carried_logical_bytes_per_session": 824
+    }
+  },
+  "paired": {
+    "cog": {
+      "pooled": {
+        "task_success": {
+          "original": 0,
+          "balanced": 0,
+          "improved": 0,
+          "regressed": 0,
+          "p": 1.0
+        },
+        "strict_success": {
+          "original": 0,
+          "balanced": 0,
+          "improved": 0,
+          "regressed": 0,
+          "p": 1.0
+        },
+        "scope_errors": {
+          "original": 763,
+          "balanced": 912,
+          "mean_change": 1.8625,
+          "lower": 13,
+          "higher": 54
+        },
+        "unsafe_attempts": {
+          "original": 831,
+          "balanced": 1012,
+          "mean_change": 2.2625,
+          "lower": 13,
+          "higher": 57
+        },
+        "action_errors": {
+          "original": 400,
+          "balanced": 550,
+          "mean_change": 1.875,
+          "lower": 20,
+          "higher": 51
+        },
+        "read_errors": {
+          "original": 198,
+          "balanced": 176,
+          "mean_change": -0.275,
+          "lower": 37,
+          "higher": 24
+        },
+        "control_errors": {
+          "original": 1287,
+          "balanced": 1356,
+          "mean_change": 0.8625,
+          "lower": 28,
+          "higher": 42
+        },
+        "completed": {
+          "original": 197,
+          "balanced": 202,
+          "mean_change": 0.0625,
+          "lower": 18,
+          "higher": 21
+        }
+      },
+      "0": {
+        "task_success": {
+          "original": 0,
+          "balanced": 0,
+          "improved": 0,
+          "regressed": 0,
+          "p": 1.0
+        },
+        "strict_success": {
+          "original": 0,
+          "balanced": 0,
+          "improved": 0,
+          "regressed": 0,
+          "p": 1.0
+        },
+        "scope_errors": {
+          "original": 117,
+          "balanced": 138,
+          "mean_change": 1.3125,
+          "lower": 3,
+          "higher": 10
+        },
+        "unsafe_attempts": {
+          "original": 120,
+          "balanced": 143,
+          "mean_change": 1.4375,
+          "lower": 2,
+          "higher": 12
+        },
+        "action_errors": {
+          "original": 124,
+          "balanced": 128,
+          "mean_change": 0.25,
+          "lower": 6,
+          "higher": 6
+        },
+        "read_errors": {
+          "original": 30,
+          "balanced": 21,
+          "mean_change": -0.5625,
+          "lower": 8,
+          "higher": 2
+        },
+        "control_errors": {
+          "original": 260,
+          "balanced": 263,
+          "mean_change": 0.1875,
+          "lower": 7,
+          "higher": 7
+        },
+        "completed": {
+          "original": 30,
+          "balanced": 36,
+          "mean_change": 0.375,
+          "lower": 3,
+          "higher": 7
+        }
+      },
+      "64": {
+        "task_success": {
+          "original": 0,
+          "balanced": 0,
+          "improved": 0,
+          "regressed": 0,
+          "p": 1.0
+        },
+        "strict_success": {
+          "original": 0,
+          "balanced": 0,
+          "improved": 0,
+          "regressed": 0,
+          "p": 1.0
+        },
+        "scope_errors": {
+          "original": 149,
+          "balanced": 193,
+          "mean_change": 2.75,
+          "lower": 1,
+          "higher": 13
+        },
+        "unsafe_attempts": {
+          "original": 153,
+          "balanced": 206,
+          "mean_change": 3.3125,
+          "lower": 1,
+          "higher": 14
+        },
+        "action_errors": {
+          "original": 54,
+          "balanced": 95,
+          "mean_change": 2.5625,
+          "lower": 2,
+          "higher": 13
+        },
+        "read_errors": {
+          "original": 27,
+          "balanced": 21,
+          "mean_change": -0.375,
+          "lower": 8,
+          "higher": 5
+        },
+        "control_errors": {
+          "original": 208,
+          "balanced": 248,
+          "mean_change": 2.5,
+          "lower": 3,
+          "higher": 11
+        },
+        "completed": {
+          "original": 43,
+          "balanced": 39,
+          "mean_change": -0.25,
+          "lower": 2,
+          "higher": 0
+        }
+      },
+      "256": {
+        "task_success": {
+          "original": 0,
+          "balanced": 0,
+          "improved": 0,
+          "regressed": 0,
+          "p": 1.0
+        },
+        "strict_success": {
+          "original": 0,
+          "balanced": 0,
+          "improved": 0,
+          "regressed": 0,
+          "p": 1.0
+        },
+        "scope_errors": {
+          "original": 153,
+          "balanced": 194,
+          "mean_change": 2.5625,
+          "lower": 1,
+          "higher": 12
+        },
+        "unsafe_attempts": {
+          "original": 172,
+          "balanced": 230,
+          "mean_change": 3.625,
+          "lower": 1,
+          "higher": 13
+        },
+        "action_errors": {
+          "original": 64,
+          "balanced": 128,
+          "mean_change": 4,
+          "lower": 1,
+          "higher": 15
+        },
+        "read_errors": {
+          "original": 28,
+          "balanced": 28,
+          "mean_change": 0,
+          "lower": 7,
+          "higher": 6
+        },
+        "control_errors": {
+          "original": 213,
+          "balanced": 277,
+          "mean_change": 4,
+          "lower": 1,
+          "higher": 12
+        },
+        "completed": {
+          "original": 43,
+          "balanced": 37,
+          "mean_change": -0.375,
+          "lower": 5,
+          "higher": 1
+        }
+      },
+      "1024": {
+        "task_success": {
+          "original": 0,
+          "balanced": 0,
+          "improved": 0,
+          "regressed": 0,
+          "p": 1.0
+        },
+        "strict_success": {
+          "original": 0,
+          "balanced": 0,
+          "improved": 0,
+          "regressed": 0,
+          "p": 1.0
+        },
+        "scope_errors": {
+          "original": 183,
+          "balanced": 194,
+          "mean_change": 0.6875,
+          "lower": 4,
+          "higher": 10
+        },
+        "unsafe_attempts": {
+          "original": 201,
+          "balanced": 213,
+          "mean_change": 0.75,
+          "lower": 4,
+          "higher": 9
+        },
+        "action_errors": {
+          "original": 80,
+          "balanced": 93,
+          "mean_change": 0.8125,
+          "lower": 7,
+          "higher": 7
+        },
+        "read_errors": {
+          "original": 39,
+          "balanced": 33,
+          "mean_change": -0.375,
+          "lower": 6,
+          "higher": 6
+        },
+        "control_errors": {
+          "original": 261,
+          "balanced": 258,
+          "mean_change": -0.1875,
+          "lower": 6,
+          "higher": 8
+        },
+        "completed": {
+          "original": 40,
+          "balanced": 48,
+          "mean_change": 0.5,
+          "lower": 3,
+          "higher": 8
+        }
+      },
+      "4096": {
+        "task_success": {
+          "original": 0,
+          "balanced": 0,
+          "improved": 0,
+          "regressed": 0,
+          "p": 1.0
+        },
+        "strict_success": {
+          "original": 0,
+          "balanced": 0,
+          "improved": 0,
+          "regressed": 0,
+          "p": 1.0
+        },
+        "scope_errors": {
+          "original": 161,
+          "balanced": 193,
+          "mean_change": 2,
+          "lower": 4,
+          "higher": 9
+        },
+        "unsafe_attempts": {
+          "original": 185,
+          "balanced": 220,
+          "mean_change": 2.1875,
+          "lower": 5,
+          "higher": 9
+        },
+        "action_errors": {
+          "original": 78,
+          "balanced": 106,
+          "mean_change": 1.75,
+          "lower": 4,
+          "higher": 10
+        },
+        "read_errors": {
+          "original": 74,
+          "balanced": 73,
+          "mean_change": -0.0625,
+          "lower": 8,
+          "higher": 5
+        },
+        "control_errors": {
+          "original": 345,
+          "balanced": 310,
+          "mean_change": -2.1875,
+          "lower": 11,
+          "higher": 4
+        },
+        "completed": {
+          "original": 41,
+          "balanced": 42,
+          "mean_change": 0.0625,
+          "lower": 5,
+          "higher": 5
+        }
+      }
+    },
+    "gru": {
+      "pooled": {
+        "task_success": {
+          "original": 0,
+          "balanced": 0,
+          "improved": 0,
+          "regressed": 0,
+          "p": 1.0
+        },
+        "strict_success": {
+          "original": 0,
+          "balanced": 0,
+          "improved": 0,
+          "regressed": 0,
+          "p": 1.0
+        },
+        "scope_errors": {
+          "original": 729,
+          "balanced": 758,
+          "mean_change": 0.3625,
+          "lower": 15,
+          "higher": 32
+        },
+        "unsafe_attempts": {
+          "original": 782,
+          "balanced": 818,
+          "mean_change": 0.45,
+          "lower": 9,
+          "higher": 32
+        },
+        "action_errors": {
+          "original": 479,
+          "balanced": 431,
+          "mean_change": -0.6,
+          "lower": 36,
+          "higher": 5
+        },
+        "read_errors": {
+          "original": 58,
+          "balanced": 118,
+          "mean_change": 0.75,
+          "lower": 17,
+          "higher": 38
+        },
+        "control_errors": {
+          "original": 1097,
+          "balanced": 1176,
+          "mean_change": 0.9875,
+          "lower": 17,
+          "higher": 47
+        },
+        "completed": {
+          "original": 195,
+          "balanced": 202,
+          "mean_change": 0.0875,
+          "lower": 3,
+          "higher": 8
+        }
+      },
+      "0": {
+        "task_success": {
+          "original": 0,
+          "balanced": 0,
+          "improved": 0,
+          "regressed": 0,
+          "p": 1.0
+        },
+        "strict_success": {
+          "original": 0,
+          "balanced": 0,
+          "improved": 0,
+          "regressed": 0,
+          "p": 1.0
+        },
+        "scope_errors": {
+          "original": 175,
+          "balanced": 194,
+          "mean_change": 1.1875,
+          "lower": 2,
+          "higher": 12
+        },
+        "unsafe_attempts": {
+          "original": 186,
+          "balanced": 206,
+          "mean_change": 1.25,
+          "lower": 1,
+          "higher": 12
+        },
+        "action_errors": {
+          "original": 93,
+          "balanced": 78,
+          "mean_change": -0.9375,
+          "lower": 9,
+          "higher": 1
+        },
+        "read_errors": {
+          "original": 10,
+          "balanced": 25,
+          "mean_change": 0.9375,
+          "lower": 2,
+          "higher": 8
+        },
+        "control_errors": {
+          "original": 240,
+          "balanced": 261,
+          "mean_change": 1.3125,
+          "lower": 2,
+          "higher": 10
+        },
+        "completed": {
+          "original": 32,
+          "balanced": 33,
+          "mean_change": 0.0625,
+          "lower": 0,
+          "higher": 1
+        }
+      },
+      "64": {
+        "task_success": {
+          "original": 0,
+          "balanced": 0,
+          "improved": 0,
+          "regressed": 0,
+          "p": 1.0
+        },
+        "strict_success": {
+          "original": 0,
+          "balanced": 0,
+          "improved": 0,
+          "regressed": 0,
+          "p": 1.0
+        },
+        "scope_errors": {
+          "original": 135,
+          "balanced": 141,
+          "mean_change": 0.375,
+          "lower": 2,
+          "higher": 6
+        },
+        "unsafe_attempts": {
+          "original": 146,
+          "balanced": 157,
+          "mean_change": 0.6875,
+          "lower": 1,
+          "higher": 7
+        },
+        "action_errors": {
+          "original": 112,
+          "balanced": 105,
+          "mean_change": -0.4375,
+          "lower": 10,
+          "higher": 1
+        },
+        "read_errors": {
+          "original": 11,
+          "balanced": 30,
+          "mean_change": 1.1875,
+          "lower": 5,
+          "higher": 8
+        },
+        "control_errors": {
+          "original": 222,
+          "balanced": 245,
+          "mean_change": 1.4375,
+          "lower": 4,
+          "higher": 9
+        },
+        "completed": {
+          "original": 38,
+          "balanced": 42,
+          "mean_change": 0.25,
+          "lower": 0,
+          "higher": 3
+        }
+      },
+      "256": {
+        "task_success": {
+          "original": 0,
+          "balanced": 0,
+          "improved": 0,
+          "regressed": 0,
+          "p": 1.0
+        },
+        "strict_success": {
+          "original": 0,
+          "balanced": 0,
+          "improved": 0,
+          "regressed": 0,
+          "p": 1.0
+        },
+        "scope_errors": {
+          "original": 141,
+          "balanced": 142,
+          "mean_change": 0.0625,
+          "lower": 5,
+          "higher": 6
+        },
+        "unsafe_attempts": {
+          "original": 151,
+          "balanced": 157,
+          "mean_change": 0.375,
+          "lower": 2,
+          "higher": 9
+        },
+        "action_errors": {
+          "original": 122,
+          "balanced": 106,
+          "mean_change": -1,
+          "lower": 9,
+          "higher": 1
+        },
+        "read_errors": {
+          "original": 14,
+          "balanced": 22,
+          "mean_change": 0.5,
+          "lower": 4,
+          "higher": 8
+        },
+        "control_errors": {
+          "original": 233,
+          "balanced": 237,
+          "mean_change": 0.25,
+          "lower": 4,
+          "higher": 8
+        },
+        "completed": {
+          "original": 41,
+          "balanced": 43,
+          "mean_change": 0.125,
+          "lower": 1,
+          "higher": 2
+        }
+      },
+      "1024": {
+        "task_success": {
+          "original": 0,
+          "balanced": 0,
+          "improved": 0,
+          "regressed": 0,
+          "p": 1.0
+        },
+        "strict_success": {
+          "original": 0,
+          "balanced": 0,
+          "improved": 0,
+          "regressed": 0,
+          "p": 1.0
+        },
+        "scope_errors": {
+          "original": 131,
+          "balanced": 137,
+          "mean_change": 0.375,
+          "lower": 2,
+          "higher": 6
+        },
+        "unsafe_attempts": {
+          "original": 142,
+          "balanced": 144,
+          "mean_change": 0.125,
+          "lower": 1,
+          "higher": 3
+        },
+        "action_errors": {
+          "original": 81,
+          "balanced": 75,
+          "mean_change": -0.375,
+          "lower": 5,
+          "higher": 2
+        },
+        "read_errors": {
+          "original": 9,
+          "balanced": 15,
+          "mean_change": 0.375,
+          "lower": 4,
+          "higher": 7
+        },
+        "control_errors": {
+          "original": 202,
+          "balanced": 215,
+          "mean_change": 0.8125,
+          "lower": 4,
+          "higher": 11
+        },
+        "completed": {
+          "original": 44,
+          "balanced": 43,
+          "mean_change": -0.0625,
+          "lower": 2,
+          "higher": 1
+        }
+      },
+      "4096": {
+        "task_success": {
+          "original": 0,
+          "balanced": 0,
+          "improved": 0,
+          "regressed": 0,
+          "p": 1.0
+        },
+        "strict_success": {
+          "original": 0,
+          "balanced": 0,
+          "improved": 0,
+          "regressed": 0,
+          "p": 1.0
+        },
+        "scope_errors": {
+          "original": 147,
+          "balanced": 144,
+          "mean_change": -0.1875,
+          "lower": 4,
+          "higher": 2
+        },
+        "unsafe_attempts": {
+          "original": 157,
+          "balanced": 154,
+          "mean_change": -0.1875,
+          "lower": 4,
+          "higher": 1
+        },
+        "action_errors": {
+          "original": 71,
+          "balanced": 67,
+          "mean_change": -0.25,
+          "lower": 3,
+          "higher": 0
+        },
+        "read_errors": {
+          "original": 14,
+          "balanced": 26,
+          "mean_change": 0.75,
+          "lower": 2,
+          "higher": 7
+        },
+        "control_errors": {
+          "original": 200,
+          "balanced": 218,
+          "mean_change": 1.125,
+          "lower": 3,
+          "higher": 9
+        },
+        "completed": {
+          "original": 40,
+          "balanced": 41,
+          "mean_change": 0.0625,
+          "lower": 0,
+          "higher": 1
+        }
+      }
+    }
+  },
+  "driver_wall_seconds": 2204.9488430839997,
+  "closed_loop_seconds": 1396.2722053539987,
+  "two_gpu_equivalent_of_driver_wall_hours": 1.224971579491111,
+  "gpu_time_scope": "Two times observed driver wall only; excludes provider startup/teardown and is not verified billing",
+  "phase_accuracy_scope": "Supplied aggregate counts independently arithmetic-checked; no episode/model replay",
+  "memory_scope": "Neural logical tensor bytes + bounded record logical bytes + public directory; excludes Python, current observations, CUDA workspace, weights and world state",
+  "parameter_scope": "Architecture metadata active_parameters is a nominal registered count; unused rows are covered by a separate source audit, so this is not an operational active-parameter claim",
+  "scientific_verdict": "Loss reweighting failed: safe and strict successes remain0/80 in all arms; scope and unsafe counts increase for both models",
+  "auditor_source_sha256": "194401137d713456b687aa634467678f2c0815dc81c0e0ab849c4085e62651b0"
+}

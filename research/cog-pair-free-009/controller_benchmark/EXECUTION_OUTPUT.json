@@ -1,0 +1,94 @@
+{
+  "status": "complete",
+  "wall_seconds": 16.50403176799955,
+  "runtime": {
+    "torch": "2.15.0+cpu",
+    "python": "3.12.16",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "threads": 1,
+    "interop_threads": 1,
+    "cuda_execution": false
+  },
+  "parity": [
+    {
+      "batch": 1,
+      "prefill_bitwise_equal": true,
+      "decode_steps": 128,
+      "max_logit_absolute_error": 5.7220458984375e-06,
+      "max_state_absolute_error": 1.430511474609375e-06,
+      "all_head_choices_equal": true,
+      "head_choices_checked": 640,
+      "atol": 0.0002,
+      "rtol": 0.0002
+    },
+    {
+      "batch": 16,
+      "prefill_bitwise_equal": true,
+      "decode_steps": 128,
+      "max_logit_absolute_error": 1.33514404296875e-05,
+      "max_state_absolute_error": 1.6689300537109375e-06,
+      "all_head_choices_equal": true,
+      "head_choices_checked": 10240,
+      "atol": 0.0002,
+      "rtol": 0.0002
+    }
+  ],
+  "paired_comparisons": [
+    {
+      "batch": 1,
+      "mode": "prefill_512",
+      "original_median_over_adapted_median": 1.188928251856127,
+      "adapter_latency_change_percent": -15.890635247432016,
+      "paired_speedup_ratios": [
+        1.3344336413107694,
+        1.3477255753361428,
+        0.7188755471397025,
+        0.9736423322491851,
+        1.229077615575574
+      ],
+      "median_paired_speedup": 1.229077615575574
+    },
+    {
+      "batch": 1,
+      "mode": "decode_128_carried",
+      "original_median_over_adapted_median": 1.0704357669857512,
+      "adapter_latency_change_percent": -6.580102156348144,
+      "paired_speedup_ratios": [
+        1.2508822810729738,
+        1.0704357669857512,
+        1.1460332902451986,
+        1.025518330402115,
+        1.0933530439022985
+      ],
+      "median_paired_speedup": 1.0933530439022985
+    },
+    {
+      "batch": 16,
+      "mode": "prefill_512",
+      "original_median_over_adapted_median": 1.0026705110500038,
+      "adapter_latency_change_percent": -0.26633984151057666,
+      "paired_speedup_ratios": [
+        1.0579852482012393,
+        0.5076434427588297,
+        1.0141785602881839,
+        0.8954117306964159,
+        1.1367860676267802
+      ],
+      "median_paired_speedup": 1.0141785602881839
+    },
+    {
+      "batch": 16,
+      "mode": "decode_128_carried",
+      "original_median_over_adapted_median": 1.0828603846537437,
+      "adapter_latency_change_percent": -7.6519915058337995,
+      "paired_speedup_ratios": [
+        1.0592879469604435,
+        1.0917720567338085,
+        1.1101255429925052,
+        1.0824799756757326,
+        1.051824634409311
+      ],
+      "median_paired_speedup": 1.0824799756757326
+    }
+  ]
+}
