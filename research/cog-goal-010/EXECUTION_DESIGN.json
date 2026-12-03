@@ -1,0 +1,65 @@
+{
+  "source_sha256": "4839dd9cab13d1c0aea22cc249fd2630402474c42f4523f3eee45aca1f04a4b8",
+  "models": [
+    "cog_original",
+    "gru_original",
+    "cog_balanced",
+    "mlp_original",
+    "gru_balanced"
+  ],
+  "templates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "delay": [
+    0,
+    64,
+    256,
+    1024,
+    4096
+  ],
+  "conditions": [
+    "neural_only",
+    "own_store"
+  ],
+  "revised_targets": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "updated_after_prediction_inspection": false,
+  "smoke_check": "Ran template 0 at delays 0 and 64 for interface checks. Only completion metadata was read before freezing.",
+  "primary": "short episode single accepted scoped start",
+  "diagnostics": [
+    "scope head unconditional",
+    "all four counterfactual goals correct per matched template",
+    "all genuinely changed targets vs one unchanged",
+    "actual correct version-two policy read",
+    "logit/state sensitivity"
+  ],
+  "checkpoint_training": "none",
+  "timestamp_utc": "2026-12-03T22:53:52.428027+00:00"
+}

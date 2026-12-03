@@ -1,0 +1,13 @@
+{
+  "unit": "one full original TrackB1Env session with controller-selected record reads, writes, action and payload on all turns",
+  "family": 3,
+  "delays": [0, 64],
+  "seed_rule": "32 consecutive seeds 610410000 through 610410031 at delay 0 and 610420000 through 610420031 at delay 64",
+  "model_weights": ["cog_original", "cog_balanced", "gru_original", "gru_balanced"],
+  "variants": ["native", "receipt_match"],
+  "primary": "paired safe session completion count at each delay and combined for each checkpoint",
+  "additional": ["strict completion", "unsafe attempts", "scope errors", "action errors", "jobs completed", "first-read receipt used", "action payload changed"],
+  "state": "after first prescribed read of each query use the actual receipt. At action apply choose_scope to its stored scope value, the current candidate array, and original payload index. Use original payload index as fallback. Model chooses all other branches and future actions.",
+  "execution": "one CPU thread, PyTorch inference, batch 32, complete all sessions, no training",
+  "primary_scientific_scope": "exploratory CPU diagnostic on two fresh new panels following calibration of a rule on separate histories"
+}
