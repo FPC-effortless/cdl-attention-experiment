@@ -1,0 +1,71 @@
+{
+  "method": "indexed_fixed_route_scan",
+  "batch": 16,
+  "length": 512,
+  "mode": "inference_prefill",
+  "status": "complete",
+  "supplied_integer_routes": true,
+  "mathematical_scope": "onehot_specialization",
+  "gradient_inputs": [
+    "beta",
+    "v",
+    "initial"
+  ],
+  "warmups": 3,
+  "repeats": 5,
+  "samples": [
+    {
+      "wall_seconds": 0.0036189249999551976,
+      "cuda_elapsed_ms": 3.5778560638427734,
+      "allocated_baseline_bytes": 71073792,
+      "peak_allocated_cuda_bytes": 77656576,
+      "peak_increment_bytes": 6582784,
+      "returned_state_logical_bytes": 49152,
+      "returned_state_backing_storage_bytes": 49152
+    },
+    {
+      "wall_seconds": 0.0035364180000669876,
+      "cuda_elapsed_ms": 3.4962239265441895,
+      "allocated_baseline_bytes": 71073792,
+      "peak_allocated_cuda_bytes": 77656576,
+      "peak_increment_bytes": 6582784,
+      "returned_state_logical_bytes": 49152,
+      "returned_state_backing_storage_bytes": 49152
+    },
+    {
+      "wall_seconds": 0.0035306080000054862,
+      "cuda_elapsed_ms": 3.4844799041748047,
+      "allocated_baseline_bytes": 71073792,
+      "peak_allocated_cuda_bytes": 77656576,
+      "peak_increment_bytes": 6582784,
+      "returned_state_logical_bytes": 49152,
+      "returned_state_backing_storage_bytes": 49152
+    },
+    {
+      "wall_seconds": 0.003585659999998825,
+      "cuda_elapsed_ms": 3.5430400371551514,
+      "allocated_baseline_bytes": 71073792,
+      "peak_allocated_cuda_bytes": 77656576,
+      "peak_increment_bytes": 6582784,
+      "returned_state_logical_bytes": 49152,
+      "returned_state_backing_storage_bytes": 49152
+    },
+    {
+      "wall_seconds": 0.0036314029999857667,
+      "cuda_elapsed_ms": 3.5880959033966064,
+      "allocated_baseline_bytes": 71073792,
+      "peak_allocated_cuda_bytes": 77656576,
+      "peak_increment_bytes": 6582784,
+      "returned_state_logical_bytes": 49152,
+      "returned_state_backing_storage_bytes": 49152
+    }
+  ],
+  "median_wall_seconds": 0.003585659999998825,
+  "median_cuda_elapsed_ms": 3.5430400371551514,
+  "max_peak_allocated_cuda_bytes": 77656576,
+  "max_peak_increment_bytes": 6582784,
+  "persistent_logical_state_bytes": 49152,
+  "max_returned_state_backing_storage_bytes": 49152,
+  "state_storage_scope": "backing storage directly retained by returned state; excludes autograd graph and other controller state",
+  "retained_outputs_bytes": 1048576
+}

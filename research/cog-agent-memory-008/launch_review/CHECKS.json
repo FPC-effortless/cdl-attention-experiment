@@ -1,0 +1,81 @@
+{
+  "status": "passed",
+  "source_files_verified": 31,
+  "all_launcher_python_parsed": true,
+  "optimizer_updates": 0,
+  "future_panel_observations_generated": 0,
+  "payload_sha256": "b4a3dba47e1245691ada68462352846a9dfee459e9dfc5746336b7093e45da7c",
+  "run_sha256": "4ed950ace16efff2f3a4aaf3d78537c9aeac715ae90505ee6f7d8049e21ad960",
+  "local_preflight": {
+    "passed": true,
+    "engineering_only": true,
+    "optimizer_updates": 0,
+    "future_panel_observations_generated": 0,
+    "baseline_paths": {
+      "cog": "cog_agent_memory_006/remote_output/cog-agent-memory-006/fits/cog/complete.pt",
+      "gru": "cog_agent_memory_006/remote_output/cog-agent-memory-006/fits/gru/complete.pt"
+    },
+    "baseline_sha256": {
+      "cog": "28225f51c38006c03db555a4645c0879106b89a1f5626fef92da94e4a5f0c273",
+      "gru": "5a17218114e415ce981b1777348bfbb0cc1ee7b1f886ad43a1fc97a3661e36e6"
+    },
+    "current_runtime": {
+      "torch": "2.15.0+cpu",
+      "numpy": "2.3.5",
+      "cuda": null,
+      "cudnn": null,
+      "device_name": "CPU engineering"
+    },
+    "original_runtime": {
+      "cog": {
+        "torch": "2.11.0+cu130",
+        "numpy": "2.1.3",
+        "cuda": "13.0",
+        "cudnn": 92700,
+        "device_name": "Tesla T4"
+      },
+      "gru": {
+        "torch": "2.11.0+cu130",
+        "numpy": "2.1.3",
+        "cuda": "13.0",
+        "cudnn": 92700,
+        "device_name": "Tesla T4"
+      }
+    },
+    "reuse_original_controls": false,
+    "fallback": "rerun both original-loss arms from scratch",
+    "unequal_logit_weighted_gradient_fixtures": [
+      {
+        "copy_labels": 18,
+        "action_labels": 6,
+        "max_gradient_error": 0.0
+      },
+      {
+        "copy_labels": 14,
+        "action_labels": 0,
+        "max_gradient_error": 0.0
+      },
+      {
+        "copy_labels": 0,
+        "action_labels": 10,
+        "max_gradient_error": 0.0
+      },
+      {
+        "copy_labels": 0,
+        "action_labels": 0,
+        "max_gradient_error": 0.0
+      }
+    ]
+  },
+  "submitter": {
+    "syntax": "passed",
+    "dry_run": "passed_no_provider_call",
+    "sha256": "4b7709a6a51e902834169a3238c4f3a614072dd904f116e9f90440ba9e366121",
+    "requires_exact_run_approval": true,
+    "duplicate_attempt_guard": true,
+    "minimum_free_gpu_seconds": 10800,
+    "paid_scaling_rejected": true,
+    "requires_006_and_007_complete": true,
+    "identity_written_before_polling": true
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "study": "cog-pair-free-007-operator-gpu",
+  "dtype": "float32",
+  "keys": 24,
+  "values": 32,
+  "batches": [
+    1,
+    16
+  ],
+  "prefill_lengths": [
+    128,
+    512
+  ],
+  "methods": [
+    "native_chunk32",
+    "pair_free_serial",
+    "pair_free_affine32",
+    "indexed_fixed_route_scan"
+  ],
+  "modes": [
+    "inference_prefill",
+    "forward_backward",
+    "decode_128_carried_steps"
+  ],
+  "warmups": 3,
+  "repeats": 5,
+  "decode_steps": 128,
+  "max_seconds": 600.0,
+  "expected_cells": 40,
+  "source_hashes": {
+    "native_model.py": "eaf5ae7973957bc68330fe754a8aa6cdb1199189413fee6995aa749f809e75c8",
+    "indexed_memory.py": "ab3f94f31d1e929794c02cdb862d8dfc5f8a67b9031c9433da4b364b77f6b6cf",
+    "pair_free_delta.py": "a3c6efd8248c72d5c1853d15592a983648b6e3c11bd204591eeb33edf2f27622",
+    "gpu_measure.py": "64cea4fb7c2a8c6c1c4c4488bd9ddeb006119a564aa21f5cb1731d024e8e12c5"
+  },
+  "runtime": {
+    "torch": "2.11.0+cu130",
+    "python": "3.13.16",
+    "cuda": "13.0",
+    "device_name": "Tesla T4",
+    "device": "cuda:0",
+    "cpu_threads": 2
+  },
+  "training_optimizer_steps": 0,
+  "model_fits": 0,
+  "upstream_projection_cost_included": false,
+  "all_fixture_inputs_resident_at_baseline": true,
+  "allocation_scope": "allocated bytes; increment subtracts live fixture inputs; excludes caching-allocator reserved memory",
+  "scope": "isolated memory operators; indexed methods have supplied onehot routes; no model or agent capability claim"
+}

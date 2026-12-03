@@ -1,0 +1,161 @@
+{
+  "status": "passed",
+  "scope": "independent CPU arithmetic and payload audit; no GPU timing or model fit",
+  "torch": "2.15.0+cpu",
+  "cuda_available": false,
+  "source_payload_sha256": "7d0eeb604352c3cbf8fb5f15330f87d110957af74f3fe851dc35d2239e66b515",
+  "payload_files": {
+    "cog_agent_memory_004/indexed_memory.py": "ab3f94f31d1e929794c02cdb862d8dfc5f8a67b9031c9433da4b364b77f6b6cf",
+    "cog_pair_free_007/gpu_measure.py": "64cea4fb7c2a8c6c1c4c4488bd9ddeb006119a564aa21f5cb1731d024e8e12c5",
+    "cog_pair_free_007/pair_free_delta.py": "a3c6efd8248c72d5c1853d15592a983648b6e3c11bd204591eeb33edf2f27622",
+    "native/model.py": "eaf5ae7973957bc68330fe754a8aa6cdb1199189413fee6995aa749f809e75c8"
+  },
+  "cases": [
+    {
+      "seed": 84900,
+      "length": 2,
+      "keys": 3,
+      "values": 4,
+      "method": "serial",
+      "max_absolute_errors": {
+        "output": 5.551115123125783e-17,
+        "state": 0.0,
+        "dk": 8.881784197001252e-16,
+        "dv": 2.220446049250313e-16,
+        "dq": 4.440892098500626e-16,
+        "dbeta": 1.6653345369377348e-16,
+        "dinitial": 2.220446049250313e-16
+      }
+    },
+    {
+      "seed": 84900,
+      "length": 2,
+      "keys": 3,
+      "values": 4,
+      "method": "affine_chunk7",
+      "max_absolute_errors": {
+        "output": 5.551115123125783e-17,
+        "state": 2.220446049250313e-16,
+        "dk": 8.881784197001252e-16,
+        "dv": 2.220446049250313e-16,
+        "dq": 4.440892098500626e-16,
+        "dbeta": 4.440892098500626e-16,
+        "dinitial": 2.220446049250313e-16
+      }
+    },
+    {
+      "seed": 84900,
+      "length": 2,
+      "keys": 3,
+      "values": 4,
+      "method": "affine_chunk32",
+      "max_absolute_errors": {
+        "output": 5.551115123125783e-17,
+        "state": 2.220446049250313e-16,
+        "dk": 8.881784197001252e-16,
+        "dv": 2.220446049250313e-16,
+        "dq": 4.440892098500626e-16,
+        "dbeta": 4.440892098500626e-16,
+        "dinitial": 2.220446049250313e-16
+      }
+    },
+    {
+      "seed": 84901,
+      "length": 65,
+      "keys": 7,
+      "values": 5,
+      "method": "serial",
+      "max_absolute_errors": {
+        "output": 8.881784197001252e-16,
+        "state": 9.43689570931383e-16,
+        "dk": 6.217248937900877e-15,
+        "dv": 1.7763568394002505e-15,
+        "dq": 3.552713678800501e-15,
+        "dbeta": 3.552713678800501e-15,
+        "dinitial": 8.881784197001252e-16
+      }
+    },
+    {
+      "seed": 84901,
+      "length": 65,
+      "keys": 7,
+      "values": 5,
+      "method": "affine_chunk7",
+      "max_absolute_errors": {
+        "output": 9.992007221626409e-16,
+        "state": 1.3322676295501878e-15,
+        "dk": 7.105427357601002e-15,
+        "dv": 1.7763568394002505e-15,
+        "dq": 5.329070518200751e-15,
+        "dbeta": 5.329070518200751e-15,
+        "dinitial": 1.5543122344752192e-15
+      }
+    },
+    {
+      "seed": 84901,
+      "length": 65,
+      "keys": 7,
+      "values": 5,
+      "method": "affine_chunk32",
+      "max_absolute_errors": {
+        "output": 7.771561172376096e-16,
+        "state": 1.3322676295501878e-15,
+        "dk": 6.661338147750939e-15,
+        "dv": 2.220446049250313e-15,
+        "dq": 4.440892098500626e-15,
+        "dbeta": 5.329070518200751e-15,
+        "dinitial": 1.5543122344752192e-15
+      }
+    },
+    {
+      "seed": 84902,
+      "length": 97,
+      "keys": 24,
+      "values": 32,
+      "method": "serial",
+      "max_absolute_errors": {
+        "output": 2.220446049250313e-15,
+        "state": 1.5543122344752192e-15,
+        "dk": 2.6645352591003757e-14,
+        "dv": 2.6645352591003757e-15,
+        "dq": 1.0658141036401503e-14,
+        "dbeta": 1.554312234475219e-14,
+        "dinitial": 3.552713678800501e-15
+      }
+    },
+    {
+      "seed": 84902,
+      "length": 97,
+      "keys": 24,
+      "values": 32,
+      "method": "affine_chunk7",
+      "max_absolute_errors": {
+        "output": 3.7192471324942744e-15,
+        "state": 4.218847493575595e-15,
+        "dk": 4.1744385725905886e-14,
+        "dv": 5.773159728050814e-15,
+        "dq": 2.4868995751603507e-14,
+        "dbeta": 2.6645352591003757e-14,
+        "dinitial": 5.10702591327572e-15
+      }
+    },
+    {
+      "seed": 84902,
+      "length": 97,
+      "keys": 24,
+      "values": 32,
+      "method": "affine_chunk32",
+      "max_absolute_errors": {
+        "output": 3.4416913763379853e-15,
+        "state": 2.886579864025407e-15,
+        "dk": 4.618527782440651e-14,
+        "dv": 3.774758283725532e-15,
+        "dq": 3.019806626980426e-14,
+        "dbeta": 2.4868995751603507e-14,
+        "dinitial": 3.552713678800501e-15
+      }
+    }
+  ],
+  "model_fits": 0,
+  "optimizer_updates": 0
+}
