@@ -5,6 +5,7 @@ on:
     branches: ['research/cog-query-binding-022']
     paths:
       - 'research/cog-query-binding-022/diagnose_frozen021.py'
+      - 'research/cog-query-binding-022/diagnose_readout021.py'
       - '.github/workflows/cog-bind-022-frozen.yml'
   workflow_dispatch:
 
@@ -28,9 +29,12 @@ jobs:
         working-directory: research/cog-query-binding-022
         run: |
           python diagnose_frozen021.py --families 128 --out frozen021_dev_diagnostics.json
+          python diagnose_readout021.py --families 128 --out frozen021_readout_dev.json
       - name: Publish development diagnostic counts (no checkpoints, inputs or protected test)
         uses: actions/upload-artifact@v4
         with:
-          name: cog-bind-022-frozen-inference-dev-diagnostic
-          path: research/cog-query-binding-022/frozen021_dev_diagnostics.json
+          name: cog-bind-022-frozen-inference-dev-diagnostic-and-readout
+          path: |
+            research/cog-query-binding-022/frozen021_dev_diagnostics.json
+            research/cog-query-binding-022/frozen021_readout_dev.json
           if-no-files-found: error
