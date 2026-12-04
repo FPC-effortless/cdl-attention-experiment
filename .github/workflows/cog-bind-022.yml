@@ -1,0 +1,40 @@
+name: COG-BIND-022 CPU engineering checks
+
+on:
+  push:
+    branches: ['research/cog-query-binding-022']
+    paths:
+      - 'research/cog-query-binding-022/**'
+      - '.github/workflows/cog-bind-022.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  engineering:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned source-era CPU dependencies
+        run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy pytest
+      - name: Run original source pin, isolation, causality and state tests
+        working-directory: research/cog-query-binding-022
+        run: |
+          python -m pytest -q test_model.py test_additive_family.py test_bridge022.py test_cog021_controls.py test_verify_source.py test_permutation_stress.py test_factorial021.py
+      - name: Run bounded DEV-only engineering smoke; never scientific
+        working-directory: research/cog-query-binding-022
+        run: |
+          python bridge021.py --engineering --arm 022_commutative --seed 10007 --fraction 0.05 --steps 2 --batch 4 --families 4 --device cpu --max-seconds 120 --out engineering-check
+      - name: Check 2x2 causal controls can backpropagate and update through original 021 input
+        working-directory: research/cog-query-binding-022
+        run: |
+          python bridge021.py --engineering --arm 021_factorial_role_split_only --seed 10007 --fraction 0.05 --steps 2 --batch 4 --families 4 --device cpu --max-seconds 120 --out engineering-role
+          python bridge021.py --engineering --arm 021_factorial_direct_value_only --seed 10007 --fraction 0.05 --steps 2 --batch 4 --families 4 --device cpu --max-seconds 120 --out engineering-value
+          python bridge021.py --engineering --arm 021_factorial_role_and_value --seed 10007 --fraction 0.05 --steps 2 --batch 4 --families 4 --device cpu --max-seconds 120 --out engineering-both
