@@ -59,3 +59,24 @@ Actual exact ordered value answers on the **same base families** were:
 - Requiring **all five counterfactual views** to be correct further reduces strict accuracy to 329/384 (85.68%) at 8 and 184/384 (47.92%) at 16.
 
 These observations prioritize **value fidelity, memory interference and downstream readout** over improving only the base contributor-position probe. The result does not alone tell whether the memory has lost the payload, the decoder ignores it, or their mapping is poorly learned. The separate frozen message-zero/swap diagnostic `diagnose_readout021.py` targets precisely that distinction.
+
+
+## Second frozen experiment: retrieved-message causality
+
+[GitHub Actions #47405895785](https://github.com/FPC-effortless/cdl-attention-experiment/actions/runs/47405895785) **PASS**; exact original 27-part archive and three 100%-label-trained checkpoints independently loaded again, with no training or TEST access. The machine-readable artifact contains `frozen021_dev_diagnostics.json` and `frozen021_readout_dev.json`; it was downloaded and analyzed after the workflow.
+
+The new `diagnose_readout021.py` changes **only** the original 021 decoder's two retrieved 8-dimensional value messages, after the original query-state update and read-address computation. In `zero_messages`, the two messages become zero. In `swap_messages`, they exchange roles. All original weights, read-address scores, prefix state, recurrent state, output heads, and the data/view definitions remain untouched.
+
+Across three seeds (384 base DEV families per record load):
+
+| Intervention | 8-record base both-value exact | 16-record base both-value exact | Both-support correct |
+|---|---:|---:|---:|
+| Original | **363/384** | **271/384** | 384/384 at both loads |
+| Zero the two messages | 10/384 | 4/384 | 384/384 at both loads |
+| Swap the two messages | 0/384 | 1/384 | 384/384 at both loads |
+
+For the stricter requirement of five correct counterfactual views, both zero and swap interventions score 0/384 at both loads. This **does not** mean all individual answers were wrong: for example, zeroing messages yields 142/768 correct individual base answers at 8 records and 107/768 at 16 records. The reported base-pair figures avoid that ambiguity.
+
+**Interpretation:** The original trained decoder uses the retrieved messages and their ordering. It is not merely outputting answers while ignoring memory. The remaining errors may arise from distortion/interference of the payload within the compressed matrix, from learned value decoding, or both. Perfect native support-position diagnostics do not identify which. The next decisive analysis should compare *actual retrieved value vectors* against the source-record write payloads, stratified by correct/wrong ordered answers; only after that should source-faithful trained ablations and an alternative memory encoding be promoted to GPU qualification.
+
+**Status:** `FROZEN_MESSAGE_PATH_USES_MEMORY_CONFIRMED`. This is a causal evidence finding about the **existing fitted model**, not proof that the untrained 022 architecture fixes its mistakes or beats attention.
