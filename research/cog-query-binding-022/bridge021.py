@@ -34,14 +34,18 @@ import models as models021
 from model import make_model as delta022
 from ablation import make_model as additive022
 from commutative import make_model as commutative022
+from cog021_controls import make_control as make021control
 
 ARMS = ("021_cog", "021_delta", "021_gru", "021_attention",
+        "021_ctrl_no_query_write", "021_ctrl_stable_source_address", "021_ctrl_both",
         "022_delta", "022_additive", "022_commutative")
 SEEDS = (10007, 10009, 10037)
 FRACTIONS = (0.0, 0.05, 1.0)
 PARENT_REVISION = "30c78e181d5de60c13d2c7fa3d92ef2beab8993a"
 
 def make(arm, seed):
+    if arm.startswith("021_ctrl_"):
+        return make021control(arm[len("021_ctrl_"):],seed,data021.VOCAB_SIZE)
     if arm.startswith("021_"):
         return models021.make_model(arm[4:],seed,data021.VOCAB_SIZE)
     return {"022_delta":delta022,"022_additive":additive022,
