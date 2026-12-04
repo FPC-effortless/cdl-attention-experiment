@@ -12,9 +12,9 @@ import json
 from pathlib import Path
 import torch
 from torch.nn import functional as F
-import models as old
-from diagnose_frozen021 import read_verified_archive,checkpoint_for_seed,SEEDS
 from bridge021 import evaluate_dev,make as make_bridge
+from diagnose_frozen021 import read_verified_archive,checkpoint_for_seed,SEEDS
+import models as old
 
 class MessageMaskBlock(old.CogDirectBlock):
     def __init__(self,ff,variant):
