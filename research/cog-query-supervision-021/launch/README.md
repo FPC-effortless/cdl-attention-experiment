@@ -1,5 +1,10 @@
 # COG Query Supervision 021: private two-T4 launch
 
+The one authorized version has completed. All 36 fits, independent inference
+replay and remote checkpoint custody are verified; see the [execution record](../evidence/EXECUTION.md)
+and [scientific result](../RESULT.md). The commands below document preparation
+and are not an instruction to resubmit the completed job.
+
 This directory prepares one private Kaggle job with two child workers. Each worker runs an 18-fit shard on a separate T4. The full matrix is four families (COG, delta, GRU, attention), three auxiliary label fractions (0, 0.05, 1), and three seeds (10007, 10009, 10037): 36 full 2,700-update fits, history batch size 32. The trainer owns the exact ordered partition.
 
 ## GPU admission
@@ -40,3 +45,25 @@ python launch/provider.py --output /path/outside/repository/cog021-provider-stat
 ```
 
 Keep the complete provider inventory outside the repository because it can name unrelated private notebooks. Only sanitized quota, kernel metadata/status and exception class names are retained. HTTP headers, credentials and raw authentication errors are not recorded. The submission preflight receipt contains counts, quota and the selected target identity; it excludes unrelated notebook references.
+
+## Exact-version result retrieval and archive verification
+
+`download_existing.py` accepts a local approved bundle and read-only provider
+credentials configured outside this repository. It requires the exact version-1
+reconciliation, reads all output pages, downloads in parallel and verifies the
+complete worker envelope and approved source. It cannot submit or modify a job.
+
+```bash
+python -B launch/download_existing.py --bundle /path/to/approved-bundle --output /path/to/new-download
+```
+
+`collect_existing.py` bounds polling of an explicitly hash-pinned monitor. The
+exact monitor used during recovery is preserved as an environment-specific
+[source snapshot](../evidence/retrieval/monitor_snapshot.py). The automated
+follow-up's separate environment could not retrieve this job; direct collection
+from the original environment completed, and the follow-up remains paused.
+
+`verify_remote_custody.py` requires only Python's standard library and public
+GitHub access. It checks the immutable published manifest, every archive part,
+the reconstructed ZIP and every member. [Archive instructions](../evidence/checkpoint-parts/README.md)
+give the exact completed-run command.

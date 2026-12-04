@@ -1,5 +1,12 @@
 # COG query supervision 021
 
+**Completed 4 December 2026: all 36 GPU fits and independent replay verified.**
+This COG configuration failed the frozen competence requirement. Matched
+attention with 5% and 100% contributor supervision passed and was faster in
+the measured implementation. Read the [result and interpretation](RESULT.md),
+[complete accuracy tables](RESULTS.md), [independent review](evidence/final-review/INDEPENDENT_RESULT_REVIEW.md)
+and [verified checkpoint archive](evidence/checkpoint-parts/README.md).
+
 Runnable continuation of the source-pinned UNIFIED-020 compound-read result.
 The study tests tokenized queries at three contributor-supervision levels,
 with packed prefix records held fixed. COG, plain delta, GRU and two-head
@@ -64,3 +71,9 @@ samples before aggregation. The archiver also supports verified partial or
 failed outcomes and does not infer scientific acceptance. Its manifest claims
 local integrity only; remote custody requires publishing the parts and reading
 their actual remote bytes back to verify the full archive.
+
+That readback passed for this run; see [REMOTE_CUSTODY.json](evidence/REMOTE_CUSTODY.json).
+The [execution record](evidence/EXECUTION.md) preserves actual T4 admission,
+completion, retrieval recovery and the distinction between accepting the
+experimental record and qualifying the COG configuration. No further provider
+run is scheduled by this closeout.
