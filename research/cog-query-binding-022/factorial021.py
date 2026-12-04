@@ -41,7 +41,7 @@ class RoleLocalEncoder(old.TokenQueryEncoder):
         denominator=weights.sum(1).clamp_min(1e-6)
         role_mean=torch.einsum("blr,bld->brd",weights,x)/denominator[...,None]
         # Reweight local evidence rather than assigning a known role position.
-        role_max=(x[:,:,None,:]*weights[...,None]).amax(1)
+        role_max=(x[:,:,None,:]*weights[...,None]).masked_fill(~valid[...,None,None],-torch.inf).amax(1)
         features=torch.cat((role_mean,role_max),-1)
         roles=self.norm(self.projection(features))
         return pooled,roles
