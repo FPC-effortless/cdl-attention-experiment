@@ -26,6 +26,8 @@ HERE = Path(__file__).resolve().parent
 PARENT = HERE.parent / "cog-query-supervision-021"
 if not (PARENT/"models.py").is_file() or not (PARENT/"data.py").is_file():
     raise RuntimeError("Missing 021 source. Checkout full PR #162 including its parent.")
+from verify_source import assert_pins
+assert_pins(PARENT)  # Fail closed before importing or running any 021 implementation.
 sys.path.insert(0, str(PARENT))
 import data as data021
 import models as models021
