@@ -11,6 +11,8 @@ attention receive the same inputs, label budget and training histories.
 - [Training](train.py): CUDA-required scientific matrix, restored prediction replay.
 - [Benchmark](benchmark.py): whole-request latency, real state backing and restore.
 - [Analysis](analyze.py): rejects incomplete or mismatched evidence.
+- [Report](report.py): all seeds and panels, paired supervision contrasts, and measured cost tables.
+- [Archive](archive_results.py): exact worker-envelope validation and reproducible checkpoint parts.
 - [Private GPU launcher](launch/README.md): two workers, one job, once-only transfer.
 
 The original recovered source files in `vendor/` are preserved unchanged.
@@ -20,7 +22,7 @@ or a claim of raw-language memory competence.
 ## Verify
 
 ```bash
-python -m pytest test_data.py test_models.py test_training.py
+python -m pytest test_data.py test_models.py test_training.py test_archive_results.py launch/test_launch.py
 ```
 
 ## Actual CUDA admission and execution
@@ -44,3 +46,21 @@ python analyze.py results/0 results/1 --output results/summary.json
 
 Fit status, result counts and qualification are separate. Engineering checks
 and calibration updates never count as scientific fits.
+
+## Complete result reporting and custody
+
+After downloading the exact provider version, preserve its worker directory
+unchanged. The worker envelope includes bytecode files: use `python -B` or
+`PYTHONDONTWRITEBYTECODE=1` for local replay, and write derived reports outside
+that directory.
+
+```bash
+python -B report.py /path/to/evidence/shard_0 /path/to/evidence/shard_1 --output-dir /path/to/new-report
+python -B archive_results.py --workdir /path/to/cog_query_supervision_021 --output /path/to/new-archive --build-receipt /path/to/BUILD_RECEIPT.json --launch-reconciliation /path/to/RECONCILED_LAUNCH.json --provider-driver /path/to/provider_source/run.py
+```
+
+The report requires the complete 36-fit matrix and validates the raw timing
+samples before aggregation. The archiver also supports verified partial or
+failed outcomes and does not infer scientific acceptance. Its manifest claims
+local integrity only; remote custody requires publishing the parts and reading
+their actual remote bytes back to verify the full archive.
