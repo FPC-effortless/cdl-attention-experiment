@@ -13,9 +13,10 @@ import submit_once
 
 
 class FakeApi:
-    def __init__(self, fail=False):
+    def __init__(self, fail=False, ref_prefix=""):
         self.calls = 0
         self.fail = fail
+        self.ref_prefix = ref_prefix
 
     def kernels_status(self, ref):
         error = Exception("synthetic missing kernel")
@@ -30,7 +31,7 @@ class FakeApi:
         metadata = json.loads((Path(folder) / "kernel-metadata.json").read_text())
         if self.fail:
             raise TimeoutError("synthetic uncertain response")
-        return SimpleNamespace(ref=metadata["id"], url="https://www.kaggle.com/code/" + metadata["id"],
+        return SimpleNamespace(ref=self.ref_prefix + metadata["id"], url="https://www.kaggle.com/code/" + metadata["id"],
                                kernel_id=123, version_number=1, error="")
 
 
@@ -103,6 +104,29 @@ class LaunchTests(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 submit_once.submit(self.bundle, self.root, self.receipt["run_sha256"], api, self.attempts)
             self.assertTrue((self.bundle / "UNCERTAIN_SUBMISSION.json").exists())
+            with self.assertRaises(FileExistsError):
+                submit_once.submit(self.bundle, self.root, self.receipt["run_sha256"], api, self.attempts)
+        self.assertEqual(api.calls, 1)
+
+    def test_code_path_response_confirms_the_same_single_job(self):
+        api = FakeApi(ref_prefix="/code/")
+        with patch.object(submit_once, "inspect", return_value=self.snapshot):
+            result = submit_once.submit(self.bundle, self.root, self.receipt["run_sha256"], api, self.attempts)
+            self.assertTrue(result["accepted"])
+            self.assertEqual(result["canonical_ref"], self.receipt["kernel_ref"])
+            self.assertEqual(result["ref"], "/code/" + self.receipt["kernel_ref"])
+            with self.assertRaises(FileExistsError):
+                submit_once.submit(self.bundle, self.root, self.receipt["run_sha256"], api, self.attempts)
+        self.assertEqual(api.calls, 1)
+
+    def test_unexpected_response_path_is_preserved_and_not_retried(self):
+        api = FakeApi(ref_prefix="/unexpected/")
+        with patch.object(submit_once, "inspect", return_value=self.snapshot):
+            with self.assertRaises(submit_once.SubmissionUncertain):
+                submit_once.submit(self.bundle, self.root, self.receipt["run_sha256"], api, self.attempts)
+            result = json.loads((self.bundle / "LAUNCH_RECEIPT.json").read_text())
+            self.assertFalse(result["accepted"])
+            self.assertEqual(result["ref"], "/unexpected/" + self.receipt["kernel_ref"])
             with self.assertRaises(FileExistsError):
                 submit_once.submit(self.bundle, self.root, self.receipt["run_sha256"], api, self.attempts)
         self.assertEqual(api.calls, 1)

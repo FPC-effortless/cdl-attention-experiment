@@ -212,15 +212,21 @@ def submit(bundle, source_root, expected_run_sha256, api=None, attempt_directory
                 "error_type": type(error).__name__, "automatic_retry_permitted": False,
                 "next_action": "Read exact kernel inventory/status and reconcile this attempt; do not resubmit."})
             raise SubmissionUncertain("Submission outcome uncertain; no retry is permitted") from None
+    # Kaggle's save response uses /code/owner/slug in some SDK versions.
+    # Preserve that raw path and normalize only this known literal prefix.
+    canonical_ref = response.ref
+    if isinstance(canonical_ref, str) and canonical_ref.startswith("/code/"):
+        canonical_ref = canonical_ref[len("/code/"):]
     result = {"schema": "cog021-launch-receipt-v1", "attempt_id": attempt["attempt_id"],
               "observed_at_utc": utc_now(), "ref": response.ref, "url": response.url,
+              "canonical_ref": canonical_ref,
               "kernel_id": response.kernel_id, "version_number": response.version_number,
               "error_reported": bool(response.error), "run_sha256": build["run_sha256"],
               "provider_seconds": build["provider_seconds"],
               "max_allocated_gpu_seconds": build["max_allocated_gpu_seconds"],
               "automatic_retry_permitted": False}
     result["accepted"] = bool(not response.error and response.kernel_id and response.version_number
-                              and response.version_number == 1 and response.ref == build["kernel_ref"])
+                              and response.version_number == 1 and canonical_ref == build["kernel_ref"])
     write_json(bundle / "LAUNCH_RECEIPT.json", result, exclusive=True)
     if not result["accepted"]:
         raise SubmissionUncertain("Provider did not confirm this exact job; preserve and reconcile the attempt")
