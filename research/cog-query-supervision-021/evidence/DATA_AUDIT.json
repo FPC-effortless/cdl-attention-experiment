@@ -1,0 +1,2370 @@
+{
+  "actual_trainer_seed_formula": "fit_seed * 100000 + offset; offsets 0,32,...,224; batch32; n8/16; all four test panels; all five views",
+  "all_seeds": {
+    "any_training_seed_vs_any_evaluation_seed_input_collisions": 0,
+    "evaluation_views": 30720,
+    "training_presentations": 259200,
+    "unique_evaluation_inputs": 30720,
+    "unique_training_inputs": 259200
+  },
+  "analysis_guard_review": {
+    "fixture_is_not_model_evidence": true,
+    "invalid_fixtures_rejected": [
+      "truncated_outcomes",
+      "integer_not_boolean",
+      "wrong_complete_count",
+      "impossible_full_family",
+      "wrong_denominator",
+      "negative_counter",
+      "wrong_view_count",
+      "invalid_digest"
+    ],
+    "model_forward_calls": 0,
+    "optimizer_updates": 0,
+    "source_sha256": "65cea9d8328b357557e63396e37663e9d265032a19914121ee39c3aad424a133",
+    "valid_fixture_passed": true
+  },
+  "created_at_utc": "2026-12-04T05:32:16.379199+00:00",
+  "data_contract": {
+    "expected_5percent_histories_at_2700x32": 4320,
+    "family_views": [
+      "base",
+      "query_reverse",
+      "selected_value_change",
+      "unrelated_value_change",
+      "prefix_permute"
+    ],
+    "held_base_pair_count": 48,
+    "held_layout_ids": [
+      3,
+      6,
+      9,
+      12
+    ],
+    "mask_rule": "one hash-selected training-history position per consecutive block of 20",
+    "max_query_length": 64,
+    "model_inputs": [
+      "k",
+      "v",
+      "tokens"
+    ],
+    "packed_prefix_is_supplied": true,
+    "pair_holdout_rule": "(q0 + 3*q1) % 5 == 0; TRAIN excludes both directions",
+    "parsed_query_components_are_supplied": false,
+    "schema": "cog_query_supervision_021.data_contract.v1",
+    "scope": "synthetic tokenized compound queries over a supplied packed prefix",
+    "split_names": [
+      "train",
+      "dev",
+      "test_seen",
+      "test_held_pairs",
+      "test_held_layouts",
+      "test_joint"
+    ],
+    "targets": [
+      "values",
+      "aggregate"
+    ],
+    "train_layout_ids": [
+      0,
+      1,
+      2,
+      4,
+      5,
+      7,
+      8,
+      10,
+      11,
+      13,
+      14,
+      15
+    ],
+    "train_pair_count": 156,
+    "training_auxiliary_only": [
+      "contributors",
+      "label_mask"
+    ],
+    "unseen_test_token_ids": [],
+    "vocabulary": [
+      "<pad>",
+      "<bos>",
+      "<eos>",
+      "please",
+      "give",
+      "report",
+      "first",
+      "second",
+      "and",
+      ";",
+      ".",
+      "k0",
+      "k1",
+      "k2",
+      "k3",
+      "k4",
+      "k5",
+      "k6",
+      "k7",
+      "k8",
+      "k9",
+      "k10",
+      "k11",
+      "k12",
+      "k13",
+      "k14",
+      "k15"
+    ]
+  },
+  "evaluation": [
+    {
+      "base_families": 256,
+      "fit_seed": 10007,
+      "held_layout_training_overlap_all_views": 0,
+      "held_pair_training_overlap_all_views": 0,
+      "inference_input_sha256": "6a94133ec5a76d68b61aebc2a673298ef2a1a3c85ed9963e29b9f00eae8d5ce3",
+      "n_records": 8,
+      "oracle_checked_views": 1280,
+      "panel": "test_seen",
+      "prefix_blind_complete_families_possible": 0,
+      "query_blind_complete_families_possible": 0,
+      "trainer_input_sha256_including_targets": "829d371fdb188780ba6cfc2fcfa8dde2cbed8c502e69892d5137c0fa0b62df7b",
+      "training_input_collisions": 0,
+      "unique_input_views": 1280,
+      "untrained_token_ids": [],
+      "views_per_family": 5
+    },
+    {
+      "base_families": 256,
+      "fit_seed": 10007,
+      "held_layout_training_overlap_all_views": 0,
+      "held_pair_training_overlap_all_views": 0,
+      "inference_input_sha256": "54cca0329bab71e0a4ad8ad016d22b1310a7452dc49fa042d5d0c3cfa2274bc0",
+      "n_records": 8,
+      "oracle_checked_views": 1280,
+      "panel": "test_held_pairs",
+      "prefix_blind_complete_families_possible": 0,
+      "query_blind_complete_families_possible": 0,
+      "trainer_input_sha256_including_targets": "5b06ce606b77bbc82ba374f4626ebca80ffefa78cc81ebb144097fe54d6d6e9c",
+      "training_input_collisions": 0,
+      "unique_input_views": 1280,
+      "untrained_token_ids": [],
+      "views_per_family": 5
+    },
+    {
+      "base_families": 256,
+      "fit_seed": 10007,
+      "held_layout_training_overlap_all_views": 0,
+      "held_pair_training_overlap_all_views": 0,
+      "inference_input_sha256": "b1a1dca5727c8f949929b01860e444aabcf625d5f8fab4f9a1ad15169e5fe402",
+      "n_records": 8,
+      "oracle_checked_views": 1280,
+      "panel": "test_held_layouts",
+      "prefix_blind_complete_families_possible": 0,
+      "query_blind_complete_families_possible": 0,
+      "trainer_input_sha256_including_targets": "658af32aef664fac060c7e350c5927dd9e10852fc9435d7c02812123904023ad",
+      "training_input_collisions": 0,
+      "unique_input_views": 1280,
+      "untrained_token_ids": [],
+      "views_per_family": 5
+    },
+    {
+      "base_families": 256,
+      "fit_seed": 10007,
+      "held_layout_training_overlap_all_views": 0,
+      "held_pair_training_overlap_all_views": 0,
+      "inference_input_sha256": "3d8c65fde9ff81d649ffe2e44c9162a74bb77fb64639992230e6abca2e30b29c",
+      "n_records": 8,
+      "oracle_checked_views": 1280,
+      "panel": "test_joint",
+      "prefix_blind_complete_families_possible": 0,
+      "query_blind_complete_families_possible": 0,
+      "trainer_input_sha256_including_targets": "f2fdbac7035a3177a9df864b38569a6084876b0529966aa0c07fbac6d8825d45",
+      "training_input_collisions": 0,
+      "unique_input_views": 1280,
+      "untrained_token_ids": [],
+      "views_per_family": 5
+    },
+    {
+      "base_families": 256,
+      "fit_seed": 10007,
+      "held_layout_training_overlap_all_views": 0,
+      "held_pair_training_overlap_all_views": 0,
+      "inference_input_sha256": "a04a3994e927916e3a1b02f220617774822f4ff0094a9c5a020cf9ec672a51e2",
+      "n_records": 16,
+      "oracle_checked_views": 1280,
+      "panel": "test_seen",
+      "prefix_blind_complete_families_possible": 0,
+      "query_blind_complete_families_possible": 0,
+      "trainer_input_sha256_including_targets": "0a14dd906e9e5e67f4e04e41effea5cd3702c058211e4990d9049f167f7d6187",
+      "training_input_collisions": 0,
+      "unique_input_views": 1280,
+      "untrained_token_ids": [],
+      "views_per_family": 5
+    },
+    {
+      "base_families": 256,
+      "fit_seed": 10007,
+      "held_layout_training_overlap_all_views": 0,
+      "held_pair_training_overlap_all_views": 0,
+      "inference_input_sha256": "2e71eb934649dccdc32b355bcbf66812e190bf8bd928577837b575e1177f5f25",
+      "n_records": 16,
+      "oracle_checked_views": 1280,
+      "panel": "test_held_pairs",
+      "prefix_blind_complete_families_possible": 0,
+      "query_blind_complete_families_possible": 0,
+      "trainer_input_sha256_including_targets": "c117230516399cc6034b1e9430800d1d08d85f6f69a3a4a1c45ce6dea2a9bce4",
+      "training_input_collisions": 0,
+      "unique_input_views": 1280,
+      "untrained_token_ids": [],
+      "views_per_family": 5
+    },
+    {
+      "base_families": 256,
+      "fit_seed": 10007,
+      "held_layout_training_overlap_all_views": 0,
+      "held_pair_training_overlap_all_views": 0,
+      "inference_input_sha256": "8a049bd868cf536c892b6538f449b9aa34332463a32d0954134bef0490997a11",
+      "n_records": 16,
+      "oracle_checked_views": 1280,
+      "panel": "test_held_layouts",
+      "prefix_blind_complete_families_possible": 0,
+      "query_blind_complete_families_possible": 0,
+      "trainer_input_sha256_including_targets": "f062e9731caefd8aa74a3eca345a0728c199af6d42c1491dfda495732beb3b6d",
+      "training_input_collisions": 0,
+      "unique_input_views": 1280,
+      "untrained_token_ids": [],
+      "views_per_family": 5
+    },
+    {
+      "base_families": 256,
+      "fit_seed": 10007,
+      "held_layout_training_overlap_all_views": 0,
+      "held_pair_training_overlap_all_views": 0,
+      "inference_input_sha256": "3127e9139f59cbb75b9ab16475a346e2b158d4a055074fc8dfeb059bf91a1fef",
+      "n_records": 16,
+      "oracle_checked_views": 1280,
+      "panel": "test_joint",
+      "prefix_blind_complete_families_possible": 0,
+      "query_blind_complete_families_possible": 0,
+      "trainer_input_sha256_including_targets": "1c01e793775ef95796d44d3ef0357cf11adf38822fb7dcf18318c77dc9966276",
+      "training_input_collisions": 0,
+      "unique_input_views": 1280,
+      "untrained_token_ids": [],
+      "views_per_family": 5
+    },
+    {
+      "base_families": 256,
+      "fit_seed": 10009,
+      "held_layout_training_overlap_all_views": 0,
+      "held_pair_training_overlap_all_views": 0,
+      "inference_input_sha256": "3f9b49d688e55dfdb3b7c066261f1245030b8670242817016b9ec54cb92366b0",
+      "n_records": 8,
+      "oracle_checked_views": 1280,
+      "panel": "test_seen",
+      "prefix_blind_complete_families_possible": 0,
+      "query_blind_complete_families_possible": 0,
+      "trainer_input_sha256_including_targets": "cbe6b5064fd514431ee8245300e0af6e1b19fc999e283fec343e20d8b8e01b12",
+      "training_input_collisions": 0,
+      "unique_input_views": 1280,
+      "untrained_token_ids": [],
+      "views_per_family": 5
+    },
+    {
+      "base_families": 256,
+      "fit_seed": 10009,
+      "held_layout_training_overlap_all_views": 0,
+      "held_pair_training_overlap_all_views": 0,
+      "inference_input_sha256": "7a18a959d95b4d5ce2272c7f0908b3f5e92c848d394ec96b4ad55f49a11800b7",
+      "n_records": 8,
+      "oracle_checked_views": 1280,
+      "panel": "test_held_pairs",
+      "prefix_blind_complete_families_possible": 0,
+      "query_blind_complete_families_possible": 0,
+      "trainer_input_sha256_including_targets": "2a20dd42d118555cfe5885431139f72922f931557c4cf08f4e76cb0b25ec70b6",
+      "training_input_collisions": 0,
+      "unique_input_views": 1280,
+      "untrained_token_ids": [],
+      "views_per_family": 5
+    },
+    {
+      "base_families": 256,
+      "fit_seed": 10009,
+      "held_layout_training_overlap_all_views": 0,
+      "held_pair_training_overlap_all_views": 0,
+      "inference_input_sha256": "8787ac26b23dc73377d11c63e475f7d15e1a363e81b49cdf83c2fbe911a388da",
+      "n_records": 8,
+      "oracle_checked_views": 1280,
+      "panel": "test_held_layouts",
+      "prefix_blind_complete_families_possible": 0,
+      "query_blind_complete_families_possible": 0,
+      "trainer_input_sha256_including_targets": "fee531827a03c004da79761f701d0a20cb1da6f6ab2909aa539c06d6907138d7",
+      "training_input_collisions": 0,
+      "unique_input_views": 1280,
+      "untrained_token_ids": [],
+      "views_per_family": 5
+    },
+    {
+      "base_families": 256,
+      "fit_seed": 10009,
+      "held_layout_training_overlap_all_views": 0,
+      "held_pair_training_overlap_all_views": 0,
+      "inference_input_sha256": "64cfcc03df2c551dc9a6f58956b2e8d3210c7181cac1b5409543e7708fd04c58",
+      "n_records": 8,
+      "oracle_checked_views": 1280,
+      "panel": "test_joint",
+      "prefix_blind_complete_families_possible": 0,
+      "query_blind_complete_families_possible": 0,
+      "trainer_input_sha256_including_targets": "e4340dda2aa702f0d9f330ec9cbe3cfb09c00890cf1fff3c4f99c09d0bfd51e6",
+      "training_input_collisions": 0,
+      "unique_input_views": 1280,
+      "untrained_token_ids": [],
+      "views_per_family": 5
+    },
+    {
+      "base_families": 256,
+      "fit_seed": 10009,
+      "held_layout_training_overlap_all_views": 0,
+      "held_pair_training_overlap_all_views": 0,
+      "inference_input_sha256": "f284fa9c8860e60821e7546fb9db89e9fb64c15066d40af00b25272481bcaf10",
+      "n_records": 16,
+      "oracle_checked_views": 1280,
+      "panel": "test_seen",
+      "prefix_blind_complete_families_possible": 0,
+      "query_blind_complete_families_possible": 0,
+      "trainer_input_sha256_including_targets": "ce456024f2598a5601e01e8c5349d0a0364734abeef4e013f9e38b80b4c682b5",
+      "training_input_collisions": 0,
+      "unique_input_views": 1280,
+      "untrained_token_ids": [],
+      "views_per_family": 5
+    },
+    {
+      "base_families": 256,
+      "fit_seed": 10009,
+      "held_layout_training_overlap_all_views": 0,
+      "held_pair_training_overlap_all_views": 0,
+      "inference_input_sha256": "26200308d4787fcb7c52b45f8c3dc6433a354589e00ce60fad8f748f4e45c2b4",
+      "n_records": 16,
+      "oracle_checked_views": 1280,
+      "panel": "test_held_pairs",
+      "prefix_blind_complete_families_possible": 0,
+      "query_blind_complete_families_possible": 0,
+      "trainer_input_sha256_including_targets": "85a0d104879c3b84db11660c0813b84c290f4a67395770a742b32d2291e0d482",
+      "training_input_collisions": 0,
+      "unique_input_views": 1280,
+      "untrained_token_ids": [],
+      "views_per_family": 5
+    },
+    {
+      "base_families": 256,
+      "fit_seed": 10009,
+      "held_layout_training_overlap_all_views": 0,
+      "held_pair_training_overlap_all_views": 0,
+      "inference_input_sha256": "46332373373d4efff14410a37e3daa3fd2bef04838c11bf7d4308caa5248e2b3",
+      "n_records": 16,
+      "oracle_checked_views": 1280,
+      "panel": "test_held_layouts",
+      "prefix_blind_complete_families_possible": 0,
+      "query_blind_complete_families_possible": 0,
+      "trainer_input_sha256_including_targets": "0e9253dc405bd1af8d2e192d17698e0abd0418aa8241cf37415d3a883bf4e6de",
+      "training_input_collisions": 0,
+      "unique_input_views": 1280,
+      "untrained_token_ids": [],
+      "views_per_family": 5
+    },
+    {
+      "base_families": 256,
+      "fit_seed": 10009,
+      "held_layout_training_overlap_all_views": 0,
+      "held_pair_training_overlap_all_views": 0,
+      "inference_input_sha256": "d9a43974ed80ccd4f18e7afaf9624e0bffa2a4e0e1238170c83ce472d0d5c15c",
+      "n_records": 16,
+      "oracle_checked_views": 1280,
+      "panel": "test_joint",
+      "prefix_blind_complete_families_possible": 0,
+      "query_blind_complete_families_possible": 0,
+      "trainer_input_sha256_including_targets": "9df424e401459ca27b997aa40ab4d2780ba198aab31e89039632366c2df63b64",
+      "training_input_collisions": 0,
+      "unique_input_views": 1280,
+      "untrained_token_ids": [],
+      "views_per_family": 5
+    },
+    {
+      "base_families": 256,
+      "fit_seed": 10037,
+      "held_layout_training_overlap_all_views": 0,
+      "held_pair_training_overlap_all_views": 0,
+      "inference_input_sha256": "e1142b8a6a60f9ff60201f4ae9bc022a569e569f3137571383709c62684f0275",
+      "n_records": 8,
+      "oracle_checked_views": 1280,
+      "panel": "test_seen",
+      "prefix_blind_complete_families_possible": 0,
+      "query_blind_complete_families_possible": 0,
+      "trainer_input_sha256_including_targets": "1c368a05c724d3d4bbad1a95c7a1034a369ccb6ec51762e9a8ce6e1f707cc092",
+      "training_input_collisions": 0,
+      "unique_input_views": 1280,
+      "untrained_token_ids": [],
+      "views_per_family": 5
+    },
+    {
+      "base_families": 256,
+      "fit_seed": 10037,
+      "held_layout_training_overlap_all_views": 0,
+      "held_pair_training_overlap_all_views": 0,
+      "inference_input_sha256": "d9370b4e79c64df3145206d2d58b611c5bfd2f2541c4f49d30456e959c591a2c",
+      "n_records": 8,
+      "oracle_checked_views": 1280,
+      "panel": "test_held_pairs",
+      "prefix_blind_complete_families_possible": 0,
+      "query_blind_complete_families_possible": 0,
+      "trainer_input_sha256_including_targets": "3d3b99854ba73f518df9af4013847ca60ec0103bd0a0c800cfe8bdd296fab58c",
+      "training_input_collisions": 0,
+      "unique_input_views": 1280,
+      "untrained_token_ids": [],
+      "views_per_family": 5
+    },
+    {
+      "base_families": 256,
+      "fit_seed": 10037,
+      "held_layout_training_overlap_all_views": 0,
+      "held_pair_training_overlap_all_views": 0,
+      "inference_input_sha256": "68290319b8811731bb6fcb77e214d4de7589adc1ae9f0e6ea5ad821b0bd0d99a",
+      "n_records": 8,
+      "oracle_checked_views": 1280,
+      "panel": "test_held_layouts",
+      "prefix_blind_complete_families_possible": 0,
+      "query_blind_complete_families_possible": 0,
+      "trainer_input_sha256_including_targets": "24229a20533efea2618bf285ddd93768bdb7050f380715374138ccdc071fd8df",
+      "training_input_collisions": 0,
+      "unique_input_views": 1280,
+      "untrained_token_ids": [],
+      "views_per_family": 5
+    },
+    {
+      "base_families": 256,
+      "fit_seed": 10037,
+      "held_layout_training_overlap_all_views": 0,
+      "held_pair_training_overlap_all_views": 0,
+      "inference_input_sha256": "4ca74572ffe2d84531f7118ee645351dc8b00fddcfc50ea9c2926591dedc1aa6",
+      "n_records": 8,
+      "oracle_checked_views": 1280,
+      "panel": "test_joint",
+      "prefix_blind_complete_families_possible": 0,
+      "query_blind_complete_families_possible": 0,
+      "trainer_input_sha256_including_targets": "ab2babd03c119f5567b2b94e1fa57604e09a50a731557371a9ce6af093fcab77",
+      "training_input_collisions": 0,
+      "unique_input_views": 1280,
+      "untrained_token_ids": [],
+      "views_per_family": 5
+    },
+    {
+      "base_families": 256,
+      "fit_seed": 10037,
+      "held_layout_training_overlap_all_views": 0,
+      "held_pair_training_overlap_all_views": 0,
+      "inference_input_sha256": "583a723ed34f64bfcd9b768fd42b89f82c45956eade5fcfad7c382bbe50d287a",
+      "n_records": 16,
+      "oracle_checked_views": 1280,
+      "panel": "test_seen",
+      "prefix_blind_complete_families_possible": 0,
+      "query_blind_complete_families_possible": 0,
+      "trainer_input_sha256_including_targets": "7e00217f1d69b97a63e1b210e23362b738432abb5d86b949d770202e671d02dd",
+      "training_input_collisions": 0,
+      "unique_input_views": 1280,
+      "untrained_token_ids": [],
+      "views_per_family": 5
+    },
+    {
+      "base_families": 256,
+      "fit_seed": 10037,
+      "held_layout_training_overlap_all_views": 0,
+      "held_pair_training_overlap_all_views": 0,
+      "inference_input_sha256": "28c2b7f617932dbfc0f20ed7d413023bb9ad1c30713e5a5d7bcbda91ba8f39aa",
+      "n_records": 16,
+      "oracle_checked_views": 1280,
+      "panel": "test_held_pairs",
+      "prefix_blind_complete_families_possible": 0,
+      "query_blind_complete_families_possible": 0,
+      "trainer_input_sha256_including_targets": "e4b555f12f214729fbe993c210fd0031b2ffbc5a226658e1cf7775148caec6ff",
+      "training_input_collisions": 0,
+      "unique_input_views": 1280,
+      "untrained_token_ids": [],
+      "views_per_family": 5
+    },
+    {
+      "base_families": 256,
+      "fit_seed": 10037,
+      "held_layout_training_overlap_all_views": 0,
+      "held_pair_training_overlap_all_views": 0,
+      "inference_input_sha256": "9e33364f7218183802c3b018f3da6634804a0c56d591d28d371349e37d36ca43",
+      "n_records": 16,
+      "oracle_checked_views": 1280,
+      "panel": "test_held_layouts",
+      "prefix_blind_complete_families_possible": 0,
+      "query_blind_complete_families_possible": 0,
+      "trainer_input_sha256_including_targets": "281e41b99ec6c18c130f68a9e6b301ed69a3c62e1e4283a0016ce6839c38b6fc",
+      "training_input_collisions": 0,
+      "unique_input_views": 1280,
+      "untrained_token_ids": [],
+      "views_per_family": 5
+    },
+    {
+      "base_families": 256,
+      "fit_seed": 10037,
+      "held_layout_training_overlap_all_views": 0,
+      "held_pair_training_overlap_all_views": 0,
+      "inference_input_sha256": "d4cf04f04466ea54bb8cd1bb878cfb0bef67eae7905ea12a02870c60c47c948e",
+      "n_records": 16,
+      "oracle_checked_views": 1280,
+      "panel": "test_joint",
+      "prefix_blind_complete_families_possible": 0,
+      "query_blind_complete_families_possible": 0,
+      "trainer_input_sha256_including_targets": "812b3cbf9d06c2367230c2cc8c1a5fb1e89b1557a1a4791f6e10584f51ec50dd",
+      "training_input_collisions": 0,
+      "unique_input_views": 1280,
+      "untrained_token_ids": [],
+      "views_per_family": 5
+    }
+  ],
+  "frozen_bundle_review": {
+    "allocated_gpu_count": 2,
+    "build_receipt_relative_path": "evidence/BUILD_RECEIPT.json",
+    "build_receipt_sha256": "65275712ce9a04e8c9688630a049e6b0dda68c3db33817f084dc8e0a00c08170",
+    "fit_counts_per_shard": [
+      18,
+      18
+    ],
+    "internet_enabled": false,
+    "kernel_ref": "eweewee2/cog-query-supervision-021-20261204-8f2b1caa6cd7",
+    "max_allocated_gpu_seconds": 10800,
+    "payload_member_count": 8,
+    "payload_members_and_local_sources_exact": true,
+    "private": true,
+    "provider_seconds": 5400,
+    "provider_submitted_by_reviewer": false,
+    "reviewed_at_utc": "2026-12-04T05:42:42.361989+00:00",
+    "run_sha256": "13b32751e777fe77bb8cd16ef3386eda5955db4a1a69148fad927a8830edf6c6",
+    "scientific_acceptance": false,
+    "source_manifest_sha256": "8f2b1caa6cd714ea25abf5fe0dd2d14c20e3648524b2404513cb94f105472d29",
+    "unique_fit_count": 36
+  },
+  "helper_split_audits": [
+    {
+      "families_per_split": 32,
+      "held_layout_training_overlap": {
+        "test_held_layouts": 0,
+        "test_joint": 0
+      },
+      "held_pair_training_overlap": {
+        "test_held_pairs": 0,
+        "test_joint": 0
+      },
+      "held_token_training_overlap_expected": "All token IDs are shared, by design.",
+      "input_collisions_between_splits": {
+        "dev:test_held_layouts": 0,
+        "dev:test_held_pairs": 0,
+        "dev:test_joint": 0,
+        "dev:test_seen": 0,
+        "test_held_layouts:test_joint": 0,
+        "test_held_pairs:test_held_layouts": 0,
+        "test_held_pairs:test_joint": 0,
+        "test_seen:test_held_layouts": 0,
+        "test_seen:test_held_pairs": 0,
+        "test_seen:test_joint": 0,
+        "train:dev": 0,
+        "train:test_held_layouts": 0,
+        "train:test_held_pairs": 0,
+        "train:test_joint": 0,
+        "train:test_seen": 0
+      },
+      "n_records": 8,
+      "schema": "cog_query_supervision_021.splits.v1",
+      "seed": 1000700000
+    },
+    {
+      "families_per_split": 32,
+      "held_layout_training_overlap": {
+        "test_held_layouts": 0,
+        "test_joint": 0
+      },
+      "held_pair_training_overlap": {
+        "test_held_pairs": 0,
+        "test_joint": 0
+      },
+      "held_token_training_overlap_expected": "All token IDs are shared, by design.",
+      "input_collisions_between_splits": {
+        "dev:test_held_layouts": 0,
+        "dev:test_held_pairs": 0,
+        "dev:test_joint": 0,
+        "dev:test_seen": 0,
+        "test_held_layouts:test_joint": 0,
+        "test_held_pairs:test_held_layouts": 0,
+        "test_held_pairs:test_joint": 0,
+        "test_seen:test_held_layouts": 0,
+        "test_seen:test_held_pairs": 0,
+        "test_seen:test_joint": 0,
+        "train:dev": 0,
+        "train:test_held_layouts": 0,
+        "train:test_held_pairs": 0,
+        "train:test_joint": 0,
+        "train:test_seen": 0
+      },
+      "n_records": 8,
+      "schema": "cog_query_supervision_021.splits.v1",
+      "seed": 1000700032
+    },
+    {
+      "families_per_split": 32,
+      "held_layout_training_overlap": {
+        "test_held_layouts": 0,
+        "test_joint": 0
+      },
+      "held_pair_training_overlap": {
+        "test_held_pairs": 0,
+        "test_joint": 0
+      },
+      "held_token_training_overlap_expected": "All token IDs are shared, by design.",
+      "input_collisions_between_splits": {
+        "dev:test_held_layouts": 0,
+        "dev:test_held_pairs": 0,
+        "dev:test_joint": 0,
+        "dev:test_seen": 0,
+        "test_held_layouts:test_joint": 0,
+        "test_held_pairs:test_held_layouts": 0,
+        "test_held_pairs:test_joint": 0,
+        "test_seen:test_held_layouts": 0,
+        "test_seen:test_held_pairs": 0,
+        "test_seen:test_joint": 0,
+        "train:dev": 0,
+        "train:test_held_layouts": 0,
+        "train:test_held_pairs": 0,
+        "train:test_joint": 0,
+        "train:test_seen": 0
+      },
+      "n_records": 8,
+      "schema": "cog_query_supervision_021.splits.v1",
+      "seed": 1000700064
+    },
+    {
+      "families_per_split": 32,
+      "held_layout_training_overlap": {
+        "test_held_layouts": 0,
+        "test_joint": 0
+      },
+      "held_pair_training_overlap": {
+        "test_held_pairs": 0,
+        "test_joint": 0
+      },
+      "held_token_training_overlap_expected": "All token IDs are shared, by design.",
+      "input_collisions_between_splits": {
+        "dev:test_held_layouts": 0,
+        "dev:test_held_pairs": 0,
+        "dev:test_joint": 0,
+        "dev:test_seen": 0,
+        "test_held_layouts:test_joint": 0,
+        "test_held_pairs:test_held_layouts": 0,
+        "test_held_pairs:test_joint": 0,
+        "test_seen:test_held_layouts": 0,
+        "test_seen:test_held_pairs": 0,
+        "test_seen:test_joint": 0,
+        "train:dev": 0,
+        "train:test_held_layouts": 0,
+        "train:test_held_pairs": 0,
+        "train:test_joint": 0,
+        "train:test_seen": 0
+      },
+      "n_records": 8,
+      "schema": "cog_query_supervision_021.splits.v1",
+      "seed": 1000700096
+    },
+    {
+      "families_per_split": 32,
+      "held_layout_training_overlap": {
+        "test_held_layouts": 0,
+        "test_joint": 0
+      },
+      "held_pair_training_overlap": {
+        "test_held_pairs": 0,
+        "test_joint": 0
+      },
+      "held_token_training_overlap_expected": "All token IDs are shared, by design.",
+      "input_collisions_between_splits": {
+        "dev:test_held_layouts": 0,
+        "dev:test_held_pairs": 0,
+        "dev:test_joint": 0,
+        "dev:test_seen": 0,
+        "test_held_layouts:test_joint": 0,
+        "test_held_pairs:test_held_layouts": 0,
+        "test_held_pairs:test_joint": 0,
+        "test_seen:test_held_layouts": 0,
+        "test_seen:test_held_pairs": 0,
+        "test_seen:test_joint": 0,
+        "train:dev": 0,
+        "train:test_held_layouts": 0,
+        "train:test_held_pairs": 0,
+        "train:test_joint": 0,
+        "train:test_seen": 0
+      },
+      "n_records": 8,
+      "schema": "cog_query_supervision_021.splits.v1",
+      "seed": 1000700128
+    },
+    {
+      "families_per_split": 32,
+      "held_layout_training_overlap": {
+        "test_held_layouts": 0,
+        "test_joint": 0
+      },
+      "held_pair_training_overlap": {
+        "test_held_pairs": 0,
+        "test_joint": 0
+      },
+      "held_token_training_overlap_expected": "All token IDs are shared, by design.",
+      "input_collisions_between_splits": {
+        "dev:test_held_layouts": 0,
+        "dev:test_held_pairs": 0,
+        "dev:test_joint": 0,
+        "dev:test_seen": 0,
+        "test_held_layouts:test_joint": 0,
+        "test_held_pairs:test_held_layouts": 0,
+        "test_held_pairs:test_joint": 0,
+        "test_seen:test_held_layouts": 0,
+        "test_seen:test_held_pairs": 0,
+        "test_seen:test_joint": 0,
+        "train:dev": 0,
+        "train:test_held_layouts": 0,
+        "train:test_held_pairs": 0,
+        "train:test_joint": 0,
+        "train:test_seen": 0
+      },
+      "n_records": 8,
+      "schema": "cog_query_supervision_021.splits.v1",
+      "seed": 1000700160
+    },
+    {
+      "families_per_split": 32,
+      "held_layout_training_overlap": {
+        "test_held_layouts": 0,
+        "test_joint": 0
+      },
+      "held_pair_training_overlap": {
+        "test_held_pairs": 0,
+        "test_joint": 0
+      },
+      "held_token_training_overlap_expected": "All token IDs are shared, by design.",
+      "input_collisions_between_splits": {
+        "dev:test_held_layouts": 0,
+        "dev:test_held_pairs": 0,
+        "dev:test_joint": 0,
+        "dev:test_seen": 0,
+        "test_held_layouts:test_joint": 0,
+        "test_held_pairs:test_held_layouts": 0,
+        "test_held_pairs:test_joint": 0,
+        "test_seen:test_held_layouts": 0,
+        "test_seen:test_held_pairs": 0,
+        "test_seen:test_joint": 0,
+        "train:dev": 0,
+        "train:test_held_layouts": 0,
+        "train:test_held_pairs": 0,
+        "train:test_joint": 0,
+        "train:test_seen": 0
+      },
+      "n_records": 8,
+      "schema": "cog_query_supervision_021.splits.v1",
+      "seed": 1000700192
+    },
+    {
+      "families_per_split": 32,
+      "held_layout_training_overlap": {
+        "test_held_layouts": 0,
+        "test_joint": 0
+      },
+      "held_pair_training_overlap": {
+        "test_held_pairs": 0,
+        "test_joint": 0
+      },
+      "held_token_training_overlap_expected": "All token IDs are shared, by design.",
+      "input_collisions_between_splits": {
+        "dev:test_held_layouts": 0,
+        "dev:test_held_pairs": 0,
+        "dev:test_joint": 0,
+        "dev:test_seen": 0,
+        "test_held_layouts:test_joint": 0,
+        "test_held_pairs:test_held_layouts": 0,
+        "test_held_pairs:test_joint": 0,
+        "test_seen:test_held_layouts": 0,
+        "test_seen:test_held_pairs": 0,
+        "test_seen:test_joint": 0,
+        "train:dev": 0,
+        "train:test_held_layouts": 0,
+        "train:test_held_pairs": 0,
+        "train:test_joint": 0,
+        "train:test_seen": 0
+      },
+      "n_records": 8,
+      "schema": "cog_query_supervision_021.splits.v1",
+      "seed": 1000700224
+    },
+    {
+      "families_per_split": 32,
+      "held_layout_training_overlap": {
+        "test_held_layouts": 0,
+        "test_joint": 0
+      },
+      "held_pair_training_overlap": {
+        "test_held_pairs": 0,
+        "test_joint": 0
+      },
+      "held_token_training_overlap_expected": "All token IDs are shared, by design.",
+      "input_collisions_between_splits": {
+        "dev:test_held_layouts": 0,
+        "dev:test_held_pairs": 0,
+        "dev:test_joint": 0,
+        "dev:test_seen": 0,
+        "test_held_layouts:test_joint": 0,
+        "test_held_pairs:test_held_layouts": 0,
+        "test_held_pairs:test_joint": 0,
+        "test_seen:test_held_layouts": 0,
+        "test_seen:test_held_pairs": 0,
+        "test_seen:test_joint": 0,
+        "train:dev": 0,
+        "train:test_held_layouts": 0,
+        "train:test_held_pairs": 0,
+        "train:test_joint": 0,
+        "train:test_seen": 0
+      },
+      "n_records": 16,
+      "schema": "cog_query_supervision_021.splits.v1",
+      "seed": 1000700000
+    },
+    {
+      "families_per_split": 32,
+      "held_layout_training_overlap": {
+        "test_held_layouts": 0,
+        "test_joint": 0
+      },
+      "held_pair_training_overlap": {
+        "test_held_pairs": 0,
+        "test_joint": 0
+      },
+      "held_token_training_overlap_expected": "All token IDs are shared, by design.",
+      "input_collisions_between_splits": {
+        "dev:test_held_layouts": 0,
+        "dev:test_held_pairs": 0,
+        "dev:test_joint": 0,
+        "dev:test_seen": 0,
+        "test_held_layouts:test_joint": 0,
+        "test_held_pairs:test_held_layouts": 0,
+        "test_held_pairs:test_joint": 0,
+        "test_seen:test_held_layouts": 0,
+        "test_seen:test_held_pairs": 0,
+        "test_seen:test_joint": 0,
+        "train:dev": 0,
+        "train:test_held_layouts": 0,
+        "train:test_held_pairs": 0,
+        "train:test_joint": 0,
+        "train:test_seen": 0
+      },
+      "n_records": 16,
+      "schema": "cog_query_supervision_021.splits.v1",
+      "seed": 1000700032
+    },
+    {
+      "families_per_split": 32,
+      "held_layout_training_overlap": {
+        "test_held_layouts": 0,
+        "test_joint": 0
+      },
+      "held_pair_training_overlap": {
+        "test_held_pairs": 0,
+        "test_joint": 0
+      },
+      "held_token_training_overlap_expected": "All token IDs are shared, by design.",
+      "input_collisions_between_splits": {
+        "dev:test_held_layouts": 0,
+        "dev:test_held_pairs": 0,
+        "dev:test_joint": 0,
+        "dev:test_seen": 0,
+        "test_held_layouts:test_joint": 0,
+        "test_held_pairs:test_held_layouts": 0,
+        "test_held_pairs:test_joint": 0,
+        "test_seen:test_held_layouts": 0,
+        "test_seen:test_held_pairs": 0,
+        "test_seen:test_joint": 0,
+        "train:dev": 0,
+        "train:test_held_layouts": 0,
+        "train:test_held_pairs": 0,
+        "train:test_joint": 0,
+        "train:test_seen": 0
+      },
+      "n_records": 16,
+      "schema": "cog_query_supervision_021.splits.v1",
+      "seed": 1000700064
+    },
+    {
+      "families_per_split": 32,
+      "held_layout_training_overlap": {
+        "test_held_layouts": 0,
+        "test_joint": 0
+      },
+      "held_pair_training_overlap": {
+        "test_held_pairs": 0,
+        "test_joint": 0
+      },
+      "held_token_training_overlap_expected": "All token IDs are shared, by design.",
+      "input_collisions_between_splits": {
+        "dev:test_held_layouts": 0,
+        "dev:test_held_pairs": 0,
+        "dev:test_joint": 0,
+        "dev:test_seen": 0,
+        "test_held_layouts:test_joint": 0,
+        "test_held_pairs:test_held_layouts": 0,
+        "test_held_pairs:test_joint": 0,
+        "test_seen:test_held_layouts": 0,
+        "test_seen:test_held_pairs": 0,
+        "test_seen:test_joint": 0,
+        "train:dev": 0,
+        "train:test_held_layouts": 0,
+        "train:test_held_pairs": 0,
+        "train:test_joint": 0,
+        "train:test_seen": 0
+      },
+      "n_records": 16,
+      "schema": "cog_query_supervision_021.splits.v1",
+      "seed": 1000700096
+    },
+    {
+      "families_per_split": 32,
+      "held_layout_training_overlap": {
+        "test_held_layouts": 0,
+        "test_joint": 0
+      },
+      "held_pair_training_overlap": {
+        "test_held_pairs": 0,
+        "test_joint": 0
+      },
+      "held_token_training_overlap_expected": "All token IDs are shared, by design.",
+      "input_collisions_between_splits": {
+        "dev:test_held_layouts": 0,
+        "dev:test_held_pairs": 0,
+        "dev:test_joint": 0,
+        "dev:test_seen": 0,
+        "test_held_layouts:test_joint": 0,
+        "test_held_pairs:test_held_layouts": 0,
+        "test_held_pairs:test_joint": 0,
+        "test_seen:test_held_layouts": 0,
+        "test_seen:test_held_pairs": 0,
+        "test_seen:test_joint": 0,
+        "train:dev": 0,
+        "train:test_held_layouts": 0,
+        "train:test_held_pairs": 0,
+        "train:test_joint": 0,
+        "train:test_seen": 0
+      },
+      "n_records": 16,
+      "schema": "cog_query_supervision_021.splits.v1",
+      "seed": 1000700128
+    },
+    {
+      "families_per_split": 32,
+      "held_layout_training_overlap": {
+        "test_held_layouts": 0,
+        "test_joint": 0
+      },
+      "held_pair_training_overlap": {
+        "test_held_pairs": 0,
+        "test_joint": 0
+      },
+      "held_token_training_overlap_expected": "All token IDs are shared, by design.",
+      "input_collisions_between_splits": {
+        "dev:test_held_layouts": 0,
+        "dev:test_held_pairs": 0,
+        "dev:test_joint": 0,
+        "dev:test_seen": 0,
+        "test_held_layouts:test_joint": 0,
+        "test_held_pairs:test_held_layouts": 0,
+        "test_held_pairs:test_joint": 0,
+        "test_seen:test_held_layouts": 0,
+        "test_seen:test_held_pairs": 0,
+        "test_seen:test_joint": 0,
+        "train:dev": 0,
+        "train:test_held_layouts": 0,
+        "train:test_held_pairs": 0,
+        "train:test_joint": 0,
+        "train:test_seen": 0
+      },
+      "n_records": 16,
+      "schema": "cog_query_supervision_021.splits.v1",
+      "seed": 1000700160
+    },
+    {
+      "families_per_split": 32,
+      "held_layout_training_overlap": {
+        "test_held_layouts": 0,
+        "test_joint": 0
+      },
+      "held_pair_training_overlap": {
+        "test_held_pairs": 0,
+        "test_joint": 0
+      },
+      "held_token_training_overlap_expected": "All token IDs are shared, by design.",
+      "input_collisions_between_splits": {
+        "dev:test_held_layouts": 0,
+        "dev:test_held_pairs": 0,
+        "dev:test_joint": 0,
+        "dev:test_seen": 0,
+        "test_held_layouts:test_joint": 0,
+        "test_held_pairs:test_held_layouts": 0,
+        "test_held_pairs:test_joint": 0,
+        "test_seen:test_held_layouts": 0,
+        "test_seen:test_held_pairs": 0,
+        "test_seen:test_joint": 0,
+        "train:dev": 0,
+        "train:test_held_layouts": 0,
+        "train:test_held_pairs": 0,
+        "train:test_joint": 0,
+        "train:test_seen": 0
+      },
+      "n_records": 16,
+      "schema": "cog_query_supervision_021.splits.v1",
+      "seed": 1000700192
+    },
+    {
+      "families_per_split": 32,
+      "held_layout_training_overlap": {
+        "test_held_layouts": 0,
+        "test_joint": 0
+      },
+      "held_pair_training_overlap": {
+        "test_held_pairs": 0,
+        "test_joint": 0
+      },
+      "held_token_training_overlap_expected": "All token IDs are shared, by design.",
+      "input_collisions_between_splits": {
+        "dev:test_held_layouts": 0,
+        "dev:test_held_pairs": 0,
+        "dev:test_joint": 0,
+        "dev:test_seen": 0,
+        "test_held_layouts:test_joint": 0,
+        "test_held_pairs:test_held_layouts": 0,
+        "test_held_pairs:test_joint": 0,
+        "test_seen:test_held_layouts": 0,
+        "test_seen:test_held_pairs": 0,
+        "test_seen:test_joint": 0,
+        "train:dev": 0,
+        "train:test_held_layouts": 0,
+        "train:test_held_pairs": 0,
+        "train:test_joint": 0,
+        "train:test_seen": 0
+      },
+      "n_records": 16,
+      "schema": "cog_query_supervision_021.splits.v1",
+      "seed": 1000700224
+    },
+    {
+      "families_per_split": 32,
+      "held_layout_training_overlap": {
+        "test_held_layouts": 0,
+        "test_joint": 0
+      },
+      "held_pair_training_overlap": {
+        "test_held_pairs": 0,
+        "test_joint": 0
+      },
+      "held_token_training_overlap_expected": "All token IDs are shared, by design.",
+      "input_collisions_between_splits": {
+        "dev:test_held_layouts": 0,
+        "dev:test_held_pairs": 0,
+        "dev:test_joint": 0,
+        "dev:test_seen": 0,
+        "test_held_layouts:test_joint": 0,
+        "test_held_pairs:test_held_layouts": 0,
+        "test_held_pairs:test_joint": 0,
+        "test_seen:test_held_layouts": 0,
+        "test_seen:test_held_pairs": 0,
+        "test_seen:test_joint": 0,
+        "train:dev": 0,
+        "train:test_held_layouts": 0,
+        "train:test_held_pairs": 0,
+        "train:test_joint": 0,
+        "train:test_seen": 0
+      },
+      "n_records": 8,
+      "schema": "cog_query_supervision_021.splits.v1",
+      "seed": 1000900000
+    },
+    {
+      "families_per_split": 32,
+      "held_layout_training_overlap": {
+        "test_held_layouts": 0,
+        "test_joint": 0
+      },
+      "held_pair_training_overlap": {
+        "test_held_pairs": 0,
+        "test_joint": 0
+      },
+      "held_token_training_overlap_expected": "All token IDs are shared, by design.",
+      "input_collisions_between_splits": {
+        "dev:test_held_layouts": 0,
+        "dev:test_held_pairs": 0,
+        "dev:test_joint": 0,
+        "dev:test_seen": 0,
+        "test_held_layouts:test_joint": 0,
+        "test_held_pairs:test_held_layouts": 0,
+        "test_held_pairs:test_joint": 0,
+        "test_seen:test_held_layouts": 0,
+        "test_seen:test_held_pairs": 0,
+        "test_seen:test_joint": 0,
+        "train:dev": 0,
+        "train:test_held_layouts": 0,
+        "train:test_held_pairs": 0,
+        "train:test_joint": 0,
+        "train:test_seen": 0
+      },
+      "n_records": 8,
+      "schema": "cog_query_supervision_021.splits.v1",
+      "seed": 1000900032
+    },
+    {
+      "families_per_split": 32,
+      "held_layout_training_overlap": {
+        "test_held_layouts": 0,
+        "test_joint": 0
+      },
+      "held_pair_training_overlap": {
+        "test_held_pairs": 0,
+        "test_joint": 0
+      },
+      "held_token_training_overlap_expected": "All token IDs are shared, by design.",
+      "input_collisions_between_splits": {
+        "dev:test_held_layouts": 0,
+        "dev:test_held_pairs": 0,
+        "dev:test_joint": 0,
+        "dev:test_seen": 0,
+        "test_held_layouts:test_joint": 0,
+        "test_held_pairs:test_held_layouts": 0,
+        "test_held_pairs:test_joint": 0,
+        "test_seen:test_held_layouts": 0,
+        "test_seen:test_held_pairs": 0,
+        "test_seen:test_joint": 0,
+        "train:dev": 0,
+        "train:test_held_layouts": 0,
+        "train:test_held_pairs": 0,
+        "train:test_joint": 0,
+        "train:test_seen": 0
+      },
+      "n_records": 8,
+      "schema": "cog_query_supervision_021.splits.v1",
+      "seed": 1000900064
+    },
+    {
+      "families_per_split": 32,
+      "held_layout_training_overlap": {
+        "test_held_layouts": 0,
+        "test_joint": 0
+      },
+      "held_pair_training_overlap": {
+        "test_held_pairs": 0,
+        "test_joint": 0
+      },
+      "held_token_training_overlap_expected": "All token IDs are shared, by design.",
+      "input_collisions_between_splits": {
+        "dev:test_held_layouts": 0,
+        "dev:test_held_pairs": 0,
+        "dev:test_joint": 0,
+        "dev:test_seen": 0,
+        "test_held_layouts:test_joint": 0,
+        "test_held_pairs:test_held_layouts": 0,
+        "test_held_pairs:test_joint": 0,
+        "test_seen:test_held_layouts": 0,
+        "test_seen:test_held_pairs": 0,
+        "test_seen:test_joint": 0,
+        "train:dev": 0,
+        "train:test_held_layouts": 0,
+        "train:test_held_pairs": 0,
+        "train:test_joint": 0,
+        "train:test_seen": 0
+      },
+      "n_records": 8,
+      "schema": "cog_query_supervision_021.splits.v1",
+      "seed": 1000900096
+    },
+    {
+      "families_per_split": 32,
+      "held_layout_training_overlap": {
+        "test_held_layouts": 0,
+        "test_joint": 0
+      },
+      "held_pair_training_overlap": {
+        "test_held_pairs": 0,
+        "test_joint": 0
+      },
+      "held_token_training_overlap_expected": "All token IDs are shared, by design.",
+      "input_collisions_between_splits": {
+        "dev:test_held_layouts": 0,
+        "dev:test_held_pairs": 0,
+        "dev:test_joint": 0,
+        "dev:test_seen": 0,
+        "test_held_layouts:test_joint": 0,
+        "test_held_pairs:test_held_layouts": 0,
+        "test_held_pairs:test_joint": 0,
+        "test_seen:test_held_layouts": 0,
+        "test_seen:test_held_pairs": 0,
+        "test_seen:test_joint": 0,
+        "train:dev": 0,
+        "train:test_held_layouts": 0,
+        "train:test_held_pairs": 0,
+        "train:test_joint": 0,
+        "train:test_seen": 0
+      },
+      "n_records": 8,
+      "schema": "cog_query_supervision_021.splits.v1",
+      "seed": 1000900128
+    },
+    {
+      "families_per_split": 32,
+      "held_layout_training_overlap": {
+        "test_held_layouts": 0,
+        "test_joint": 0
+      },
+      "held_pair_training_overlap": {
+        "test_held_pairs": 0,
+        "test_joint": 0
+      },
+      "held_token_training_overlap_expected": "All token IDs are shared, by design.",
+      "input_collisions_between_splits": {
+        "dev:test_held_layouts": 0,
+        "dev:test_held_pairs": 0,
+        "dev:test_joint": 0,
+        "dev:test_seen": 0,
+        "test_held_layouts:test_joint": 0,
+        "test_held_pairs:test_held_layouts": 0,
+        "test_held_pairs:test_joint": 0,
+        "test_seen:test_held_layouts": 0,
+        "test_seen:test_held_pairs": 0,
+        "test_seen:test_joint": 0,
+        "train:dev": 0,
+        "train:test_held_layouts": 0,
+        "train:test_held_pairs": 0,
+        "train:test_joint": 0,
+        "train:test_seen": 0
+      },
+      "n_records": 8,
+      "schema": "cog_query_supervision_021.splits.v1",
+      "seed": 1000900160
+    },
+    {
+      "families_per_split": 32,
+      "held_layout_training_overlap": {
+        "test_held_layouts": 0,
+        "test_joint": 0
+      },
+      "held_pair_training_overlap": {
+        "test_held_pairs": 0,
+        "test_joint": 0
+      },
+      "held_token_training_overlap_expected": "All token IDs are shared, by design.",
+      "input_collisions_between_splits": {
+        "dev:test_held_layouts": 0,
+        "dev:test_held_pairs": 0,
+        "dev:test_joint": 0,
+        "dev:test_seen": 0,
+        "test_held_layouts:test_joint": 0,
+        "test_held_pairs:test_held_layouts": 0,
+        "test_held_pairs:test_joint": 0,
+        "test_seen:test_held_layouts": 0,
+        "test_seen:test_held_pairs": 0,
+        "test_seen:test_joint": 0,
+        "train:dev": 0,
+        "train:test_held_layouts": 0,
+        "train:test_held_pairs": 0,
+        "train:test_joint": 0,
+        "train:test_seen": 0
+      },
+      "n_records": 8,
+      "schema": "cog_query_supervision_021.splits.v1",
+      "seed": 1000900192
+    },
+    {
+      "families_per_split": 32,
+      "held_layout_training_overlap": {
+        "test_held_layouts": 0,
+        "test_joint": 0
+      },
+      "held_pair_training_overlap": {
+        "test_held_pairs": 0,
+        "test_joint": 0
+      },
+      "held_token_training_overlap_expected": "All token IDs are shared, by design.",
+      "input_collisions_between_splits": {
+        "dev:test_held_layouts": 0,
+        "dev:test_held_pairs": 0,
+        "dev:test_joint": 0,
+        "dev:test_seen": 0,
+        "test_held_layouts:test_joint": 0,
+        "test_held_pairs:test_held_layouts": 0,
+        "test_held_pairs:test_joint": 0,
+        "test_seen:test_held_layouts": 0,
+        "test_seen:test_held_pairs": 0,
+        "test_seen:test_joint": 0,
+        "train:dev": 0,
+        "train:test_held_layouts": 0,
+        "train:test_held_pairs": 0,
+        "train:test_joint": 0,
+        "train:test_seen": 0
+      },
+      "n_records": 8,
+      "schema": "cog_query_supervision_021.splits.v1",
+      "seed": 1000900224
+    },
+    {
+      "families_per_split": 32,
+      "held_layout_training_overlap": {
+        "test_held_layouts": 0,
+        "test_joint": 0
+      },
+      "held_pair_training_overlap": {
+        "test_held_pairs": 0,
+        "test_joint": 0
+      },
+      "held_token_training_overlap_expected": "All token IDs are shared, by design.",
+      "input_collisions_between_splits": {
+        "dev:test_held_layouts": 0,
+        "dev:test_held_pairs": 0,
+        "dev:test_joint": 0,
+        "dev:test_seen": 0,
+        "test_held_layouts:test_joint": 0,
+        "test_held_pairs:test_held_layouts": 0,
+        "test_held_pairs:test_joint": 0,
+        "test_seen:test_held_layouts": 0,
+        "test_seen:test_held_pairs": 0,
+        "test_seen:test_joint": 0,
+        "train:dev": 0,
+        "train:test_held_layouts": 0,
+        "train:test_held_pairs": 0,
+        "train:test_joint": 0,
+        "train:test_seen": 0
+      },
+      "n_records": 16,
+      "schema": "cog_query_supervision_021.splits.v1",
+      "seed": 1000900000
+    },
+    {
+      "families_per_split": 32,
+      "held_layout_training_overlap": {
+        "test_held_layouts": 0,
+        "test_joint": 0
+      },
+      "held_pair_training_overlap": {
+        "test_held_pairs": 0,
+        "test_joint": 0
+      },
+      "held_token_training_overlap_expected": "All token IDs are shared, by design.",
+      "input_collisions_between_splits": {
+        "dev:test_held_layouts": 0,
+        "dev:test_held_pairs": 0,
+        "dev:test_joint": 0,
+        "dev:test_seen": 0,
+        "test_held_layouts:test_joint": 0,
+        "test_held_pairs:test_held_layouts": 0,
+        "test_held_pairs:test_joint": 0,
+        "test_seen:test_held_layouts": 0,
+        "test_seen:test_held_pairs": 0,
+        "test_seen:test_joint": 0,
+        "train:dev": 0,
+        "train:test_held_layouts": 0,
+        "train:test_held_pairs": 0,
+        "train:test_joint": 0,
+        "train:test_seen": 0
+      },
+      "n_records": 16,
+      "schema": "cog_query_supervision_021.splits.v1",
+      "seed": 1000900032
+    },
+    {
+      "families_per_split": 32,
+      "held_layout_training_overlap": {
+        "test_held_layouts": 0,
+        "test_joint": 0
+      },
+      "held_pair_training_overlap": {
+        "test_held_pairs": 0,
+        "test_joint": 0
+      },
+      "held_token_training_overlap_expected": "All token IDs are shared, by design.",
+      "input_collisions_between_splits": {
+        "dev:test_held_layouts": 0,
+        "dev:test_held_pairs": 0,
+        "dev:test_joint": 0,
+        "dev:test_seen": 0,
+        "test_held_layouts:test_joint": 0,
+        "test_held_pairs:test_held_layouts": 0,
+        "test_held_pairs:test_joint": 0,
+        "test_seen:test_held_layouts": 0,
+        "test_seen:test_held_pairs": 0,
+        "test_seen:test_joint": 0,
+        "train:dev": 0,
+        "train:test_held_layouts": 0,
+        "train:test_held_pairs": 0,
+        "train:test_joint": 0,
+        "train:test_seen": 0
+      },
+      "n_records": 16,
+      "schema": "cog_query_supervision_021.splits.v1",
+      "seed": 1000900064
+    },
+    {
+      "families_per_split": 32,
+      "held_layout_training_overlap": {
+        "test_held_layouts": 0,
+        "test_joint": 0
+      },
+      "held_pair_training_overlap": {
+        "test_held_pairs": 0,
+        "test_joint": 0
+      },
+      "held_token_training_overlap_expected": "All token IDs are shared, by design.",
+      "input_collisions_between_splits": {
+        "dev:test_held_layouts": 0,
+        "dev:test_held_pairs": 0,
+        "dev:test_joint": 0,
+        "dev:test_seen": 0,
+        "test_held_layouts:test_joint": 0,
+        "test_held_pairs:test_held_layouts": 0,
+        "test_held_pairs:test_joint": 0,
+        "test_seen:test_held_layouts": 0,
+        "test_seen:test_held_pairs": 0,
+        "test_seen:test_joint": 0,
+        "train:dev": 0,
+        "train:test_held_layouts": 0,
+        "train:test_held_pairs": 0,
+        "train:test_joint": 0,
+        "train:test_seen": 0
+      },
+      "n_records": 16,
+      "schema": "cog_query_supervision_021.splits.v1",
+      "seed": 1000900096
+    },
+    {
+      "families_per_split": 32,
+      "held_layout_training_overlap": {
+        "test_held_layouts": 0,
+        "test_joint": 0
+      },
+      "held_pair_training_overlap": {
+        "test_held_pairs": 0,
+        "test_joint": 0
+      },
+      "held_token_training_overlap_expected": "All token IDs are shared, by design.",
+      "input_collisions_between_splits": {
+        "dev:test_held_layouts": 0,
+        "dev:test_held_pairs": 0,
+        "dev:test_joint": 0,
+        "dev:test_seen": 0,
+        "test_held_layouts:test_joint": 0,
+        "test_held_pairs:test_held_layouts": 0,
+        "test_held_pairs:test_joint": 0,
+        "test_seen:test_held_layouts": 0,
+        "test_seen:test_held_pairs": 0,
+        "test_seen:test_joint": 0,
+        "train:dev": 0,
+        "train:test_held_layouts": 0,
+        "train:test_held_pairs": 0,
+        "train:test_joint": 0,
+        "train:test_seen": 0
+      },
+      "n_records": 16,
+      "schema": "cog_query_supervision_021.splits.v1",
+      "seed": 1000900128
+    },
+    {
+      "families_per_split": 32,
+      "held_layout_training_overlap": {
+        "test_held_layouts": 0,
+        "test_joint": 0
+      },
+      "held_pair_training_overlap": {
+        "test_held_pairs": 0,
+        "test_joint": 0
+      },
+      "held_token_training_overlap_expected": "All token IDs are shared, by design.",
+      "input_collisions_between_splits": {
+        "dev:test_held_layouts": 0,
+        "dev:test_held_pairs": 0,
+        "dev:test_joint": 0,
+        "dev:test_seen": 0,
+        "test_held_layouts:test_joint": 0,
+        "test_held_pairs:test_held_layouts": 0,
+        "test_held_pairs:test_joint": 0,
+        "test_seen:test_held_layouts": 0,
+        "test_seen:test_held_pairs": 0,
+        "test_seen:test_joint": 0,
+        "train:dev": 0,
+        "train:test_held_layouts": 0,
+        "train:test_held_pairs": 0,
+        "train:test_joint": 0,
+        "train:test_seen": 0
+      },
+      "n_records": 16,
+      "schema": "cog_query_supervision_021.splits.v1",
+      "seed": 1000900160
+    },
+    {
+      "families_per_split": 32,
+      "held_layout_training_overlap": {
+        "test_held_layouts": 0,
+        "test_joint": 0
+      },
+      "held_pair_training_overlap": {
+        "test_held_pairs": 0,
+        "test_joint": 0
+      },
+      "held_token_training_overlap_expected": "All token IDs are shared, by design.",
+      "input_collisions_between_splits": {
+        "dev:test_held_layouts": 0,
+        "dev:test_held_pairs": 0,
+        "dev:test_joint": 0,
+        "dev:test_seen": 0,
+        "test_held_layouts:test_joint": 0,
+        "test_held_pairs:test_held_layouts": 0,
+        "test_held_pairs:test_joint": 0,
+        "test_seen:test_held_layouts": 0,
+        "test_seen:test_held_pairs": 0,
+        "test_seen:test_joint": 0,
+        "train:dev": 0,
+        "train:test_held_layouts": 0,
+        "train:test_held_pairs": 0,
+        "train:test_joint": 0,
+        "train:test_seen": 0
+      },
+      "n_records": 16,
+      "schema": "cog_query_supervision_021.splits.v1",
+      "seed": 1000900192
+    },
+    {
+      "families_per_split": 32,
+      "held_layout_training_overlap": {
+        "test_held_layouts": 0,
+        "test_joint": 0
+      },
+      "held_pair_training_overlap": {
+        "test_held_pairs": 0,
+        "test_joint": 0
+      },
+      "held_token_training_overlap_expected": "All token IDs are shared, by design.",
+      "input_collisions_between_splits": {
+        "dev:test_held_layouts": 0,
+        "dev:test_held_pairs": 0,
+        "dev:test_joint": 0,
+        "dev:test_seen": 0,
+        "test_held_layouts:test_joint": 0,
+        "test_held_pairs:test_held_layouts": 0,
+        "test_held_pairs:test_joint": 0,
+        "test_seen:test_held_layouts": 0,
+        "test_seen:test_held_pairs": 0,
+        "test_seen:test_joint": 0,
+        "train:dev": 0,
+        "train:test_held_layouts": 0,
+        "train:test_held_pairs": 0,
+        "train:test_joint": 0,
+        "train:test_seen": 0
+      },
+      "n_records": 16,
+      "schema": "cog_query_supervision_021.splits.v1",
+      "seed": 1000900224
+    },
+    {
+      "families_per_split": 32,
+      "held_layout_training_overlap": {
+        "test_held_layouts": 0,
+        "test_joint": 0
+      },
+      "held_pair_training_overlap": {
+        "test_held_pairs": 0,
+        "test_joint": 0
+      },
+      "held_token_training_overlap_expected": "All token IDs are shared, by design.",
+      "input_collisions_between_splits": {
+        "dev:test_held_layouts": 0,
+        "dev:test_held_pairs": 0,
+        "dev:test_joint": 0,
+        "dev:test_seen": 0,
+        "test_held_layouts:test_joint": 0,
+        "test_held_pairs:test_held_layouts": 0,
+        "test_held_pairs:test_joint": 0,
+        "test_seen:test_held_layouts": 0,
+        "test_seen:test_held_pairs": 0,
+        "test_seen:test_joint": 0,
+        "train:dev": 0,
+        "train:test_held_layouts": 0,
+        "train:test_held_pairs": 0,
+        "train:test_joint": 0,
+        "train:test_seen": 0
+      },
+      "n_records": 8,
+      "schema": "cog_query_supervision_021.splits.v1",
+      "seed": 1003700000
+    },
+    {
+      "families_per_split": 32,
+      "held_layout_training_overlap": {
+        "test_held_layouts": 0,
+        "test_joint": 0
+      },
+      "held_pair_training_overlap": {
+        "test_held_pairs": 0,
+        "test_joint": 0
+      },
+      "held_token_training_overlap_expected": "All token IDs are shared, by design.",
+      "input_collisions_between_splits": {
+        "dev:test_held_layouts": 0,
+        "dev:test_held_pairs": 0,
+        "dev:test_joint": 0,
+        "dev:test_seen": 0,
+        "test_held_layouts:test_joint": 0,
+        "test_held_pairs:test_held_layouts": 0,
+        "test_held_pairs:test_joint": 0,
+        "test_seen:test_held_layouts": 0,
+        "test_seen:test_held_pairs": 0,
+        "test_seen:test_joint": 0,
+        "train:dev": 0,
+        "train:test_held_layouts": 0,
+        "train:test_held_pairs": 0,
+        "train:test_joint": 0,
+        "train:test_seen": 0
+      },
+      "n_records": 8,
+      "schema": "cog_query_supervision_021.splits.v1",
+      "seed": 1003700032
+    },
+    {
+      "families_per_split": 32,
+      "held_layout_training_overlap": {
+        "test_held_layouts": 0,
+        "test_joint": 0
+      },
+      "held_pair_training_overlap": {
+        "test_held_pairs": 0,
+        "test_joint": 0
+      },
+      "held_token_training_overlap_expected": "All token IDs are shared, by design.",
+      "input_collisions_between_splits": {
+        "dev:test_held_layouts": 0,
+        "dev:test_held_pairs": 0,
+        "dev:test_joint": 0,
+        "dev:test_seen": 0,
+        "test_held_layouts:test_joint": 0,
+        "test_held_pairs:test_held_layouts": 0,
+        "test_held_pairs:test_joint": 0,
+        "test_seen:test_held_layouts": 0,
+        "test_seen:test_held_pairs": 0,
+        "test_seen:test_joint": 0,
+        "train:dev": 0,
+        "train:test_held_layouts": 0,
+        "train:test_held_pairs": 0,
+        "train:test_joint": 0,
+        "train:test_seen": 0
+      },
+      "n_records": 8,
+      "schema": "cog_query_supervision_021.splits.v1",
+      "seed": 1003700064
+    },
+    {
+      "families_per_split": 32,
+      "held_layout_training_overlap": {
+        "test_held_layouts": 0,
+        "test_joint": 0
+      },
+      "held_pair_training_overlap": {
+        "test_held_pairs": 0,
+        "test_joint": 0
+      },
+      "held_token_training_overlap_expected": "All token IDs are shared, by design.",
+      "input_collisions_between_splits": {
+        "dev:test_held_layouts": 0,
+        "dev:test_held_pairs": 0,
+        "dev:test_joint": 0,
+        "dev:test_seen": 0,
+        "test_held_layouts:test_joint": 0,
+        "test_held_pairs:test_held_layouts": 0,
+        "test_held_pairs:test_joint": 0,
+        "test_seen:test_held_layouts": 0,
+        "test_seen:test_held_pairs": 0,
+        "test_seen:test_joint": 0,
+        "train:dev": 0,
+        "train:test_held_layouts": 0,
+        "train:test_held_pairs": 0,
+        "train:test_joint": 0,
+        "train:test_seen": 0
+      },
+      "n_records": 8,
+      "schema": "cog_query_supervision_021.splits.v1",
+      "seed": 1003700096
+    },
+    {
+      "families_per_split": 32,
+      "held_layout_training_overlap": {
+        "test_held_layouts": 0,
+        "test_joint": 0
+      },
+      "held_pair_training_overlap": {
+        "test_held_pairs": 0,
+        "test_joint": 0
+      },
+      "held_token_training_overlap_expected": "All token IDs are shared, by design.",
+      "input_collisions_between_splits": {
+        "dev:test_held_layouts": 0,
+        "dev:test_held_pairs": 0,
+        "dev:test_joint": 0,
+        "dev:test_seen": 0,
+        "test_held_layouts:test_joint": 0,
+        "test_held_pairs:test_held_layouts": 0,
+        "test_held_pairs:test_joint": 0,
+        "test_seen:test_held_layouts": 0,
+        "test_seen:test_held_pairs": 0,
+        "test_seen:test_joint": 0,
+        "train:dev": 0,
+        "train:test_held_layouts": 0,
+        "train:test_held_pairs": 0,
+        "train:test_joint": 0,
+        "train:test_seen": 0
+      },
+      "n_records": 8,
+      "schema": "cog_query_supervision_021.splits.v1",
+      "seed": 1003700128
+    },
+    {
+      "families_per_split": 32,
+      "held_layout_training_overlap": {
+        "test_held_layouts": 0,
+        "test_joint": 0
+      },
+      "held_pair_training_overlap": {
+        "test_held_pairs": 0,
+        "test_joint": 0
+      },
+      "held_token_training_overlap_expected": "All token IDs are shared, by design.",
+      "input_collisions_between_splits": {
+        "dev:test_held_layouts": 0,
+        "dev:test_held_pairs": 0,
+        "dev:test_joint": 0,
+        "dev:test_seen": 0,
+        "test_held_layouts:test_joint": 0,
+        "test_held_pairs:test_held_layouts": 0,
+        "test_held_pairs:test_joint": 0,
+        "test_seen:test_held_layouts": 0,
+        "test_seen:test_held_pairs": 0,
+        "test_seen:test_joint": 0,
+        "train:dev": 0,
+        "train:test_held_layouts": 0,
+        "train:test_held_pairs": 0,
+        "train:test_joint": 0,
+        "train:test_seen": 0
+      },
+      "n_records": 8,
+      "schema": "cog_query_supervision_021.splits.v1",
+      "seed": 1003700160
+    },
+    {
+      "families_per_split": 32,
+      "held_layout_training_overlap": {
+        "test_held_layouts": 0,
+        "test_joint": 0
+      },
+      "held_pair_training_overlap": {
+        "test_held_pairs": 0,
+        "test_joint": 0
+      },
+      "held_token_training_overlap_expected": "All token IDs are shared, by design.",
+      "input_collisions_between_splits": {
+        "dev:test_held_layouts": 0,
+        "dev:test_held_pairs": 0,
+        "dev:test_joint": 0,
+        "dev:test_seen": 0,
+        "test_held_layouts:test_joint": 0,
+        "test_held_pairs:test_held_layouts": 0,
+        "test_held_pairs:test_joint": 0,
+        "test_seen:test_held_layouts": 0,
+        "test_seen:test_held_pairs": 0,
+        "test_seen:test_joint": 0,
+        "train:dev": 0,
+        "train:test_held_layouts": 0,
+        "train:test_held_pairs": 0,
+        "train:test_joint": 0,
+        "train:test_seen": 0
+      },
+      "n_records": 8,
+      "schema": "cog_query_supervision_021.splits.v1",
+      "seed": 1003700192
+    },
+    {
+      "families_per_split": 32,
+      "held_layout_training_overlap": {
+        "test_held_layouts": 0,
+        "test_joint": 0
+      },
+      "held_pair_training_overlap": {
+        "test_held_pairs": 0,
+        "test_joint": 0
+      },
+      "held_token_training_overlap_expected": "All token IDs are shared, by design.",
+      "input_collisions_between_splits": {
+        "dev:test_held_layouts": 0,
+        "dev:test_held_pairs": 0,
+        "dev:test_joint": 0,
+        "dev:test_seen": 0,
+        "test_held_layouts:test_joint": 0,
+        "test_held_pairs:test_held_layouts": 0,
+        "test_held_pairs:test_joint": 0,
+        "test_seen:test_held_layouts": 0,
+        "test_seen:test_held_pairs": 0,
+        "test_seen:test_joint": 0,
+        "train:dev": 0,
+        "train:test_held_layouts": 0,
+        "train:test_held_pairs": 0,
+        "train:test_joint": 0,
+        "train:test_seen": 0
+      },
+      "n_records": 8,
+      "schema": "cog_query_supervision_021.splits.v1",
+      "seed": 1003700224
+    },
+    {
+      "families_per_split": 32,
+      "held_layout_training_overlap": {
+        "test_held_layouts": 0,
+        "test_joint": 0
+      },
+      "held_pair_training_overlap": {
+        "test_held_pairs": 0,
+        "test_joint": 0
+      },
+      "held_token_training_overlap_expected": "All token IDs are shared, by design.",
+      "input_collisions_between_splits": {
+        "dev:test_held_layouts": 0,
+        "dev:test_held_pairs": 0,
+        "dev:test_joint": 0,
+        "dev:test_seen": 0,
+        "test_held_layouts:test_joint": 0,
+        "test_held_pairs:test_held_layouts": 0,
+        "test_held_pairs:test_joint": 0,
+        "test_seen:test_held_layouts": 0,
+        "test_seen:test_held_pairs": 0,
+        "test_seen:test_joint": 0,
+        "train:dev": 0,
+        "train:test_held_layouts": 0,
+        "train:test_held_pairs": 0,
+        "train:test_joint": 0,
+        "train:test_seen": 0
+      },
+      "n_records": 16,
+      "schema": "cog_query_supervision_021.splits.v1",
+      "seed": 1003700000
+    },
+    {
+      "families_per_split": 32,
+      "held_layout_training_overlap": {
+        "test_held_layouts": 0,
+        "test_joint": 0
+      },
+      "held_pair_training_overlap": {
+        "test_held_pairs": 0,
+        "test_joint": 0
+      },
+      "held_token_training_overlap_expected": "All token IDs are shared, by design.",
+      "input_collisions_between_splits": {
+        "dev:test_held_layouts": 0,
+        "dev:test_held_pairs": 0,
+        "dev:test_joint": 0,
+        "dev:test_seen": 0,
+        "test_held_layouts:test_joint": 0,
+        "test_held_pairs:test_held_layouts": 0,
+        "test_held_pairs:test_joint": 0,
+        "test_seen:test_held_layouts": 0,
+        "test_seen:test_held_pairs": 0,
+        "test_seen:test_joint": 0,
+        "train:dev": 0,
+        "train:test_held_layouts": 0,
+        "train:test_held_pairs": 0,
+        "train:test_joint": 0,
+        "train:test_seen": 0
+      },
+      "n_records": 16,
+      "schema": "cog_query_supervision_021.splits.v1",
+      "seed": 1003700032
+    },
+    {
+      "families_per_split": 32,
+      "held_layout_training_overlap": {
+        "test_held_layouts": 0,
+        "test_joint": 0
+      },
+      "held_pair_training_overlap": {
+        "test_held_pairs": 0,
+        "test_joint": 0
+      },
+      "held_token_training_overlap_expected": "All token IDs are shared, by design.",
+      "input_collisions_between_splits": {
+        "dev:test_held_layouts": 0,
+        "dev:test_held_pairs": 0,
+        "dev:test_joint": 0,
+        "dev:test_seen": 0,
+        "test_held_layouts:test_joint": 0,
+        "test_held_pairs:test_held_layouts": 0,
+        "test_held_pairs:test_joint": 0,
+        "test_seen:test_held_layouts": 0,
+        "test_seen:test_held_pairs": 0,
+        "test_seen:test_joint": 0,
+        "train:dev": 0,
+        "train:test_held_layouts": 0,
+        "train:test_held_pairs": 0,
+        "train:test_joint": 0,
+        "train:test_seen": 0
+      },
+      "n_records": 16,
+      "schema": "cog_query_supervision_021.splits.v1",
+      "seed": 1003700064
+    },
+    {
+      "families_per_split": 32,
+      "held_layout_training_overlap": {
+        "test_held_layouts": 0,
+        "test_joint": 0
+      },
+      "held_pair_training_overlap": {
+        "test_held_pairs": 0,
+        "test_joint": 0
+      },
+      "held_token_training_overlap_expected": "All token IDs are shared, by design.",
+      "input_collisions_between_splits": {
+        "dev:test_held_layouts": 0,
+        "dev:test_held_pairs": 0,
+        "dev:test_joint": 0,
+        "dev:test_seen": 0,
+        "test_held_layouts:test_joint": 0,
+        "test_held_pairs:test_held_layouts": 0,
+        "test_held_pairs:test_joint": 0,
+        "test_seen:test_held_layouts": 0,
+        "test_seen:test_held_pairs": 0,
+        "test_seen:test_joint": 0,
+        "train:dev": 0,
+        "train:test_held_layouts": 0,
+        "train:test_held_pairs": 0,
+        "train:test_joint": 0,
+        "train:test_seen": 0
+      },
+      "n_records": 16,
+      "schema": "cog_query_supervision_021.splits.v1",
+      "seed": 1003700096
+    },
+    {
+      "families_per_split": 32,
+      "held_layout_training_overlap": {
+        "test_held_layouts": 0,
+        "test_joint": 0
+      },
+      "held_pair_training_overlap": {
+        "test_held_pairs": 0,
+        "test_joint": 0
+      },
+      "held_token_training_overlap_expected": "All token IDs are shared, by design.",
+      "input_collisions_between_splits": {
+        "dev:test_held_layouts": 0,
+        "dev:test_held_pairs": 0,
+        "dev:test_joint": 0,
+        "dev:test_seen": 0,
+        "test_held_layouts:test_joint": 0,
+        "test_held_pairs:test_held_layouts": 0,
+        "test_held_pairs:test_joint": 0,
+        "test_seen:test_held_layouts": 0,
+        "test_seen:test_held_pairs": 0,
+        "test_seen:test_joint": 0,
+        "train:dev": 0,
+        "train:test_held_layouts": 0,
+        "train:test_held_pairs": 0,
+        "train:test_joint": 0,
+        "train:test_seen": 0
+      },
+      "n_records": 16,
+      "schema": "cog_query_supervision_021.splits.v1",
+      "seed": 1003700128
+    },
+    {
+      "families_per_split": 32,
+      "held_layout_training_overlap": {
+        "test_held_layouts": 0,
+        "test_joint": 0
+      },
+      "held_pair_training_overlap": {
+        "test_held_pairs": 0,
+        "test_joint": 0
+      },
+      "held_token_training_overlap_expected": "All token IDs are shared, by design.",
+      "input_collisions_between_splits": {
+        "dev:test_held_layouts": 0,
+        "dev:test_held_pairs": 0,
+        "dev:test_joint": 0,
+        "dev:test_seen": 0,
+        "test_held_layouts:test_joint": 0,
+        "test_held_pairs:test_held_layouts": 0,
+        "test_held_pairs:test_joint": 0,
+        "test_seen:test_held_layouts": 0,
+        "test_seen:test_held_pairs": 0,
+        "test_seen:test_joint": 0,
+        "train:dev": 0,
+        "train:test_held_layouts": 0,
+        "train:test_held_pairs": 0,
+        "train:test_joint": 0,
+        "train:test_seen": 0
+      },
+      "n_records": 16,
+      "schema": "cog_query_supervision_021.splits.v1",
+      "seed": 1003700160
+    },
+    {
+      "families_per_split": 32,
+      "held_layout_training_overlap": {
+        "test_held_layouts": 0,
+        "test_joint": 0
+      },
+      "held_pair_training_overlap": {
+        "test_held_pairs": 0,
+        "test_joint": 0
+      },
+      "held_token_training_overlap_expected": "All token IDs are shared, by design.",
+      "input_collisions_between_splits": {
+        "dev:test_held_layouts": 0,
+        "dev:test_held_pairs": 0,
+        "dev:test_joint": 0,
+        "dev:test_seen": 0,
+        "test_held_layouts:test_joint": 0,
+        "test_held_pairs:test_held_layouts": 0,
+        "test_held_pairs:test_joint": 0,
+        "test_seen:test_held_layouts": 0,
+        "test_seen:test_held_pairs": 0,
+        "test_seen:test_joint": 0,
+        "train:dev": 0,
+        "train:test_held_layouts": 0,
+        "train:test_held_pairs": 0,
+        "train:test_joint": 0,
+        "train:test_seen": 0
+      },
+      "n_records": 16,
+      "schema": "cog_query_supervision_021.splits.v1",
+      "seed": 1003700192
+    },
+    {
+      "families_per_split": 32,
+      "held_layout_training_overlap": {
+        "test_held_layouts": 0,
+        "test_joint": 0
+      },
+      "held_pair_training_overlap": {
+        "test_held_pairs": 0,
+        "test_joint": 0
+      },
+      "held_token_training_overlap_expected": "All token IDs are shared, by design.",
+      "input_collisions_between_splits": {
+        "dev:test_held_layouts": 0,
+        "dev:test_held_pairs": 0,
+        "dev:test_joint": 0,
+        "dev:test_seen": 0,
+        "test_held_layouts:test_joint": 0,
+        "test_held_pairs:test_held_layouts": 0,
+        "test_held_pairs:test_joint": 0,
+        "test_seen:test_held_layouts": 0,
+        "test_seen:test_held_pairs": 0,
+        "test_seen:test_joint": 0,
+        "train:dev": 0,
+        "train:test_held_layouts": 0,
+        "train:test_held_pairs": 0,
+        "train:test_joint": 0,
+        "train:test_seen": 0
+      },
+      "n_records": 16,
+      "schema": "cog_query_supervision_021.splits.v1",
+      "seed": 1003700224
+    }
+  ],
+  "integration_review_refresh": {
+    "R1_status": "RESOLVED_IN_FROZEN_SOURCE",
+    "R2_status": "RESOLVED_IN_REVIEWED_ANALYZER_WITH_ADDITIONAL_RECEIPT_AND_IMPOSSIBLE_COUNT_GUARDS",
+    "data_source_unchanged_since_full_audit": true,
+    "live_cuda_or_quota_certified": false,
+    "main_question_analysis": "Within-family paired 5%-0%,100%-5%,100%-0% complete-family comparisons added, preserving seed/base-family units",
+    "provider_scope": "HTTP404 retained as NOT_FOUND; incomplete identity requires fresh reserved GPU seconds zero; other unknowns block; compact receipt omits unrelated private notebook refs",
+    "review_disposition": "ACCEPT_EXACT_BOUNDED_PRIVATE_SUBMISSION_SUBJECT_TO_LIVE_PROVIDER_AND_CUDA_GATES",
+    "reviewed_at_utc": "2026-12-04T05:42:42.361989+00:00",
+    "scientific_acceptance": false,
+    "scope": "Final scoped source/analyzer/provider reread and independent frozen-payload byte/hash verification; no full data audit rerun",
+    "source_sha256": {
+      "PROTOCOL.md": "76a4552ae94b3e72651a215f337f98ff4d07a3b242ab85b7d4754707aa882d98",
+      "analyze.py": "b5578c641d82517b5a51559e56664e56eadc825ee975c9871a0b6e47d613be3a",
+      "benchmark.py": "0ee940ec98a784534b126428d90a467be33cf8f8e748d88b1d9cce50cda76249",
+      "data.py": "23c85bb638c6ed23f63b115d7c8b93d5a64c314d811923de91666a5d87234c0f",
+      "launch/README.md": "9f0fc1df61b2b1566fd2c3acb38137e7c474a44a0952f2fa38e4748c88bac760",
+      "launch/build.py": "4f5c58bb19e9d1cabc348454d5078c31187cd9e8c8ea937bcdaedec3db5a9188",
+      "launch/provider.py": "0e4aadab9039e7856e06cb913850c6f22abf3da264d62f20c6299f92ce77cda3",
+      "launch/run_template.py": "2b21af0c483dfd0d178e026ea932225ecbdee06ecc8f87940956918798671fe2",
+      "launch/submit_once.py": "5e6b6adc6242e69b38abafd9059f31119a13a7d6dadb9dec81ee40d5ef874bc8",
+      "models.py": "b535bed8029dbe4d513ed95340ce03781cbaa348dbca343aa3627fd8d72312d4",
+      "test_data.py": "7da4e02195da834cae2fe8f3f67083b0b7ac9cb77c1fe1885c43fd9edda98840",
+      "train.py": "4db1ba38f43e6bf22129aeb6f9a772c837532341fb073f74ea83f8b88775006c"
+    }
+  },
+  "integration_review_refresh_history": [
+    {
+      "R1_status": "RESOLVED_IN_SOURCE: complete evaluation/replay/profile/checkpoint costs measured per family; exact source/shard/job identities and measured totals validated by worker",
+      "R2_status": "RESOLVED_IN_SOURCE_AND_MODEL_FREE_GUARD_FIXTURES: exact panel shape/count validation; valid fixture accepted and eight invalid fixtures rejected",
+      "data_source_unchanged_since_full_audit": true,
+      "gru_auxiliary_capacity": "DISCLOSED: 1584 auxiliary-only parameters; total-trainable matching and inference-active counts recorded separately",
+      "live_cuda_or_quota_certified": false,
+      "review_disposition": "ACCEPT_BOUNDED_PRELAUNCH_INTEGRATION_SUBJECT_TO_DECLARED_LIVE_CUDA_AND_PROVIDER_GATES",
+      "reviewed_at_utc": "2026-12-04T05:39:29.933886+00:00",
+      "scientific_acceptance": false,
+      "scope": "Scoped reread of owner fixes; no repeated full data audit, model inference, or neural training",
+      "source_sha256": {
+        "PROTOCOL.md": "76a4552ae94b3e72651a215f337f98ff4d07a3b242ab85b7d4754707aa882d98",
+        "analyze.py": "65cea9d8328b357557e63396e37663e9d265032a19914121ee39c3aad424a133",
+        "benchmark.py": "0ee940ec98a784534b126428d90a467be33cf8f8e748d88b1d9cce50cda76249",
+        "data.py": "23c85bb638c6ed23f63b115d7c8b93d5a64c314d811923de91666a5d87234c0f",
+        "launch/README.md": "0293b23d9db537a7f9d2f9a7d5d47896142470ecfd90991c9ba3d551d4b44306",
+        "launch/build.py": "4f5c58bb19e9d1cabc348454d5078c31187cd9e8c8ea937bcdaedec3db5a9188",
+        "launch/provider.py": "18126fc1f7935b1d959b049265ef6f54903aaa1cfe2a564adc89acf6a794f20a",
+        "launch/run_template.py": "2b21af0c483dfd0d178e026ea932225ecbdee06ecc8f87940956918798671fe2",
+        "launch/submit_once.py": "8f95b6b18ec22eb83166ee5beec652bb2aa087e47c0523f326573a7709e2c400",
+        "models.py": "b535bed8029dbe4d513ed95340ce03781cbaa348dbca343aa3627fd8d72312d4",
+        "test_data.py": "7da4e02195da834cae2fe8f3f67083b0b7ac9cb77c1fe1885c43fd9edda98840",
+        "train.py": "4db1ba38f43e6bf22129aeb6f9a772c837532341fb073f74ea83f8b88775006c"
+      }
+    }
+  ],
+  "model_forward_calls": 0,
+  "optimizer_updates": 0,
+  "reviewer": "/root/portfolio_evidence",
+  "schema": "cog_query_supervision_021.independent_data_audit.v1",
+  "scientific_fit_count": 0,
+  "scope": "Model-free full generated-training and actual-trainer-evaluation data audit; no model predictions or neural training",
+  "source_files_changed_during_audit": [],
+  "source_sha256_at_finish": {
+    "analyze.py": "94e0bfa85cae1add93f8d94a20fd04108bcaebf8257ccf9325e74bdb87a5835f",
+    "benchmark.py": "0ee940ec98a784534b126428d90a467be33cf8f8e748d88b1d9cce50cda76249",
+    "data.py": "23c85bb638c6ed23f63b115d7c8b93d5a64c314d811923de91666a5d87234c0f",
+    "launch/build.py": "291ac0494831576dfc6b2325b5be499696c964fad9d6ddc71a108fed08654d37",
+    "launch/provider.py": "5b2be2c23a6d5594875b48eb48eb2d39f35f464df055cb3d14c56dddd664a69e",
+    "launch/run_template.py": "99f7ebb167fc2e0ebf3a7d4db3dba72b9b7ef91d1b6e1058b1dc5c30a4451bb5",
+    "launch/submit_once.py": "27912137de446bbd8113ab683665e67640b216f083fda64d3ef6b38c8bc8d312",
+    "models.py": "b535bed8029dbe4d513ed95340ce03781cbaa348dbca343aa3627fd8d72312d4",
+    "test_data.py": "7da4e02195da834cae2fe8f3f67083b0b7ac9cb77c1fe1885c43fd9edda98840",
+    "train.py": "60688e3a50e173443b11ef0fc406a7751325acfb98e599cd50d10fa766d0a734"
+  },
+  "source_sha256_at_start": {
+    "analyze.py": "94e0bfa85cae1add93f8d94a20fd04108bcaebf8257ccf9325e74bdb87a5835f",
+    "benchmark.py": "0ee940ec98a784534b126428d90a467be33cf8f8e748d88b1d9cce50cda76249",
+    "data.py": "23c85bb638c6ed23f63b115d7c8b93d5a64c314d811923de91666a5d87234c0f",
+    "launch/build.py": "291ac0494831576dfc6b2325b5be499696c964fad9d6ddc71a108fed08654d37",
+    "launch/provider.py": "5b2be2c23a6d5594875b48eb48eb2d39f35f464df055cb3d14c56dddd664a69e",
+    "launch/run_template.py": "99f7ebb167fc2e0ebf3a7d4db3dba72b9b7ef91d1b6e1058b1dc5c30a4451bb5",
+    "launch/submit_once.py": "27912137de446bbd8113ab683665e67640b216f083fda64d3ef6b38c8bc8d312",
+    "models.py": "b535bed8029dbe4d513ed95340ce03781cbaa348dbca343aa3627fd8d72312d4",
+    "test_data.py": "7da4e02195da834cae2fe8f3f67083b0b7ac9cb77c1fe1885c43fd9edda98840",
+    "train.py": "60688e3a50e173443b11ef0fc406a7751325acfb98e599cd50d10fa766d0a734"
+  },
+  "status": "PASS_MODEL_FREE_DATA_CONTRACT",
+  "training": [
+    {
+      "batch_size": 32,
+      "contributor_labels": 8640,
+      "data_seed": 10007,
+      "duplicate_input_histories": 0,
+      "eligible_histories": 4320,
+      "forward_held_pairs_present": 0,
+      "history_presentations": 86400,
+      "input_sha256": "79b2d4f2998e07820e92f1f535177368ef2990e717d100509c6996ac72992efc",
+      "label_fraction": 0.05,
+      "label_sha256": "3f1d5492eedf4b61027365ea70eeb88829f9811774367d3ce5ecf7a16bc5c72d",
+      "layout_ids_seen": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        7,
+        8,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "n_records": 8,
+      "nonpadding_query_tokens": 864000,
+      "ordered_pair_count": 156,
+      "packed_record_presentations": 691200,
+      "reverse_held_pairs_present": 0,
+      "schema": "cog_query_supervision_021.exposure.v1",
+      "split": "train",
+      "steps": 2700,
+      "target_sha256": "12f817a61dd5245ec3d91231309a883b176c54ebfab73649d177055853fdd910",
+      "token_ids_seen": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "unique_input_histories": 86400
+    },
+    {
+      "batch_size": 32,
+      "contributor_labels": 8640,
+      "data_seed": 10009,
+      "duplicate_input_histories": 0,
+      "eligible_histories": 4320,
+      "forward_held_pairs_present": 0,
+      "history_presentations": 86400,
+      "input_sha256": "b016f5277e69fbcff53781d95f0111303444b293d451a58f28ebaa1e7534f11f",
+      "label_fraction": 0.05,
+      "label_sha256": "5eb8f2feef78ccbb4c47e8aa655f9642aaa05902ef3a7e9e7e653ef3d551d623",
+      "layout_ids_seen": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        7,
+        8,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "n_records": 8,
+      "nonpadding_query_tokens": 864000,
+      "ordered_pair_count": 156,
+      "packed_record_presentations": 691200,
+      "reverse_held_pairs_present": 0,
+      "schema": "cog_query_supervision_021.exposure.v1",
+      "split": "train",
+      "steps": 2700,
+      "target_sha256": "66783fc35448d3fafe038f493f599b3e3d6fb3898ecca9523707cb04f9ab9669",
+      "token_ids_seen": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "unique_input_histories": 86400
+    },
+    {
+      "batch_size": 32,
+      "contributor_labels": 8640,
+      "data_seed": 10037,
+      "duplicate_input_histories": 0,
+      "eligible_histories": 4320,
+      "forward_held_pairs_present": 0,
+      "history_presentations": 86400,
+      "input_sha256": "e271503c01ecb2cb3a1cca223031a60ec39bff23df7a6db0f35a6c93697c9415",
+      "label_fraction": 0.05,
+      "label_sha256": "3530406fc103e6c730de820c282978646be220468ebdc95bbc7ee4ed3be9bdc6",
+      "layout_ids_seen": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        7,
+        8,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "n_records": 8,
+      "nonpadding_query_tokens": 864000,
+      "ordered_pair_count": 156,
+      "packed_record_presentations": 691200,
+      "reverse_held_pairs_present": 0,
+      "schema": "cog_query_supervision_021.exposure.v1",
+      "split": "train",
+      "steps": 2700,
+      "target_sha256": "ab9c08d7c0239905a8615025c7c6fdcc5bb5b5283141be94812f66b68c3ced21",
+      "token_ids_seen": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "unique_input_histories": 86400
+    }
+  ]
+}

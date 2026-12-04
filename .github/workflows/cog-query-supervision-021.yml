@@ -1,0 +1,35 @@
+name: COG query supervision 021 engineering
+
+on:
+  pull_request:
+    paths:
+      - 'research/cog-query-supervision-021/**'
+      - '.github/workflows/cog-query-supervision-021.yml'
+  push:
+    branches: ['research/cog-query-supervision-021']
+    paths:
+      - 'research/cog-query-supervision-021/**'
+      - '.github/workflows/cog-query-supervision-021.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  engineering:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install exact source-era CPU runtime
+        run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy pytest
+      - name: Run source, split, replay and launcher checks
+        working-directory: research/cog-query-supervision-021
+        run: python -m pytest test_data.py test_models.py test_training.py test_archive_results.py launch/test_launch.py -q
+      - name: Verify safe checkpoint and complete engineering path
+        working-directory: research/cog-query-supervision-021
+        run: python train.py --device cpu --engineering --family cog --steps 2 --eval-families 4 --output engineering-check --budget-seconds 120
