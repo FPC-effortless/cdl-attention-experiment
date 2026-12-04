@@ -47,3 +47,15 @@ The rank/context dependence across 8 and 16 records remains important. The next 
 4. Provide independent source/data review, artifact custody, compute admission and external replication before promotion.
 
 **Disposition:** `NEGATIVE_FROZEN_INTERVENTION_DIAGNOSTIC`. No new trained improvement, model deployment or architecture promotion.
+
+
+## Verified address-support versus value-answer discrepancy
+
+The full [machine-readable GitHub Actions DEV artifact](https://github.com/FPC-effortless/cdl-attention-experiment/actions/runs/47405345871) was downloaded and its internal JSON inspected after the workflow completed. On **all three seeds and both 8- and 16-record base DEV panels**, original trained COG showed **128/128 correct ordered contributor support pairs per seed**: **384/384** at both loads. This is a transient native-address support score measured from the original prefix activations, not a guarantee that the selected memory payload survived state updates.
+
+Actual exact ordered value answers on the **same base families** were:
+- 8 records: seed10007 121/128, seed10009 121/128, seed10037 121/128 = **363/384 (94.53%)**, despite 384/384 correct support pairs.
+- 16 records: seed10007 82/128, seed10009 91/128, seed10037 98/128 = **271/384 (70.57%)**, despite 384/384 correct support pairs.
+- Requiring **all five counterfactual views** to be correct further reduces strict accuracy to 329/384 (85.68%) at 8 and 184/384 (47.92%) at 16.
+
+These observations prioritize **value fidelity, memory interference and downstream readout** over improving only the base contributor-position probe. The result does not alone tell whether the memory has lost the payload, the decoder ignores it, or their mapping is poorly learned. The separate frozen message-zero/swap diagnostic `diagnose_readout021.py` targets precisely that distinction.
