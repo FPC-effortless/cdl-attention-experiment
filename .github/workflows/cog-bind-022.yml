@@ -32,3 +32,9 @@ jobs:
         working-directory: research/cog-query-binding-022
         run: |
           python bridge021.py --engineering --arm 022_commutative --seed 10007 --fraction 0.05 --steps 2 --batch 4 --families 4 --device cpu --max-seconds 120 --out engineering-check
+      - name: Check 2x2 causal controls can backpropagate and update through original 021 input
+        working-directory: research/cog-query-binding-022
+        run: |
+          python bridge021.py --engineering --arm 021_factorial_role_split_only --seed 10007 --fraction 0.05 --steps 2 --batch 4 --families 4 --device cpu --max-seconds 120 --out engineering-role
+          python bridge021.py --engineering --arm 021_factorial_direct_value_only --seed 10007 --fraction 0.05 --steps 2 --batch 4 --families 4 --device cpu --max-seconds 120 --out engineering-value
+          python bridge021.py --engineering --arm 021_factorial_role_and_value --seed 10007 --fraction 0.05 --steps 2 --batch 4 --families 4 --device cpu --max-seconds 120 --out engineering-both
