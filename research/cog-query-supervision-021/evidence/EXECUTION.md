@@ -6,7 +6,7 @@ The owner explicitly approved the previously presented exact private Kaggle bund
 
 Job: https://www.kaggle.com/code/eweewee2/cog-query-supervision-021-20261204-8f2b1caa6cd7
 
-The latest verified status at this checkpoint is **QUEUED**, observed at 06:02:41 UTC. Actual CUDA allocation, parity, measured budget admission, and the 36 scientific fits remain pending. A queued job is not a completed or qualified experiment.
+The provider changed to **RUNNING** at 06:17:55 UTC. The latest verified status at this checkpoint is **RUNNING**, with no failure reported, observed at 06:24:47 UTC (07:24:47 Lagos); see [PROVIDER_STATUS.json](PROVIDER_STATUS.json). The exact-version output API has not yet exposed runtime, calibration, or fit receipts. Actual CUDA admission and the number of completed scientific fits therefore remain unverified. Provider execution is not a completed or qualified experiment.
 
 ## Exact source and response reconciliation
 
@@ -21,3 +21,9 @@ The local launcher now recognizes only the known literal `/code/` prefix, preser
 The maximum remains 5,400 elapsed provider seconds on two T4s: 10,800 allocated GPU-seconds (three GPU-hours), with paid scaling disabled and sufficient free quota checked before the request. Both GPUs must pass actual numerical/streaming checks and full-cost calibration before either 18-fit shard begins. The source manifest and canonical paired matrix remain those in [BUILD_RECEIPT.json](BUILD_RECEIPT.json).
 
 Complete result accounting, checkpoint custody, full matrix validation, and independent inference-only replay will be assessed after the exact version's output becomes available. No scientific score or architectural promotion is claimed at this queued checkpoint.
+
+## Completion follow-up
+
+A separate hourly follow-up is active for this exact kernel and version, bounded to 24 checks and configured to pause after terminal evidence and notification. It may retrieve and validate this existing job and publish its research results, but it must not submit, retry, cancel, create another version, or enable paid scaling. The local polling loop was stopped after the final observed status; the remote Kaggle job continues independently.
+
+The post-run report and archive helpers are published on this branch. The complete source passed the dedicated and general CI at commit `ba42f1a22db7a1ed64fc905a55e665267565396e`. Final result review must keep the original downloaded worker envelope immutable, check all 36 terminal checkpoints and paired exposures, run inference-only independent replay, and verify remote archive bytes before claiming durable custody.
