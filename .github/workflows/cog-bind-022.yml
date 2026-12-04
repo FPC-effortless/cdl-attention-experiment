@@ -27,7 +27,7 @@ jobs:
       - name: Run original source pin, isolation, causality and state tests
         working-directory: research/cog-query-binding-022
         run: |
-          python -m pytest -q test_model.py test_additive_family.py test_bridge022.py test_cog021_controls.py test_verify_source.py
+          python -m pytest -q test_model.py test_additive_family.py test_bridge022.py test_cog021_controls.py test_verify_source.py test_permutation_stress.py
       - name: Run bounded DEV-only engineering smoke; never scientific
         working-directory: research/cog-query-binding-022
         run: |
