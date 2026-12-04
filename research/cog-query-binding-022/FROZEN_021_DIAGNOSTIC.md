@@ -1,0 +1,49 @@
+# COG-BIND-022 — inference-only causal diagnostic on original trained COG-021
+
+**4 December 2026. NO NEW TRAINING, NO ORIGINAL TEST ACCESS, NO ARCHITECTURE PROMOTION.**
+
+## Question
+
+Does the frozen 021 COG improve if its query is prevented from writing to memory, if source record addresses are made independent of values, or if both operations are changed?
+
+These interventions were declared as causal diagnostics, **not** matched retrained ablations. The original model was trained with the original operations; modifications at inference can cause representational mismatch.
+
+## Verified original-source and checkpoint custody
+
+- Immutable COG-021 source revision: `30c78e181d5de60c13d2c7fa3d92ef2beab8993a`.
+- All 27 public ZIP parts verified against size and SHA-256; full archive SHA-256: `ad322ec2abc9d01f08f5a1153456684406bfaf622d659b93e12beb02f53396d1`.
+- ZIP CRC, 214/214 member names, member sizes and SHA-256 all checked. Original **terminal COG, 100% contributor-supervision checkpoints** identified once per seed and safely loaded with `torch.load(weights_only=True)`.
+- Three seeds: 10007, 10009, 10037; packed typed source keys/values and the unchanged 021 token-query interface; original weights loaded into all four arms with strict state-dictionary correspondence.
+- Evaluation: `dev` only; 128 families per seed at each 8- and 16-record condition. Each family must answer both ordered values correctly in all five views (base, reversal, selected edit, unrelated edit and permutation). Family seeds are in the distinct 021 DEV namespace. This DEV panel is **not a fresh blinded external TEST**.
+- Workflow: [GitHub Actions #47405345871](https://github.com/FPC-effortless/cdl-attention-experiment/actions/runs/47405345871), job `nofit-diagnostic` **PASS**. Machine-readable DEV results are attached as the workflow artifact `cog-bind-022-frozen-inference-dev-diagnostic`.
+
+## Strict complete families (out of 128 per seed)
+
+| Intervention | 8-rec seed10007 | seed10009 | seed10037 | Total 8-rec /384 | 16-rec seed10007 | seed10009 | seed10037 | Total 16-rec /384 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Exact original 021 COG | 110 | 109 | 110 | **329 (85.68%)** | 58 | 61 | 65 | **184 (47.92%)** |
+| Disable automatic query write | 105 | 107 | 111 | 323 (84.11%) | 55 | 59 | 60 | 174 (45.31%) |
+| Source-key-only record address | 106 | 108 | 111 | 325 (84.64%) | 54 | 55 | 66 | 175 (45.57%) |
+| Both interventions | 104 | 107 | 105 | 316 (82.29%) | 50 | 51 | 58 | 159 (41.41%) |
+
+**Differences in total strict families versus the unchanged frozen model:**
+- No query write: −6/384 at 8 records; −10/384 at 16.
+- Source-key-only address: −4/384 at 8; −9/384 at 16.
+- Both: −13/384 at 8; −25/384 at 16.
+
+No paired family-level uncertainty interval is claimed here; the panel reports complete-family totals only and the intervention arms share the same source checkpoint.
+
+## Scientific interpretation
+
+The two simple inference-time interventions **did not rescue** the original trained model. Neither single intervention outperformed the unchanged baseline in aggregate; the combined change reduced its strict results even more. These results **do not establish** that automatic query writes or value-dependent source addresses are the main failure causes. They also **do not refute** their potential utility when the model is retrained for the changed mechanism.
+
+The rank/context dependence across 8 and 16 records remains important. The next discriminating test should prioritize independent learned role–entity composition and direct value recovery. The four 021 memory operations are now source-faithfully ablatable, and the independent role-local/readout 2×2 controls have been implemented in `factorial021.py`.
+
+## Open scientific and operational gates
+
+1. Run matched **retrained** single-factor controls at identical data, parameter, optimizer, duration, seed, and supervision budgets, alongside competent narrow attention.
+2. Evaluate strict counterfactual complete families with truly fresh qualified TEST; never tune against the known 021 result tables.
+3. Measure whole-request GPU latency and retained/backing state on a real accelerator with matched optimized implementations.
+4. Provide independent source/data review, artifact custody, compute admission and external replication before promotion.
+
+**Disposition:** `NEGATIVE_FROZEN_INTERVENTION_DIAGNOSTIC`. No new trained improvement, model deployment or architecture promotion.
