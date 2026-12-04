@@ -42,3 +42,12 @@ Test two scientific questions separately:
 Full 021 and 022 share the ~24k parameter target; the three 022 versions are 24,008 / 24,008 / 24,009 parameters respectively. A primary gate of ≥251/256 complete families in **each** seed remains. Aim for ≥95% 16-record joint holdout under preregistered independent qualification; superiority requires competent matched attention/delta controls and paired uncertainty, not only a CPU speed number.
 
 **Remaining open**: exact control adapter end-to-end validation on full 021 tree; role-local-only vs readout-only 021 controls (still confounded when comparing 021 to 022); actual scientific GPU training; held-out real language; native optimized GPU kernel and complete memory/energy accounting. Do not merge or spend automatically.
+
+
+## GitHub source-tree integration receipt
+
+The dedicated CPU workflow ran successfully **on the GitHub branch containing the actual frozen 021 source**, after the initial local engineering work. Final expanded test run: [COG-BIND-022 GitHub Actions #47402700727](https://github.com/FPC-effortless/cdl-attention-experiment/actions/runs/47402700727): **20 tests passed, 28 subtests passed in 1.78 s**, on Python 3.12 with pinned Torch 2.10 CPU. It also completed a **two-update, CPU-only, DEV-only smoke** of the new commutative model; strict complete families were 0 at 8 and 16 records, a non-scientific observation from an essentially untrained model. The earlier source-tree run passed 19 tests and 22 subtests. Both runs are engineering, not scientific fits or independent capability validation.
+
+A separate local 100-permutation stress at each of 8 and 16 records used **untrained** weights and exact matching delta/additive parameters. Under a declared allclose logit tolerance 1e-5 relative / 2e-5 absolute: 022 delta preserved logits in **0/100** permutations at each load; same-weight additive and the compact commutative arm preserved logits in **100/100** at each load. The newly added GitHub stress test passed in the expanded Actions run. This tests output-logit invariance, **not classification accuracy or how often predicted class labels change**.
+
+The added workflow itself remains CPU-only and uses no Kaggle, paid accelerator, protected TEST, or external train job. There is no basis yet for claiming 022 improves the quality-adjusted efficiency frontier over the competent 021 attention model.
