@@ -1,5 +1,5 @@
 """Deterministic raw-token conversion for preregistered DWIE validation."""
-import argparse, collections, hashlib, json, re
+import argparse, bisect, collections, hashlib, json, re
 from pathlib import Path
 
 def mapped(tags):
@@ -28,8 +28,13 @@ def convert(row):
     entities=row['concepts']
     idx={v['concept']:i for i,v in enumerate(entities)}
     cluster=[[] for _ in entities]
+    begins=[l for l,r in offsets]
+    annotation_sentences=[set() for _ in entities]
     missed=0
     for match in row.get('mentions',[]):
+        pos=bisect.bisect_right(begins,match['begin'])-1
+        if pos>=0 and match['concept'] in idx:
+            annotation_sentences[idx[match['concept']]].add(a[begins[pos]][0])
         start=a.get(match['begin']);end=b.get(match['end'])
         if start is None or end is None or start[0]!=end[0] or start[1]>=end[1] or match['concept'] not in idx:
             missed+=1;continue
@@ -39,7 +44,7 @@ def convert(row):
     bad_relation=sum(x['s'] not in idx or x['o'] not in idx for x in row['relations'])
     assert not bad_relation,(row['id'],bad_relation)
     labels=[dict(h=idx[q['s']],t=idx[q['o']],r=q['p'],evidence=[]) for q in row['relations']]
-    return dict(title=row['id'],sents=sents,vertexSet=cluster,labels=labels),missed
+    return dict(title=row['id'],sents=sents,vertexSet=cluster,labels=labels,annotation_sentences=[sorted(s) for s in annotation_sentences]),missed
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--source',default='dwie-local');p.add_argument('--out',required=True);p.add_argument('--custody',default='DWIE_CUSTODY.json');a=p.parse_args()
