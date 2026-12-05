@@ -11,7 +11,7 @@ exec 9>"$OUT/.benchmark.lock"
 flock -n 9 || { echo 'DWIE run already active.'; exit 0; }
 dataset="$OUT/cog-real-relations/upstream/dataset"
 "$PYTHON" external/convert_dwie.py --source "${DWIE_SOURCE:-dwie-mirror-local}" --custody "${DWIE_CUSTODY:-DWIE_MIRROR_CUSTODY.json}" --out "$dataset"
-cp "$BASE/train.py" "$BASE/audit.py" "$BASE/analyze.py" "$OUT/cog-real-relations/"
+cp "$BASE/train.py" "$BASE/audit.py" "$BASE/analyze.py" "$BASE/measure_requests.py" "$OUT/cog-real-relations/"
 cp evidence.py analyze_002.py measure_002.py "$OUT/cog-real-relations-002/"
 "$PYTHON" - <<'PY'
 import os
@@ -48,6 +48,7 @@ for s in 107 113 127; do
 done
 for job in "${jobs[@]}"; do wait "$job"; done
 "$PYTHON" analyze.py > analyze.log
+"$PYTHON" measure_requests.py > profile.log
 cd "$OUT/cog-real-relations-002"
 jobs=()
 for s in 107 113 127; do

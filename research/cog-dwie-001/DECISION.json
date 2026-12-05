@@ -1,0 +1,155 @@
+{
+  "default": "endpoint_only",
+  "gates": {
+    "recall_at_least_one_point": false,
+    "cross_sentence_gain_interval_above_zero": false,
+    "loses_no_more_than_one_f1_point": true,
+    "longest_band_cpu_median_overhead_at_most_15_percent": false
+  },
+  "baseline_means": {
+    "local": {
+      "F1": 0.16323890015772446,
+      "precision": 0.14414625502716585,
+      "recall": 0.19132811529382532,
+      "noncooccurring_entity_recall": 0.21547527542915704,
+      "cooccurring_entity_recall": 0.1685962373371925,
+      "proposal_recall_ceiling": 0.6814511119393712
+    },
+    "attention": {
+      "F1": 0.07223923665311989,
+      "precision": 0.06941161133249386,
+      "recall": 0.07839483165610635,
+      "noncooccurring_entity_recall": 0.09479887266205482,
+      "cooccurring_entity_recall": 0.06295224312590449,
+      "proposal_recall_ceiling": 0.41557957510249716
+    }
+  },
+  "local_minus_attention": {
+    "F1": {
+      "delta": 0.09099966350460457,
+      "document_bootstrap_95": [
+        0.07170269332370599,
+        0.11069540079362657
+      ]
+    },
+    "precision": {
+      "delta": 0.07473464369467199,
+      "document_bootstrap_95": [
+        0.05360023332719457,
+        0.09683606572008223
+      ]
+    },
+    "recall": {
+      "delta": 0.11293328363771897,
+      "document_bootstrap_95": [
+        0.09010056640912974,
+        0.1364234138997283
+      ]
+    },
+    "noncooccurring_entity_recall": {
+      "delta": 0.12067640276710222,
+      "document_bootstrap_95": [
+        0.09153091646483717,
+        0.14974221176242236
+      ]
+    },
+    "cooccurring_entity_recall": {
+      "delta": 0.10564399421128802,
+      "document_bootstrap_95": [
+        0.08144021813770796,
+        0.13055627147766327
+      ]
+    },
+    "proposal_recall_ceiling": {
+      "delta": 0.2658715368368741,
+      "document_bootstrap_95": [
+        0.23645150687031458,
+        0.29578566815737006
+      ]
+    }
+  },
+  "readout_means": {
+    "base": {
+      "F1": 0.16323890015772446,
+      "precision": 0.14414625502716585,
+      "recall": 0.19132811529382532,
+      "disjoint_sentence_recall": 0.21547527542915704
+    },
+    "endpoints": {
+      "F1": 0.19179521735015734,
+      "precision": 0.17420958981091147,
+      "recall": 0.21903342030065845,
+      "disjoint_sentence_recall": 0.25749423520368947
+    },
+    "near": {
+      "F1": 0.18601553500170964,
+      "precision": 0.16833786126919192,
+      "recall": 0.21903342030065845,
+      "disjoint_sentence_recall": 0.24980784012298232
+    },
+    "far": {
+      "F1": 0.18610770596175133,
+      "precision": 0.16008349226480445,
+      "recall": 0.2235060255932414,
+      "disjoint_sentence_recall": 0.2618498590827569
+    }
+  },
+  "near_minus_endpoints": {
+    "F1": {
+      "difference": -0.005779682348447696,
+      "95_pct": [
+        -0.010055918409917305,
+        -0.001570112254842823
+      ]
+    },
+    "precision": {
+      "difference": -0.005871728541719551,
+      "95_pct": [
+        -0.010675264747296817,
+        -0.0008366010308420044
+      ]
+    },
+    "recall": {
+      "difference": 0.0,
+      "95_pct": [
+        -0.0046864349325824815,
+        0.004702047193034676
+      ]
+    },
+    "disjoint_sentence_recall": {
+      "difference": -0.007686395080707148,
+      "95_pct": [
+        -0.013811806591968616,
+        -0.0020095075100704197
+      ]
+    }
+  },
+  "longest_doc_band": {
+    "words": [
+      940,
+      1679
+    ],
+    "documents": 25,
+    "entity_pair_p50": 1980.0,
+    "latency_ms": {
+      "base": {
+        "p50": 6.635395,
+        "p95": 10.1428278
+      },
+      "endpoints": {
+        "p50": 8.258493,
+        "p95": 12.379038599999998
+      },
+      "near": {
+        "p50": 9.763808,
+        "p95": 15.976361499999998
+      },
+      "far": {
+        "p50": 9.557133,
+        "p95": 16.449671999999993
+      }
+    }
+  },
+  "overhead_ratio": 0.1822747806409717,
+  "closure": "component decision, not release or persistent-memory qualification"
+}
