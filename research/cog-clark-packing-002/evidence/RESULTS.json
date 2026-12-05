@@ -1,0 +1,228 @@
+{
+  "method": "one fixed causal BM25+freshness top article; original contiguous lexical overlap vs IDF contiguous vs two IDF excerpts; one fixed MiniLM read per snapshot",
+  "frozen_reader": "934656cdda79824eabf503ed56e15c01ddbdbe3f",
+  "reader_sha256": "240478c7251d5e55be35feb47177054b960259b9328af662ea3cee87ce9755a6",
+  "tokenizer_sha256": "c29ef4977e083a50111db068f81bb8b71a28e9e394c5accf89d975e56b6b58b1",
+  "unique_passages_scored": 2090,
+  "clark_hashes": {
+    "questions.csv": "76084745b92a26115b0459ae3cc09041fb16c88842518577d3b445744692fbeb",
+    "timestamp_to_questions.json": "979007bd115d271aec313defde0479f8e5b3622f90aa09ba7af496eeca228f40",
+    "external_sources.json": "7cced9f9757b46aa277e42da7df52a75b2e1196fdcc771d323178554ea7bc43b",
+    "property_to_results.csv": "36f333cc7106014f50406b85830dd6f1cbfd6b65d135ab30dd2b2ca94b07c51c"
+  },
+  "results": {
+    "overlap": {
+      "metrics": {
+        "all": {
+          "n": 1518,
+          "em": 183,
+          "literal_present": 344,
+          "em_literal": 183,
+          "paired_n": 1021,
+          "both": 59,
+          "before_correct": 130,
+          "stale": null
+        },
+        "first": {
+          "n": 497,
+          "em": 78,
+          "literal_present": 128,
+          "em_literal": 78,
+          "paired_n": 0,
+          "both": 0,
+          "before_correct": 0,
+          "stale": null
+        },
+        "changed": {
+          "n": 492,
+          "em": 50,
+          "literal_present": 100,
+          "em_literal": 50,
+          "paired_n": 492,
+          "both": 7,
+          "before_correct": 75,
+          "stale": 34
+        },
+        "stable": {
+          "n": 529,
+          "em": 55,
+          "literal_present": 116,
+          "em_literal": 55,
+          "paired_n": 529,
+          "both": 52,
+          "before_correct": 55,
+          "stale": null
+        }
+      },
+      "both_annotated": 243,
+      "pair_literal": 37,
+      "changed_passages_vs_overlap": 0,
+      "avg_reader_tokens": 102.37022397891963,
+      "maybe_reader_truncated": 0,
+      "paired_vs_overlap": {
+        "changed": {
+          "gain": 0,
+          "loss": 0,
+          "n": 492,
+          "clusters": 450,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "stable": {
+          "gain": 0,
+          "loss": 0,
+          "n": 529,
+          "clusters": 337,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "idf": {
+      "metrics": {
+        "all": {
+          "n": 1518,
+          "em": 175,
+          "literal_present": 340,
+          "em_literal": 175,
+          "paired_n": 1021,
+          "both": 55,
+          "before_correct": 124,
+          "stale": null
+        },
+        "first": {
+          "n": 497,
+          "em": 77,
+          "literal_present": 125,
+          "em_literal": 77,
+          "paired_n": 0,
+          "both": 0,
+          "before_correct": 0,
+          "stale": null
+        },
+        "changed": {
+          "n": 492,
+          "em": 47,
+          "literal_present": 99,
+          "em_literal": 47,
+          "paired_n": 492,
+          "both": 5,
+          "before_correct": 72,
+          "stale": 34
+        },
+        "stable": {
+          "n": 529,
+          "em": 51,
+          "literal_present": 116,
+          "em_literal": 51,
+          "paired_n": 529,
+          "both": 50,
+          "before_correct": 52,
+          "stale": null
+        }
+      },
+      "both_annotated": 243,
+      "pair_literal": 37,
+      "changed_passages_vs_overlap": 740,
+      "avg_reader_tokens": 101.91040843214756,
+      "maybe_reader_truncated": 0,
+      "paired_vs_overlap": {
+        "changed": {
+          "gain": 1,
+          "loss": 3,
+          "n": 492,
+          "clusters": 450,
+          "ci95": [
+            -0.012345679012345678,
+            0.004056795131845842
+          ]
+        },
+        "stable": {
+          "gain": 5,
+          "loss": 9,
+          "n": 529,
+          "clusters": 337,
+          "ci95": [
+            -0.026,
+            0.009689922480620155
+          ]
+        }
+      }
+    },
+    "two_excerpts": {
+      "metrics": {
+        "all": {
+          "n": 1518,
+          "em": 170,
+          "literal_present": 330,
+          "em_literal": 170,
+          "paired_n": 1021,
+          "both": 61,
+          "before_correct": 121,
+          "stale": null
+        },
+        "first": {
+          "n": 497,
+          "em": 68,
+          "literal_present": 127,
+          "em_literal": 68,
+          "paired_n": 0,
+          "both": 0,
+          "before_correct": 0,
+          "stale": null
+        },
+        "changed": {
+          "n": 492,
+          "em": 45,
+          "literal_present": 91,
+          "em_literal": 45,
+          "paired_n": 492,
+          "both": 4,
+          "before_correct": 62,
+          "stale": 33
+        },
+        "stable": {
+          "n": 529,
+          "em": 57,
+          "literal_present": 112,
+          "em_literal": 57,
+          "paired_n": 529,
+          "both": 57,
+          "before_correct": 59,
+          "stale": null
+        }
+      },
+      "both_annotated": 243,
+      "pair_literal": 30,
+      "changed_passages_vs_overlap": 1512,
+      "avg_reader_tokens": 97.84387351778656,
+      "maybe_reader_truncated": 0,
+      "paired_vs_overlap": {
+        "changed": {
+          "gain": 3,
+          "loss": 6,
+          "n": 492,
+          "clusters": 450,
+          "ci95": [
+            -0.018367346938775512,
+            0.006097560975609756
+          ]
+        },
+        "stable": {
+          "gain": 25,
+          "loss": 23,
+          "n": 529,
+          "clusters": 337,
+          "ci95": [
+            -0.026515151515151516,
+            0.03590664272890485
+          ]
+        }
+      }
+    }
+  }
+}
