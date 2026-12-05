@@ -1,0 +1,20 @@
+# COG-CLARK-INTAKE-001: clock-safe evidence retrieval on published news
+
+## Decision
+Use CLARK-News for a targeted downstream COG revision study and keep **lexical relevance with a small recency prior as the retrieval baseline**. Do not use newest-only retrieval, and do not promote a memory write policy on this result. This is source recall, not answer correctness, training, calibration, or verified memory revision.
+
+## Source and admission
+[CLARK-News authors' release](https://github.com/belindal/ERASE/tree/b93f898780b3cf40fedd4e9a00c51af9a27688bc/CLARK_news/full), [paper](https://aclanthology.org/2025.findings-naacl.168/). The input is authentic published text and version-specific source annotations; the released questions are generated from Wikidata relations rather than sampled from users. Exclude the authors' synthetic conversations and exclude binary questions from this retrieval audit. Only score one nonempty answer per question/time, using their known intervals. Gold-source URLs are joined in the scorer by annotated property, answer, exact normalized subject phrase in question and interval start. Exclude unmapped cases and report their count. All comparisons use the same visible document prefix; exclude source versions dated later than their release cutoff, and recompute BM25 corpus statistics from the visible prefix. Rank from question words, article text and dates only. Labels and source URLs never enter scoring. There are 1,157 released sources after article deduplication; 1,518 scored non-binary question/date instances, 497 distinct questions across six cutoffs. There are 494 eligible changed cases before evidence mapping; two cannot be mapped and are excluded from retrieval scoring. The corpus is curated around changes: this does not estimate prevalence in production.
+
+| Article ranking | Top-1 correct source on changed answers | Top-1 on stable answers | Both old and new top-1 on changed pairs |
+|---|---:|---:|---:|
+| Newest only | 3/492 | 0/529 | 0/492 |
+| BM25 | 221/492 (44.9%) | 355/529 (67.1%) | 193/492 |
+| BM25 + fixed recency prior | 277/492 (56.3%) | 361/529 (68.2%) | 243/492 |
+
+The changed-case top-1 delta is +11.4 percentage points; descriptive 95% question-clustered bootstrap interval +8.7 to +14.3 points. Top-5 changed coverage moved from 458 to 462 of 492; stable fell from 498 to 494 of 529. The finding is ordering, not a material gain in candidate coverage. Source recency prior is +2 BM25 score units for a same-day article, halving after one year. This single setting is a descriptive evidence-intake benchmark on the whole release; not an independent promotion result or a general hyperparameter recommendation. The gold join identifies supporting article versions, not all acceptable evidence. No extrapolation to full source streams outside this release. No GPU fits, COG model evaluations, or silicon changes.
+
+## Handoff
+Separate two earlier studies that both used the NEXUS-UTILITY-003 name: the supplied transcript archive (SHA-256 f38a4f7cf79cf804ff66e9865037f87c48f0c499785d20ba3aeb508ca03a79c6) is the frozen GRU memory horizon audit/continuation; the [VitaminC result](https://github.com/FPC-effortless/cdl-attention-experiment/blob/aa298913ee353464a1722c5aba1d76711258ac9e/research/nexus-utility-003/REPORT.md) is edit-flag screening. Neither measured actual COG correction.
+
+Next, pin a trained authentic COG backbone and answer interface. Hold out subject families before any model selection. Give frozen/retrieval-only and source-aware memory arms the same prefix and identical evidence/compute budgets. Score open answers with a locked alias policy both before and after source changes, stale-answer rates and retention on stable queries; use author answers only after prediction. Include oldest/newest evidence and changed/unchanged checks at each cutoff, plus source ambiguity, raw request latency and retained bytes. Report failure to answer before an update separately from incorrect revision. If candidate retrieval misses, report it separately; do not rescue an official score with gold evidence. Use matched retrieval as a baseline, not a new Nexus module.
