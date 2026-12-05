@@ -1,0 +1,704 @@
+{
+  "protocol": "Frozen COG-Liquid vs frozen matched GRU, train span head on SQuAD, lock before CLARK; open spans, top five selected without gold",
+  "squad_rows": [
+    3072,
+    384
+  ],
+  "clark_instances": 1518,
+  "clark_passages": 5077,
+  "torch": "2.10.0+cpu",
+  "tokenizer_sha256": "c29ef4977e083a50111db068f81bb8b71a28e9e394c5accf89d975e56b6b58b1",
+  "squad_sha256": "3527663986b8295af4f7fcdff1ba1ff3f72d07d61a20f487cb238a6ef92fd955",
+  "clark_hashes": {
+    "questions.csv": "76084745b92a26115b0459ae3cc09041fb16c88842518577d3b445744692fbeb",
+    "timestamp_to_questions.json": "979007bd115d271aec313defde0479f8e5b3622f90aa09ba7af496eeca228f40",
+    "external_sources.json": "7cced9f9757b46aa277e42da7df52a75b2e1196fdcc771d323178554ea7bc43b",
+    "property_to_results.csv": "36f333cc7106014f50406b85830dd6f1cbfd6b65d135ab30dd2b2ca94b07c51c"
+  },
+  "arms": {
+    "liquid-17-rank1": {
+      "checkpoint": "ae2a0ccfe1772f0a15bf4f0c12bccee6cfb92e60ca0ff91d9b38ea23df08dc65",
+      "head": "325198c0343e2b374d69028c2791170f52d2c52d47738579355d20cf90997dd3",
+      "squad_dev_loss": [
+        4.343542575836182,
+        4.251383225123088,
+        4.188269694646199,
+        4.139695962270101,
+        4.124420960744222,
+        4.095009883244832,
+        4.085409839948018,
+        4.053158680597941
+      ],
+      "best_epoch": 7,
+      "metrics": {
+        "all": {
+          "n": 1518,
+          "em": 27,
+          "literal_present": 472,
+          "em_literal": 27,
+          "paired_n": 1021,
+          "both": 12,
+          "before_correct": 15,
+          "stale": null
+        },
+        "first": {
+          "n": 497,
+          "em": 2,
+          "literal_present": 147,
+          "em_literal": 2,
+          "paired_n": 0,
+          "both": 0,
+          "before_correct": 0,
+          "stale": null
+        },
+        "changed": {
+          "n": 492,
+          "em": 13,
+          "literal_present": 170,
+          "em_literal": 13,
+          "paired_n": 492,
+          "both": 0,
+          "before_correct": 2,
+          "stale": 3
+        },
+        "stable": {
+          "n": 529,
+          "em": 12,
+          "literal_present": 155,
+          "em_literal": 12,
+          "paired_n": 529,
+          "both": 12,
+          "before_correct": 13,
+          "stale": null
+        }
+      }
+    },
+    "liquid-17-max_margin": {
+      "checkpoint": "ae2a0ccfe1772f0a15bf4f0c12bccee6cfb92e60ca0ff91d9b38ea23df08dc65",
+      "head": "325198c0343e2b374d69028c2791170f52d2c52d47738579355d20cf90997dd3",
+      "squad_dev_loss": [
+        4.343542575836182,
+        4.251383225123088,
+        4.188269694646199,
+        4.139695962270101,
+        4.124420960744222,
+        4.095009883244832,
+        4.085409839948018,
+        4.053158680597941
+      ],
+      "best_epoch": 7,
+      "metrics": {
+        "all": {
+          "n": 1518,
+          "em": 5,
+          "literal_present": 472,
+          "em_literal": 5,
+          "paired_n": 1021,
+          "both": 1,
+          "before_correct": 2,
+          "stale": null
+        },
+        "first": {
+          "n": 497,
+          "em": 0,
+          "literal_present": 147,
+          "em_literal": 0,
+          "paired_n": 0,
+          "both": 0,
+          "before_correct": 0,
+          "stale": null
+        },
+        "changed": {
+          "n": 492,
+          "em": 4,
+          "literal_present": 170,
+          "em_literal": 4,
+          "paired_n": 492,
+          "both": 0,
+          "before_correct": 0,
+          "stale": 2
+        },
+        "stable": {
+          "n": 529,
+          "em": 1,
+          "literal_present": 155,
+          "em_literal": 1,
+          "paired_n": 529,
+          "both": 1,
+          "before_correct": 2,
+          "stale": null
+        }
+      }
+    },
+    "gru-17-rank1": {
+      "checkpoint": "1c0b35c00bb1fea80239c1284476f8290510fab6aad6a3b23bdaa6816923d598",
+      "head": "09f47261b8e51f1a62f9c9416f45f366306407825063db0c406bb5676720bae8",
+      "squad_dev_loss": [
+        4.305966297785441,
+        4.208623886108398,
+        4.128434658050537,
+        4.101981282234192,
+        4.093278169631958,
+        4.041010459264119,
+        4.008063077926636,
+        4.020167112350464
+      ],
+      "best_epoch": 6,
+      "metrics": {
+        "all": {
+          "n": 1518,
+          "em": 17,
+          "literal_present": 472,
+          "em_literal": 17,
+          "paired_n": 1021,
+          "both": 7,
+          "before_correct": 12,
+          "stale": null
+        },
+        "first": {
+          "n": 497,
+          "em": 5,
+          "literal_present": 147,
+          "em_literal": 5,
+          "paired_n": 0,
+          "both": 0,
+          "before_correct": 0,
+          "stale": null
+        },
+        "changed": {
+          "n": 492,
+          "em": 5,
+          "literal_present": 170,
+          "em_literal": 5,
+          "paired_n": 492,
+          "both": 0,
+          "before_correct": 5,
+          "stale": 4
+        },
+        "stable": {
+          "n": 529,
+          "em": 7,
+          "literal_present": 155,
+          "em_literal": 7,
+          "paired_n": 529,
+          "both": 7,
+          "before_correct": 7,
+          "stale": null
+        }
+      }
+    },
+    "gru-17-max_margin": {
+      "checkpoint": "1c0b35c00bb1fea80239c1284476f8290510fab6aad6a3b23bdaa6816923d598",
+      "head": "09f47261b8e51f1a62f9c9416f45f366306407825063db0c406bb5676720bae8",
+      "squad_dev_loss": [
+        4.305966297785441,
+        4.208623886108398,
+        4.128434658050537,
+        4.101981282234192,
+        4.093278169631958,
+        4.041010459264119,
+        4.008063077926636,
+        4.020167112350464
+      ],
+      "best_epoch": 6,
+      "metrics": {
+        "all": {
+          "n": 1518,
+          "em": 2,
+          "literal_present": 472,
+          "em_literal": 2,
+          "paired_n": 1021,
+          "both": 0,
+          "before_correct": 2,
+          "stale": null
+        },
+        "first": {
+          "n": 497,
+          "em": 2,
+          "literal_present": 147,
+          "em_literal": 2,
+          "paired_n": 0,
+          "both": 0,
+          "before_correct": 0,
+          "stale": null
+        },
+        "changed": {
+          "n": 492,
+          "em": 0,
+          "literal_present": 170,
+          "em_literal": 0,
+          "paired_n": 492,
+          "both": 0,
+          "before_correct": 1,
+          "stale": 1
+        },
+        "stable": {
+          "n": 529,
+          "em": 0,
+          "literal_present": 155,
+          "em_literal": 0,
+          "paired_n": 529,
+          "both": 0,
+          "before_correct": 1,
+          "stale": null
+        }
+      }
+    },
+    "liquid-29-rank1": {
+      "checkpoint": "f246d4016b0d62bbdd6595f798c83964f54eb3cac2a34e4f9d1276d070a77376",
+      "head": "5bc59ea49da6f184e64172e8762265ac20acf5671c017ca83699a081a8d2dd94",
+      "squad_dev_loss": [
+        4.298508405685425,
+        4.249269008636475,
+        4.182569662729899,
+        4.1747682094573975,
+        4.136749903361003,
+        4.127626379330953,
+        4.094687223434448,
+        4.0722538232803345
+      ],
+      "best_epoch": 7,
+      "metrics": {
+        "all": {
+          "n": 1518,
+          "em": 8,
+          "literal_present": 472,
+          "em_literal": 8,
+          "paired_n": 1021,
+          "both": 1,
+          "before_correct": 1,
+          "stale": null
+        },
+        "first": {
+          "n": 497,
+          "em": 0,
+          "literal_present": 147,
+          "em_literal": 0,
+          "paired_n": 0,
+          "both": 0,
+          "before_correct": 0,
+          "stale": null
+        },
+        "changed": {
+          "n": 492,
+          "em": 7,
+          "literal_present": 170,
+          "em_literal": 7,
+          "paired_n": 492,
+          "both": 0,
+          "before_correct": 0,
+          "stale": 2
+        },
+        "stable": {
+          "n": 529,
+          "em": 1,
+          "literal_present": 155,
+          "em_literal": 1,
+          "paired_n": 529,
+          "both": 1,
+          "before_correct": 1,
+          "stale": null
+        }
+      }
+    },
+    "liquid-29-max_margin": {
+      "checkpoint": "f246d4016b0d62bbdd6595f798c83964f54eb3cac2a34e4f9d1276d070a77376",
+      "head": "5bc59ea49da6f184e64172e8762265ac20acf5671c017ca83699a081a8d2dd94",
+      "squad_dev_loss": [
+        4.298508405685425,
+        4.249269008636475,
+        4.182569662729899,
+        4.1747682094573975,
+        4.136749903361003,
+        4.127626379330953,
+        4.094687223434448,
+        4.0722538232803345
+      ],
+      "best_epoch": 7,
+      "metrics": {
+        "all": {
+          "n": 1518,
+          "em": 8,
+          "literal_present": 472,
+          "em_literal": 8,
+          "paired_n": 1021,
+          "both": 2,
+          "before_correct": 2,
+          "stale": null
+        },
+        "first": {
+          "n": 497,
+          "em": 0,
+          "literal_present": 147,
+          "em_literal": 0,
+          "paired_n": 0,
+          "both": 0,
+          "before_correct": 0,
+          "stale": null
+        },
+        "changed": {
+          "n": 492,
+          "em": 6,
+          "literal_present": 170,
+          "em_literal": 6,
+          "paired_n": 492,
+          "both": 0,
+          "before_correct": 0,
+          "stale": 2
+        },
+        "stable": {
+          "n": 529,
+          "em": 2,
+          "literal_present": 155,
+          "em_literal": 2,
+          "paired_n": 529,
+          "both": 2,
+          "before_correct": 2,
+          "stale": null
+        }
+      }
+    },
+    "gru-29-rank1": {
+      "checkpoint": "56ef0e206e86970fe53ae8d27eb75ef545e1c445f829563ab710d441c714ae9c",
+      "head": "8b8d0acd1099363e68fa4fe59c9f14893136f06b5e8b34857aade5441994a104",
+      "squad_dev_loss": [
+        4.293310721715291,
+        4.227505882581075,
+        4.133449753125508,
+        4.1248224178949995,
+        4.079389293988545,
+        4.0641733805338545,
+        4.010902643203735,
+        3.9992266496022544
+      ],
+      "best_epoch": 7,
+      "metrics": {
+        "all": {
+          "n": 1518,
+          "em": 19,
+          "literal_present": 472,
+          "em_literal": 19,
+          "paired_n": 1021,
+          "both": 7,
+          "before_correct": 15,
+          "stale": null
+        },
+        "first": {
+          "n": 497,
+          "em": 7,
+          "literal_present": 147,
+          "em_literal": 7,
+          "paired_n": 0,
+          "both": 0,
+          "before_correct": 0,
+          "stale": null
+        },
+        "changed": {
+          "n": 492,
+          "em": 5,
+          "literal_present": 170,
+          "em_literal": 5,
+          "paired_n": 492,
+          "both": 0,
+          "before_correct": 7,
+          "stale": 5
+        },
+        "stable": {
+          "n": 529,
+          "em": 7,
+          "literal_present": 155,
+          "em_literal": 7,
+          "paired_n": 529,
+          "both": 7,
+          "before_correct": 8,
+          "stale": null
+        }
+      }
+    },
+    "gru-29-max_margin": {
+      "checkpoint": "56ef0e206e86970fe53ae8d27eb75ef545e1c445f829563ab710d441c714ae9c",
+      "head": "8b8d0acd1099363e68fa4fe59c9f14893136f06b5e8b34857aade5441994a104",
+      "squad_dev_loss": [
+        4.293310721715291,
+        4.227505882581075,
+        4.133449753125508,
+        4.1248224178949995,
+        4.079389293988545,
+        4.0641733805338545,
+        4.010902643203735,
+        3.9992266496022544
+      ],
+      "best_epoch": 7,
+      "metrics": {
+        "all": {
+          "n": 1518,
+          "em": 11,
+          "literal_present": 472,
+          "em_literal": 11,
+          "paired_n": 1021,
+          "both": 4,
+          "before_correct": 8,
+          "stale": null
+        },
+        "first": {
+          "n": 497,
+          "em": 2,
+          "literal_present": 147,
+          "em_literal": 2,
+          "paired_n": 0,
+          "both": 0,
+          "before_correct": 0,
+          "stale": null
+        },
+        "changed": {
+          "n": 492,
+          "em": 3,
+          "literal_present": 170,
+          "em_literal": 3,
+          "paired_n": 492,
+          "both": 0,
+          "before_correct": 2,
+          "stale": 2
+        },
+        "stable": {
+          "n": 529,
+          "em": 6,
+          "literal_present": 155,
+          "em_literal": 6,
+          "paired_n": 529,
+          "both": 4,
+          "before_correct": 6,
+          "stale": null
+        }
+      }
+    },
+    "liquid-43-rank1": {
+      "checkpoint": "ddf3040914b1a51686679336c3b81baba5ca26fc3f8c93aad72eb5b0248d8709",
+      "head": "166dd73da6f21658c701437973d7a73557383218e392bfa620b5a4616b8c1c4f",
+      "squad_dev_loss": [
+        4.251257419586182,
+        4.195441166559855,
+        4.151784896850586,
+        4.126075983047485,
+        4.124580939610799,
+        4.064212163289388,
+        4.05350661277771,
+        4.032142003377278
+      ],
+      "best_epoch": 7,
+      "metrics": {
+        "all": {
+          "n": 1518,
+          "em": 8,
+          "literal_present": 472,
+          "em_literal": 8,
+          "paired_n": 1021,
+          "both": 2,
+          "before_correct": 6,
+          "stale": null
+        },
+        "first": {
+          "n": 497,
+          "em": 4,
+          "literal_present": 147,
+          "em_literal": 4,
+          "paired_n": 0,
+          "both": 0,
+          "before_correct": 0,
+          "stale": null
+        },
+        "changed": {
+          "n": 492,
+          "em": 2,
+          "literal_present": 170,
+          "em_literal": 2,
+          "paired_n": 492,
+          "both": 0,
+          "before_correct": 4,
+          "stale": 2
+        },
+        "stable": {
+          "n": 529,
+          "em": 2,
+          "literal_present": 155,
+          "em_literal": 2,
+          "paired_n": 529,
+          "both": 2,
+          "before_correct": 2,
+          "stale": null
+        }
+      }
+    },
+    "liquid-43-max_margin": {
+      "checkpoint": "ddf3040914b1a51686679336c3b81baba5ca26fc3f8c93aad72eb5b0248d8709",
+      "head": "166dd73da6f21658c701437973d7a73557383218e392bfa620b5a4616b8c1c4f",
+      "squad_dev_loss": [
+        4.251257419586182,
+        4.195441166559855,
+        4.151784896850586,
+        4.126075983047485,
+        4.124580939610799,
+        4.064212163289388,
+        4.05350661277771,
+        4.032142003377278
+      ],
+      "best_epoch": 7,
+      "metrics": {
+        "all": {
+          "n": 1518,
+          "em": 0,
+          "literal_present": 472,
+          "em_literal": 0,
+          "paired_n": 1021,
+          "both": 0,
+          "before_correct": 0,
+          "stale": null
+        },
+        "first": {
+          "n": 497,
+          "em": 0,
+          "literal_present": 147,
+          "em_literal": 0,
+          "paired_n": 0,
+          "both": 0,
+          "before_correct": 0,
+          "stale": null
+        },
+        "changed": {
+          "n": 492,
+          "em": 0,
+          "literal_present": 170,
+          "em_literal": 0,
+          "paired_n": 492,
+          "both": 0,
+          "before_correct": 0,
+          "stale": 0
+        },
+        "stable": {
+          "n": 529,
+          "em": 0,
+          "literal_present": 155,
+          "em_literal": 0,
+          "paired_n": 529,
+          "both": 0,
+          "before_correct": 0,
+          "stale": null
+        }
+      }
+    },
+    "gru-43-rank1": {
+      "checkpoint": "4f4811f753ce3e00bae5cc27c68f8ad77028413cf5070e177be6b3596a5d94e9",
+      "head": "f0941d289b4228b717c6ad39d44fec7e52a816f7902149e7857b48ffbcda5504",
+      "squad_dev_loss": [
+        4.262373844782512,
+        4.191848278045654,
+        4.111685514450073,
+        4.06576132774353,
+        4.03686801592509,
+        4.007874091466268,
+        3.992489735285441,
+        3.9716830253601074
+      ],
+      "best_epoch": 7,
+      "metrics": {
+        "all": {
+          "n": 1518,
+          "em": 17,
+          "literal_present": 472,
+          "em_literal": 17,
+          "paired_n": 1021,
+          "both": 8,
+          "before_correct": 12,
+          "stale": null
+        },
+        "first": {
+          "n": 497,
+          "em": 6,
+          "literal_present": 147,
+          "em_literal": 6,
+          "paired_n": 0,
+          "both": 0,
+          "before_correct": 0,
+          "stale": null
+        },
+        "changed": {
+          "n": 492,
+          "em": 5,
+          "literal_present": 170,
+          "em_literal": 5,
+          "paired_n": 492,
+          "both": 2,
+          "before_correct": 6,
+          "stale": 1
+        },
+        "stable": {
+          "n": 529,
+          "em": 6,
+          "literal_present": 155,
+          "em_literal": 6,
+          "paired_n": 529,
+          "both": 6,
+          "before_correct": 6,
+          "stale": null
+        }
+      }
+    },
+    "gru-43-max_margin": {
+      "checkpoint": "4f4811f753ce3e00bae5cc27c68f8ad77028413cf5070e177be6b3596a5d94e9",
+      "head": "f0941d289b4228b717c6ad39d44fec7e52a816f7902149e7857b48ffbcda5504",
+      "squad_dev_loss": [
+        4.262373844782512,
+        4.191848278045654,
+        4.111685514450073,
+        4.06576132774353,
+        4.03686801592509,
+        4.007874091466268,
+        3.992489735285441,
+        3.9716830253601074
+      ],
+      "best_epoch": 7,
+      "metrics": {
+        "all": {
+          "n": 1518,
+          "em": 4,
+          "literal_present": 472,
+          "em_literal": 4,
+          "paired_n": 1021,
+          "both": 0,
+          "before_correct": 2,
+          "stale": null
+        },
+        "first": {
+          "n": 497,
+          "em": 2,
+          "literal_present": 147,
+          "em_literal": 2,
+          "paired_n": 0,
+          "both": 0,
+          "before_correct": 0,
+          "stale": null
+        },
+        "changed": {
+          "n": 492,
+          "em": 1,
+          "literal_present": 170,
+          "em_literal": 1,
+          "paired_n": 492,
+          "both": 0,
+          "before_correct": 2,
+          "stale": 2
+        },
+        "stable": {
+          "n": 529,
+          "em": 1,
+          "literal_present": 155,
+          "em_literal": 1,
+          "paired_n": 529,
+          "both": 0,
+          "before_correct": 0,
+          "stale": null
+        }
+      }
+    }
+  }
+}
