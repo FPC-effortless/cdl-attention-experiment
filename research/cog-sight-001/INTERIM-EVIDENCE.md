@@ -1,0 +1,17 @@
+# COG-SIGHT evidence update — 2026-12-06
+Original workflow 47671171184, commit a5e62375395f1047e8feb9465a29db2125356d18. All three relational seeds completed 10 epochs x 2501 training images (25010 presentations each), 2510 validation images. Active parameters 171809.
+Seed 17/29/43 mAP50 fractions .005541270873476877/.010638241681395304/.005705910418897496; training s 250.279895322/251.954013695/164.609449854; model-only median ms 4.0312035/4.142804/2.586247. Ungated seeds 17/29 .004944752979847056/.0063083800041522755. Very poor absolute detection; no promotion.
+Original archived predictions, independent offline diagnostics (all 6307 nondifficult objects in each seed). Top64 class-agnostic IoU50 coverage counts 3285/3487/3564 approximately (use fractions below and raw audit records for exact values). Coverage fractions .5208498493737117/.5528777548755351/.5650864119232599; predicted person counts 158035/152556/151268 out of 160640 each; conditional class accuracy after one-to-one IoU matching .349648210461915/.348039215686275/.358453288173864. Size bins (<.02, .02–.15, >=.15 normalized area) counts 1290/2580/2437. Covered counts per seed small 0/16/18, medium 978/1231/1265, large 2307/2240/2281. Oracle association is scorer only, not model input.
+Frozen audit workflow 47672983988 all 3 succeeded. Original mAP reproduced exactly in each seed. Native/zero/permute/mean/cross_image fractions:
+17 .005541270873476877/.0036009253191493424/.005557786032962744/.005546182603629917/.005523232740192513
+29 .010638241681395304/.0026498239055809778/.006247258749672647/.006425854098856392/.006326277040412968
+43 .005705910418897496/.007213347043929859/.003520201545485679/.003537552722467435/.0016495500495758025
+Effective slots span 18.8–29.5 out of 32; write/read entropies high. Memory effects inconsistent: zero improves 43; permutation/mean essentially unchanged 17. No demonstrated robust semantic binding. Zero retains projection bias. No training/weight changes in audit. 
+COG-SIGHT-002 objective-only (factorized and balanced) new six fits workflow 47673474295 queued. Frozen architecture, same training schedule and scorer; assignment and score ranking also change, so not isolated training-loss-only comparison. No protected test. Need subsequent independent confirmation. Mirage and remaining original controls not yet complete.
+Walsh language experiment 47670802941: all 3 native, Walsh, band, dense-small seeds now complete. Validation BPB by 17/29/43:
+native 2.6659913607760783/2.6560579486515237/2.6477112154041116
+Walsh 3.0392887515216445/3.0174506180881715/3.0288095341931416
+band 3.0168298564227234/3.039182985525679/3.0384350832476894
+dense-small 3.050299583287615/3.0333777472195456/3.0366904361217273.
+No compressed arm meets 1% native loss gate. Walsh mean marginally better than band, not every seed; no justified basis-specific advantage. All three attention comparisons pending at this snapshot. Hosted CPU variance; no full GPU campaign.
+Previously archived native17/29 and Walsh17; this turn archived five additional language and four visual originals in both private Drive and library. Remaining newer artifacts require archive. Joint research index inaccessible.
