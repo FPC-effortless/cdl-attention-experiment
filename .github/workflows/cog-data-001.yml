@@ -28,9 +28,13 @@ jobs:
       - run: python -m unittest -v
       - run: python -m py_compile build.py
   upstream-probe:
-    if: github.event_name == 'workflow_dispatch' && inputs.upstream_probe
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.upstream_probe)
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_DISABLE_PROGRESS_BARS: '1'
+      HF_DATASETS_DISABLE_PROGRESS_BARS: '1'
     defaults:
       run:
         working-directory: research/cog-data-001
