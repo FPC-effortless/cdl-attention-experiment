@@ -1,0 +1,18 @@
+# COG-LM-WHOLE-PASSAGES-001
+
+The two 17M models in [FOUNDATION-002](FOUNDATION-002.md) got better at predicting WikiText yet neither could freely complete any of the 256 selected held-out endings. This experiment trains the existing language models on more useful real-text passages rather than adding a reader, changing routing, or inserting a supervised fact slot.
+
+## Locked design before GPU training
+
+Keep the original 17M native COG and cached Transformer architectures, 257-symbol byte vocabulary and ordinary next-byte loss. Resume each exact model-plus-AdamW checkpoint (optimizer counter 4,200). Use the same 1,440-update draw, batch 8 and context 768 bytes, for 8,847,360 further next-byte targets per arm. Alternate arms at paired evaluation milestones (0, 240, 720, 1,440). Learning rate decays from 4e-5 to 2e-5. A batch has two contiguous WikiText windows with natural repeated names separated by 160–500 bytes, five ordinary WikiText windows, and one genuine DWIE news window. The 591 admitted DWIE training articles are a filtered official-train subset from the pinned local rebuild; no labels or templates are part of the training objective. All selected model windows stay inside source articles and exact (article, offset) starts from the two recent continuation draws are excluded. This is matched data exposure, not matched wall time, and does not on its own isolate sampling from compute or mixed-domain exposure.
+
+Primary measure: generate the original final word without being given it. One case per article on 64 admitted DWIE development articles, disjoint from the DWIE training fold. The conditions are genuine prefix, equal-length unrelated text with identical final 96 bytes, and those 96 bytes alone. Zero common normalized 13-word sequences between genuine prompt+target and the scanned 28,569-article WikiText pool plus the 591 DWIE training articles; this does not certify absence of paraphrases or overlap with GPT-2 pretraining. Both byte models and the GPT-2 control see the same aligned Unicode text. Require ≥8/64 exact with genuine earlier text and ≥6/64 absolute gain over both controls. Treat this as a development screen; no official TEST accessed, no claim that repeated-word completions establish conversational coherence or factual correction. Preserve WikiText development BPB as a regression check.
+
+## Executed controls
+
+- GPT-2 positive control: **17/64 genuine, 3/64 unrelated, 5/64 local**. Paired genuine gains +14 and +12 cases respectively. GPT-2 has 124.4M weights and different data/tokenization; it qualifies the screen and is not an equal-budget architectural comparison.
+- No new scientific training fit or GPU update was verified at staging. Do not substitute engineering smoke results for a training outcome.
+
+[Hash-pinned code and protocol](https://github.com/FPC-effortless/cdl-attention-experiment/tree/1a4aec976d84aecb20f392ab9de671c724d04768/research/cog-lm-slot-read-001/grounded): `whole_passages.py`, `whole_passages_data.py`, `freeze_whole_passages.py`, `whole_passages_reference.py`, `whole-passages-manifest.json`. The manifest binds the ordered IDs, data digests, panel, draw, and acceptance rule. Use `python whole_passages.py --dwie whole-passages-dwie-train.jsonl --panel whole-passages-panel-private.json --manifest whole-passages-manifest.json --packed <pinned-wiki-dir> --parents <exact-parents-dir> --out <output> --cache <durable-cache> --device cuda`. Do not start duplicate jobs or resume from the inference-only exports.
+
+Raw text, exact model states, raw score files and the runnable input bundle are not published in this repository.
