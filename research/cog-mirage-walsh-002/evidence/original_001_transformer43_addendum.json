@@ -1,0 +1,88 @@
+{
+  "schema": "original-001-successful-log-addendum-v1",
+  "job_id": 146149269537,
+  "job_status": "completed",
+  "job_conclusion": "success",
+  "run_id": 47670802941,
+  "job_url": "https://github.com/FPC-effortless/cdl-attention-experiment/actions/runs/47670802941/job/146149269537",
+  "source_head_sha": "b9d7b907680e57532db0bbe906015d4c9f150cf2",
+  "source_pin_present_in_checkout_log": true,
+  "dataset_revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+  "dataset_pin_present_in_command": true,
+  "final_json_records": [
+    {
+      "mode": "transformer",
+      "seed": 43,
+      "targets": 2097152,
+      "sample_sha256": "9dc4ca8682237f729dcd00c1d6f4923074f63b494104477977bc07cf7e801efd",
+      "training_s": 172.48859797999975,
+      "training_targets_per_s": 12158.20653979208,
+      "best_step": 1024,
+      "validation_bpb": 2.920332220019177,
+      "latency": [
+        {
+          "context": 128,
+          "prefill_ms_samples": [
+            3.72788900000387,
+            3.689141999984713,
+            3.6459869999703187,
+            3.6723360000223693,
+            3.6612490000038633
+          ],
+          "decode_ms_per_token_samples": [
+            0.7997346875008304,
+            0.8034800312497481,
+            0.8150552500012509,
+            0.7962494687507871,
+            0.8023758437509798
+          ],
+          "prefill_ms_median": 3.6723360000223693,
+          "decode_ms_per_token_median": 0.8023758437509798,
+          "state_bytes": 131104
+        },
+        {
+          "context": 512,
+          "prefill_ms_samples": [
+            13.216148000026351,
+            13.35942299999715,
+            13.131640000040079,
+            13.254566000000523,
+            13.157780000028652
+          ],
+          "decode_ms_per_token_samples": [
+            0.8721085937484219,
+            0.8605873749996107,
+            0.8553249062490664,
+            0.8543290625002697,
+            0.8509768124991268
+          ],
+          "prefill_ms_median": 13.216148000026351,
+          "decode_ms_per_token_median": 0.8553249062490664,
+          "state_bytes": 524320
+        },
+        {
+          "context": 1024,
+          "prefill_ms_samples": [
+            32.415448999984164,
+            27.650839000045835,
+            27.48919600003319,
+            27.425691000019015,
+            27.464599000040835
+          ],
+          "decode_ms_per_token_samples": [
+            0.9482020312496786,
+            0.9365011562501024,
+            0.9248273124988771,
+            0.9220969687504521,
+            0.9243829062501874
+          ],
+          "prefill_ms_median": 27.48919600003319,
+          "decode_ms_per_token_median": 0.9248273124988771,
+          "state_bytes": 1048608
+        }
+      ],
+      "peak_cuda_allocated_bytes": null
+    }
+  ],
+  "limitation": "Final metrics read from completed successful GitHub job log. Checkpoint bytes not downloaded or independently replayed."
+}
