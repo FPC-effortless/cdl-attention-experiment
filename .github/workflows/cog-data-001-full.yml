@@ -1,0 +1,57 @@
+name: COG-DATA-001 full corpus qualification
+on:
+  push:
+    branches: ['research/cog-data-001']
+    paths:
+      - '.github/workflows/cog-data-001-full.yml'
+permissions:
+  contents: read
+jobs:
+  materialize-and-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_DISABLE_PROGRESS_BARS: '1'
+      HF_DATASETS_DISABLE_PROGRESS_BARS: '1'
+      TOKENIZERS_PARALLELISM: 'false'
+      HF_HOME: ${{ runner.temp }}/cog-hf
+    defaults:
+      run:
+        working-directory: research/cog-data-001
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements-verified.txt
+      - name: Materialize full research corpus (ephemeral)
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/cog-receipts"
+          python build.py --out "$RUNNER_TEMP/cog-corpus" --pins revisions.json --acknowledge-research-only > "$RUNNER_TEMP/cog-build-private.log" 2>&1 || {
+            echo "Build failed; raw error log intentionally not published."
+            if test -f "$RUNNER_TEMP/cog-corpus/progress.json"; then cp "$RUNNER_TEMP/cog-corpus/progress.json" "$RUNNER_TEMP/cog-receipts/"; fi
+            if test -f "$RUNNER_TEMP/cog-corpus/manifest.json"; then cp "$RUNNER_TEMP/cog-corpus/manifest.json" "$RUNNER_TEMP/cog-receipts/"; fi
+            exit 1
+          }
+          cp "$RUNNER_TEMP/cog-corpus/manifest.json" "$RUNNER_TEMP/cog-receipts/"
+          cp revisions.json "$RUNNER_TEMP/cog-receipts/"
+          python -m pip freeze > "$RUNNER_TEMP/cog-receipts/environment.txt"
+      - name: Independently audit exact integrity
+        shell: bash
+        run: |
+          python audit.py "$RUNNER_TEMP/cog-corpus" --report "$RUNNER_TEMP/cog-receipts/audit.json" > "$RUNNER_TEMP/cog-audit-private.log" 2>&1 || { echo "Audit failed; raw error log intentionally not published."; exit 1; }
+          cat "$RUNNER_TEMP/cog-audit-private.log"
+      - name: Retain only aggregate receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cog-data-001-aggregate-receipts
+          path: ${{ runner.temp }}/cog-receipts/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Delete temporary dataset and logs
+        if: always()
+        shell: bash
+        run: rm -rf "$RUNNER_TEMP/cog-corpus" "$RUNNER_TEMP/cog-hf" "$RUNNER_TEMP/cog-build-private.log" "$RUNNER_TEMP/cog-audit-private.log"
