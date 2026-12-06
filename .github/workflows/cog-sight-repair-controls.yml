@@ -1,0 +1,36 @@
+name: COG SIGHT factorized objective matched controls
+on:
+  push:
+    branches: [research/cog-sight-001]
+    paths: ['.github/workflows/cog-sight-repair-controls.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  control:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        mode: [local, attention]
+        seed: [17, 29, 43]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install numpy==1.26.4 scipy==1.15.3 pillow==11.2.1
+      - run: |
+          OUT=runs/factorized-${{ matrix.mode }}-${{ matrix.seed }}
+          python research/cog-sight-001/repair_objective.py --objective factorized --mode ${{ matrix.mode }} --seed ${{ matrix.seed }} --device cpu --epochs 10 --out "$OUT"
+          python research/cog-sight-001/audit_detection.py --pred "$OUT/final.json" --out "$OUT/localization.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sight-factorized-${{ matrix.mode }}-${{ matrix.seed }}
+          path: runs/
+          retention-days: 90
