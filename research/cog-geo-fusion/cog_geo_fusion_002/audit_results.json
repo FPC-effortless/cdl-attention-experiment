@@ -1,0 +1,104 @@
+{
+  "device": "CPU",
+  "torch": "2.10.0+cpu",
+  "source": "real Python source bytes; untrained engineering audit, not LM evaluation",
+  "runs": [
+    {
+      "seed": 17,
+      "native_params": 1077504,
+      "fusion_params": 1086930,
+      "state_bytes": 4004,
+      "native_state_bytes": 3104,
+      "resume_max_error": 5.066394805908203e-07,
+      "single_byte_max_error": 5.21540641784668e-07,
+      "serialized_resume_error": 0.0,
+      "causal_prefix_error": 0.0,
+      "deep_to_shallow_side_change": 0.13719795644283295,
+      "local_shallow_side_change": 0.0,
+      "final_logit_change": 0.08275659382343292,
+      "disabled_bus_vs_native_error": 5.960464477539062e-07,
+      "cpu_latency": {
+        "native_prefill_512": {
+          "median_ms": 22.004484,
+          "min_ms": 21.305182,
+          "repetitions": 5
+        },
+        "cross_prefill_512": {
+          "median_ms": 73.224776,
+          "min_ms": 70.192108,
+          "repetitions": 5
+        },
+        "geo_prefill_512": {
+          "median_ms": 69.917733,
+          "min_ms": 69.145447,
+          "repetitions": 5
+        },
+        "native_decode": {
+          "median_ms": 1.838969,
+          "min_ms": 1.637931,
+          "repetitions": 15
+        },
+        "cross_decode_noncommit": {
+          "median_ms": 2.108114,
+          "min_ms": 1.846018,
+          "repetitions": 15
+        },
+        "geo_decode_noncommit": {
+          "median_ms": 2.222399,
+          "min_ms": 1.813872,
+          "repetitions": 15
+        },
+        "geo_decode_commit": {
+          "median_ms": 2.684639,
+          "min_ms": 2.206039,
+          "repetitions": 15
+        }
+      },
+      "deep_publisher_gradient_norms": {
+        "publish": 0.028781086206436157,
+        "route": 7.23292978364043e-05,
+        "admit": 0.0015467701014131308
+      }
+    },
+    {
+      "seed": 29,
+      "native_params": 1077504,
+      "fusion_params": 1086930,
+      "state_bytes": 4004,
+      "native_state_bytes": 3104,
+      "resume_max_error": 5.960464477539062e-07,
+      "single_byte_max_error": 5.364418029785156e-07,
+      "serialized_resume_error": 0.0,
+      "causal_prefix_error": 0.0,
+      "deep_to_shallow_side_change": 0.09627872705459595,
+      "local_shallow_side_change": 0.0,
+      "final_logit_change": 0.06365301460027695,
+      "disabled_bus_vs_native_error": 4.76837158203125e-07,
+      "deep_publisher_gradient_norms": {
+        "publish": 0.03293168544769287,
+        "route": 0.00014813295274507254,
+        "admit": 0.002091104630380869
+      }
+    },
+    {
+      "seed": 43,
+      "native_params": 1077504,
+      "fusion_params": 1086930,
+      "state_bytes": 4004,
+      "native_state_bytes": 3104,
+      "resume_max_error": 4.917383193969727e-07,
+      "single_byte_max_error": 5.364418029785156e-07,
+      "serialized_resume_error": 0.0,
+      "causal_prefix_error": 0.0,
+      "deep_to_shallow_side_change": 0.10454761236906052,
+      "local_shallow_side_change": 0.0,
+      "final_logit_change": 0.07574090361595154,
+      "disabled_bus_vs_native_error": 5.066394805908203e-07,
+      "deep_publisher_gradient_norms": {
+        "publish": 0.037789236754179,
+        "route": 8.101727871689945e-05,
+        "admit": 0.0020984159782528877
+      }
+    }
+  ]
+}
