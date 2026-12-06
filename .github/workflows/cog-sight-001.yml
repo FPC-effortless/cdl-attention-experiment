@@ -1,0 +1,58 @@
+name: COG SIGHT real VOC and Mirage
+on:
+  push:
+    branches: [research/cog-sight-001]
+    paths: ['.github/workflows/cog-sight-001.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        mode: [relational, ungated, local, attention]
+        seed: [17, 29, 43]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install numpy==1.26.4 scipy==1.15.3 pillow==11.2.1
+      - run: python research/cog-sight-001/train.py --mode ${{ matrix.mode }} --seed ${{ matrix.seed }} --device cpu --epochs 10 --out runs/${{ matrix.mode }}-${{ matrix.seed }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sight-${{ matrix.mode }}-${{ matrix.seed }}
+          path: runs/
+          retention-days: 90
+  mirage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install numpy==1.26.4 scipy==1.15.3 pillow==11.2.1 cactus-compute
+          pip freeze > environment.txt
+          curl --fail --location --retry 3 -o mirage.cact https://huggingface.co/Cactus-Compute/mirage/resolve/76c1e9e53381aca8fc3843c636216c96ff220122/mirage.cact
+      - run: python research/cog-sight-001/compare_mirage.py --weights mirage.cact --out runs/mirage
+        env:
+          CACTUS_TELEMETRY: '0'
+          DO_NOT_TRACK: '1'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sight-mirage
+          path: |
+            runs/
+            environment.txt
+          retention-days: 90
