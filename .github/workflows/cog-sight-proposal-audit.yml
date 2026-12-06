@@ -1,0 +1,42 @@
+name: COG SIGHT frozen proposal ranking audit
+on:
+  push:
+    branches: [research/cog-sight-001]
+    paths: ['.github/workflows/cog-sight-proposal-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        scale: [coarse, pyramid]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install numpy==1.26.4 scipy==1.15.3 pillow==11.2.1
+      - uses: actions/download-artifact@v4
+        with:
+          name: sight-pyramid-${{ matrix.scale }}-relational-17
+          run-id: 47675454755
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: frozen
+      - run: |
+          CK=$(find frozen -name best.pt)
+          test -f "$CK"
+          python research/cog-sight-001/audit_proposals.py --checkpoint "$CK" --scale ${{ matrix.scale }} --out audit/result.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sight-proposal-audit-${{ matrix.scale }}-17
+          path: audit/
+          retention-days: 90
