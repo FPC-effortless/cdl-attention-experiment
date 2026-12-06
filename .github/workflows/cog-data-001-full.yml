@@ -31,6 +31,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/cog-receipts"
           python build.py --out "$RUNNER_TEMP/cog-corpus" --pins revisions.json --acknowledge-research-only > "$RUNNER_TEMP/cog-build-private.log" 2>&1 || {
             echo "Build failed; raw error log intentionally not published."
+            if test -f "$RUNNER_TEMP/cog-corpus/failure.json"; then cp "$RUNNER_TEMP/cog-corpus/failure.json" "$RUNNER_TEMP/cog-receipts/"; cat "$RUNNER_TEMP/cog-receipts/failure.json"; fi
             if test -f "$RUNNER_TEMP/cog-corpus/progress.json"; then cp "$RUNNER_TEMP/cog-corpus/progress.json" "$RUNNER_TEMP/cog-receipts/"; fi
             if test -f "$RUNNER_TEMP/cog-corpus/manifest.json"; then cp "$RUNNER_TEMP/cog-corpus/manifest.json" "$RUNNER_TEMP/cog-receipts/"; fi
             exit 1
