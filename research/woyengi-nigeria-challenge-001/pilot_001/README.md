@@ -2,6 +2,8 @@
 
 Prepared 6 December 2026. **Frozen inference pilot; consult execution receipts and the results report for observed status. No training or Woyengi model win is implied.**
 
+The [execution checkpoint](EXECUTION_STATUS.md) records the latest reviewed operational state: submitted and still queued at 12:44 WAT on 6 December, with no completed baseline outputs. Subsequent timestamped receipts may be newer.
+
 ## Submitted execution
 
 Kaggle accepted the job at **11:25:56 UTC on 6 December 2026** as kernel `150011758`, version **1**, under `eweewee2/woyengi-nigeria-pilot-001-20261206-38f6e325e715`. Exact saved-source and private GPU metadata reconciliation passed. The [launch receipt](kaggle_prepared/LAUNCH_RECEIPT.json) records acceptance; subsequent timestamped status observations record progress. Acceptance is not evidence that inference completed.
