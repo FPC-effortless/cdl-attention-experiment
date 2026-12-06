@@ -1,0 +1,43 @@
+name: COG SIGHT frozen memory and localization audit
+on:
+  push:
+    branches: [research/cog-sight-001]
+    paths: ['.github/workflows/cog-sight-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        seed: [17, 29, 43]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install numpy==1.26.4 scipy==1.15.3 pillow==11.2.1
+      - uses: actions/download-artifact@v4
+        with:
+          name: sight-relational-${{ matrix.seed }}
+          run-id: 47671171184
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: frozen
+      - run: |
+          CK=$(find frozen -name best.pt)
+          test -f "$CK"
+          python research/cog-sight-001/diagnose_workspace.py --checkpoint "$CK" --device cpu --out audit/workspace
+          python research/cog-sight-001/audit_detection.py --pred "$(find frozen -name final.json)" --out audit/localization.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sight-audit-${{ matrix.seed }}
+          path: audit/
+          retention-days: 90
