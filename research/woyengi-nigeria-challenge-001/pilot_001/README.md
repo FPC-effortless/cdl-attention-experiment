@@ -2,7 +2,7 @@
 
 Prepared 6 December 2026. **Frozen inference pilot; consult execution receipts and the results report for observed status. No training or Woyengi model win is implied.**
 
-The [execution checkpoint](EXECUTION_STATUS.md) records the latest reviewed operational state: submitted and still queued at 13:18 WAT on 6 December, with no completed baseline outputs. The scheduled recovery watch paused after its environment could not reach Kaggle; current live-session recovery reads succeed. Subsequent timestamped receipts may be newer.
+The [execution checkpoint](EXECUTION_STATUS.md) records a last observed queued original and a now unknown current provider state. No model outputs have been recovered or verified. MoLab CUDA discovery succeeded, but the operator did not start fallback inference. The later interruption left current resource and shutdown states unverified. The dedicated recovery watch remains paused.
 
 ## Submitted execution
 
@@ -45,7 +45,7 @@ The Qwen repository label and Hub parameter metadata differ. Use observed unique
 
 Execution outputs, analysis and a results report will be added after recovery. A build receipt with `submitted: false` describes the build-time fact; later launch receipts are the authority for submission state.
 
-The separately prepared [interactive MoLab fallback](molab/) preserves the frozen inputs and runner. It requires sign-in, a qualified free GPU, and evidence that the original attempt is terminal and cannot supply usable outputs. It does not resubmit or modify Kaggle. The fallback has not run; its timing would belong to the observed MoLab GPU.
+The separately prepared [interactive MoLab fallback](molab/) preserves the frozen inputs and runner. Sign-in, notebook creation and CUDA device discovery were observed, but fallback inference was not started. Current GPU allocation is unknown and must be requalified. The original attempt must first be reconciled and its outputs assessed; any fallback timing would belong to the observed MoLab GPU.
 
 ## Interpretation rules
 

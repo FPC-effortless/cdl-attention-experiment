@@ -8,7 +8,7 @@
 
 The pilot's [data plan](pilot_001/PILOT_DATA_PLAN.md), [acquisition manifest](pilot_001/acquisition_manifest.json), [model pins](pilot_001/model_pins.json), and [launch runbook](pilot_001/KAGGLE_RUNBOOK.md) preserve its inputs and limits. AfriXNLI was excluded before inference because its upstream licence conflicts with its dataset metadata. Training and COG comparisons remain separate, unperformed stages.
 
-The [latest execution checkpoint](pilot_001/EXECUTION_STATUS.md) records the queued original and its zero-output recovery reads. The scheduled watch paused because its execution environment could not reach Kaggle. A separate [interactive MoLab notebook](pilot_001/molab/) preserves the same pinned inputs and runner, but requires sign-in, qualified free hardware, and a terminal original without usable results before fallback inference.
+The [latest execution checkpoint](pilot_001/EXECUTION_STATUS.md) separates the original job's last observed queued state from its now unknown current state. The recovery watch remains paused. A separate [interactive MoLab notebook](pilot_001/molab/) was created and passed CUDA device discovery on an RTX PRO 6000, but no fallback inference was started. The interrupted Kaggle browser sign-in and subsequent loss of the temporary execution connection prevented a fresh provider check or verified MoLab shutdown. Baseline outputs remain unrecovered. A terminal original without usable results and fresh hardware qualification are required before fallback inference.
 
 ## First adapter preparation
 

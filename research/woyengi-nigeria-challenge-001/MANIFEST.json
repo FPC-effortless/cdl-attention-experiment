@@ -1,10 +1,10 @@
 {
   "package": "WOYENGI-NIGERIA-CHALLENGE-001",
   "date": "2026-12-06",
-  "recorded_at_utc": "2026-12-06T12:18:52.944007+00:00",
-  "status": "baseline_queued_adapter_prepared_no_model_results",
+  "recorded_at_utc": "2026-12-06T23:45:24Z",
+  "status": "access_interrupted_current_provider_unknown_gpu_discovery_observed_no_verified_model_results",
   "model_training_performed": false,
-  "model_benchmarks_performed": false,
+  "model_benchmarks_performed": null,
   "engineering_tests_passed": 39,
   "engineering_test_components": {
     "starter_scorer": 10,
@@ -14,7 +14,7 @@
     "adapter_runner": 7
   },
   "constructed_launcher_checks_passed": 10,
-  "repository_parent_commit": "4b476361e8098c6372ca1717453ab3be8f890aa6",
+  "repository_parent_commit": "d42d702dd1904cc290c8cc61baee6d099e2279d8",
   "files": [
     {
       "path": "BASELINES.md",
@@ -42,9 +42,9 @@
     },
     {
       "path": "README.md",
-      "bytes": 13250,
-      "sha256": "4c004295b42ac03c50f479589ca414758a634511b4f79595906c1d3efbd19096",
-      "git_blob_sha1": "d55fc6b9e8fdf4978aa70b8369020dd0058a7628"
+      "bytes": 13477,
+      "sha256": "21c5b72b0ea9685165ca5fdf222c52a1232d509d3d5e385f9404bf0e1ff0cae7",
+      "git_blob_sha1": "daaaae6c194990e23e6514913af66c9dbe0a88b9"
     },
     {
       "path": "SCORING.md",
@@ -72,9 +72,9 @@
     },
     {
       "path": "pilot_001/EXECUTION_STATUS.md",
-      "bytes": 5859,
-      "sha256": "40c73907f850a6ded37d07d27d947175ac40c73a0346817a38468d7f82ed8041",
-      "git_blob_sha1": "e182511b40102df025b120dfe945eb55b3d551d8"
+      "bytes": 5395,
+      "sha256": "f9ba57d42aca1197c7f79b0a3f9c023ce43cb173df87afe28de76190ba4abe1e",
+      "git_blob_sha1": "2def66ffae755b05b2ac71aca2cab745761c53e6"
     },
     {
       "path": "pilot_001/KAGGLE_COMPATIBILITY_ADDENDUM.json",
@@ -95,6 +95,12 @@
       "git_blob_sha1": "d70c7c554a119165080990375cc7492dc02b0006"
     },
     {
+      "path": "pilot_001/OPERATOR_OBSERVATION_20261206.json",
+      "bytes": 4029,
+      "sha256": "c1dcf2fdfa4a55a48caaba9a36bd699fdbe5cd0eedfdc3ec075f7d832dab7c4e",
+      "git_blob_sha1": "95e9bcc9f594cdd14a57595ff310b43adb768342"
+    },
+    {
       "path": "pilot_001/PILOT_DATA_PLAN.md",
       "bytes": 9601,
       "sha256": "f9fd2c22c515dd6dc870cd8a4e1182aaac69c3e4438e4bcf92c4587ffb1f34f2",
@@ -102,9 +108,9 @@
     },
     {
       "path": "pilot_001/README.md",
-      "bytes": 5658,
-      "sha256": "6dab370500d453ab04f3ad6949bc471fcb8b85cfa80472b855c051361ecb8867",
-      "git_blob_sha1": "eb88706b192f11c90d14ceac59bf73ce71e1be71"
+      "bytes": 5739,
+      "sha256": "b3fc43c76984116e7be02b1e1de81f6be5fa55182a67aa461651ff994dec95db",
+      "git_blob_sha1": "a488bbefb7ce94f1df18277050ed4b448c4267c3"
     },
     {
       "path": "pilot_001/RECOVERY_WATCH_STATUS.json",
@@ -384,9 +390,9 @@
     },
     {
       "path": "pilot_001/molab/README.md",
-      "bytes": 10252,
-      "sha256": "e96cb1799e1ff6084c5f899cd4abb59c8990610e5e39c1c78d0e194e57517696",
-      "git_blob_sha1": "ed1e5fe787b37c76db18845a2cf14c1194e3bd95"
+      "bytes": 10633,
+      "sha256": "81d389a22b13c74060b61dd890abaeb2a4933732a5bc663f6fb16c12bdb1da42",
+      "git_blob_sha1": "2b955686c91d34bb4e60858363cbb8b08c6daa0e"
     },
     {
       "path": "pilot_001/molab/build_interactive.py",
@@ -688,14 +694,28 @@
     "driver_sha256": "6ced946d76e30b547a3fb078ee3c421e9e577182cbbd45f3d5ca756a35a83bf8",
     "exact_source_reconciled": true,
     "completion_verified": false,
-    "latest_reviewed_provider_status": "QUEUED"
+    "latest_reviewed_provider_status": "QUEUED",
+    "current_provider_status": "UNKNOWN",
+    "latest_reviewed_provider_status_is_historical": true
   },
-  "latest_reviewed_status_receipt": "pilot_001/kaggle_prepared/STATUS_AND_QUOTA_20261206T114416Z.json",
+  "latest_reviewed_status_receipt": "pilot_001/recoveries/version1_005/RECOVERY.json",
   "automatic_recovery_check": {
     "created": true,
     "cadence": "hourly",
     "window": "approximately24hours",
-    "additional_compute_authorized": false
+    "additional_compute_authorized": false,
+    "is_enabled": false,
+    "schedule_status": "paused",
+    "last_state_confirmed_by": "read-only automation connector"
   },
-  "preparation_review_sha256": "b324ea191027ac8e4bc2c29be7f2187b98f63274c6804e7a498a93ac4711628c"
+  "preparation_review_sha256": "b324ea191027ac8e4bc2c29be7f2187b98f63274c6804e7a498a93ac4711628c",
+  "model_benchmarks_performed_note": "The remote original may have progressed after the last successful read; no model outputs are recovered or verified.",
+  "verified_model_results_available": false,
+  "latest_operator_observation": "pilot_001/OPERATOR_OBSERVATION_20261206.json",
+  "molab": {
+    "cuda_discovery_observed": true,
+    "inference_started_by_operator": false,
+    "current_allocation_status": "UNKNOWN",
+    "shutdown_verified": false
+  }
 }

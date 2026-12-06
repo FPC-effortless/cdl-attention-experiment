@@ -5,10 +5,14 @@ public inputs as the accepted Kaggle attempt. It implements a separate MoLab
 execution wrapper. The Kaggle driver, metadata, launch records and original
 study contract are unchanged.
 
-**Prepared, not executed.** No MoLab notebook, account connection, GPU allocation,
-model download or inference is established by this package. The bundled admission
-template is deliberately non-admitting. A successful local lint or constructed
-check does not qualify the actual MoLab GPU or models.
+**Initialization executed; model inference not started by the operator.** A MoLab
+notebook was created and its CUDA discovery cell passed on an RTX PRO 6000 with
+94.97 GiB, PyTorch 2.11.0+cu130 and CUDA 13.0. This did not qualify NF4 model loading.
+The later interrupted Kaggle sign-in and unavailable execution connection left
+current GPU allocation and shutdown unverified. See the [execution checkpoint](../EXECUTION_STATUS.md)
+and [operator observation](../OPERATOR_OBSERVATION_20261206.json) for evidence limits.
+The bundled admission template remains deliberately non-admitting; fresh original-job
+reconciliation and current GPU qualification are required before inference.
 
 ## When this fallback may run
 

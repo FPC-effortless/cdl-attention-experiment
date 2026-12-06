@@ -1,0 +1,102 @@
+{
+  "schema": "woyengi-nigeria-pilot-operator-observation-v1",
+  "recorded_at_utc": "2026-12-06T23:45:24Z",
+  "evidence_type": "operator_observation_from_retained_tool_outputs",
+  "provider_signed": false,
+  "durable_parent_commit": "d42d702dd1904cc290c8cc61baee6d099e2279d8",
+  "current_status": "BLOCKED_ACCESS_CURRENT_PROVIDER_STATE_UNKNOWN",
+  "kaggle": {
+    "ref": "eweewee2/woyengi-nigeria-pilot-001-20261206-38f6e325e715",
+    "kernel_id": 150011758,
+    "version": 1,
+    "driver_sha256": "6ced946d76e30b547a3fb078ee3c421e9e577182cbbd45f3d5ca756a35a83bf8",
+    "current_provider_status": "UNKNOWN",
+    "last_observed_provider_status": "QUEUED",
+    "last_durable_raw_recovery": "recoveries/version1_005/RECOVERY.json",
+    "later_observations": [
+      {
+        "label": "version1_006",
+        "observed_at_utc": "2026-12-06T12:38:13.679433+00:00",
+        "status": "QUEUED",
+        "downloaded_file_count": 0,
+        "error_count": 0,
+        "raw_receipt_currently_available": false
+      },
+      {
+        "label": "version1_007",
+        "observed_at_utc": null,
+        "status": "QUEUED",
+        "downloaded_file_count": 0,
+        "error_count": 0,
+        "raw_receipt_currently_available": false,
+        "timestamp_note": "Exact timestamp was not retained in accessible tool output."
+      }
+    ],
+    "subsequent_recovery": {
+      "label": "version1_008",
+      "provider_read_executed": false,
+      "reason": "The temporary execution workspace was absent; the command failed before starting."
+    },
+    "cancellation_requested_by_operator": false,
+    "cancellation_acknowledged": false,
+    "additional_submission_performed": false,
+    "outputs_recovered_or_verified": false,
+    "original_inference_completion": null,
+    "browser_sign_in": {
+      "completed": false,
+      "result": "secure sign-in interaction interrupted; not retried"
+    }
+  },
+  "molab": {
+    "notebook_url": "https://molab.marimo.io/notebooks/nb_DXcKwNwV314KAMnaR3ycnV",
+    "source_commit": "4b476361e8098c6372ca1717453ab3be8f890aa6",
+    "source_path": "research/woyengi-nigeria-challenge-001/pilot_001/molab/interactive_pilot.py",
+    "sign_in_observed": true,
+    "notebook_created": true,
+    "gpu_selected": true,
+    "qualification_observed_at_utc": null,
+    "observation_time_note": "Observed during the live session before the interrupted Kaggle sign-in; exact observation timestamp not retained.",
+    "qualification_result": "CUDA device discovery passed. Model and NF4 compatibility will be observed during the run.",
+    "observed_device": {
+      "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "memory_gib_displayed": 94.97,
+      "compute_capability": [
+        12,
+        0
+      ],
+      "torch": "2.11.0+cu130",
+      "cuda_runtime": "13.0",
+      "visible_cuda_devices": 1
+    },
+    "quantized_model_loading_qualified": false,
+    "inference_started_by_operator": false,
+    "training_started_by_operator": false,
+    "real_admission_receipt_created": false,
+    "current_allocation_status": "UNKNOWN",
+    "shutdown_verified": false,
+    "final_browser_reconnection": "failed: helper unavailable",
+    "unrelated_notebooks_modified": false
+  },
+  "monitoring": {
+    "is_enabled": false,
+    "schedule_status": "paused",
+    "refreshed_by_read_only_connector": true
+  },
+  "evidence_custody": {
+    "published_preparation_intact": true,
+    "published_parent_package_file_count": 111,
+    "unpublished_recovery_directories_currently_available": false,
+    "raw_provider_receipts_recreated": false,
+    "browser_session_urls_or_credentials_included": false
+  },
+  "interpretation": {
+    "verified_model_results_available": false,
+    "trained_woyengi_model_produced": false,
+    "competitive_win_established": false,
+    "next_gate": "Reconcile the same original kernel/version and recover outputs first; requalify current MoLab hardware before any permitted fallback."
+  },
+  "review": {
+    "independent_operator_checkpoint_review": true,
+    "new_model_tests_run": false
+  }
+}

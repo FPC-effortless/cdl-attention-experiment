@@ -1,48 +1,59 @@
 # Pilot 001 — execution checkpoint
 
-**6 December 2026, 13:18 WAT (Africa/Lagos). Status: SUBMITTED / QUEUED. No completed model inference or training result is available.**
+**Recorded 7 December 2026, 00:45 WAT (Africa/Lagos). Current provider state: UNKNOWN. No model outputs have been recovered or verified. No MoLab inference or training was started by the operator.**
 
-## Observed provider state
+## Latest operational observations
 
-Kaggle accepted the bounded private inference job at 12:25:56 WAT as kernel `150011758`, version `1`, under `eweewee2/woyengi-nigeria-pilot-001-20261206-38f6e325e715`. A subsequent exact-version read confirmed the submitted source SHA256, image, private setting, GPU setting, internet setting and requested T4 machine shape.
+The original Kaggle job remains the same accepted kernel `150011758`, version `1`, under `eweewee2/woyengi-nigeria-pilot-001-20261206-38f6e325e715`. No second Kaggle submission or cancellation was performed. Its **last observed** state was `QUEUED`; that historical observation is not a current status.
 
-At **12:44:16 WAT**, the provider reported `QUEUED`. Its quota response showed 108,000 seconds allowed, **0 seconds used**, **0 seconds reserved**, and paid scaling disabled. These are provider observations at that time, not a forecast or a promise of immediate GPU availability. See [the status and quota receipt](kaggle_prepared/STATUS_AND_QUOTA_20261206T114416Z.json).
+The latest durable raw recovery remains [version1_005](recoveries/version1_005/RECOVERY.json), recorded at 13:18:20 WAT on 6 December. A later read, `version1_006`, reported `QUEUED` at 12:38:13.679433 UTC (13:38:13 WAT), with zero recovered outputs and no provider errors. Another read, `version1_007`, again reported `QUEUED`, zero recovered outputs and no provider errors; its exact timestamp is not retained. Those two unpublished raw recovery directories became unavailable when the temporary workspace disappeared. Their bytes and hashes have not been reconstructed.
 
-An exact-version recovery read at **13:18:20 WAT** found **zero output files**, no failure message and no provider-read errors. It retained the incomplete recovery receipt under [recoveries/version1_005/](recoveries/version1_005/RECOVERY.json). The earlier `version1_001`, `version1_002`, `version1_003` and `version1_004` observations are preserved. This is evidence of a pending run, not evidence of successful inference or an application failure. This newer read did not refresh the quota response quoted above.
+A subsequent recovery invocation, `version1_008`, failed before its command could start. It supplies **no new provider observation**. The original job may have progressed since the last successful read. Current completion, failure and output availability are unknown.
 
-The installed SDK exposes status and a failure message but no queue position or additional admission reason. [Kaggle's notebook documentation](https://www.kaggle.com/docs/notebooks) says free GPU availability is limited and jobs can queue. That general statement does not identify this job's specific delay.
+These later observations are recorded separately in [OPERATOR_OBSERVATION_20261206.json](OPERATOR_OBSERVATION_20261206.json). This is an operator account of retained tool outputs, not a recovered raw receipt or provider-signed evidence.
 
-## What is ready
+## MoLab hardware was qualified; inference was not started
 
-| Component | Actual status |
+MoLab sign-in succeeded, the pinned notebook was mirrored and forked, and its initialization cells were run in [the execution notebook](https://molab.marimo.io/notebooks/nb_DXcKwNwV314KAMnaR3ycnV). The source was the published `4b476361e8098c6372ca1717453ab3be8f890aa6` notebook.
+
+The qualification output explicitly reported: **“CUDA device discovery passed. Model and NF4 compatibility will be observed during the run.”**
+
+| Observed property | Value |
 | --- | --- |
-| Development panel | Acquired and hashed: 48 records, 12 source questions in four languages |
-| Model identity | Two public repositories pinned to full immutable revisions |
-| Runner | Frozen; nine engineering tests passed; prompt/reference separation reviewed |
-| Submission | Accepted once; exact saved version/source reconciled |
-| Analysis | Implemented; five engineering tests passed; fixed denominator, model identity and source-group handling reviewed |
-| Output recovery | Implemented and exercised read-only against the queued version; no model outputs yet |
-| Baseline accuracy | **Unmeasured** |
-| GPU timing and memory | **Unmeasured** |
-| Trained Woyengi candidate | **Not produced in this pilot** |
-| Competitive superiority | **Not established** |
+| Device | NVIDIA RTX PRO 6000 Blackwell Server Edition |
+| Displayed GPU memory | 94.97 GiB |
+| CUDA compute capability | 12.0 |
+| Visible CUDA devices | 1 |
+| PyTorch | 2.11.0+cu130 |
+| CUDA runtime | 13.0 |
 
-The earlier starter scorer also passed ten engineering tests. Constructed launcher/recovery tests are recorded separately in their tooling reports; none are model-performance measurements or independent external research validation.
+This establishes CUDA device discovery at that observation. It does not establish NF4 loading, model generation, training, sustained allocation or completed cleanup. The operator did not create an admitting receipt or select the inference Run control.
 
-## Bounded execution and follow-through
+The Kaggle SDK's cancellation method requires a session identifier not exposed by the inspected exact-version metadata/status responses. The kernel ID and version number were not substituted for that identifier. The exact private notebook's browser cancellation route required sign-in; that secure sign-in interaction was interrupted. No cancellation request was made.
 
-The submitted job requests at most 1,800 provider runtime seconds, with a conservative allocation ceiling of 3,600 GPU-seconds for two T4s. It runs the two baselines sequentially on one GPU using NF4 weights and float16 compute. The second allocated GPU is unused. Queue time and actual inference/runtime accounting must remain separate.
+After the interruption, the temporary execution workspace and browser helper were unavailable. **Current MoLab allocation and shutdown status are unknown.** Shutdown was not verified, and automatic release has not been assumed. No unrelated notebook was changed.
 
-A dedicated hourly recovery check was created, but **its first scheduled execution could not reach Kaggle or PyPI and paused the watch**. It also lacked the pinned Kaggle SDK. The scheduled run did not establish a new live provider status and made no provider mutation. The [watch observation](RECOVERY_WATCH_STATUS.json) corrects the earlier statement that background recovery was active. The current live session has the SDK and can reach Kaggle; its newer exact-version receipts are the authority for the queued state. This access does not repair the scheduled environment. Existing research schedules are unchanged.
+## What remains ready
 
-## Interactive fallback and training preparation
+| Component | Evidence-backed state |
+| --- | --- |
+| Baseline data and revisions | Frozen and published |
+| Inference runner, recovery and analyzer | Published; earlier engineering checks preserved |
+| MoLab wrapper | Published; initialization and CUDA discovery observed |
+| Quantized model loading | Unqualified |
+| Baseline accuracy, generation timing and memory | Unmeasured in recovered evidence |
+| Aya training pack | 1,908 training and 212 development pairs, evenly split across four languages |
+| LoRA trainer | Published with masking, bounds and recovery checks; real model training not started |
+| Trained Woyengi model or competitive win | Not established |
 
-The [MoLab notebook](molab/interactive_pilot.py) is a separate interactive wrapper around the original pinned inference inputs and runner. The original Kaggle source remains unchanged. The fallback records actual MoLab hardware and cannot establish a T4 timing result. Its execution budget is 1,800 seconds; no training is included. MoLab sign-in is required in the current browser, and no notebook, GPU allocation or model inference has been created there.
+The historical preparation package remains intact on GitHub. Code and data hashes, prior engineering-check records and original execution contracts remain authoritative for those artifacts. This operational update makes no model-quality claim.
 
-The fallback must not duplicate the existing job. First recover a terminal original and assess its evidence, or establish acknowledged cancellation before fallback inference. If the original completes with usable outputs, use them. The supplied admission template is deliberately non-admitting; a valid operator receipt can be produced only from actual provider observations and a verified free MoLab allocation.
+## Recovery watch and next execution gate
 
-Preparation of [training experiment 001](../training_001/) is separate from baseline execution. Its first objective is a bounded language-adapter qualification on licensed original Aya training annotations. Dataset preparation and local code checks are not model training, native-language validation or a performance improvement. Actual GPU admission and the choice to train remain conditional on observed baseline/runtime evidence.
+A read-only automation inspection confirmed the dedicated recovery watch remains **paused**. Its earlier run could not reach Kaggle/PyPI and lacked the pinned SDK; it did not establish a provider result. No background recovery is currently being promised.
 
-When outputs become available, run the frozen analyzer on the recovered bytes and report full coverage, errors, invalid generation, strict generated-label accuracy and the separate A–D choice diagnostic. Preserve failed and partial evidence. Respect current disclosure restrictions and authorized custody before publishing any recovered artifacts.
+The next action is to regain access to the **same original kernel/version**, verify its source identity and current status, and recover any outputs. If it completed with usable evidence, analyze those outputs. If it is still active, do not duplicate it. A fallback requires a terminal original without usable results, or acknowledged cancellation, followed by fresh qualification of the current MoLab GPU.
 
-The first scientific decision remains open: whether either unchanged baseline has useful enough language and instruction-following capability to justify the next adaptation experiment. A 12-question development panel cannot establish broad Nigerian-language competence, customer-support reliability, a COG advantage or a model that beats the named competitors.
+When evidence is available, use the frozen analyzer and report coverage, invalid generations, strict answer accuracy and the separate choice diagnostic. Only then decide whether the unchanged parent is a useful basis for the bounded adapter experiment.
+
+The 48-row panel represents 12 source questions translated into four languages. It cannot establish broad Nigerian-language competence, customer-support reliability or superiority over named competitors.
