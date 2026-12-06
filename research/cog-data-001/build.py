@@ -59,6 +59,39 @@ def keys(payload):
     if 'question' in payload: k.append(digest(norm(payload['question'])))
     return sorted(set(k))
 
+def reserved_keys(row, kind):
+    """Reserve evaluation prompts without requiring an SFT-ready answer.
+    Fail closed on any row lacking a recoverable prompt.
+    """
+    if kind in ('mmlu', 'gsm8k'):
+        q = row.get('question')
+        if not isinstance(q, str) or not norm(q):
+            raise ValueError('missing protected question')
+        result = {digest(norm(q))}
+        if kind == 'mmlu':
+            opts = row.get('choices')
+            if isinstance(opts, list) and opts and all(isinstance(o,str) for o in opts):
+                formatted = q + '\n' + '\n'.join(f'{chr(65+i)}. {o}' for i,o in enumerate(opts))
+                result.add(digest(norm(formatted)))
+        return sorted(result)
+    if kind == 'chat':
+        m = row.get('messages', row.get('conversations'))
+        if not isinstance(m, list) or not m:
+            raise ValueError('missing protected conversation')
+        prompts = []
+        for a in m:
+            if not isinstance(a, dict) or a.get('role') not in ('user','assistant','system','tool'):
+                raise ValueError('unknown protected message schema')
+            if a['role'] == 'user':
+                t = a.get('content')
+                if not isinstance(t, str) or not norm(t):
+                    raise ValueError('unrecoverable protected user prompt')
+                prompts.append(digest(norm(t)))
+        if not prompts:
+            raise ValueError('no protected user prompts')
+        return sorted(set(prompts))
+    raise ValueError('unsupported protected split kind')
+
 def partition(payload):
     k=keys(payload)
     if not k: raise ValueError('no group key')
@@ -121,11 +154,16 @@ def build(args):
     pins=json.loads(args.pins.read_text()) if args.pins else resolve(cfg)
     write_json(out/'revisions.json',pins)
     reserved=set()
+    reserve_stats=[]
     for s in cfg['reserved']:
         mark('reserved_prompts', source=s['repo'], split=s['split'], rows_seen=0)
+        before=len(reserved)
         for row in stream(s,pins,cfg['seed'],False):
             PHASE['rows_seen']+=1
-            p=normalize(row,s['kind']); reserved.update(keys(p))
+            reserved.update(reserved_keys(row,s['kind']))
+        if PHASE['rows_seen']==0: raise ValueError('empty protected split')
+        reserve_stats.append({'source':s['repo'],'split':s['split'],'rows_seen':PHASE['rows_seen'],'new_unique_hashes':len(reserved)-before})
+        write_json(out/'reservation_receipt.json',reserve_stats)
     write_json(out/'reserved_hashes.json',sorted(reserved))
     mark('tokenizer_train')
     tok=train_tokenizer(cfg,pins,reserved); tok.save(str(out/'tokenizer.json'))
