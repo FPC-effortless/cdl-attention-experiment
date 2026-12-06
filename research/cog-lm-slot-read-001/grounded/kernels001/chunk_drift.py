@@ -1,4 +1,3 @@
-f28d94372f2cfb3ad8814f48c0a95ded9ead7ae3e41ffa9fd357a1fec2125138  chunk_drift.py
 """Multi-batch GPU training-drift gate for the grouped/affine COG implementation."""
 import argparse,copy,hashlib,json,math,random,statistics,time
 from pathlib import Path
