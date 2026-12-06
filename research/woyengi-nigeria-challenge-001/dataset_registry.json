@@ -1,15 +1,15 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "title": "Woyengi Nigerian model challenge — dataset and evaluation framework register",
   "verified_on": "2026-12-06",
   "timezone": "Africa/Lagos",
-  "status": "source_review_only",
+  "status": "source_review_plus_pinned_development_pilot_acquisition",
   "global_rules": [
-    "No dataset bytes have been obtained or verified in this work.",
-    "All revisions and content hashes must be pinned after authorized access; no entry is approved for immediate ingestion.",
+    "AfriMMLU validation bytes for eng/hau/ibo/yor were acquired and checked for pilot_001; AfriXNLI development files were inspected in memory and excluded, with no rows retained or used. Other entries remain source-review only.",
+    "Acquired development sources and the retained pilot have exact revisions/hashes below; all other datasets still require authorized access, source pinning and content hashes before use.",
     "Evaluation splits, translated variants, paraphrases, associated audio and teacher outputs derived from test items must be excluded from training.",
     "Candidate use is a research recommendation, not rights clearance. Noncommercial licensing may also restrict commercial R&D and evaluation.",
-    "Statistics below are publisher-reported metadata, not independently recounted data.",
+    "Statistics are publisher-reported unless an acquisition record explicitly identifies an independent recount; the pilot counts and hashes were verified locally.",
     "Never combine benchmark scores across incompatible releases, prompts, normalization or model versions.",
     "Do not use research-only datasets or code licenses to infer commercial rights over data."
   ],
@@ -44,33 +44,151 @@
       "repository_id": "masakhane/afrimmlu",
       "kind": "text",
       "source_urls": [
-        "https://huggingface.co/datasets/masakhane/afrimmlu"
+        "https://huggingface.co/datasets/masakhane/afrimmlu",
+        "https://huggingface.co/datasets/masakhane/afrimmlu/blob/96f247619673906ae4c321a3232afc67b98ea57e/README.md",
+        "https://github.com/hendrycks/test/blob/master/LICENSE"
       ],
       "proposed_use": [
         "evaluate_only"
       ],
       "coverage": [
-        "Hausa",
-        "Igbo",
-        "Yoruba",
-        "English control; inspect exact configs"
+        "Hausa (hau)",
+        "Igbo (ibo)",
+        "Yoruba (yor)",
+        "English (eng) control"
       ],
       "splits": {
         "validation": 83,
         "dev": 25,
         "test": 500,
-        "scope": "common per-language structure reported by card"
+        "scope": "83 validation rows independently counted in each eng/hau/ibo/yor val.tsv at pinned revision; dev/test counts remain publisher-reported and those files were not downloaded."
       },
-      "license_reported": "Apache-2.0",
-      "license_status": "publisher_terms_reviewed_not_cleared_for_ingestion",
-      "data_obtained": false,
-      "revision": null,
-      "sha256": null,
+      "license_reported": "AfriMMLU pinned README: Apache-2.0; upstream MMLU: MIT (copyright 2020 Dan Hendrycks).",
+      "license_status": "permissive_provenance_reviewed_for_development_pilot_only",
+      "data_obtained": true,
+      "revision": "96f247619673906ae4c321a3232afc67b98ea57e",
+      "sha256": "60c29ebc5a058d10e1c0aaf27cfdf648993392f73604c51a2cba7c0d10e739fd",
       "notes": [
         "Translated MMLU subset; report accuracy by language and subject.",
         "No training or tuning on test examples or their cross-language equivalents.",
-        "Knowledge benchmark does not establish Nigerian cultural competence."
-      ]
+        "Knowledge benchmark does not establish Nigerian cultural competence.",
+        "Actual development panel acquired on 2026-12-06: 12 shared source questions translated into four languages, selected by a frozen seeded hash rule within each answer label.",
+        "Panel is for runtime qualification and exploratory capability only, with point estimates; it is not 48 independent questions and does not confirm competitive superiority.",
+        "Original MIT notice, Apache-2.0 attribution/provenance and executable validation-only loader are retained in PILOT_DATA_PLAN.md."
+      ],
+      "sha256_scope": "Derived 48-row pilot_001/pilot_dev.jsonl, not the full dataset; individual original validation-file hashes are in acquisition.source_files.",
+      "acquisition": {
+        "manifest": "pilot_001/acquisition_manifest.json",
+        "plan": "pilot_001/PILOT_DATA_PLAN.md",
+        "artifact": "pilot_001/pilot_dev.jsonl",
+        "split": "validation",
+        "source_files": [
+          {
+            "path": "data/eng/val.tsv",
+            "url": "https://huggingface.co/datasets/masakhane/afrimmlu/resolve/96f247619673906ae4c321a3232afc67b98ea57e/data/eng/val.tsv",
+            "http_status": 200,
+            "etag": "\"d56fa9ad4082e76bae298471a16cbb2f79964b35\"",
+            "bytes": 23634,
+            "sha256": "64af5eb42e1df6c45e8adf312ba86b3166f6bb384c28d0a349dd758bd5e36cc8",
+            "rows": 83,
+            "label_counts": {
+              "A": 15,
+              "B": 27,
+              "C": 24,
+              "D": 17
+            },
+            "columns": [
+              "subject",
+              "question",
+              "choices",
+              "answer"
+            ]
+          },
+          {
+            "path": "data/hau/val.tsv",
+            "url": "https://huggingface.co/datasets/masakhane/afrimmlu/resolve/96f247619673906ae4c321a3232afc67b98ea57e/data/hau/val.tsv",
+            "http_status": 200,
+            "etag": "\"31bb674d1994f8699b1bb2fcd06a7672af8f893f\"",
+            "bytes": 24594,
+            "sha256": "e5b187c67d9ae6bb3fa0d07e81ccbb676327327735fc0cd4dd8233f61da67fe5",
+            "rows": 83,
+            "label_counts": {
+              "A": 15,
+              "B": 27,
+              "C": 24,
+              "D": 17
+            },
+            "columns": [
+              "subject",
+              "question",
+              "choices",
+              "answer"
+            ]
+          },
+          {
+            "path": "data/ibo/val.tsv",
+            "url": "https://huggingface.co/datasets/masakhane/afrimmlu/resolve/96f247619673906ae4c321a3232afc67b98ea57e/data/ibo/val.tsv",
+            "http_status": 200,
+            "etag": "\"1b184c2ded9fd8330aa6fae7f890ace81d972a46\"",
+            "bytes": 27099,
+            "sha256": "0780ef99b2a859763713cf267d6785615d192ed59fcdcdf7b15c493bdaab3107",
+            "rows": 83,
+            "label_counts": {
+              "A": 15,
+              "B": 27,
+              "C": 24,
+              "D": 17
+            },
+            "columns": [
+              "subject",
+              "question",
+              "choices",
+              "answer"
+            ]
+          },
+          {
+            "path": "data/yor/val.tsv",
+            "url": "https://huggingface.co/datasets/masakhane/afrimmlu/resolve/96f247619673906ae4c321a3232afc67b98ea57e/data/yor/val.tsv",
+            "http_status": 200,
+            "etag": "\"e89b62772f5f0076cc3a7fe76a67412245dd460e\"",
+            "bytes": 31950,
+            "sha256": "7787bf440975ee773237c833a35927a15ff492b98410e53fe3f4321de0c4818a",
+            "rows": 83,
+            "label_counts": {
+              "A": 15,
+              "B": 27,
+              "C": 24,
+              "D": 17
+            },
+            "columns": [
+              "subject",
+              "question",
+              "choices",
+              "answer"
+            ]
+          },
+          {
+            "path": "README.md",
+            "url": "https://huggingface.co/datasets/masakhane/afrimmlu/resolve/96f247619673906ae4c321a3232afc67b98ea57e/README.md",
+            "http_status": 200,
+            "etag": "\"02ce6c2116054813b978104bc2d6720d6e1b251d\"",
+            "bytes": 5151,
+            "sha256": "82d1523e3f705fa5c47d274225e18f8f76fa8ae2037fbedfa994a4fd58563ee8"
+          }
+        ],
+        "pilot_rows": 48,
+        "underlying_source_questions": 12,
+        "rows_per_language": 12,
+        "labels_per_language": {
+          "A": 3,
+          "B": 3,
+          "C": 3,
+          "D": 3
+        },
+        "retained_artifact_bytes": 57852,
+        "protected_test_downloaded": false,
+        "protected_test_inspected": false
+      }
     },
     {
       "id": "afrixnli",
@@ -78,10 +196,11 @@
       "repository_id": "masakhane/afrixnli",
       "kind": "text",
       "source_urls": [
-        "https://huggingface.co/datasets/masakhane/afrixnli"
+        "https://huggingface.co/datasets/masakhane/afrixnli",
+        "https://github.com/facebookresearch/XNLI/blob/main/LICENSE"
       ],
       "proposed_use": [
-        "evaluate_only"
+        "excluded_from_commercial_pilot_pending_upstream_rights_resolution"
       ],
       "coverage": [
         "Hausa",
@@ -94,15 +213,40 @@
         "test": 600,
         "scope": "common per-language structure reported by card"
       },
-      "license_reported": "Apache-2.0",
-      "license_status": "publisher_terms_reviewed_not_cleared_for_ingestion",
-      "data_obtained": false,
-      "revision": null,
+      "license_reported": "AfriXNLI card metadata says Apache-2.0, but original XNLI LICENSE states CC-BY-NC-4.0.",
+      "license_status": "ambiguous_not_cleared",
+      "data_obtained": true,
+      "revision": "e3ca06b30f3e7af2a86f6c8609ea76fee326bc56",
       "sha256": null,
       "notes": [
         "Fixed label mapping: entailment 0, neutral 1, contradiction 2.",
         "Preserve original task-specific scoring; invalid answers count as incorrect.",
-        "No training or tuning on test items or translations."
+        "No training or tuning on test items or translations.",
+        "Upstream noncommercial terms conflict with permissive derivative metadata; do not infer commercial rights from the Apache-2.0 label.",
+        "Only development files were inspected in memory for feasibility; none were saved as a panel, published, trained on or used for model inference.",
+        "The data_obtained flag records that development bytes were read; data_retained=false and sha256=null prevent implying a reusable acquired artifact exists."
+      ],
+      "data_retained": false,
+      "sha256_scope": "No dataset artifact retained; development files were inspected in memory only.",
+      "inspection": {
+        "date": "2026-12-06",
+        "source_paths": [
+          "data/eng/dev.tsv",
+          "data/hau/dev.tsv",
+          "data/ibo/dev.tsv",
+          "data/yor/dev.tsv"
+        ],
+        "rows_per_language": 450,
+        "retained_or_published_rows": false,
+        "model_evaluated": false,
+        "protected_test_downloaded": false,
+        "protected_test_inspected": false,
+        "outcome": "Excluded before inference; replaced with AfriMMLU validation pilot."
+      },
+      "exclusions": [
+        "commercial_training_without_explicit_rights_resolution",
+        "commercial_evaluation_without_explicit_rights_resolution",
+        "training_or_model_selection_on_protected_test_or_translations"
       ]
     },
     {

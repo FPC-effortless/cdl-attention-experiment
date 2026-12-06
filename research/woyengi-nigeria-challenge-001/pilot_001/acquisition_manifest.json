@@ -1,0 +1,179 @@
+{
+  "schema_version": "1.0",
+  "name": "WOYENGI-NIGERIA-PILOT-001-DEVELOPMENT-DATA",
+  "created_at_utc": "2026-12-06T11:13:05.695754+00:00",
+  "purpose": "runtime qualification and exploratory capability baseline only; not competitive confirmation",
+  "dataset": "masakhane/afrimmlu",
+  "revision": "96f247619673906ae4c321a3232afc67b98ea57e",
+  "hf_split": "validation",
+  "source_file_split_name": "val.tsv",
+  "source_files": [
+    {
+      "path": "data/eng/val.tsv",
+      "url": "https://huggingface.co/datasets/masakhane/afrimmlu/resolve/96f247619673906ae4c321a3232afc67b98ea57e/data/eng/val.tsv",
+      "http_status": 200,
+      "etag": "\"d56fa9ad4082e76bae298471a16cbb2f79964b35\"",
+      "bytes": 23634,
+      "sha256": "64af5eb42e1df6c45e8adf312ba86b3166f6bb384c28d0a349dd758bd5e36cc8",
+      "rows": 83,
+      "label_counts": {
+        "A": 15,
+        "B": 27,
+        "C": 24,
+        "D": 17
+      },
+      "columns": [
+        "subject",
+        "question",
+        "choices",
+        "answer"
+      ]
+    },
+    {
+      "path": "data/hau/val.tsv",
+      "url": "https://huggingface.co/datasets/masakhane/afrimmlu/resolve/96f247619673906ae4c321a3232afc67b98ea57e/data/hau/val.tsv",
+      "http_status": 200,
+      "etag": "\"31bb674d1994f8699b1bb2fcd06a7672af8f893f\"",
+      "bytes": 24594,
+      "sha256": "e5b187c67d9ae6bb3fa0d07e81ccbb676327327735fc0cd4dd8233f61da67fe5",
+      "rows": 83,
+      "label_counts": {
+        "A": 15,
+        "B": 27,
+        "C": 24,
+        "D": 17
+      },
+      "columns": [
+        "subject",
+        "question",
+        "choices",
+        "answer"
+      ]
+    },
+    {
+      "path": "data/ibo/val.tsv",
+      "url": "https://huggingface.co/datasets/masakhane/afrimmlu/resolve/96f247619673906ae4c321a3232afc67b98ea57e/data/ibo/val.tsv",
+      "http_status": 200,
+      "etag": "\"1b184c2ded9fd8330aa6fae7f890ace81d972a46\"",
+      "bytes": 27099,
+      "sha256": "0780ef99b2a859763713cf267d6785615d192ed59fcdcdf7b15c493bdaab3107",
+      "rows": 83,
+      "label_counts": {
+        "A": 15,
+        "B": 27,
+        "C": 24,
+        "D": 17
+      },
+      "columns": [
+        "subject",
+        "question",
+        "choices",
+        "answer"
+      ]
+    },
+    {
+      "path": "data/yor/val.tsv",
+      "url": "https://huggingface.co/datasets/masakhane/afrimmlu/resolve/96f247619673906ae4c321a3232afc67b98ea57e/data/yor/val.tsv",
+      "http_status": 200,
+      "etag": "\"e89b62772f5f0076cc3a7fe76a67412245dd460e\"",
+      "bytes": 31950,
+      "sha256": "7787bf440975ee773237c833a35927a15ff492b98410e53fe3f4321de0c4818a",
+      "rows": 83,
+      "label_counts": {
+        "A": 15,
+        "B": 27,
+        "C": 24,
+        "D": 17
+      },
+      "columns": [
+        "subject",
+        "question",
+        "choices",
+        "answer"
+      ]
+    },
+    {
+      "path": "README.md",
+      "url": "https://huggingface.co/datasets/masakhane/afrimmlu/resolve/96f247619673906ae4c321a3232afc67b98ea57e/README.md",
+      "http_status": 200,
+      "etag": "\"02ce6c2116054813b978104bc2d6720d6e1b251d\"",
+      "bytes": 5151,
+      "sha256": "82d1523e3f705fa5c47d274225e18f8f76fa8ae2037fbedfa994a4fd58563ee8"
+    }
+  ],
+  "license": {
+    "afrimmlu_reported": "Apache-2.0 (pinned README and public repository metadata)",
+    "upstream_mmlu": "MIT",
+    "upstream_license_url": "https://github.com/hendrycks/test/blob/master/LICENSE",
+    "attribution": [
+      "Masakhane AfriMMLU / IrokoBench dataset creators",
+      "Dan Hendrycks and MMLU creators"
+    ],
+    "use": "development evaluation only; no training; retain licences and provenance on redistribution"
+  },
+  "selection": {
+    "seed": "woyengi-afrimmlu-dev-pilot-001:20261206",
+    "method": "For each label A,B,C,D sort matching English validation row indices by SHA256(seed + colon + decimal zero-based row index), take first three, combine and sort indices. Select identical indices from eng/hau/ibo/yor.",
+    "zero_based_indices": [
+      0,
+      4,
+      5,
+      15,
+      16,
+      29,
+      39,
+      41,
+      42,
+      45,
+      72,
+      76
+    ],
+    "examples_per_language": 12,
+    "labels_per_language": {
+      "A": 3,
+      "B": 3,
+      "C": 3,
+      "D": 3
+    },
+    "source_items": 12,
+    "translated_versions_per_item": 4,
+    "alignment_checks": "All 83 validation subject/answer pairs match across four files; selected indices shared; this is structural alignment, not native-speaker translation certification."
+  },
+  "prompt_version": "english_mcq_one_letter_v1",
+  "prompt_inputs": [
+    "question",
+    "choices"
+  ],
+  "gold_in_prompt": false,
+  "normalization": "Original question/options preserved as parsed from UTF-8 TSV; options parsed with ast.literal_eval, no rewriting or translation.",
+  "output": {
+    "filename": "pilot_dev.jsonl",
+    "bytes": 57852,
+    "sha256": "60c29ebc5a058d10e1c0aaf27cfdf648993392f73604c51a2cba7c0d10e739fd",
+    "rows": 48
+  },
+  "data_obtained": true,
+  "protected_test_downloaded": false,
+  "protected_test_inspected": false,
+  "model_evaluated": false,
+  "afrixnli_inspection": {
+    "not_used": true,
+    "reason": "AfriXNLI Apache2 metadata conflicts with original XNLI CC-BY-NC-4.0; pivoted before model evaluation.",
+    "revision_inspected": "e3ca06b30f3e7af2a86f6c8609ea76fee326bc56",
+    "only_files_inspected": [
+      "data/eng/dev.tsv",
+      "data/hau/dev.tsv",
+      "data/ibo/dev.tsv",
+      "data/yor/dev.tsv"
+    ],
+    "retained_or_published_rows": false,
+    "upstream_license_url": "https://github.com/facebookresearch/XNLI/blob/main/LICENSE"
+  },
+  "limitations": [
+    "Only 12 underlying questions, translated four ways. No statistical claim of broad superiority.",
+    "Point estimates only for this development pilot; no independent 48-item interpretation.",
+    "English instructions may expose instruction-language effects.",
+    "Public benchmark pretraining contamination cannot be ruled out.",
+    "Data and formatting validation do not certify native-language translation quality."
+  ]
+}

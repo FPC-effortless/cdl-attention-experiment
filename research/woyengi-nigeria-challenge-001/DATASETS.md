@@ -1,6 +1,6 @@
 # Dataset and benchmark register
 
-Verified source pages: **6 December 2026, Africa/Lagos**. This is a source review, not a data acquisition receipt. No dataset bytes have been obtained; every immutable revision and hash is still unset. Publisher statistics have not been recounted.
+Verified source pages and development acquisition: **6 December 2026, Africa/Lagos**. The register now includes one acquired, pinned **AfriMMLU validation pilot**. AfriXNLI development files were inspected in memory and excluded after an upstream licence conflict was found; no AfriXNLI rows were retained or used for inference. Other resources remain source reviews with unverified publisher statistics.
 
 The machine-readable companion, `dataset_registry.json`, records recommended roles and unresolved conditions. A **training candidate** is not a cleared input. Noncommercial restrictions can apply to commercial research and evaluation, so “evaluate only” does not itself grant permission.
 
@@ -12,8 +12,8 @@ The machine-readable companion, `dataset_registry.json`, records recommended rol
 
 | Dataset | Verified Nigerian coverage / splits | Proposed use and material caveat |
 |---|---|---|
-| [AfriMMLU](https://huggingface.co/datasets/masakhane/afrimmlu) | Hausa, Igbo, Yoruba; common per-language structure 83 validation, 25 dev, 500 test | Evaluation only. Apache-2.0 metadata. Translated knowledge questions do not establish Nigerian cultural competence. |
-| [AfriXNLI](https://huggingface.co/datasets/masakhane/afrixnli) | Hausa, Igbo, Yoruba; 450 validation, 600 test per language | Evaluation only. Apache-2.0. Preserve label mapping and count invalid outputs as incorrect. |
+| [AfriMMLU](https://huggingface.co/datasets/masakhane/afrimmlu) | Hausa, Igbo, Yoruba and English; 83 validation rows per language independently counted; card also reports 25 dev and 500 test | **Pinned validation pilot acquired.** AfriMMLU reports Apache-2.0; upstream MMLU is MIT. No protected test downloaded. Translated knowledge questions do not establish Nigerian cultural competence. |
+| [AfriXNLI](https://huggingface.co/datasets/masakhane/afrixnli) | Hausa, Igbo, Yoruba and English; 450 development/validation rows inspected per language; card reports 600 test | **Ambiguous, not cleared; excluded from the commercial-oriented pilot.** AfriXNLI metadata says Apache-2.0, but [original XNLI](https://github.com/facebookresearch/XNLI/blob/main/LICENSE) is CC-BY-NC-4.0. Derivative metadata does not resolve upstream rights. |
 | [AfriMGSM](https://huggingface.co/datasets/masakhane/afrimgsm) | Eight demonstrations and 250 test items per language; Hausa/Yoruba verified in split table; inspect Igbo config | Evaluation only. Apache-2.0. The README language table is incomplete relative to current metadata. |
 | [FLORES+](https://huggingface.co/datasets/openlanguagedata/flores_plus) | Current card v5.0; 997 dev and 1,012 devtest per language. Hausa/Igbo/Yoruba verified; Pidgin not verified | **Never train on this benchmark or its derived translations.** CC-BY-SA-4.0 and gated evaluation-integrity conditions; pin release. |
 | [AfriQA original](https://github.com/masakhane-io/afriqa) | Hausa test 300, Igbo 409, Yoruba 332; train/dev/test JSONL and some gold passages | Evaluation candidate. GitHub says CC-BY-4.0; [HF metadata/prose](https://huggingface.co/datasets/masakhane/afriqa) conflict. **Ambiguous, not cleared.** |
@@ -21,6 +21,16 @@ The machine-readable companion, `dataset_registry.json`, records recommended rol
 | [MAFAND-MT](https://github.com/masakhane-io/lafand-mt/blob/main/README.md) / [AfriSenti](https://huggingface.co/datasets/masakhane/afrisenti) | Nigerian-language news translation / tweet sentiment | Evaluation candidates subject to rights review; NC terms exclude them from the default commercial training pool. |
 
 For QA, report a fixed-context reader score separately from retrieval-plus-reader performance. For translation, preserve direction and normalization; Hausa-to-English is a different task from English-to-Hausa. Do not average unrelated metrics into an unexplained “overall intelligence” score.
+
+## Acquired development pilot: AfriMMLU
+
+The development panel uses repository `masakhane/afrimmlu` at immutable revision `96f247619673906ae4c321a3232afc67b98ea57e`, with only `data/{eng,hau,ibo,yor}/val.tsv` and its README retrieved. Each validation file contains 83 rows. The [pinned README](https://huggingface.co/datasets/masakhane/afrimmlu/blob/96f247619673906ae4c321a3232afc67b98ea57e/README.md) reports Apache-2.0, and [upstream MMLU](https://github.com/hendrycks/test/blob/master/LICENSE) has an MIT licence. The full upstream MIT notice and attribution are retained in `pilot_001/PILOT_DATA_PLAN.md`.
+
+A frozen hash-based selection takes three questions for each answer letter, then the same 12 question indices across English, Hausa, Igbo and Yoruba. This gives **48 rows, 12 per language, with A/B/C/D each appearing three times per language**. It contains **12 underlying source questions**, not 48 independent questions. Questions, choices and labels were preserved; the English instruction prompt contains no correct-answer field. Subject and answer sequences align across the acquired files, but native-speaker translation quality has not been certified.
+
+The retained `pilot_001/pilot_dev.jsonl` is **57,852 bytes**, SHA256 `60c29ebc5a058d10e1c0aaf27cfdf648993392f73604c51a2cba7c0d10e739fd`. Individual source-byte hashes, schema, selection indices and the exact prompt appear in `pilot_001/acquisition_manifest.json` and `pilot_001/PILOT_DATA_PLAN.md`. The plan also supplies a validation-only loader. This is a runtime and early capability pilot using point estimates; its results cannot establish broad competitiveness. No protected test files were downloaded or inspected during this acquisition.
+
+AfriXNLI was considered first. Four development files at revision `e3ca06b30f3e7af2a86f6c8609ea76fee326bc56` were inspected in memory before the original XNLI noncommercial licence was verified. They were not retained as a dataset, published, trained on or used for inference. Its registry status is **ambiguous, not cleared**, and the conflicting terms remain unresolved.
 
 ## Speech training candidates
 
@@ -67,5 +77,5 @@ Before any training/evaluation job:
 
 ## What has not been done
 
-No dataset download, licence agreement acceptance, training, model evaluation, native-language quality review or score reproduction occurred in this source review. The registry is ready to guide those actions; it does not claim they are complete.
+This data work acquired and validated the AfriMMLU development panel, without accepting a gated licence agreement. It did not download or inspect protected tests, train a model, certify translation quality or reproduce a competitor score. Model execution is tracked separately in pilot run artifacts; this register records data provenance and does not claim a completed inference run.
 

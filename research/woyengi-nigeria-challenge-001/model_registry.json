@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "title": "Woyengi Nigerian-model challenge: source-verified candidate registry",
   "as_of_date": "2026-12-06",
-  "status": "candidate_registry_not_benchmark_results",
+  "status": "source_review_with_two_models_pinned_for_inference_pilot",
   "benchmark_run": false,
   "scores": null,
   "weights_downloaded": false,
@@ -131,13 +131,14 @@
       "role": "Nigerian multilingual competitor",
       "repo_id": "hypaai/Hypa-Llama3.1-8b-SFT",
       "repo_type": "model",
-      "repository_revision": null,
-      "revision_status": "Full immutable revision was not returned by hub_repo_details; unresolved until execution preparation.",
+      "repository_revision": "030c33bcd2f181750324395f419b6050f39a7cff",
+      "revision_status": "Immutable full revision verified through the public Hugging Face API for pilot_001; no inference claim until recovered run evidence.",
       "access": "public_repository_metadata_verified; weight_download_not_attempted",
       "architecture": "Llama 3.1; merged LoRA",
       "parameter_evidence": {
         "publisher_label": "8B",
-        "hub_parameters_millions_rounded": 8030.3
+        "hub_parameters_millions_rounded": 8030.3,
+        "hub_metadata_total_at_pinning": 8030261248
       },
       "license_summary": "Card specifies Apache-2.0 plus Llama 3.1 Community License; metadata alone shows Apache-2.0.",
       "evidence_level": "publisher_reported_metadata_and_model_card; not_independently_tested",
@@ -153,7 +154,8 @@
         "Reported training/validation loss is not comparable across tokenizers, data or masking.",
         "Card states quantitative translation evaluation is forthcoming."
       ],
-      "base_model_id": "meta-llama/Llama-3.1-8B-Instruct"
+      "base_model_id": "meta-llama/Llama-3.1-8B-Instruct",
+      "execution_preparation": "pilot_001/model_pins.json"
     },
     {
       "id": "hypaai/Hypa-Orpheus-3b-TTS-VC",
@@ -200,13 +202,14 @@
       "role": "Global compact attention reference",
       "repo_id": "Qwen/Qwen3-1.7B",
       "repo_type": "model",
-      "repository_revision": null,
-      "revision_status": "Full immutable revision was not returned by hub_repo_details; unresolved until execution preparation.",
+      "repository_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "revision_status": "Immutable full revision verified through the public Hugging Face API for pilot_001; no inference claim until recovered run evidence.",
       "access": "public_repository_metadata_verified; weight_download_not_attempted",
       "architecture": "Dense causal Transformer with grouped-query attention",
       "parameter_evidence": {
         "publisher_label": "1.7B total; 1.4B non-embedding",
-        "hub_parameters_millions_rounded": 2031.7
+        "hub_parameters_millions_rounded": 2031.7,
+        "hub_metadata_total_at_pinning": 2031739904
       },
       "license_summary": "Apache-2.0 reported by publisher.",
       "evidence_level": "publisher_reported_metadata_and_model_card; not_independently_tested",
@@ -221,7 +224,8 @@
         "Hub metadata count and model-card count differ; count unique loaded parameters and actual resident bytes before matched-budget claims.",
         "Fix thinking mode and generation budget explicitly.",
         "Use publisher-recommended prompting and decoding; do not force thinking-mode greedy decoding."
-      ]
+      ],
+      "execution_preparation": "pilot_001/model_pins.json"
     },
     {
       "id": "Qwen/Qwen3.5-2B",

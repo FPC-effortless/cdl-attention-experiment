@@ -1,0 +1,78 @@
+{
+  "schema": "woyengi-nigeria-kaggle-local-checks-v1",
+  "recorded_at_utc": "2026-12-06T11:22:35.482122+00:00",
+  "scope": "Constructed local tooling checks; not actual provider or model inference results. Root owns any subsequent live submission.",
+  "overall": "PASS",
+  "check_count": 10,
+  "checks": [
+    {
+      "id": "default_verification",
+      "status": "PASS",
+      "observed": "Verified the real frozen bundle against exact local source bytes and expected driver SHA; no authentication."
+    },
+    {
+      "id": "sdk_source_pins",
+      "status": "PASS",
+      "observed": "Matched installed kaggle 2.2.5 and kagglesdk 0.1.39 and three reviewed SDK file SHA256 values."
+    },
+    {
+      "id": "unavailable_identity_accounting",
+      "status": "PASS",
+      "observed": "Constructed provider with one historical HTTP404 and one redacted row retained both as unresolved; zero reservation admitted."
+    },
+    {
+      "id": "paid_scaling_guard",
+      "status": "PASS",
+      "observed": "Constructed paid scaling true rejected before submission."
+    },
+    {
+      "id": "reserved_unknown_guard",
+      "status": "PASS",
+      "observed": "Constructed nonzero reservation with unavailable identity rejected."
+    },
+    {
+      "id": "uncertain_submission_custody",
+      "status": "PASS",
+      "observed": "Constructed push raised TimeoutError once; both attempt records and uncertainty receipt existed, error string sentinel excluded."
+    },
+    {
+      "id": "duplicate_attempt_refusal",
+      "status": "PASS",
+      "observed": "Second submit call on the same constructed attempt was rejected; fake push counter remained one."
+    },
+    {
+      "id": "version1_response_normalization",
+      "status": "PASS",
+      "observed": "Constructed /code/owner/slug, version1 response was accepted and recorded after one fake push."
+    },
+    {
+      "id": "driver_tamper_rejection",
+      "status": "PASS",
+      "observed": "Appending a comment to a copied driver caused frozen-bundle verification to fail."
+    },
+    {
+      "id": "detached_descendant_cleanup",
+      "status": "PASS",
+      "observed": "A real local supervisor process spawned a separate-session sleeping child; one-second deadline terminated both, cleanup returned true, child was absent or nonrunning zombie."
+    }
+  ],
+  "real_provider_calls_in_checks": 0,
+  "model_inference_calls_in_checks": 0,
+  "training_updates": 0,
+  "submission_calls_in_checks": "Fake API only; no network mutation.",
+  "checked_sources": {
+    "build_kaggle.py": "9c91020ff70d6b0aaf9a477c7b300f3e59ea7c6362f96321fff9681bb645bc5f",
+    "launch_kaggle.py": "f030d74557e4471d7dfcf4ce0153d9be7b7f888b66d6f116355c8531a8a6a454",
+    "kaggle_template.py": "650e34f9aac6a7c0d4083407c3d4e6c638a426a69b11ee31caae089265f1c1c9",
+    "KAGGLE_RUNBOOK.md": "2f506d853cf26b98629f377c9a71edcc84058b9fb90df794bc6f01f8c58faa1a",
+    "kaggle_prepared/run.py": "6ced946d76e30b547a3fb078ee3c421e9e577182cbbd45f3d5ca756a35a83bf8",
+    "run_baseline.py": "2983f901ef8f02838ac54f77ea50ffeb1f11962d0fc7b3e71963d4f044d2a81d",
+    "pilot_dev.jsonl": "60c29ebc5a058d10e1c0aaf27cfdf648993392f73604c51a2cba7c0d10e739fd",
+    "model_pins.json": "e3c6541995da588ba8b367a2a54d1bc15939dc407955c38838b95cd26589a39c"
+  },
+  "limitations": [
+    "Real GPU dependency compatibility remains untested by these checks.",
+    "Provider hard VM termination may prevent final artifact capture.",
+    "Local process cleanup test is not evidence of provider cancellation."
+  ]
+}

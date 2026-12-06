@@ -1,6 +1,12 @@
 # Woyengi Nigerian Model Challenge 001
 
-**Prepared 6 December 2026 (Africa/Lagos). Status: source review and evaluation starter. No competitor inference, model training, or capability win is recorded in this package.**
+**Prepared 6 December 2026 (Africa/Lagos). Status: source review, evaluation starter, and a frozen GPU baseline pilot. See the pilot status below for actual execution evidence. No model training or capability win is recorded in this package.**
+
+## Execution pilot
+
+[Pilot 001](pilot_001/README.md) fixes 48 AfriMMLU validation examples, two immutable public model revisions, and a private Kaggle GPU execution bundle. It compares Qwen3 and Hypa-Llama3.1 using the same bounded inference contract. The panel consists of four language versions of 12 underlying questions; it is a runtime qualification and exploratory diagnostic, not a protected competitive evaluation.
+
+The pilot's [data plan](pilot_001/PILOT_DATA_PLAN.md), [acquisition manifest](pilot_001/acquisition_manifest.json), [model pins](pilot_001/model_pins.json), and [launch runbook](pilot_001/KAGGLE_RUNBOOK.md) preserve its inputs and limits. AfriXNLI was excluded before inference because its upstream licence conflicts with its dataset metadata. Training and COG comparisons remain separate, unperformed stages.
 
 ## Decision
 

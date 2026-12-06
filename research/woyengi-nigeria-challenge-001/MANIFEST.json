@@ -1,11 +1,17 @@
 {
   "package": "WOYENGI-NIGERIA-CHALLENGE-001",
   "date": "2026-12-06",
-  "status": "source_review_and_scoring_starter",
+  "recorded_at_utc": "2026-12-06T11:24:16.391711+00:00",
+  "status": "frozen_gpu_inference_pilot_prepared",
   "model_training_performed": false,
   "model_benchmarks_performed": false,
-  "engineering_tests_passed": 10,
-  "repository_parent_commit": "df5dcc87280801440fae4c2a76064a560bf42378",
+  "engineering_tests_passed": 19,
+  "engineering_test_components": {
+    "starter_scorer": 10,
+    "pilot_runner": 9
+  },
+  "constructed_launcher_checks_passed": 10,
+  "repository_parent_commit": "4506e84229ac1f44f5acd40fe9d25f2482739c6e",
   "files": [
     {
       "path": "BASELINES.md",
@@ -15,9 +21,9 @@
     },
     {
       "path": "DATASETS.md",
-      "bytes": 8561,
-      "sha256": "fd2bdc4045f1067abdfc50a4a3e6f22a8c2809038cb70c3930ae497b680536d1",
-      "git_blob_sha1": "f6e925a5d96d0bac80b3c4fb3959b642877b29d0"
+      "bytes": 11291,
+      "sha256": "ab466cba684e00014ff46844b6321b2c56c3c53426085e12a1ff0f8ada346fed",
+      "git_blob_sha1": "962320161c52895d65fb77c9a38b8b3bd3d8e0fe"
     },
     {
       "path": "PROTOCOL.md",
@@ -27,9 +33,9 @@
     },
     {
       "path": "README.md",
-      "bytes": 9748,
-      "sha256": "1f9b9941f0b38de6503b98aaf63a93d108743a7b6159bedb160ccb6adb8913de",
-      "git_blob_sha1": "db12de014f17098fb59ae95da3adadef133c8c5d"
+      "bytes": 10648,
+      "sha256": "1b5f2127617465517024735fe1d83272369e1d271b34d0e11359b5ccf7d33c64",
+      "git_blob_sha1": "46e2b4e56e29240308c36456885fe35a99eca0b3"
     },
     {
       "path": "SCORING.md",
@@ -45,15 +51,15 @@
     },
     {
       "path": "dataset_registry.json",
-      "bytes": 24026,
-      "sha256": "03afab7ede6016a12b8cea405fac1721b3b6ddd9bf6719dcd8ef7a9ba9ff6650",
-      "git_blob_sha1": "cf5e9947b7592418c9dabf7d08f0419b5123782a"
+      "bytes": 30963,
+      "sha256": "762617adca5c376aeee044054bfbbdcbfaf7ccb087c9b42b9a422fb8120a21ea",
+      "git_blob_sha1": "0114c5dcec5576f52102b4dcaa300ddde6adb545"
     },
     {
       "path": "model_registry.json",
-      "bytes": 32419,
-      "sha256": "47032d6cf8cd72465b77a0edbd83374f807d63cd97685ba489399a3a649ec099",
-      "git_blob_sha1": "d4933c0941fd4884cafd46658e547a7fd5da9d56"
+      "bytes": 32799,
+      "sha256": "74bf3dda6dfabbacf639305748c873fb48c0a1db4715415ea5fb87ecb8c9eb8c",
+      "git_blob_sha1": "da5df06c4fa1ac9f4b548b88cd16ae9c8ad14b9e"
     },
     {
       "path": "score_predictions.py",
@@ -72,7 +78,110 @@
       "bytes": 1452,
       "sha256": "83587423b08d65e7db7e8a5e3d08b79bbd23740d9eb6e980cf2a1252d1097cf0",
       "git_blob_sha1": "ce54fcf038cd3dbce7032e748d92291fa886f421"
+    },
+    {
+      "path": "pilot_001/README.md",
+      "bytes": 3755,
+      "sha256": "0961c308b5c07c44578d3ea677226a75eea995acb09a975fd3cde406f8b1712a",
+      "git_blob_sha1": "c6cb1f3a7e0535cce31e913e7911b9e6f5e05105"
+    },
+    {
+      "path": "pilot_001/PILOT_DATA_PLAN.md",
+      "bytes": 9601,
+      "sha256": "f9fd2c22c515dd6dc870cd8a4e1182aaac69c3e4438e4bcf92c4587ffb1f34f2",
+      "git_blob_sha1": "7de0d85676413281fb0932b9ecd9d6c0e2f924d2"
+    },
+    {
+      "path": "pilot_001/acquisition_manifest.json",
+      "bytes": 6001,
+      "sha256": "f321f01687d45d9e71e94d3634de81802ea1b1dd758c3005021ff7e7b04ab287",
+      "git_blob_sha1": "e204e5dcf94c3b6f8d480ec4bfc0db06bc0be107"
+    },
+    {
+      "path": "pilot_001/pilot_dev.jsonl",
+      "bytes": 57852,
+      "sha256": "60c29ebc5a058d10e1c0aaf27cfdf648993392f73604c51a2cba7c0d10e739fd",
+      "git_blob_sha1": "684bdfbe955797177af89fa206a1dd6e69990320"
+    },
+    {
+      "path": "pilot_001/model_pins.json",
+      "bytes": 779,
+      "sha256": "e3c6541995da588ba8b367a2a54d1bc15939dc407955c38838b95cd26589a39c",
+      "git_blob_sha1": "a37ac36707ac4b9758c02a5770c9036df393db06"
+    },
+    {
+      "path": "pilot_001/run_baseline.py",
+      "bytes": 27119,
+      "sha256": "2983f901ef8f02838ac54f77ea50ffeb1f11962d0fc7b3e71963d4f044d2a81d",
+      "git_blob_sha1": "db5d28229e9182430f6002f3f8b3ba273f5a9a76"
+    },
+    {
+      "path": "pilot_001/test_runner.py",
+      "bytes": 7089,
+      "sha256": "55b0fa7007ed1ee15b92bac707935385ab8459ffacc52b7945a0ef472c179c40",
+      "git_blob_sha1": "dd6f52bd2479da492e1195f2ee4627ffef1de7f0"
+    },
+    {
+      "path": "pilot_001/build_kaggle.py",
+      "bytes": 6666,
+      "sha256": "9c91020ff70d6b0aaf9a477c7b300f3e59ea7c6362f96321fff9681bb645bc5f",
+      "git_blob_sha1": "fc1832952e407237fee89a2d5fc282b0a82b2f7b"
+    },
+    {
+      "path": "pilot_001/kaggle_template.py",
+      "bytes": 11944,
+      "sha256": "650e34f9aac6a7c0d4083407c3d4e6c638a426a69b11ee31caae089265f1c1c9",
+      "git_blob_sha1": "fc8850f23667112a7b765bc97137958ed6578e69"
+    },
+    {
+      "path": "pilot_001/launch_kaggle.py",
+      "bytes": 17863,
+      "sha256": "f030d74557e4471d7dfcf4ce0153d9be7b7f888b66d6f116355c8531a8a6a454",
+      "git_blob_sha1": "b77ee281929624060cb053f1e4462131b1ef0411"
+    },
+    {
+      "path": "pilot_001/KAGGLE_RUNBOOK.md",
+      "bytes": 8082,
+      "sha256": "2f506d853cf26b98629f377c9a71edcc84058b9fb90df794bc6f01f8c58faa1a",
+      "git_blob_sha1": "8e55c32c68acaf332242215c66e8d17134d6e488"
+    },
+    {
+      "path": "pilot_001/KAGGLE_LOCAL_CHECKS.json",
+      "bytes": 3503,
+      "sha256": "fcce51c721c0b0a68ce92386e0bb327034325c9583bb551d655a4bbdc19e8277",
+      "git_blob_sha1": "2243d87f7871b522b09b9bf1f768c16e88938f4f"
+    },
+    {
+      "path": "pilot_001/provider_preflight.json",
+      "bytes": 715,
+      "sha256": "2f3008fae1492cb858e49880b4d9172c585e248cfe16a039a3e2ae9f12aee052",
+      "git_blob_sha1": "d4a321931c6d1662979493e1147d89fc0bbd85a3"
+    },
+    {
+      "path": "pilot_001/REVIEW.md",
+      "bytes": 5104,
+      "sha256": "61ccacb299714e400fab75dc8be2147cd75091989e949d996a457181652b526d",
+      "git_blob_sha1": "5a2e513f0de0305c275715afc7d59eb9a7b755ce"
+    },
+    {
+      "path": "pilot_001/kaggle_prepared/run.py",
+      "bytes": 34499,
+      "sha256": "6ced946d76e30b547a3fb078ee3c421e9e577182cbbd45f3d5ca756a35a83bf8",
+      "git_blob_sha1": "897667d3d0db2abc6bab52d880ef8624dfdbc0c0"
+    },
+    {
+      "path": "pilot_001/kaggle_prepared/kernel-metadata.json",
+      "bytes": 545,
+      "sha256": "d6660de5ff84bfbb7d02c9db93bef95aa5b5ef165d2f0b135108bf1f523c6dc4",
+      "git_blob_sha1": "94a7967fe9f217933e7b799820a032eb33215c2c"
+    },
+    {
+      "path": "pilot_001/kaggle_prepared/BUILD_RECEIPT.json",
+      "bytes": 1618,
+      "sha256": "cdafa3600a1c55d6b4a84dd96ca560fee1e575812e5f6d58ce95dbe6b4e4e0ce",
+      "git_blob_sha1": "ca7b6f8afa54c66a454085f4e9922b26231939b9"
     }
   ],
-  "manifest_self_excluded": true
+  "manifest_self_excluded": true,
+  "execution_status_authority": "pilot_001/kaggle_prepared launch and reconciliation receipts, followed by recovered execution evidence"
 }
