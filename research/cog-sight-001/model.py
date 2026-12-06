@@ -8,11 +8,16 @@ class SpatialUnit(nn.Module):
     def __init__(self,d,slots,mode):
         super().__init__()
         self.mode=mode;self.norm=nn.LayerNorm(d);self.local=nn.Conv2d(d,d,3,padding=1,groups=d)
-        self.key=nn.Linear(d,slots);self.query=nn.Linear(d,slots)
-        self.value=nn.Linear(d,d);self.out=nn.Linear(d,d)
-        self.write=nn.Linear(d,1);self.read=nn.Linear(d,1)
-        self.mix=nn.Sequential(nn.LayerNorm(d),nn.Linear(d,2*d),nn.GELU(),nn.Linear(2*d,d))
-        if mode=='attention':self.att=nn.MultiheadAttention(d,4,batch_first=True)
+        if mode=='attention':
+            self.att=nn.MultiheadAttention(d,4,batch_first=True)
+            width=2*d-round((4*d*d+4*d-(2*d*slots+2*slots+2*d*d+4*d+2))/(2*d+1))
+        else:
+            self.value=nn.Linear(d,d);self.out=nn.Linear(d,d);self.read=nn.Linear(d,1)
+            if mode!='local':
+                self.key=nn.Linear(d,slots);self.query=nn.Linear(d,slots)
+                if mode!='ungated':self.write=nn.Linear(d,1)
+            width=2*d+(round((2*d*slots+2*slots+d+1)/(2*d+1)) if mode=='local' else 0)
+        self.mix=nn.Sequential(nn.LayerNorm(d),nn.Linear(d,width),nn.GELU(),nn.Linear(width,d))
     def forward(self,x,h,w):
         b,n,d=x.shape
         x=x+self.local(x.transpose(1,2).reshape(b,d,h,w)).flatten(2).transpose(1,2)
