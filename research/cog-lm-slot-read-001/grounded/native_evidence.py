@@ -7,6 +7,7 @@ import tri_parent as tri
 
 FOUNDATION='022e3b5e78247731529e0b1217cbb58e1ecb99dff9e98e7d2995f9b2ba612be1'
 FINAL='59cd591471b7c534e847bd5cc6ca48e63d0abc0fba59f76ed95a6439274c60fa'
+WEIGHTS={'cog':'1d6625fa1b1f1cbb3c7ea69a2c615df4c69e597a6894aa21da28b7c014dccb3b','attention':'26cdb06b5bd8500471dbf68b2c05ace2f7d585f7766ebeb023ea781bfffb2e23'}
 WORD=rb'[A-Za-z0-9]'
 LOCAL=64
 
@@ -65,15 +66,16 @@ def score(m, prefix, span, dev):
 def run(a):
     torch.set_num_threads(2)
     rows=panel(a.dev)
-    assert g.sha(a.receipts)==FINAL
+    if a.receipts:assert g.sha(a.receipts)==FINAL
     if a.admission_only:
         print(json.dumps(dict(eligible=len(rows),articles=len({r[1] for r in rows}),ids_sha256=g.digest(''.join(r[0] for r in rows).encode()))));return
     a.out.mkdir(parents=True,exist_ok=True)
     for arm,layout in [('cog','H'),('attention','A')]:
         weights=a.weights/f'{arm}-1800.pt'
-        with zipfile.ZipFile(a.receipts) as z: verdict=json.loads(z.read(f'{arm}-1800.json'))
         h=g.sha(weights)
-        assert h==verdict['checkpoint_sha256']
+        assert h==WEIGHTS[arm]
+        if a.receipts:
+            with zipfile.ZipFile(a.receipts) as z: assert json.loads(z.read(f'{arm}-1800.json'))['checkpoint_sha256']==h
         p=torch.load(weights,weights_only=True,map_location='cpu')
         assert p['meta']['code']==FOUNDATION and (p['arm'],p['step'])==(arm,1800)
         m=tri.build('17m',layout*12,9301)
@@ -89,7 +91,7 @@ def run(a):
 if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument('--dev',type=Path,required=True)
-    p.add_argument('--receipts',type=Path,required=True)
+    p.add_argument('--receipts',type=Path)
     p.add_argument('--weights',type=Path)
     p.add_argument('--out',type=Path)
     p.add_argument('--device',choices=['cpu','cuda'],default='cuda')
