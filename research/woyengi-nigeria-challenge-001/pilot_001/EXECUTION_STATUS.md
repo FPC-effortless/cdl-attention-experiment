@@ -1,6 +1,6 @@
 # Pilot 001 — execution checkpoint
 
-**6 December 2026, 13:11 WAT (Africa/Lagos). Status: SUBMITTED / QUEUED. No completed model inference or training result is available.**
+**6 December 2026, 13:18 WAT (Africa/Lagos). Status: SUBMITTED / QUEUED. No completed model inference or training result is available.**
 
 ## Observed provider state
 
@@ -8,7 +8,7 @@ Kaggle accepted the bounded private inference job at 12:25:56 WAT as kernel `150
 
 At **12:44:16 WAT**, the provider reported `QUEUED`. Its quota response showed 108,000 seconds allowed, **0 seconds used**, **0 seconds reserved**, and paid scaling disabled. These are provider observations at that time, not a forecast or a promise of immediate GPU availability. See [the status and quota receipt](kaggle_prepared/STATUS_AND_QUOTA_20261206T114416Z.json).
 
-An exact-version recovery read at **13:11:39 WAT** found **zero output files**, no failure message and no provider-read errors. It retained the incomplete recovery receipt under [recoveries/version1_004/](recoveries/version1_004/RECOVERY.json). The earlier `version1_001`, `version1_002` and `version1_003` observations are preserved. This is evidence of a pending run, not evidence of successful inference or an application failure. This newer read did not refresh the quota response quoted above.
+An exact-version recovery read at **13:18:20 WAT** found **zero output files**, no failure message and no provider-read errors. It retained the incomplete recovery receipt under [recoveries/version1_005/](recoveries/version1_005/RECOVERY.json). The earlier `version1_001`, `version1_002`, `version1_003` and `version1_004` observations are preserved. This is evidence of a pending run, not evidence of successful inference or an application failure. This newer read did not refresh the quota response quoted above.
 
 The installed SDK exposes status and a failure message but no queue position or additional admission reason. [Kaggle's notebook documentation](https://www.kaggle.com/docs/notebooks) says free GPU availability is limited and jobs can queue. That general statement does not identify this job's specific delay.
 

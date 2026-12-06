@@ -2,7 +2,7 @@
 
 Prepared 6 December 2026. **Frozen inference pilot; consult execution receipts and the results report for observed status. No training or Woyengi model win is implied.**
 
-The [execution checkpoint](EXECUTION_STATUS.md) records the latest reviewed operational state: submitted and still queued at 13:11 WAT on 6 December, with no completed baseline outputs. The scheduled recovery watch paused after its environment could not reach Kaggle; current live-session recovery reads succeed. Subsequent timestamped receipts may be newer.
+The [execution checkpoint](EXECUTION_STATUS.md) records the latest reviewed operational state: submitted and still queued at 13:18 WAT on 6 December, with no completed baseline outputs. The scheduled recovery watch paused after its environment could not reach Kaggle; current live-session recovery reads succeed. Subsequent timestamped receipts may be newer.
 
 ## Submitted execution
 
