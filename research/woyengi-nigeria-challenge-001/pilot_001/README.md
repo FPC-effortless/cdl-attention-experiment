@@ -2,6 +2,12 @@
 
 Prepared 6 December 2026. **Frozen inference pilot; consult execution receipts and the results report for observed status. No training or Woyengi model win is implied.**
 
+## Submitted execution
+
+Kaggle accepted the job at **11:25:56 UTC on 6 December 2026** as kernel `150011758`, version **1**, under `eweewee2/woyengi-nigeria-pilot-001-20261206-38f6e325e715`. Exact saved-source and private GPU metadata reconciliation passed. The [launch receipt](kaggle_prepared/LAUNCH_RECEIPT.json) records acceptance; subsequent timestamped status observations record progress. Acceptance is not evidence that inference completed.
+
+The preparation snapshot is commit [`77a07d67c9febdbc197ff19ef2a507df3b8110c1`](https://github.com/FPC-effortless/cdl-attention-experiment/commit/77a07d67c9febdbc197ff19ef2a507df3b8110c1). A later SDK string-argument correction affects read-only reconciliation tooling only; the submitted worker's bytes are unchanged. See `KAGGLE_COMPATIBILITY_ADDENDUM.json`.
+
 ## Purpose
 
 Run actual GPU inference on a compact global checkpoint and one named Nigerian-language competitor before choosing an adaptation target. Qualify model loading, language-dependent tokenization, output formatting, and measured resource use. This does not rank every Nigerian model or establish customer-support performance.
@@ -32,6 +38,8 @@ The Qwen repository label and Hub parameter metadata differ. Use observed unique
 - `build_kaggle.py`, `kaggle_template.py`, `launch_kaggle.py`, `KAGGLE_RUNBOOK.md`: reproducible private job, dependency pins, submission identity, recovery instructions.
 - `kaggle_prepared/`: frozen driver, metadata, build receipt and later submission/reconciliation receipts.
 - `provider_preflight.json`: sanitized read-only quota and job-state observation. Historical inaccessible identities remain unresolved, not silently classified as idle.
+- `recover_kaggle.py`: bounded recovery tied to the accepted kernel, exact version and worker hash; artifact manifests are checked before analysis.
+- `analyze_pilot.py` and `test_analyze_pilot.py`: fixed-panel counts, separately scored generation/choice outputs, model-identity checks and source-question-group uncertainty analysis. Five synthetic tests are engineering evidence only.
 
 Execution outputs, analysis and a results report will be added after recovery. A build receipt with `submitted: false` describes the build-time fact; later launch receipts are the authority for submission state.
 

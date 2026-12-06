@@ -1,6 +1,6 @@
 # Proposed protocol — Woyengi Nigerian Model Challenge 001
 
-**Version 0.1, 6 December 2026. Draft study specification. Scientific execution has not started.** Freeze this protocol, artifact identities, primary comparison and test membership before a confirmatory run. Any later change receives a new version and an explanation.
+**Version 0.2, 6 December 2026. Draft confirmatory study specification. Confirmatory execution has not started.** The separate [pilot 001](pilot_001/README.md) is an exploratory GPU baseline qualification and does not execute the full programme below. Freeze this protocol, artifact identities, primary comparison and test membership before a confirmatory run. Any later change receives a new version and an explanation. Version 0.2 clarifies this scope and excludes licence-ambiguous AfriXNLI from execution; it does not change the proposed promotion criteria.
 
 ## 1. Questions and scopes
 
@@ -32,7 +32,7 @@ Maintain four physically/logically distinguishable sets: training, development, 
 
 Use original source documents and customer/domain partitions for text; use speaker and session partitions for speech. Deduplicate across splits, translated variants and paraphrase families. Keep a provenance record for source, licence, consent where relevant, processing, split and hash. Source-licence ambiguities remain unresolved until documented; evaluate permissions for benchmarking separately from commercial training permissions.
 
-Use AfroBench's relevant tasks, such as AfriMMLU and AfriXNLI, with original task definitions and an exact framework revision. Treat FLORES+ and AfriSwitch as protected evaluation resources within their terms. Never use test portions for continued pretraining, instruction synthesis, preference generation or checkpoint selection.
+Use AfroBench's relevant tasks, such as AfriMMLU, with original task definitions and an exact framework revision. AfriXNLI remains excluded until its upstream licence conflict is resolved; metadata alone is insufficient clearance. Treat FLORES+ and AfriSwitch as protected evaluation resources within their terms. Never use test portions for continued pretraining, instruction synthesis, preference generation or checkpoint selection.
 
 ### Proposed fresh workflow panel
 
@@ -109,4 +109,4 @@ A result is VERIFIED only after the raw artifacts reproduce its reported metrics
 
 ## 8. Current status
 
-The registries and scorer support preparation. Protected data, completed baseline predictions, native ratings, measured GPU budgets and a new trained candidate are absent. No superiority claim is authorized by this package. The immediate scientific work is to obtain and pin the selected baselines, run them on the declared development panel, and use those observed errors to select the first adaptation recipe.
+The registries and scorer support the proposed confirmation study. A separate 48-record AfriMMLU validation panel and two model revisions are fixed for pilot 001; its bounded GPU job was accepted and its exact submitted source reconciled. Refer to the pilot's timestamped execution evidence for actual completion status. Protected data, native ratings and a newly trained candidate remain absent. No superiority claim follows from this preparation or pilot. Use completed development evidence to choose the next data and adaptation experiments, while preserving a separately protected confirmation set.

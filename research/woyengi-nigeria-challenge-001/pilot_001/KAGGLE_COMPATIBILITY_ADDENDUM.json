@@ -1,0 +1,79 @@
+{
+  "schema": "nigeria-pilot-local-check-addendum-v1",
+  "checked_at_utc": "2026-12-06T11:29:35.694246+00:00",
+  "provider_access": false,
+  "provider_mutations": 0,
+  "model_inference": false,
+  "correction": {
+    "file": "launch_kaggle.py",
+    "change": "Reconciliation passes string \"1\" instead of integer 1 to the installed SDK _kernel_version_label helper.",
+    "reason": "Installed Kaggle 2.2.5 helper calls version.isdigit().",
+    "job_contract_changed": false,
+    "submitted_driver_changed": false,
+    "submission_path_changed": false
+  },
+  "historical_check_report_preserved": true,
+  "checks": [
+    {
+      "description": "Dry contract verification: exact reviewed target, kernel ID, version, driver and inputs; no provider access",
+      "status": "passed"
+    },
+    {
+      "description": "Installed SDK version-label function tested from its real AST: string 1 produces v1",
+      "status": "passed"
+    },
+    {
+      "description": "Constructed exact-v1/source/kernel identity and two-page recovery; terminal ERROR preserved separately from artifact custody",
+      "status": "passed"
+    },
+    {
+      "description": "Signed API URL query, pagination cursor and failure text absent from saved local records",
+      "status": "passed"
+    },
+    {
+      "description": "Existing local recovery destination refused",
+      "status": "passed"
+    },
+    {
+      "description": "Path traversal, cache/weight names, out-of-range example index and backslashes refused",
+      "status": "passed"
+    },
+    {
+      "description": "Unexpected download host, transport, userinfo and port refused",
+      "status": "passed"
+    },
+    {
+      "description": "Unscoped and oversize output-manifest members refused",
+      "status": "passed"
+    },
+    {
+      "description": "Announced download file-size bound enforced before writing",
+      "status": "passed"
+    },
+    {
+      "description": "Loose output-manifest hash tampering detected",
+      "status": "passed"
+    },
+    {
+      "description": "Later current-version metadata rejected before output download",
+      "status": "passed"
+    }
+  ],
+  "checked_file_sha256": {
+    "launch_kaggle.py": "dd24a65cf0c52635e40b911ff48fcb399246184c06c5c1762fcdf85a39dd456d",
+    "recover_kaggle.py": "7c26697b58ae3be0cad00005a15492408b6b3dcb7050909dfa62e47a38bf5b3b",
+    "KAGGLE_RUNBOOK.md": "ddbdf0a7c4aa49f80e32961163fdd707d14912eb67d728a27b5535a01b52b2af",
+    "KAGGLE_LOCAL_CHECKS.json": "fcce51c721c0b0a68ce92386e0bb327034325c9583bb551d655a4bbdc19e8277",
+    "kaggle_prepared/run.py": "6ced946d76e30b547a3fb078ee3c421e9e577182cbbd45f3d5ca756a35a83bf8",
+    "kaggle_prepared/kernel-metadata.json": "d6660de5ff84bfbb7d02c9db93bef95aa5b5ef165d2f0b135108bf1f523c6dc4",
+    "run_baseline.py": "2983f901ef8f02838ac54f77ea50ffeb1f11962d0fc7b3e71963d4f044d2a81d",
+    "pilot_dev.jsonl": "60c29ebc5a058d10e1c0aaf27cfdf648993392f73604c51a2cba7c0d10e739fd",
+    "model_pins.json": "e3c6541995da588ba8b367a2a54d1bc15939dc407955c38838b95cd26589a39c"
+  },
+  "limitations": [
+    "Constructed recovery responses and local bytes do not establish actual provider output availability.",
+    "No model inference or benchmark scoring was performed by these checks.",
+    "Byte limits apply to persisted/streamed output files; the provider SDK deserializes its read-only metadata/list responses before their application limits are checked.",
+    "The recovery loop deadline does not interrupt a provider SDK call blocked inside its own transport."
+  ]
+}

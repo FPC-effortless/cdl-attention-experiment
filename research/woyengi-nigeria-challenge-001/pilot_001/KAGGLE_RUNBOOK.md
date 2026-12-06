@@ -128,3 +128,81 @@ The following constructed checks passed without provider access or model inferen
 
 The root operator must record actual provider and GPU results separately.
 
+## Accepted identity and reconciliation compatibility correction
+
+The root operator reported acceptance at `2026-12-06T11:25:56Z`: kernel ID
+`150011758`, version `1`, for the exact target and driver above. The recovery
+helper pins this kernel ID in addition to the target, version and source hash.
+
+After the original tooling freeze, the installed SDK was found to require a
+string argument for `_kernel_version_label`. The local reconciliation call was
+corrected from integer `1` to string `"1"`; this produces `v1`. This changes only
+the local reconciliation call. The submitted driver, metadata, inputs, study
+contract and already-started single submission are unchanged. The original
+`KAGGLE_LOCAL_CHECKS.json` remains the historical record of the exact files it
+checked. `KAGGLE_COMPATIBILITY_ADDENDUM.json` records the correction and subsequent
+recovery checks with their checked file hashes.
+
+## Read-only exact-version recovery
+
+Run the local verification without authentication or provider access:
+
+```bash
+python recover_kaggle.py --bundle kaggle_prepared
+```
+
+Retrieve the accepted version into a **new** local directory:
+
+```bash
+python recover_kaggle.py --bundle kaggle_prepared --destination recoveries/version1_001 --recover
+```
+
+The helper never submits, updates, cancels or reruns a kernel. Every source,
+status and output request explicitly selects `v1`. It checks kernel ID
+`150011758`, target, source hash, current version, private/GPU/internet settings,
+machine shape and image before and after recovery. A later current version
+causes refusal; it does not fall back to latest.
+
+Output-list pagination follows the provider cursor to its end, with a maximum
+of 20 pages and 256 listed files. Only the known `nigeria_pilot_001/` artifact
+paths are downloaded. Model weights, caches, unrelated files and unknown paths
+are excluded. An individual file is limited to 16 MiB, the output manifest to
+1 MiB, and total received output bytes to 64 MiB. The loop has a 600-second
+deadline and individual storage reads use connection/read timeouts of 10/30
+seconds. A storage redirect or an unexpected storage host is refused. Signed
+storage requests receive no Kaggle credentials, cookies or netrc settings.
+Signed URLs and pagination tokens stay in memory and are not serialized or
+printed. Provider failure-message text is replaced with its length and hash.
+
+The destination is created exclusively with private permissions. Existing
+directories are refused. Raw scoped outputs and bounded provider logs are
+retained locally; the script prints only a small status summary. The raw ZIP
+is preserved and checked for safe membership, byte limits and manifest hashes,
+without extraction. Interrupted downloads remain explicitly named `.partial`.
+
+Each recovery writes:
+
+- `RECOVERY.json`: exact target/version identity, provider status before/after,
+  pagination completion, bounded download results, hash checks and typed errors.
+- `provider/status_before.json` and `provider/status_after.json`, plus distinct
+  bounded provider log snapshots when the output API supplies them.
+- `outputs/nigeria_pilot_001/`: raw allowed artifacts, preserving their relative
+  paths and the provider's manifest and ZIP.
+- `LOCAL_MANIFEST.json`: SHA-256 and byte counts for the local recovery evidence,
+  including retained partial files; the manifest excludes itself.
+
+Exit `0` means terminal provider status and coherent scoped artifact custody.
+It does **not** assert that the provider job or model evaluation succeeded:
+an `ERROR` job can still have fully recovered evidence. Exit `3` means a partial
+or unverified snapshot; exit `2` means local admission/authentication or setup
+failed. Read `RECOVERY.json` and the model reports before interpreting results.
+For a later read, select another fresh destination such as
+`recoveries/version1_002`. There is no automatic retry or wait loop.
+
+Constructed recovery checks exercised exact identity and two-page retrieval,
+signed-URL/cursor privacy, fresh destination refusal, path and transport scope,
+byte limits, manifest tamper detection and latest-version drift rejection. They
+used fake provider responses and local bytes, with no live provider calls and
+no model inference. Actual provider recoverability remains an observed result
+for the root operator to record.
+

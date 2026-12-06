@@ -234,7 +234,7 @@ def reconcile(api, bundle, build):
     owner, slug = build["job"]["kernel_ref"].split("/")
     request = ApiGetKernelRequest()
     request.user_name, request.kernel_slug = owner, slug
-    request.version_label = api._kernel_version_label(1)
+    request.version_label = api._kernel_version_label("1")
     with api.build_kaggle_client() as client:
         response = client.kernels.kernels_api_client.get_kernel(request)
     meta, blob = response.metadata, response.blob
