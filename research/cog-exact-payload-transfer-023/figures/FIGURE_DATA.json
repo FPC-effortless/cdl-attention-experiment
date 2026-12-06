@@ -1,0 +1,578 @@
+{
+  "contribution_norms": [
+    {
+      "mean": 1.0334181531727327,
+      "metric": "selected_norm",
+      "records": 8,
+      "role_rows": 7680
+    },
+    {
+      "mean": 0.5156422716857543,
+      "metric": "unrelated_norm",
+      "records": 8,
+      "role_rows": 7680
+    },
+    {
+      "mean": 0.06703439050774754,
+      "metric": "query_insertion_norm",
+      "records": 8,
+      "role_rows": 7680
+    },
+    {
+      "mean": 0.02850639988156137,
+      "metric": "query_erasure_norm",
+      "records": 8,
+      "role_rows": 7680
+    },
+    {
+      "mean": 0.0691124624066084,
+      "metric": "query_effect_norm",
+      "records": 8,
+      "role_rows": 7680
+    },
+    {
+      "mean": 0.9680829036594595,
+      "metric": "selected_norm",
+      "records": 16,
+      "role_rows": 7680
+    },
+    {
+      "mean": 0.7874518248734639,
+      "metric": "unrelated_norm",
+      "records": 16,
+      "role_rows": 7680
+    },
+    {
+      "mean": 0.06599010448803903,
+      "metric": "query_insertion_norm",
+      "records": 16,
+      "role_rows": 7680
+    },
+    {
+      "mean": 0.03901715260031421,
+      "metric": "query_erasure_norm",
+      "records": 16,
+      "role_rows": 7680
+    },
+    {
+      "mean": 0.06979691705691635,
+      "metric": "query_effect_norm",
+      "records": 16,
+      "role_rows": 7680
+    }
+  ],
+  "new_fits": 0,
+  "new_model_evaluations": 0,
+  "schema": "cog_payload_transfer_023.figure_data.v1",
+  "source_files": {
+    "evidence/run-20261206/OUTCOMES.json": "b97ab97059cc5d9eafd6e896598dcf8fd551b625256f556af14c2fcd3e2ff95e",
+    "evidence/run-20261206/TRANSFER_SUMMARY.json": "8b0a54d4a2bb2017ea5693a0c31be55da10227dd581b74089cdc7f00985d1ade"
+  },
+  "source_panel": "validation",
+  "strict_family_accuracy": [
+    {
+      "arm": "native",
+      "correct": 640,
+      "families": 768,
+      "label": "Native COG",
+      "per_seed": [
+        {
+          "correct": 209,
+          "families": 256,
+          "percent": 81.640625,
+          "seed": "10007"
+        },
+        {
+          "correct": 218,
+          "families": 256,
+          "percent": 85.15625,
+          "seed": "10009"
+        },
+        {
+          "correct": 213,
+          "families": 256,
+          "percent": 83.203125,
+          "seed": "10037"
+        }
+      ],
+      "percent": 83.33333333333333,
+      "records": 8
+    },
+    {
+      "arm": "matrix_no_query",
+      "correct": 648,
+      "families": 768,
+      "label": "Skip query matrix write",
+      "per_seed": [
+        {
+          "correct": 213,
+          "families": 256,
+          "percent": 83.203125,
+          "seed": "10007"
+        },
+        {
+          "correct": 222,
+          "families": 256,
+          "percent": 86.71875,
+          "seed": "10009"
+        },
+        {
+          "correct": 213,
+          "families": 256,
+          "percent": 83.203125,
+          "seed": "10037"
+        }
+      ],
+      "percent": 84.375,
+      "records": 8
+    },
+    {
+      "arm": "native_o4",
+      "correct": 656,
+      "families": 768,
+      "label": "Native + O4",
+      "per_seed": [
+        {
+          "correct": 222,
+          "families": 256,
+          "percent": 86.71875,
+          "seed": "10007"
+        },
+        {
+          "correct": 221,
+          "families": 256,
+          "percent": 86.328125,
+          "seed": "10009"
+        },
+        {
+          "correct": 213,
+          "families": 256,
+          "percent": 83.203125,
+          "seed": "10037"
+        }
+      ],
+      "percent": 85.41666666666667,
+      "records": 8
+    },
+    {
+      "arm": "native_protected",
+      "correct": 637,
+      "families": 768,
+      "label": "Native + protected O4",
+      "per_seed": [
+        {
+          "correct": 206,
+          "families": 256,
+          "percent": 80.46875,
+          "seed": "10007"
+        },
+        {
+          "correct": 220,
+          "families": 256,
+          "percent": 85.9375,
+          "seed": "10009"
+        },
+        {
+          "correct": 211,
+          "families": 256,
+          "percent": 82.421875,
+          "seed": "10037"
+        }
+      ],
+      "percent": 82.94270833333333,
+      "records": 8
+    },
+    {
+      "arm": "matrix_o4",
+      "correct": 661,
+      "families": 768,
+      "label": "Skip query write + O4",
+      "per_seed": [
+        {
+          "correct": 221,
+          "families": 256,
+          "percent": 86.328125,
+          "seed": "10007"
+        },
+        {
+          "correct": 225,
+          "families": 256,
+          "percent": 87.890625,
+          "seed": "10009"
+        },
+        {
+          "correct": 215,
+          "families": 256,
+          "percent": 83.984375,
+          "seed": "10037"
+        }
+      ],
+      "percent": 86.06770833333333,
+      "records": 8
+    },
+    {
+      "arm": "matrix_protected",
+      "correct": 646,
+      "families": 768,
+      "label": "Skip query write + protected O4",
+      "per_seed": [
+        {
+          "correct": 211,
+          "families": 256,
+          "percent": 82.421875,
+          "seed": "10007"
+        },
+        {
+          "correct": 222,
+          "families": 256,
+          "percent": 86.71875,
+          "seed": "10009"
+        },
+        {
+          "correct": 213,
+          "families": 256,
+          "percent": 83.203125,
+          "seed": "10037"
+        }
+      ],
+      "percent": 84.11458333333333,
+      "records": 8
+    },
+    {
+      "arm": "oracle_clean_payload",
+      "correct": 768,
+      "families": 768,
+      "label": "Oracle: clean payload",
+      "per_seed": [
+        {
+          "correct": 256,
+          "families": 256,
+          "percent": 100.0,
+          "seed": "10007"
+        },
+        {
+          "correct": 256,
+          "families": 256,
+          "percent": 100.0,
+          "seed": "10009"
+        },
+        {
+          "correct": 256,
+          "families": 256,
+          "percent": 100.0,
+          "seed": "10037"
+        }
+      ],
+      "percent": 100.0,
+      "records": 8
+    },
+    {
+      "arm": "oracle_no_unrelated",
+      "correct": 768,
+      "families": 768,
+      "label": "Oracle: remove unrelated",
+      "per_seed": [
+        {
+          "correct": 256,
+          "families": 256,
+          "percent": 100.0,
+          "seed": "10007"
+        },
+        {
+          "correct": 256,
+          "families": 256,
+          "percent": 100.0,
+          "seed": "10009"
+        },
+        {
+          "correct": 256,
+          "families": 256,
+          "percent": 100.0,
+          "seed": "10037"
+        }
+      ],
+      "percent": 100.0,
+      "records": 8
+    },
+    {
+      "arm": "attention",
+      "correct": 768,
+      "families": 768,
+      "label": "Matched attention",
+      "per_seed": [
+        {
+          "correct": 256,
+          "families": 256,
+          "percent": 100.0,
+          "seed": "10007"
+        },
+        {
+          "correct": 256,
+          "families": 256,
+          "percent": 100.0,
+          "seed": "10009"
+        },
+        {
+          "correct": 256,
+          "families": 256,
+          "percent": 100.0,
+          "seed": "10037"
+        }
+      ],
+      "percent": 100.0,
+      "records": 8
+    },
+    {
+      "arm": "native",
+      "correct": 321,
+      "families": 768,
+      "label": "Native COG",
+      "per_seed": [
+        {
+          "correct": 107,
+          "families": 256,
+          "percent": 41.796875,
+          "seed": "10007"
+        },
+        {
+          "correct": 108,
+          "families": 256,
+          "percent": 42.1875,
+          "seed": "10009"
+        },
+        {
+          "correct": 106,
+          "families": 256,
+          "percent": 41.40625,
+          "seed": "10037"
+        }
+      ],
+      "percent": 41.796875,
+      "records": 16
+    },
+    {
+      "arm": "matrix_no_query",
+      "correct": 314,
+      "families": 768,
+      "label": "Skip query matrix write",
+      "per_seed": [
+        {
+          "correct": 107,
+          "families": 256,
+          "percent": 41.796875,
+          "seed": "10007"
+        },
+        {
+          "correct": 105,
+          "families": 256,
+          "percent": 41.015625,
+          "seed": "10009"
+        },
+        {
+          "correct": 102,
+          "families": 256,
+          "percent": 39.84375,
+          "seed": "10037"
+        }
+      ],
+      "percent": 40.885416666666664,
+      "records": 16
+    },
+    {
+      "arm": "native_o4",
+      "correct": 325,
+      "families": 768,
+      "label": "Native + O4",
+      "per_seed": [
+        {
+          "correct": 115,
+          "families": 256,
+          "percent": 44.921875,
+          "seed": "10007"
+        },
+        {
+          "correct": 105,
+          "families": 256,
+          "percent": 41.015625,
+          "seed": "10009"
+        },
+        {
+          "correct": 105,
+          "families": 256,
+          "percent": 41.015625,
+          "seed": "10037"
+        }
+      ],
+      "percent": 42.317708333333336,
+      "records": 16
+    },
+    {
+      "arm": "native_protected",
+      "correct": 310,
+      "families": 768,
+      "label": "Native + protected O4",
+      "per_seed": [
+        {
+          "correct": 99,
+          "families": 256,
+          "percent": 38.671875,
+          "seed": "10007"
+        },
+        {
+          "correct": 107,
+          "families": 256,
+          "percent": 41.796875,
+          "seed": "10009"
+        },
+        {
+          "correct": 104,
+          "families": 256,
+          "percent": 40.625,
+          "seed": "10037"
+        }
+      ],
+      "percent": 40.364583333333336,
+      "records": 16
+    },
+    {
+      "arm": "matrix_o4",
+      "correct": 324,
+      "families": 768,
+      "label": "Skip query write + O4",
+      "per_seed": [
+        {
+          "correct": 116,
+          "families": 256,
+          "percent": 45.3125,
+          "seed": "10007"
+        },
+        {
+          "correct": 105,
+          "families": 256,
+          "percent": 41.015625,
+          "seed": "10009"
+        },
+        {
+          "correct": 103,
+          "families": 256,
+          "percent": 40.234375,
+          "seed": "10037"
+        }
+      ],
+      "percent": 42.1875,
+      "records": 16
+    },
+    {
+      "arm": "matrix_protected",
+      "correct": 311,
+      "families": 768,
+      "label": "Skip query write + protected O4",
+      "per_seed": [
+        {
+          "correct": 105,
+          "families": 256,
+          "percent": 41.015625,
+          "seed": "10007"
+        },
+        {
+          "correct": 106,
+          "families": 256,
+          "percent": 41.40625,
+          "seed": "10009"
+        },
+        {
+          "correct": 100,
+          "families": 256,
+          "percent": 39.0625,
+          "seed": "10037"
+        }
+      ],
+      "percent": 40.494791666666664,
+      "records": 16
+    },
+    {
+      "arm": "oracle_clean_payload",
+      "correct": 768,
+      "families": 768,
+      "label": "Oracle: clean payload",
+      "per_seed": [
+        {
+          "correct": 256,
+          "families": 256,
+          "percent": 100.0,
+          "seed": "10007"
+        },
+        {
+          "correct": 256,
+          "families": 256,
+          "percent": 100.0,
+          "seed": "10009"
+        },
+        {
+          "correct": 256,
+          "families": 256,
+          "percent": 100.0,
+          "seed": "10037"
+        }
+      ],
+      "percent": 100.0,
+      "records": 16
+    },
+    {
+      "arm": "oracle_no_unrelated",
+      "correct": 764,
+      "families": 768,
+      "label": "Oracle: remove unrelated",
+      "per_seed": [
+        {
+          "correct": 256,
+          "families": 256,
+          "percent": 100.0,
+          "seed": "10007"
+        },
+        {
+          "correct": 256,
+          "families": 256,
+          "percent": 100.0,
+          "seed": "10009"
+        },
+        {
+          "correct": 252,
+          "families": 256,
+          "percent": 98.4375,
+          "seed": "10037"
+        }
+      ],
+      "percent": 99.47916666666667,
+      "records": 16
+    },
+    {
+      "arm": "attention",
+      "correct": 768,
+      "families": 768,
+      "label": "Matched attention",
+      "per_seed": [
+        {
+          "correct": 256,
+          "families": 256,
+          "percent": 100.0,
+          "seed": "10007"
+        },
+        {
+          "correct": 256,
+          "families": 256,
+          "percent": 100.0,
+          "seed": "10009"
+        },
+        {
+          "correct": 256,
+          "families": 256,
+          "percent": 100.0,
+          "seed": "10037"
+        }
+      ],
+      "percent": 100.0,
+      "records": 16
+    }
+  ]
+}
