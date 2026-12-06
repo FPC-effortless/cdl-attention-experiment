@@ -41,8 +41,12 @@ def admit(src):
     return train,dev,draw,dict(protocol='COG-QA-CURVE-001',seed=SEED,milestones=CUTS,batch=B,draw_sha256=g.digest(json.dumps(draw).encode()),development=OLD,remaining_dev=dh(dev[192:]),data={k:v[1] for k,v in g.SOURCES.items()},parents=PINS,code=g.sha(Path(__file__)))
 def model(arm,parents,device):
     p=parents/(arm+'-1200.pt')
-    assert g.sha(p)==PINS[arm],str(p)
+    raw=g.sha(p)
     o=torch.load(p,map_location='cpu',weights_only=True)
+    if raw!=PINS[arm]:
+        from bootstrap import FINGERPRINTS,fingerprint
+        assert fingerprint(o)==FINGERPRINTS[arm],str(p)
+        emit('CURVE_EQUIVALENT_PARENT',arm,raw,FINGERPRINTS[arm])
     assert o['seed']==9301 and o['steps']==1200 and o['arm']==('native' if arm=='cog' else arm)
     m=tri.build('17m',('H' if arm=='cog' else 'A')*12,9301)
     m.load_state_dict(o['model'],strict=True)
@@ -106,6 +110,14 @@ def run(a):
             loss,grad=train_one(m,opt,[train[i] for i in draw[(step-1)*B:step*B]],a.device,step)
             losses.append(loss)
             if step==1 or step%120==0:emit('CURVE_STEP',arm,step,loss,grad)
+            if slot and step%120==0 and step<goal:
+                f=p/'rolling.tmp'
+                torch.save(dict(meta=meta,arm=arm,step=step,model=m.state_dict(),optimizer=opt.state_dict()),f)
+                rolling=slot.parent/str(step)
+                h,_=persist(f,rolling,f'{arm}:{step}');f.unlink();del _
+                prev=[q for q in slot.parent.iterdir() if q.name.isdigit() and int(q.name) not in CUTS and int(q.name)<step]
+                for old in sorted(prev,key=lambda q:int(q.name))[:-1]:shutil.rmtree(old)
+                emit('CURVE_ROLLING',arm,step,h)
         loop_seconds=time.monotonic()-t
         panel=dev[:8] if a.smoke else dev[:192]
         scores=answer_eval(m,panel,a.device,not a.smoke)
@@ -114,7 +126,7 @@ def run(a):
         # Persist the verified optimizer/model and corresponding receipt together before declaring completion.
         if slot:
             f=p/'snapshot.tmp';torch.save(dict(meta=meta,arm=arm,step=goal,model=m.state_dict(),optimizer=opt.state_dict(),receipt=r),f)
-            h,_=persist(f,slot,f'{arm}:{goal}');f.unlink()
+            h,_=persist(f,slot,f'{arm}:{goal}');f.unlink();del _
             emit('CURVE_PERSISTED',arm,goal,h)
         g.put(filename,r)
         emit('CURVE_EVAL',arm,goal,json.dumps({k:(v['exact'],v['n'],v['f1']) for k,v in scores.items()}))
