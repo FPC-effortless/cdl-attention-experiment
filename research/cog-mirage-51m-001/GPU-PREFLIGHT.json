@@ -1,0 +1,80 @@
+{
+  "model": "COG-MIRAGE-51M-001",
+  "source_commit": "ba7894f0b5783f5bb1e835f1ed1bb867767f703d",
+  "notebook": "https://molab.marimo.io/notebooks/nb_65ZTjA5iXZFwFbh4ELaUuu",
+  "scope": "caption preflight only; disposable random-initialized weights",
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "vram_mib": 97887,
+  "driver": "595.71.05",
+  "torch": "2.11.0+cu130",
+  "precision": "BF16 autocast",
+  "order": [
+    "relational",
+    "attention"
+  ],
+  "seed": 17,
+  "schedule": "2 warmup + 7 timed complete local steps per backbone, same two images repeated in fixed order; no saved weights",
+  "step_scope": "JPEG read and resize, input collation, transfer, zero gradients, caption CE forward/backward, gradient clipping, AdamW step, synchronize; excludes network, evaluation and checkpoint I/O",
+  "optimizer": {
+    "lr": 0.0001,
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "weight_decay": 0.01,
+    "clip": 1
+  },
+  "image_size": [
+    512,
+    512
+  ],
+  "caption_limit_bytes": 128,
+  "batch": 2,
+  "targets": 109,
+  "caption_source": "https://storage.googleapis.com/sfr-vision-language-research/datasets/coco_karpathy_train.json",
+  "image_base": "https://s3.amazonaws.com/images.cocodataset.org/train2014/",
+  "image_ids": [
+    57870,
+    384029
+  ],
+  "audit_only_image_id": 222016,
+  "train_manifest_sha256": "96d6d7abfc234ce3bd195e4dbf57455de48cc4e697b54451f111899b0bb0e853",
+  "audit_dev_manifest_sha256": "471f6fcb52a28e5a13be6b837762937b7f72bbb1b1616b95af39b36e7faa0dba",
+  "relational": {
+    "parameters": 51294330,
+    "active": 49226304,
+    "forward_backward_s": 0.052492043000000876,
+    "profiler_peak_allocated_bytes": 662038528,
+    "supported_flops_sum": 139934697888,
+    "full_step_seconds": [
+      0.07586771900000144,
+      0.07886881800001788,
+      0.08159045200000037,
+      0.07901998500000218,
+      0.06812180599999351,
+      0.07010869800001274,
+      0.07034008900001254
+    ],
+    "step_peak_allocated_bytes": 1062029824,
+    "finite_loss": true
+  },
+  "attention": {
+    "parameters": 51301482,
+    "active": 49233456,
+    "forward_backward_s": 0.040213128999994296,
+    "profiler_peak_allocated_bytes": 620540928,
+    "supported_flops_sum": 136696693152,
+    "full_step_seconds": [
+      0.059012559999985115,
+      0.058879257999990386,
+      0.059386273999990635,
+      0.05890052300000548,
+      0.0625173519999862,
+      0.0588588189999939,
+      0.05907707800000139
+    ],
+    "step_peak_allocated_bytes": 1037249024,
+    "finite_loss": true
+  },
+  "limitations": "Single batch size, fixed order, warm repeated inputs, one GPU and one run per model. FLOP counters cover supported operators. Sandbox reclaimed during ZIP export; this record transcribes notebook outputs. No quality, inference or scale comparison."
+}
