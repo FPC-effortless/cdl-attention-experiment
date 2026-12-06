@@ -51,7 +51,7 @@ def main():
     draws={seed:draw(pool,seed,MAX*B,used) for seed in SEEDS}
     assert len(used)==(2048+len(SEEDS)*MAX)*B
     dev=sorted(read(a.dev),key=lambda p:hashlib.sha256(('recipe-001:'+p[0]).encode()).digest())
-    assert len(dev)==60 and digest([[v[0] for v in s] for s in (dev[:40],dev[40:])])=='3078adba278fad22b250f8cbc3156dceb6e8628ff2c4898350f1e9da391c4bb8'
+    assert len(dev)==60 and hashlib.sha256(json.dumps([[v[0] for v in fold] for fold in (dev[:40],dev[40:])]).encode()).hexdigest()=='3078adba278fad22b250f8cbc3156dceb6e8628ff2c4898350f1e9da391c4bb8'
     def enc(rows):return torch.tensor([list(q) for q in rows],device='cuda',dtype=torch.long)
     vd={name:[enc([q[1][:T+1] for q in src[j:j+4]]) for j in range(0,len(src),4)] for name,src in [('tune',dev[:40]),('guard',dev[40:])]}
     def evaluate(m,name):
