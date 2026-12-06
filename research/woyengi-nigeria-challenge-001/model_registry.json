@@ -1,0 +1,738 @@
+{
+  "schema_version": "1.0.0",
+  "title": "Woyengi Nigerian-model challenge: source-verified candidate registry",
+  "as_of_date": "2026-12-06",
+  "status": "candidate_registry_not_benchmark_results",
+  "benchmark_run": false,
+  "scores": null,
+  "weights_downloaded": false,
+  "training_jobs_started": false,
+  "verification_scope": "Official model cards, official product pages and Hugging Face hub_repo_details metadata were read. Repository existence is distinct from successful download, reproducible inference or independent quality validation.",
+  "revision_policy": "No full repository commit SHA was returned by the inspected metadata tool; all repository_revision fields remain null. Resolve an immutable commit and hash model/config/tokenizer/codec artifacts before a scored run. Do not silently substitute main.",
+  "parameter_policy": "Counts remain source-specific and rounded where noted. Neither nominal model names nor Hub summaries establish unique loaded parameters, device memory, codec overhead or inference cost.",
+  "scores_policy": "Every scores field is null because this starter contains no challenge results. Publisher claims were not imported as Woyengi measurements.",
+  "models": [
+    {
+      "id": "NCAIR1/N-ATLaS",
+      "display_name": "N-ATLaS text",
+      "kind": "model_repository",
+      "modalities": [
+        "text_to_text"
+      ],
+      "role": "Nigerian multilingual competitor",
+      "repo_id": "NCAIR1/N-ATLaS",
+      "repo_type": "model",
+      "repository_revision": null,
+      "revision_status": "Full immutable revision was not returned by hub_repo_details; unresolved until execution preparation.",
+      "access": "gated_repository; acceptance_and_weight_access_not_tested",
+      "architecture": "Llama causal language model with grouped-query attention",
+      "parameter_evidence": {
+        "publisher_label": "8B",
+        "hub_parameters_millions_rounded": 8030.3
+      },
+      "license_summary": "Custom terms; gated; card states 1,000 active end-user cap without separate commercial license.",
+      "evidence_level": "publisher_reported_metadata_and_model_card; not_independently_tested",
+      "source_urls": [
+        "https://huggingface.co/NCAIR1/N-ATLaS"
+      ],
+      "verified_as_of": "2026-12-06",
+      "benchmark_run": false,
+      "independently_tested": false,
+      "scores": null,
+      "qualification_notes": [
+        "Card describes Llama-3 8B and 391,956,264 instruction tokens; its introduction rounds differently.",
+        "Context claims differ between 8,092 usable tokens and 131,072 maximum positions; qualify empirically.",
+        "Human ratings are publisher reported and are not Woyengi challenge scores."
+      ],
+      "languages_claimed": [
+        "English",
+        "Hausa",
+        "Igbo",
+        "Yoruba"
+      ]
+    },
+    {
+      "id": "hypaai/Hypa-Gemma4-E2B-v1",
+      "display_name": "Hypa-Gemma4 E2B merged final",
+      "kind": "model_repository",
+      "modalities": [
+        "text_to_text"
+      ],
+      "role": "Nigerian multilingual competitor; final-checkpoint control",
+      "repo_id": "hypaai/Hypa-Gemma4-E2B-v1",
+      "repo_type": "model",
+      "repository_revision": null,
+      "revision_status": "Full immutable revision was not returned by hub_repo_details; unresolved until execution preparation.",
+      "access": "public_repository_metadata_verified; weight_download_not_attempted",
+      "architecture": "Gemma 4; text fine-tune of multimodal base",
+      "parameter_evidence": {
+        "publisher_label": "2.3B effective; 5.1B with per-layer embeddings",
+        "hub_parameters_millions_rounded": 5123.2
+      },
+      "license_summary": "Apache-2.0 reported by publisher.",
+      "evidence_level": "publisher_reported_metadata_and_model_card; not_independently_tested",
+      "source_urls": [
+        "https://huggingface.co/hypaai/Hypa-Gemma4-E2B-v1"
+      ],
+      "verified_as_of": "2026-12-06",
+      "benchmark_run": false,
+      "independently_tested": false,
+      "scores": null,
+      "qualification_notes": [
+        "E2B is not a 2B total-resident-weight budget.",
+        "Publisher acknowledges final checkpoint overfitting and recommends a step-40,000 adapter.",
+        "Vision and audio modules were frozen; local-language multimodal capability has not been established."
+      ],
+      "base_model_id": "google/gemma-4-E2B-it"
+    },
+    {
+      "id": "hypaai/Hypa-Gemma4-E2B-v1-LoRAs",
+      "display_name": "Hypa-Gemma4 E2B recommended-adapter candidate",
+      "kind": "model_repository",
+      "modalities": [
+        "text_to_text"
+      ],
+      "role": "Best-checkpoint qualification required before fair comparison",
+      "repo_id": "hypaai/Hypa-Gemma4-E2B-v1-LoRAs",
+      "repo_type": "model",
+      "repository_revision": null,
+      "revision_status": "Full immutable revision was not returned by hub_repo_details; unresolved until execution preparation.",
+      "access": "public_repository_metadata_verified; weight_download_not_attempted",
+      "architecture": "LoRA adapter for Gemma 4",
+      "parameter_evidence": null,
+      "license_summary": "Apache-2.0 reported by publisher.",
+      "evidence_level": "publisher_reported_metadata_and_model_card; not_independently_tested",
+      "source_urls": [
+        "https://huggingface.co/hypaai/Hypa-Gemma4-E2B-v1-LoRAs"
+      ],
+      "verified_as_of": "2026-12-06",
+      "benchmark_run": false,
+      "independently_tested": false,
+      "scores": null,
+      "qualification_notes": [
+        "Model card recommends step 40,000.",
+        "Exact step-40,000 weight identity, revision and match to adapter root file remain unverified.",
+        "Do not label the current root adapter the best checkpoint until provenance is established."
+      ],
+      "base_model_id": "google/gemma-4-E2B-it",
+      "recommended_checkpoint": {
+        "publisher_recommended_step": 40000,
+        "artifact_identity_verified": false,
+        "revision": null
+      }
+    },
+    {
+      "id": "hypaai/Hypa-Llama3.1-8b-SFT",
+      "display_name": "Hypa-Llama3.1 8B",
+      "kind": "model_repository",
+      "modalities": [
+        "text_to_text"
+      ],
+      "role": "Nigerian multilingual competitor",
+      "repo_id": "hypaai/Hypa-Llama3.1-8b-SFT",
+      "repo_type": "model",
+      "repository_revision": null,
+      "revision_status": "Full immutable revision was not returned by hub_repo_details; unresolved until execution preparation.",
+      "access": "public_repository_metadata_verified; weight_download_not_attempted",
+      "architecture": "Llama 3.1; merged LoRA",
+      "parameter_evidence": {
+        "publisher_label": "8B",
+        "hub_parameters_millions_rounded": 8030.3
+      },
+      "license_summary": "Card specifies Apache-2.0 plus Llama 3.1 Community License; metadata alone shows Apache-2.0.",
+      "evidence_level": "publisher_reported_metadata_and_model_card; not_independently_tested",
+      "source_urls": [
+        "https://huggingface.co/hypaai/Hypa-Llama3.1-8b-SFT"
+      ],
+      "verified_as_of": "2026-12-06",
+      "benchmark_run": false,
+      "independently_tested": false,
+      "scores": null,
+      "qualification_notes": [
+        "Publisher recommends final merged checkpoint.",
+        "Reported training/validation loss is not comparable across tokenizers, data or masking.",
+        "Card states quantitative translation evaluation is forthcoming."
+      ],
+      "base_model_id": "meta-llama/Llama-3.1-8B-Instruct"
+    },
+    {
+      "id": "hypaai/Hypa-Orpheus-3b-TTS-VC",
+      "display_name": "Hypa-Orpheus 3B",
+      "kind": "model_repository",
+      "modalities": [
+        "text_to_speech",
+        "voice_cloning"
+      ],
+      "role": "Nigerian and African speech-synthesis competitor",
+      "repo_id": "hypaai/Hypa-Orpheus-3b-TTS-VC",
+      "repo_type": "model",
+      "repository_revision": null,
+      "revision_status": "Full immutable revision was not returned by hub_repo_details; unresolved until execution preparation.",
+      "access": "public_repository_metadata_verified; weight_download_not_attempted",
+      "architecture": "Orpheus/Llama codec-token model with SNAC",
+      "parameter_evidence": {
+        "publisher_label": "3B",
+        "hub_parameters_millions_rounded": 3300.9
+      },
+      "license_summary": "Apache-2.0 reported by publisher; separately qualify codec and source-model terms.",
+      "evidence_level": "publisher_reported_metadata_and_model_card; not_independently_tested",
+      "source_urls": [
+        "https://huggingface.co/hypaai/Hypa-Orpheus-3b-TTS-VC"
+      ],
+      "verified_as_of": "2026-12-06",
+      "benchmark_run": false,
+      "independently_tested": false,
+      "scores": null,
+      "qualification_notes": [
+        "Publisher recommends step 44,334; exact revision is unresolved.",
+        "SNAC codec dependency is additional to backbone weights.",
+        "Speech-token validation loss is not naturalness; card says formal MOS, WER/CER and speaker-similarity evaluation remains planned."
+      ],
+      "base_model_id": "unsloth/orpheus-3b-0.1-ft"
+    },
+    {
+      "id": "Qwen/Qwen3-1.7B",
+      "display_name": "Qwen3 1.7B",
+      "kind": "model_repository",
+      "modalities": [
+        "text_to_text"
+      ],
+      "role": "Global compact attention reference",
+      "repo_id": "Qwen/Qwen3-1.7B",
+      "repo_type": "model",
+      "repository_revision": null,
+      "revision_status": "Full immutable revision was not returned by hub_repo_details; unresolved until execution preparation.",
+      "access": "public_repository_metadata_verified; weight_download_not_attempted",
+      "architecture": "Dense causal Transformer with grouped-query attention",
+      "parameter_evidence": {
+        "publisher_label": "1.7B total; 1.4B non-embedding",
+        "hub_parameters_millions_rounded": 2031.7
+      },
+      "license_summary": "Apache-2.0 reported by publisher.",
+      "evidence_level": "publisher_reported_metadata_and_model_card; not_independently_tested",
+      "source_urls": [
+        "https://huggingface.co/Qwen/Qwen3-1.7B"
+      ],
+      "verified_as_of": "2026-12-06",
+      "benchmark_run": false,
+      "independently_tested": false,
+      "scores": null,
+      "qualification_notes": [
+        "Hub metadata count and model-card count differ; count unique loaded parameters and actual resident bytes before matched-budget claims.",
+        "Fix thinking mode and generation budget explicitly.",
+        "Use publisher-recommended prompting and decoding; do not force thinking-mode greedy decoding."
+      ]
+    },
+    {
+      "id": "Qwen/Qwen3.5-2B",
+      "display_name": "Qwen3.5 2B",
+      "kind": "model_repository",
+      "modalities": [
+        "text_to_text",
+        "image_text_to_text"
+      ],
+      "role": "Current compact global instruction candidate",
+      "repo_id": "Qwen/Qwen3.5-2B",
+      "repo_type": "model",
+      "repository_revision": null,
+      "revision_status": "Full immutable revision was not returned by hub_repo_details; unresolved until execution preparation.",
+      "access": "public_repository_metadata_verified; weight_download_not_attempted",
+      "architecture": "Gated DeltaNet and gated-attention hybrid; vision encoder",
+      "parameter_evidence": {
+        "publisher_label": "2B language model",
+        "hub_parameters_millions_rounded": 2274.1
+      },
+      "license_summary": "Apache-2.0 reported by publisher.",
+      "evidence_level": "publisher_reported_metadata_and_model_card; not_independently_tested",
+      "source_urls": [
+        "https://huggingface.co/Qwen/Qwen3.5-2B"
+      ],
+      "verified_as_of": "2026-12-06",
+      "benchmark_run": false,
+      "independently_tested": false,
+      "scores": null,
+      "qualification_notes": [
+        "Model card describes six groups of three DeltaNet layers and one attention layer.",
+        "Do not classify this as the pure-attention architectural control.",
+        "Text-only evaluation and complete deployed-model memory must be distinguished."
+      ]
+    },
+    {
+      "id": "McGill-NLP/AfriqueQwen3.5-4B-Instruct-v1",
+      "display_name": "AfriqueQwen3.5 4B instruction candidate",
+      "kind": "model_repository",
+      "modalities": [
+        "text_to_text"
+      ],
+      "role": "African-language instruction competitor; naming qualification required",
+      "repo_id": "McGill-NLP/AfriqueQwen3.5-4B-Instruct-v1",
+      "repo_type": "model",
+      "repository_revision": null,
+      "revision_status": "Full immutable revision was not returned by hub_repo_details; unresolved until execution preparation.",
+      "access": "public_repository_metadata_verified; weight_download_not_attempted",
+      "architecture": "Qwen3.5 derivative",
+      "parameter_evidence": {
+        "publisher_label": "4B",
+        "hub_parameters_millions_rounded": 4205.8
+      },
+      "license_summary": "CC-BY-4.0 reported by repository metadata; qualify inherited terms before redistribution.",
+      "evidence_level": "publisher_reported_metadata_and_model_card; not_independently_tested",
+      "source_urls": [
+        "https://huggingface.co/McGill-NLP/AfriqueQwen3.5-4B-Instruct-v1",
+        "https://huggingface.co/McGill-NLP/AfriqueQwen3.5-4B-Instruct-v2"
+      ],
+      "verified_as_of": "2026-12-06",
+      "benchmark_run": false,
+      "independently_tested": false,
+      "scores": null,
+      "qualification_notes": [
+        "The requested ...-Instruct-v2 URL redirects to this v1 repository.",
+        "The resolved repository README title describes v2; do not treat v1 and v2 as independently established checkpoints.",
+        "Pin resolved repository and retain README/config/weight hashes before any evaluation."
+      ],
+      "requested_alias": "McGill-NLP/AfriqueQwen3.5-4B-Instruct-v2",
+      "resolved_identity_status": "v2_url_resolves_to_v1_repo_while_readme_says_v2"
+    },
+    {
+      "id": "McGill-NLP/AfriqueQwen3.5-4B-50Langs-Instruct-v1",
+      "display_name": "AfriqueQwen3.5 4B 50-language instruction candidate",
+      "kind": "model_repository",
+      "modalities": [
+        "text_to_text"
+      ],
+      "role": "African-language instruction competitor",
+      "repo_id": "McGill-NLP/AfriqueQwen3.5-4B-50Langs-Instruct-v1",
+      "repo_type": "model",
+      "repository_revision": null,
+      "revision_status": "Full immutable revision was not returned by hub_repo_details; unresolved until execution preparation.",
+      "access": "public_repository_metadata_verified; weight_download_not_attempted",
+      "architecture": "Qwen3.5 derivative",
+      "parameter_evidence": {
+        "publisher_label": "4B",
+        "hub_parameters_millions_rounded": 4205.8
+      },
+      "license_summary": "CC-BY-4.0 reported by repository metadata; qualify inherited terms before redistribution.",
+      "evidence_level": "publisher_reported_metadata_and_model_card; not_independently_tested",
+      "source_urls": [
+        "https://huggingface.co/McGill-NLP/AfriqueQwen3.5-4B-50Langs-Instruct-v1"
+      ],
+      "verified_as_of": "2026-12-06",
+      "benchmark_run": false,
+      "independently_tested": false,
+      "scores": null,
+      "qualification_notes": [
+        "Official McGill-NLP repository existence and metadata verified.",
+        "Per-language instruction quality, exact training recipe and deployed cost require separate evaluation."
+      ]
+    },
+    {
+      "id": "McGill-NLP/AfriqueQwen3.5-9B-50Langs-Instruct-v1",
+      "display_name": "AfriqueQwen3.5 9B 50-language instruction candidate",
+      "kind": "model_repository",
+      "modalities": [
+        "text_to_text"
+      ],
+      "role": "Larger African-language reference",
+      "repo_id": "McGill-NLP/AfriqueQwen3.5-9B-50Langs-Instruct-v1",
+      "repo_type": "model",
+      "repository_revision": null,
+      "revision_status": "Full immutable revision was not returned by hub_repo_details; unresolved until execution preparation.",
+      "access": "public_repository_metadata_verified; weight_download_not_attempted",
+      "architecture": "Qwen3.5 derivative",
+      "parameter_evidence": {
+        "publisher_label": "9B",
+        "hub_parameters_millions_rounded": 8953.8
+      },
+      "license_summary": "CC-BY-4.0 reported by repository metadata; qualify inherited terms before redistribution.",
+      "evidence_level": "publisher_reported_metadata_and_model_card; not_independently_tested",
+      "source_urls": [
+        "https://huggingface.co/McGill-NLP/AfriqueQwen3.5-9B-50Langs-Instruct-v1"
+      ],
+      "verified_as_of": "2026-12-06",
+      "benchmark_run": false,
+      "independently_tested": false,
+      "scores": null,
+      "qualification_notes": [
+        "Larger quality reference, not a parameter-matched comparison to 1.7B/2B candidates.",
+        "Official repository metadata is verified; no Woyengi benchmark was executed."
+      ]
+    },
+    {
+      "id": "saheedniyi/YarnGPT",
+      "display_name": "YarnGPT original",
+      "kind": "model_repository",
+      "modalities": [
+        "text_to_speech"
+      ],
+      "role": "Compact Nigerian-accented English speech baseline",
+      "repo_id": "saheedniyi/YarnGPT",
+      "repo_type": "model",
+      "repository_revision": null,
+      "revision_status": "Full immutable revision was not returned by hub_repo_details; unresolved until execution preparation.",
+      "access": "public_repository_metadata_verified; weight_download_not_attempted",
+      "architecture": "SmolLM2/Llama codec-token model",
+      "parameter_evidence": {
+        "publisher_label": "SmolLM2-360M derivative",
+        "hub_parameters_millions_rounded": 365.8
+      },
+      "license_summary": "Apache-2.0 reported by publisher; separately qualify audio codec.",
+      "evidence_level": "publisher_reported_metadata_and_model_card; not_independently_tested",
+      "source_urls": [
+        "https://huggingface.co/saheedniyi/YarnGPT"
+      ],
+      "verified_as_of": "2026-12-06",
+      "benchmark_run": false,
+      "independently_tested": false,
+      "scores": null,
+      "qualification_notes": [
+        "Keep original release separate from YarnGPT2 and any hosted commercial service.",
+        "Hub task labels do not by themselves guarantee generic pipeline compatibility.",
+        "Include codec decoding latency and memory."
+      ],
+      "base_model_id": "HuggingFaceTB/SmolLM2-360M"
+    },
+    {
+      "id": "saheedniyi/YarnGPT2",
+      "display_name": "YarnGPT2",
+      "kind": "model_repository",
+      "modalities": [
+        "text_to_speech"
+      ],
+      "role": "Compact multilingual Nigerian speech baseline",
+      "repo_id": "saheedniyi/YarnGPT2",
+      "repo_type": "model",
+      "repository_revision": null,
+      "revision_status": "Full immutable revision was not returned by hub_repo_details; unresolved until execution preparation.",
+      "access": "public_repository_metadata_verified; weight_download_not_attempted",
+      "architecture": "SmolLM2/Llama codec-token model",
+      "parameter_evidence": {
+        "publisher_label": "SmolLM2-360M derivative",
+        "hub_parameters_millions_rounded": 365.8
+      },
+      "license_summary": "Apache-2.0 reported by publisher; separately qualify audio codec.",
+      "evidence_level": "publisher_reported_metadata_and_model_card; not_independently_tested",
+      "source_urls": [
+        "https://huggingface.co/saheedniyi/YarnGPT2"
+      ],
+      "verified_as_of": "2026-12-06",
+      "benchmark_run": false,
+      "independently_tested": false,
+      "scores": null,
+      "qualification_notes": [
+        "Card summary and voice list include English, Yoruba, Hausa and Igbo.",
+        "Later card text retains English-only limitations; this inconsistency requires language-specific tests.",
+        "Prompting and WavTokenizer dependency must follow version-pinned author implementation."
+      ],
+      "base_model_id": "HuggingFaceTB/SmolLM2-360M",
+      "languages_claimed": [
+        "English",
+        "Yoruba",
+        "Hausa",
+        "Igbo"
+      ]
+    },
+    {
+      "id": "NCAIR1/Yoruba-ASR",
+      "display_name": "Yoruba-ASR",
+      "kind": "model_repository",
+      "modalities": [
+        "speech_to_text"
+      ],
+      "role": "Nigerian language-specific ASR baseline",
+      "repo_id": "NCAIR1/Yoruba-ASR",
+      "repo_type": "model",
+      "repository_revision": null,
+      "revision_status": "Full immutable revision was not returned by hub_repo_details; unresolved until execution preparation.",
+      "access": "gated_repository; acceptance_and_weight_access_not_tested",
+      "architecture": "Whisper small derivative",
+      "parameter_evidence": null,
+      "license_summary": "Custom publisher terms; gated; commercial/enterprise restrictions require review.",
+      "evidence_level": "publisher_reported_metadata_and_model_card; not_independently_tested",
+      "source_urls": [
+        "https://huggingface.co/NCAIR1/Yoruba-ASR"
+      ],
+      "verified_as_of": "2026-12-06",
+      "benchmark_run": false,
+      "independently_tested": false,
+      "scores": null,
+      "qualification_notes": [
+        "Hub metadata identifies openai/whisper-small as base.",
+        "No exact parameter count was returned for this derivative; do not infer a verified total.",
+        "Keep evaluation and licenses distinct from N-ATLaS text."
+      ],
+      "base_model_id": "openai/whisper-small",
+      "languages_claimed": [
+        "Yoruba"
+      ]
+    },
+    {
+      "id": "NCAIR1/Hausa-ASR",
+      "display_name": "Hausa-ASR",
+      "kind": "model_repository",
+      "modalities": [
+        "speech_to_text"
+      ],
+      "role": "Nigerian language-specific ASR baseline",
+      "repo_id": "NCAIR1/Hausa-ASR",
+      "repo_type": "model",
+      "repository_revision": null,
+      "revision_status": "Full immutable revision was not returned by hub_repo_details; unresolved until execution preparation.",
+      "access": "gated_repository; acceptance_and_weight_access_not_tested",
+      "architecture": "Whisper small derivative",
+      "parameter_evidence": null,
+      "license_summary": "Custom publisher terms; gated; commercial/enterprise restrictions require review.",
+      "evidence_level": "publisher_reported_metadata_and_model_card; not_independently_tested",
+      "source_urls": [
+        "https://huggingface.co/NCAIR1/Hausa-ASR"
+      ],
+      "verified_as_of": "2026-12-06",
+      "benchmark_run": false,
+      "independently_tested": false,
+      "scores": null,
+      "qualification_notes": [
+        "Hub metadata identifies openai/whisper-small as base.",
+        "No exact parameter count was returned for this derivative; do not infer a verified total.",
+        "Keep evaluation and licenses distinct from N-ATLaS text."
+      ],
+      "base_model_id": "openai/whisper-small",
+      "languages_claimed": [
+        "Hausa"
+      ]
+    },
+    {
+      "id": "NCAIR1/Igbo-ASR",
+      "display_name": "Igbo-ASR",
+      "kind": "model_repository",
+      "modalities": [
+        "speech_to_text"
+      ],
+      "role": "Nigerian language-specific ASR baseline",
+      "repo_id": "NCAIR1/Igbo-ASR",
+      "repo_type": "model",
+      "repository_revision": null,
+      "revision_status": "Full immutable revision was not returned by hub_repo_details; unresolved until execution preparation.",
+      "access": "gated_repository; acceptance_and_weight_access_not_tested",
+      "architecture": "Whisper small derivative",
+      "parameter_evidence": null,
+      "license_summary": "Custom publisher terms; gated; commercial/enterprise restrictions require review.",
+      "evidence_level": "publisher_reported_metadata_and_model_card; not_independently_tested",
+      "source_urls": [
+        "https://huggingface.co/NCAIR1/Igbo-ASR"
+      ],
+      "verified_as_of": "2026-12-06",
+      "benchmark_run": false,
+      "independently_tested": false,
+      "scores": null,
+      "qualification_notes": [
+        "Hub metadata identifies openai/whisper-small as base.",
+        "No exact parameter count was returned for this derivative; do not infer a verified total.",
+        "Keep evaluation and licenses distinct from N-ATLaS text."
+      ],
+      "base_model_id": "openai/whisper-small",
+      "languages_claimed": [
+        "Igbo"
+      ]
+    },
+    {
+      "id": "NCAIR1/NigerianAccentedEnglish",
+      "display_name": "NigerianAccentedEnglish",
+      "kind": "model_repository",
+      "modalities": [
+        "speech_to_text"
+      ],
+      "role": "Nigerian language-specific ASR baseline",
+      "repo_id": "NCAIR1/NigerianAccentedEnglish",
+      "repo_type": "model",
+      "repository_revision": null,
+      "revision_status": "Full immutable revision was not returned by hub_repo_details; unresolved until execution preparation.",
+      "access": "gated_repository; acceptance_and_weight_access_not_tested",
+      "architecture": "Whisper small derivative",
+      "parameter_evidence": null,
+      "license_summary": "Custom publisher terms; gated; commercial/enterprise restrictions require review.",
+      "evidence_level": "publisher_reported_metadata_and_model_card; not_independently_tested",
+      "source_urls": [
+        "https://huggingface.co/NCAIR1/NigerianAccentedEnglish"
+      ],
+      "verified_as_of": "2026-12-06",
+      "benchmark_run": false,
+      "independently_tested": false,
+      "scores": null,
+      "qualification_notes": [
+        "Hub metadata identifies openai/whisper-small as base.",
+        "No exact parameter count was returned for this derivative; do not infer a verified total.",
+        "Keep evaluation and licenses distinct from N-ATLaS text."
+      ],
+      "base_model_id": "openai/whisper-small",
+      "languages_claimed": [
+        "Nigerian-accented English"
+      ]
+    },
+    {
+      "id": "intron_sahara_v2_5",
+      "display_name": "Intron Sahara v2.5",
+      "kind": "service_candidate",
+      "modalities": [
+        "speech_to_text",
+        "text_to_speech"
+      ],
+      "role": "External product/API comparator",
+      "repo_id": null,
+      "repo_type": null,
+      "repository_revision": null,
+      "service_version": "Intron Sahara v2.5",
+      "immutable_service_version": null,
+      "access": "service_candidate; account_access_and_api_calls_not_tested",
+      "architecture": null,
+      "parameter_evidence": null,
+      "license_summary": "Service-specific terms and permitted benchmarking must be established before use.",
+      "evidence_level": "publisher_product_page; not_independently_tested",
+      "source_urls": [
+        "https://www.intron.io/"
+      ],
+      "verified_as_of": "2026-12-06",
+      "benchmark_run": false,
+      "independently_tested": false,
+      "scores": null,
+      "qualification_notes": [
+        "Current publisher page advertises streaming ASR and TTS and language mixing.",
+        "No accessible model-weight repository was established in this task.",
+        "Retain request/response timestamps, model selectors, endpoint configuration and any vendor version identifier before comparison.",
+        "Website benchmark and customer claims are not independent reproductions by Woyengi."
+      ]
+    },
+    {
+      "id": "spitch_speech",
+      "display_name": "Spitch speech services",
+      "kind": "service_candidate",
+      "modalities": [
+        "speech_to_text",
+        "text_to_speech",
+        "translation"
+      ],
+      "role": "External product/API comparator",
+      "repo_id": null,
+      "repo_type": null,
+      "repository_revision": null,
+      "service_version": "Spitch speech services",
+      "immutable_service_version": null,
+      "access": "service_candidate; account_access_and_api_calls_not_tested",
+      "architecture": null,
+      "parameter_evidence": null,
+      "license_summary": "Service-specific terms and permitted benchmarking must be established before use.",
+      "evidence_level": "publisher_product_page; not_independently_tested",
+      "source_urls": [
+        "https://spitch.app/"
+      ],
+      "verified_as_of": "2026-12-06",
+      "benchmark_run": false,
+      "independently_tested": false,
+      "scores": null,
+      "qualification_notes": [
+        "Official landing page confirms speech, transcription and translation.",
+        "API authentication, immutable model ID and endpoint access were not established in this task.",
+        "No accessible model-weight repository was established."
+      ]
+    },
+    {
+      "id": "indigenius_2",
+      "display_name": "Indigenius 2",
+      "kind": "service_candidate",
+      "modalities": [
+        "speech_to_text",
+        "text_to_speech"
+      ],
+      "role": "External product/API comparator",
+      "repo_id": null,
+      "repo_type": null,
+      "repository_revision": null,
+      "service_version": "Indigenius 2",
+      "immutable_service_version": null,
+      "access": "service_candidate; account_access_and_api_calls_not_tested",
+      "architecture": null,
+      "parameter_evidence": null,
+      "license_summary": "Service-specific terms and permitted benchmarking must be established before use.",
+      "evidence_level": "publisher_product_page; not_independently_tested",
+      "source_urls": [
+        "https://indigenius.ai/models"
+      ],
+      "verified_as_of": "2026-12-06",
+      "benchmark_run": false,
+      "independently_tested": false,
+      "scores": null,
+      "qualification_notes": [
+        "Publisher examples name indigenius-2-stt and indigenius-2-tts; these are service selectors, not verified immutable weight revisions.",
+        "Page gives inconsistent language coverage and says Igbo is coming soon; verify each endpoint's actual support.",
+        "No accessible model-weight repository was established; advertised parameter and accuracy claims are not independently verified."
+      ],
+      "publisher_api_model_selectors": [
+        "indigenius-2-stt",
+        "indigenius-2-tts"
+      ]
+    },
+    {
+      "id": "equalyz_afroslm",
+      "display_name": "EqualyzAI AfroSLM",
+      "kind": "service_candidate",
+      "modalities": [
+        "text_to_text"
+      ],
+      "role": "External product/API comparator",
+      "repo_id": null,
+      "repo_type": null,
+      "repository_revision": null,
+      "service_version": "EqualyzAI AfroSLM",
+      "immutable_service_version": null,
+      "access": "service_candidate; account_access_and_api_calls_not_tested",
+      "architecture": null,
+      "parameter_evidence": null,
+      "license_summary": "Service-specific terms and permitted benchmarking must be established before use.",
+      "evidence_level": "publisher_product_page; not_independently_tested",
+      "source_urls": [
+        "https://afroslm.equalyz.ai/",
+        "https://equalyz.ai/afroslm/"
+      ],
+      "verified_as_of": "2026-12-06",
+      "benchmark_run": false,
+      "independently_tested": false,
+      "scores": null,
+      "qualification_notes": [
+        "Public demo specifically scopes itself to Yoruba financial translation and conversations.",
+        "No exact downloadable checkpoint, parameter count or common benchmark was verified in inspected official pages.",
+        "General product claims should not be substituted for this demo's demonstrated scope."
+      ]
+    },
+    {
+      "id": "sentient_alagolm",
+      "display_name": "Sentient AlagoLM pilot",
+      "kind": "service_candidate",
+      "modalities": [
+        "document_to_text",
+        "text_to_text",
+        "speech"
+      ],
+      "role": "External product/API comparator",
+      "repo_id": null,
+      "repo_type": null,
+      "repository_revision": null,
+      "service_version": "Sentient AlagoLM pilot",
+      "immutable_service_version": null,
+      "access": "service_candidate; account_access_and_api_calls_not_tested",
+      "architecture": null,
+      "parameter_evidence": null,
+      "license_summary": "Service-specific terms and permitted benchmarking must be established before use.",
+      "evidence_level": "publisher_product_page; not_independently_tested",
+      "source_urls": [
+        "https://sentientinnovationlab.com/products/alagolm/"
+      ],
+      "verified_as_of": "2026-12-06",
+      "benchmark_run": false,
+      "independently_tested": false,
+      "scores": null,
+      "qualification_notes": [
+        "Publisher identifies N-ATLaS plus ICM v1.0 as components.",
+        "Official status is pilot tested with demonstration data; interfaces are illustrative.",
+        "Treat as workflow/product comparator, not an independently verified foundation-model checkpoint."
+      ]
+    }
+  ]
+}

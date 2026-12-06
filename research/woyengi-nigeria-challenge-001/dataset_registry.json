@@ -1,0 +1,712 @@
+{
+  "schema_version": "1.0",
+  "title": "Woyengi Nigerian model challenge — dataset and evaluation framework register",
+  "verified_on": "2026-12-06",
+  "timezone": "Africa/Lagos",
+  "status": "source_review_only",
+  "global_rules": [
+    "No dataset bytes have been obtained or verified in this work.",
+    "All revisions and content hashes must be pinned after authorized access; no entry is approved for immediate ingestion.",
+    "Evaluation splits, translated variants, paraphrases, associated audio and teacher outputs derived from test items must be excluded from training.",
+    "Candidate use is a research recommendation, not rights clearance. Noncommercial licensing may also restrict commercial R&D and evaluation.",
+    "Statistics below are publisher-reported metadata, not independently recounted data.",
+    "Never combine benchmark scores across incompatible releases, prompts, normalization or model versions.",
+    "Do not use research-only datasets or code licenses to infer commercial rights over data."
+  ],
+  "entries": [
+    {
+      "id": "afrobench",
+      "name": "AfroBench",
+      "repository_id": "McGill-NLP/AfroBench",
+      "kind": "evaluation_framework",
+      "source_urls": [
+        "https://github.com/McGill-NLP/AfroBench"
+      ],
+      "proposed_use": [
+        "evaluation_framework"
+      ],
+      "coverage": "Publisher describes 64 African languages, 15 tasks and 22 datasets; select Nigerian language subsets.",
+      "splits": null,
+      "license_reported": "Mixed licenses; each member dataset keeps its terms.",
+      "license_status": "per_dataset_review_required",
+      "data_obtained": false,
+      "revision": null,
+      "sha256": null,
+      "notes": [
+        "Main reusable broad evaluation framework; official scripts support LM Harness and API evaluation.",
+        "Pin framework commit and each dataset revision, language config, prompt and scoring normalization separately.",
+        "Do not treat the suite as one uniformly licensed training corpus."
+      ]
+    },
+    {
+      "id": "afrimmlu",
+      "name": "AfriMMLU",
+      "repository_id": "masakhane/afrimmlu",
+      "kind": "text",
+      "source_urls": [
+        "https://huggingface.co/datasets/masakhane/afrimmlu"
+      ],
+      "proposed_use": [
+        "evaluate_only"
+      ],
+      "coverage": [
+        "Hausa",
+        "Igbo",
+        "Yoruba",
+        "English control; inspect exact configs"
+      ],
+      "splits": {
+        "validation": 83,
+        "dev": 25,
+        "test": 500,
+        "scope": "common per-language structure reported by card"
+      },
+      "license_reported": "Apache-2.0",
+      "license_status": "publisher_terms_reviewed_not_cleared_for_ingestion",
+      "data_obtained": false,
+      "revision": null,
+      "sha256": null,
+      "notes": [
+        "Translated MMLU subset; report accuracy by language and subject.",
+        "No training or tuning on test examples or their cross-language equivalents.",
+        "Knowledge benchmark does not establish Nigerian cultural competence."
+      ]
+    },
+    {
+      "id": "afrixnli",
+      "name": "AfriXNLI",
+      "repository_id": "masakhane/afrixnli",
+      "kind": "text",
+      "source_urls": [
+        "https://huggingface.co/datasets/masakhane/afrixnli"
+      ],
+      "proposed_use": [
+        "evaluate_only"
+      ],
+      "coverage": [
+        "Hausa",
+        "Igbo",
+        "Yoruba",
+        "English control; inspect exact configs"
+      ],
+      "splits": {
+        "validation": 450,
+        "test": 600,
+        "scope": "common per-language structure reported by card"
+      },
+      "license_reported": "Apache-2.0",
+      "license_status": "publisher_terms_reviewed_not_cleared_for_ingestion",
+      "data_obtained": false,
+      "revision": null,
+      "sha256": null,
+      "notes": [
+        "Fixed label mapping: entailment 0, neutral 1, contradiction 2.",
+        "Preserve original task-specific scoring; invalid answers count as incorrect.",
+        "No training or tuning on test items or translations."
+      ]
+    },
+    {
+      "id": "afrimgsm",
+      "name": "AfriMGSM",
+      "repository_id": "masakhane/afrimgsm",
+      "kind": "text",
+      "source_urls": [
+        "https://huggingface.co/datasets/masakhane/afrimgsm"
+      ],
+      "proposed_use": [
+        "evaluate_only"
+      ],
+      "coverage": "Hausa and Yoruba in README split table; Igbo appears in current viewer/language metadata and requires config confirmation.",
+      "splits": {
+        "train": 8,
+        "test": 250,
+        "scope": "per-language structure; train examples are few-shot demonstrations"
+      },
+      "license_reported": "Apache-2.0",
+      "license_status": "publisher_terms_reviewed_not_cleared_for_ingestion",
+      "data_obtained": false,
+      "revision": null,
+      "sha256": null,
+      "notes": [
+        "Use numeric exact-match with a pinned answer extractor.",
+        "README language table is incomplete relative to current metadata; inspect actual configs.",
+        "Do not train on public test problems or equivalent translated GSM8K items."
+      ]
+    },
+    {
+      "id": "flores_plus",
+      "name": "FLORES+",
+      "repository_id": "openlanguagedata/flores_plus",
+      "kind": "text",
+      "source_urls": [
+        "https://huggingface.co/datasets/openlanguagedata/flores_plus"
+      ],
+      "proposed_use": [
+        "evaluate_only"
+      ],
+      "coverage": [
+        "Hausa",
+        "Igbo",
+        "Yoruba",
+        "English; Pidgin not verified"
+      ],
+      "splits": {
+        "dev": 997,
+        "devtest": 1012,
+        "scope": "per language; independent Meta blind test is not in repository"
+      },
+      "publisher_version": "5.0 observed; exact immutable revision not pinned",
+      "license_reported": "CC-BY-SA-4.0 with gated evaluation-integrity conditions",
+      "license_status": "access_and_terms_review_required",
+      "data_obtained": false,
+      "revision": null,
+      "sha256": null,
+      "exclusions": [
+        "all_training",
+        "synthetic_training_derived_from_benchmark",
+        "unprotected_public_redistribution"
+      ],
+      "notes": [
+        "Official card explicitly says not to use FLORES+ as training data.",
+        "Use dev for development and protected devtest for the reported comparison.",
+        "Do not compare v5.0 scores directly to v4.7/other releases without rerunning identical data.",
+        "Benchmark gate and anti-scraping requirements must be respected."
+      ]
+    },
+    {
+      "id": "afriqa",
+      "name": "AfriQA",
+      "repository_id": "masakhane-io/afriqa",
+      "kind": "text",
+      "source_urls": [
+        "https://github.com/masakhane-io/afriqa",
+        "https://huggingface.co/datasets/masakhane/afriqa"
+      ],
+      "proposed_use": [
+        "evaluate_only"
+      ],
+      "coverage": [
+        "Hausa",
+        "Igbo",
+        "Yoruba"
+      ],
+      "splits": {
+        "hausa": {
+          "train": 435,
+          "dev": 436,
+          "test": 300
+        },
+        "igbo": {
+          "train": 417,
+          "dev": 418,
+          "test": 409
+        },
+        "yoruba": {
+          "train": 360,
+          "dev": 361,
+          "test": 332
+        }
+      },
+      "license_reported": "Official GitHub CC-BY-4.0; HF metadata CC-BY-SA-4.0; HF prose says noncommercial.",
+      "license_status": "ambiguous_not_cleared",
+      "data_obtained": false,
+      "revision": null,
+      "sha256": null,
+      "notes": [
+        "Resolve discrepancy against the original source and exact downloaded files before use.",
+        "Original repository has JSONL question-answer splits and gold passage files for seven languages.",
+        "Separate gold-context reader evaluation from open retrieval evaluation; use the same retrieval corpus for system comparisons.",
+        "HF viewer currently reports unsupported dataset-script error; original JSONL is available."
+      ]
+    },
+    {
+      "id": "masakhaner2",
+      "name": "MasakhaNER 2.0",
+      "repository_id": "masakhane/masakhaner2",
+      "kind": "text",
+      "source_urls": [
+        "https://github.com/masakhane-io/masakhane-ner/blob/main/MasakhaNER2.0/README.md",
+        "https://huggingface.co/datasets/masakhane/masakhaner2"
+      ],
+      "proposed_use": [
+        "evaluate_only"
+      ],
+      "coverage": [
+        "Hausa",
+        "Igbo",
+        "Yoruba",
+        "Nigerian Pidgin"
+      ],
+      "splits": {
+        "hausa": {
+          "train": 5716,
+          "validation": 816,
+          "test": 1633
+        },
+        "igbo": {
+          "train": 7634,
+          "validation": 1090,
+          "test": 2181
+        },
+        "yoruba": {
+          "train": 6877,
+          "validation": 983,
+          "test": 1964
+        },
+        "nigerian_pidgin": {
+          "train": 5646,
+          "validation": 806,
+          "test": 1294
+        }
+      },
+      "license_reported": "Official repository dataset CC-BY-NC-4.0; HF metadata AFL-3.0; source news may carry separate terms.",
+      "license_status": "ambiguous_not_cleared",
+      "data_obtained": false,
+      "revision": null,
+      "sha256": null,
+      "exclusions": [
+        "commercial_training_without_explicit_rights"
+      ],
+      "notes": [
+        "Use exact entity-span F1, not loosely parsed generative answers.",
+        "Code licensing does not govern underlying news texts or annotations.",
+        "Split counts are as printed in HF card and should be recounted after acquisition."
+      ]
+    },
+    {
+      "id": "mafand_mt",
+      "name": "MAFAND-MT",
+      "repository_id": "masakhane/mafand",
+      "kind": "text",
+      "source_urls": [
+        "https://huggingface.co/datasets/masakhane/mafand",
+        "https://github.com/masakhane-io/lafand-mt/blob/main/README.md"
+      ],
+      "proposed_use": [
+        "evaluate_only"
+      ],
+      "coverage": "News translation including Hausa, Igbo, Yoruba, Nigerian Pidgin; exact available language files must be checked.",
+      "splits": {
+        "names": [
+          "train",
+          "dev",
+          "test"
+        ],
+        "counts": null
+      },
+      "license_reported": "CC-BY-NC-4.0; translated source news carries source-specific terms.",
+      "license_status": "noncommercial_terms_not_commercially_cleared",
+      "data_obtained": false,
+      "revision": null,
+      "sha256": null,
+      "exclusions": [
+        "commercial_training_without_explicit_rights"
+      ],
+      "notes": [
+        "Not every language has a train split.",
+        "Original README notes withdrawn/unavailable material for some languages due to copyright.",
+        "Do not use code repository GPL/Apache labels to infer corpus rights."
+      ]
+    },
+    {
+      "id": "afrisenti",
+      "name": "AfriSenti",
+      "repository_id": "masakhane/afrisenti",
+      "kind": "text",
+      "source_urls": [
+        "https://huggingface.co/datasets/masakhane/afrisenti"
+      ],
+      "proposed_use": [
+        "evaluate_only"
+      ],
+      "coverage": "110,000+ annotated tweets across 14 languages, including Hausa, Igbo, Yoruba and Nigerian Pidgin.",
+      "splits": {
+        "names": [
+          "train",
+          "validation",
+          "test"
+        ],
+        "counts": null,
+        "verification": "exact split names/counts must be confirmed"
+      },
+      "license_reported": "CC-BY-NC-SA-2.0",
+      "license_status": "noncommercial_terms_not_commercially_cleared",
+      "data_obtained": false,
+      "revision": null,
+      "sha256": null,
+      "exclusions": [
+        "commercial_training_without_explicit_rights"
+      ],
+      "notes": [
+        "Sentiment classification is a narrow diagnostic, not a general language-model quality proxy.",
+        "Retain platform/source restrictions and examine overlaps with instruction-tuning compilations."
+      ]
+    },
+    {
+      "id": "waxal_nigerian_tts",
+      "name": "WAXAL Nigerian TTS subsets",
+      "repository_id": "google/WaxalNLP",
+      "kind": "speech",
+      "source_urls": [
+        "https://huggingface.co/datasets/google/WaxalNLP",
+        "https://arxiv.org/abs/2602.02734"
+      ],
+      "proposed_use": [
+        "tts_training_candidate",
+        "auxiliary_read_speech_asr_candidate"
+      ],
+      "coverage": [
+        "Hausa",
+        "Igbo",
+        "Yoruba",
+        "Nigerian Pidgin; Media Trust TTS component"
+      ],
+      "splits": {
+        "names": null,
+        "counts": null,
+        "verification": "inspect and pin each TTS config; build speaker/text disjoint evaluation appropriately"
+      },
+      "license_reported": "Media Trust TTS subsets CC-BY-SA-4.0; other providers have different licenses.",
+      "license_status": "candidate_requires_subset_terms_and_provenance_review",
+      "data_obtained": false,
+      "revision": null,
+      "sha256": null,
+      "exclusions": [
+        "attributing_collection_wide_asr_hours_to_nigerian_languages"
+      ],
+      "notes": [
+        "Nigerian languages are in the TTS component on current card; TTS recordings are read speech with narrow speaker coverage.",
+        "Collection-wide ASR hours and language counts do not describe these Nigerian subsets.",
+        "Check applicable share-alike obligations and exact speaker permissions before releasing trained models."
+      ]
+    },
+    {
+      "id": "wazobia_yoruba",
+      "name": "WaZoBiaSpeech Yoruba",
+      "repository_id": "Africanvoice/yoruba_african_voices",
+      "kind": "speech",
+      "source_urls": [
+        "https://huggingface.co/datasets/Africanvoice/yoruba_african_voices"
+      ],
+      "proposed_use": [
+        "asr_training_candidate",
+        "asr_evaluation_candidate"
+      ],
+      "coverage": {
+        "language": "Yoruba",
+        "publisher_hours": 509.56,
+        "publisher_clips": 171651,
+        "publisher_speakers": 714
+      },
+      "splits": {
+        "names": [
+          "train",
+          "dev",
+          "dev_test"
+        ],
+        "counts": null,
+        "speaker_disjoint": "publisher_claim_not_independently_verified"
+      },
+      "publisher_version": "30 November 2025 as printed on current card",
+      "license_reported": "CC-BY-4.0 plus stated use restrictions prohibiting TTS/voice cloning/biometrics.",
+      "license_status": "candidate_requires_gate_and_terms_review",
+      "data_obtained": false,
+      "revision": null,
+      "sha256": null,
+      "exclusions": [
+        "tts_training",
+        "voice_cloning",
+        "voice_biometrics",
+        "speaker_identification",
+        "mimicry"
+      ],
+      "notes": [
+        "Gated; access not obtained.",
+        "Read and spontaneous recordings; retain speaker and recording-source identifiers.",
+        "README example incorrectly uses hau config for Yoruba; inspect actual available config before executing.",
+        "Do not import dev_test into training."
+      ]
+    },
+    {
+      "id": "wazobia_pidgin",
+      "name": "WaZoBiaSpeech Nigerian Pidgin",
+      "repository_id": "Africanvoice/naija_african_voices",
+      "kind": "speech",
+      "source_urls": [
+        "https://huggingface.co/datasets/Africanvoice/naija_african_voices",
+        "https://www.africanvoices.io/download/nigerian-pidgin"
+      ],
+      "proposed_use": [
+        "asr_training_candidate",
+        "asr_evaluation_candidate"
+      ],
+      "coverage": {
+        "language": "Nigerian Pidgin",
+        "hf_publisher_hours": 1017.04,
+        "hf_publisher_clips": 390767,
+        "hf_publisher_speakers": 1119,
+        "website_publisher_hours": 954.2,
+        "website_publisher_clips": 370349,
+        "website_publisher_speakers": 1056
+      },
+      "splits": {
+        "names": [
+          "train",
+          "dev",
+          "dev_test"
+        ],
+        "hf_counts": null,
+        "website_counts": {
+          "train": {
+            "clips": 335288,
+            "hours": 861.6,
+            "speakers": 944
+          },
+          "dev": {
+            "clips": 17737,
+            "hours": 45.7,
+            "speakers": 56
+          },
+          "dev_test": {
+            "clips": 17324,
+            "hours": 46.9,
+            "speakers": 56
+          }
+        },
+        "speaker_disjoint": "publisher_claim_not_independently_verified"
+      },
+      "publisher_version": "30 November 2025 as printed on HF card; website has different counts",
+      "license_reported": "CC-BY-4.0 plus stated use restrictions prohibiting TTS/voice cloning/biometrics.",
+      "license_status": "candidate_requires_gate_and_terms_review",
+      "data_obtained": false,
+      "revision": null,
+      "sha256": null,
+      "exclusions": [
+        "tts_training",
+        "voice_cloning",
+        "voice_biometrics",
+        "speaker_identification",
+        "mimicry"
+      ],
+      "notes": [
+        "Gated; access not obtained.",
+        "Website and HF counts differ; never merge their statistics into a fictional single release.",
+        "Pin exact revision and recompute durations, clips, speakers and split intersections before training."
+      ]
+    },
+    {
+      "id": "naijavoices",
+      "name": "NaijaVoices",
+      "repository_id": "naijavoices/naijavoices-dataset",
+      "kind": "speech",
+      "source_urls": [
+        "https://huggingface.co/datasets/naijavoices/naijavoices-dataset",
+        "https://naijavoices.com/dataset",
+        "https://arxiv.org/abs/2505.20564"
+      ],
+      "proposed_use": [
+        "research_evaluation_candidate_only_after_access_and_terms_review"
+      ],
+      "coverage": {
+        "languages": [
+          "Hausa",
+          "Igbo",
+          "Yoruba"
+        ],
+        "publisher_hours": 1800,
+        "publisher_speakers": "over 5000"
+      },
+      "splits": {
+        "names": null,
+        "counts": null,
+        "verification": "card describes language batches, not a verified speaker-disjoint benchmark split"
+      },
+      "license_reported": "CC-BY-NC-SA-4.0 plus registration and usage terms.",
+      "license_status": "noncommercial_terms_not_commercially_cleared",
+      "data_obtained": false,
+      "revision": null,
+      "sha256": null,
+      "exclusions": [
+        "commercial_training_without_explicit_rights"
+      ],
+      "notes": [
+        "Gated and registration required.",
+        "Compressed 84GB alternative is documented; no data downloaded.",
+        "Do not equate language batches to train/dev/test.",
+        "Noncommercial licensing may restrict commercial R&D/evaluation as well as deployment."
+      ]
+    },
+    {
+      "id": "afrispeech_200",
+      "name": "AfriSpeech-200",
+      "repository_id": "intronhealth/afrispeech-200",
+      "kind": "speech",
+      "source_urls": [
+        "https://huggingface.co/datasets/intronhealth/afrispeech-200",
+        "https://github.com/intron-innovation/AfriSpeech-200",
+        "https://aclanthology.org/2023.tacl-1.93/"
+      ],
+      "proposed_use": [
+        "research_evaluate_only_after_access_and_terms_review"
+      ],
+      "coverage": {
+        "language": "African-accented English",
+        "publisher_hours": 200,
+        "publisher_speakers": 2463,
+        "publisher_accents": 120,
+        "publisher_countries": 13
+      },
+      "splits": {
+        "names": [
+          "train",
+          "dev",
+          "test"
+        ],
+        "counts": null
+      },
+      "license_reported": "CC-BY-NC-SA-4.0",
+      "license_status": "noncommercial_terms_not_commercially_cleared",
+      "data_obtained": false,
+      "revision": null,
+      "sha256": null,
+      "exclusions": [
+        "commercial_training_without_explicit_rights",
+        "treating_accent_configs_as_indigenous_language_audio"
+      ],
+      "notes": [
+        "Gated; access not obtained.",
+        "Yoruba/Igbo/Hausa configurations denote English accents, not indigenous-language transcripts.",
+        "Use Nigerian country/speaker metadata where available; do not infer location from accent alone.",
+        "Supplement vendor-owned public benchmarks with fresh independent recordings."
+      ]
+    },
+    {
+      "id": "afriswitch",
+      "name": "AfriSwitch",
+      "repository_id": "intronhealth/AfriSwitch",
+      "kind": "speech",
+      "source_urls": [
+        "https://huggingface.co/datasets/intronhealth/AfriSwitch",
+        "https://arxiv.org/abs/2608.26434"
+      ],
+      "proposed_use": [
+        "evaluate_only_after_access_and_terms_review"
+      ],
+      "coverage": {
+        "hf_card_hours": 54.41,
+        "hf_card_clips": 16602,
+        "hf_card_language_varieties": 14,
+        "hausa": {
+          "hours": 5,
+          "clips": 1515
+        },
+        "igbo": {
+          "hours": 5,
+          "clips": 1848
+        },
+        "yoruba": {
+          "hours": 5,
+          "clips": 1877
+        },
+        "pidgin": {
+          "hours": 4.56,
+          "clips": 1801
+        }
+      },
+      "splits": {
+        "names": [
+          "test"
+        ],
+        "counts": 16602
+      },
+      "license_reported": "CC-BY-NC-SA-4.0",
+      "license_status": "noncommercial_terms_not_commercially_cleared",
+      "data_obtained": false,
+      "revision": null,
+      "sha256": null,
+      "exclusions": [
+        "all_training",
+        "model_selection_on_test",
+        "synthetic_training_derived_from_benchmark"
+      ],
+      "notes": [
+        "Gated; access not obtained.",
+        "Test-only code-switching benchmark. No training split exists.",
+        "Paper abstract describes 61.36h/16 varieties while current HF card reports 54.41h/14; paper scores cannot be assigned to this release without matching artifacts.",
+        "Card says source-media links are omitted, limiting source-level independence audits.",
+        "Respect NC restrictions for any commercial evaluation purpose as well."
+      ]
+    },
+    {
+      "id": "naijas2st",
+      "name": "NaijaS2ST",
+      "repository_id": "McGill-NLP/NaijaS2ST",
+      "kind": "speech",
+      "source_urls": [
+        "https://huggingface.co/datasets/McGill-NLP/NaijaS2ST",
+        "https://arxiv.org/abs/2604.16287"
+      ],
+      "proposed_use": [
+        "speech_translation_evaluation_candidate",
+        "asr_training_candidate_after_source_and_split_review"
+      ],
+      "coverage": [
+        "English",
+        "Hausa",
+        "Igbo",
+        "Yoruba",
+        "Nigerian Pidgin; paper reports roughly 50 hours per language"
+      ],
+      "splits": {
+        "names": [
+          "train",
+          "dev"
+        ],
+        "test": "separate IWSLT 2026 test linked by card",
+        "counts": null
+      },
+      "license_reported": "CC-BY-4.0 unless otherwise stated.",
+      "license_status": "candidate_requires_source_terms_and_split_review",
+      "data_obtained": false,
+      "revision": null,
+      "sha256": null,
+      "exclusions": [
+        "training_on_designated_test_audio_or_parallel_text"
+      ],
+      "notes": [
+        "Retain speaker user_id and text_id; split both recordings and aligned textual content to prevent leakage.",
+        "Train/dev are available in HF card; do not invent an in-repository test split.",
+        "Benchmark speech translation separately from transcription."
+      ]
+    },
+    {
+      "id": "sautidb",
+      "name": "SautiDB version 1.2",
+      "repository_id": "zenodo/7646394",
+      "kind": "speech",
+      "source_urls": [
+        "https://zenodo.org/records/7646394"
+      ],
+      "proposed_use": [
+        "research_evaluation_candidate_only_after_access_and_terms_review"
+      ],
+      "coverage": {
+        "publisher_processed_samples": 1137,
+        "publisher_duration": "1h 15m 24s"
+      },
+      "splits": null,
+      "license_reported": "CC-BY-NC-4.0",
+      "license_status": "noncommercial_terms_not_commercially_cleared",
+      "data_obtained": false,
+      "revision": null,
+      "sha256": null,
+      "exclusions": [
+        "commercial_training_without_explicit_rights"
+      ],
+      "notes": [
+        "Original source is restricted and noncommercial despite aggregator descriptions suggesting permissive use.",
+        "Too small to justify general Nigerian speech coverage by itself."
+      ]
+    }
+  ]
+}

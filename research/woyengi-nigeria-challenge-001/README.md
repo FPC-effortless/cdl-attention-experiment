@@ -1,0 +1,71 @@
+# Woyengi Nigerian Model Challenge 001
+
+**Prepared 6 December 2026 (Africa/Lagos). Status: source review and evaluation starter. No competitor inference, model training, or capability win is recorded in this package.**
+
+## Decision
+
+Build a family of compact Nigerian-language models around a first measurable customer-support task: understand a request, preserve names and amounts, use supplied documents accurately, update the right record, and continue correctly after an interruption. Evaluate text, speech recognition, and speech generation separately before evaluating the complete voice agent.
+
+The first release candidate should come from adapting an already capable compact checkpoint. Continue the attention-free COG and pretrained-to-COG conversion research against the same tasks. A production improvement and an architectural improvement are separate findings; each needs its own control.
+
+The competitor review supports undertaking a focused contest. It does not establish that existing Woyengi models beat any named competitor.
+
+## What was established
+
+- **Concrete language checkpoints exist.** N-ATLaS, Hypa's Llama and Gemma derivatives, and current AfriqueLLM releases are identifiable candidates. Use their own chat templates and strongest identifiable recommended checkpoints. Hypa's Gemma card recommends an intermediate adapter whose exact artifact identity still needs verification.
+- **The list mixes checkpoints and services.** Sahara's current advertised version is v2.5. Spitch and Indigenius require service-level access and version records for direct comparison. A result against a downloadable YarnGPT checkpoint does not rank the current commercial YarnGPT service.
+- **Public evidence has different strength.** AfroSLM's inspected demo is scoped to Yoruba finance. AlagoLM's official page describes a pilot using demonstration data. Missing public measurements mean unranked, not weak.
+- **Data rights affect the product path.** Some speech and text datasets are noncommercial or have conflicting licence statements. WaZoBiaSpeech explicitly restricts voice synthesis despite a CC-BY label. Its ASR suitability cannot be transferred to a TTS project. WAXAL offers relevant Nigerian TTS subsets with their own terms.
+- **Current global/regional baselines matter.** Include a compact global checkpoint and an African-adapted checkpoint. Winning against an older local release alone would not establish general competitiveness.
+
+See [BASELINES.md](BASELINES.md), [model_registry.json](model_registry.json), [DATASETS.md](DATASETS.md), and [dataset_registry.json](dataset_registry.json) for official source links and unresolved identities. Entries with null revisions are discovery records, not execution-ready pinned artifacts.
+
+## Where Woyengi's evidence currently helps
+
+The published [COG-EFFICIENCY-002 report](https://github.com/FPC-effortless/cdl-attention-experiment/blob/df5dcc87280801440fae4c2a76064a560bf42378/research/cog-efficiency-002/REPORT.md) is a relevant systems starting point. It measures a roughly 1.7M-parameter **Liquid-style hybrid** with convolution, COG memory, and sliding attention. At a 1,024-token prompt, the optimized runtime reduces CPU decode from 4.5813 to 3.4609 ms/token and retained backing allocation from 2,726.625 to 304.5 KiB. GRU remains at 1.6615 ms/token. These are checkpoint-backed CPU measurements; they do not show Nigerian-language quality, pure Native COG superiority, GPU speed, energy use, or mobile performance.
+
+The proposed programme gives each existing line a useful role:
+
+| Woyengi line | Role in this challenge | Evidence needed for promotion |
+|---|---|---|
+| Pretrained language adaptation | First capable Nigerian support model | Native-reviewed task success and comparison with unchanged donor |
+| LFM-inspired small architectures | Controlled architecture and scaling studies | Equal-exposure quality and measured training/inference curves |
+| Pretrained-to-COG conversion | Transfer useful capabilities into a more efficient runtime | Recovery to donor quality, matched continued-training control, full conversion cost |
+| Attention-free Native/Unified COG | Original architecture research | Meaningful language and memory gains over attention, GRU and current recurrent alternatives |
+| Persistence and exact stores | Interrupted workflow control | Correct updates, isolation, restore and cost per completed session |
+| OCR | Input for document-grounded workflows | Document/field accuracy and end-to-end benefit |
+| Speech recognition and synthesis | Voice input/output | Speaker-disjoint ASR results and blinded native-listener TTS results |
+| Veritas | Evaluation and evidence custody | Pinned artifacts, raw predictions, independent rerun and reproducible receipts |
+
+## Recommended release order
+
+1. **Text support specialist.** Compare compact pretrained candidates, select using development data, and adapt for Nigerian English and Pidgin first while evaluating Yoruba, Hausa and Igbo readiness. Publish only language coverage supported by qualified evaluation. Include source-grounded answers, exact fields, corrections, and tool instructions.
+2. **Speech recognition specialist.** Adapt a pretrained acoustic model for noisy Nigerian English/Pidgin and a selected local-language pair. The contest is names, amounts, mixed-language speech, silence and latency, not merely clean read speech.
+3. **Speech generation specialist.** Compare against YarnGPT2 and Hypa-Orpheus checkpoints plus accessible services. Assess pronunciation, tonal correctness, intelligibility, omissions/repetitions, and streaming speed using the same text.
+4. **Integrated persistent voice agent.** Connect the individually evaluated components. Attribute gains and failures to the component or system that caused them.
+
+Ubenwa-style clinical detection, insurance fraud, KYC and fashion-image generation require different datasets, labels and deployment criteria. They are not ranked by this language/voice benchmark.
+
+## Training approach
+
+For text, start with unchanged-base measurements. [QLoRA](https://arxiv.org/abs/2305.14314) is a researched option for fitting adapters on a frozen quantized checkpoint; [PEFT's official guidance](https://huggingface.co/docs/peft/developer_guides/quantization) documents implementation considerations. A 1–3B pilot is a proposed starting scale, not a verified fit on the available hardware. Measure actual peak memory, throughput and checkpoint/resume before selecting an exposure budget.
+
+Use language adaptation only where the donor shows a language deficit, then supervised examples of the target tasks, followed by preference tuning when native reviewers can provide reliable paired judgments. Keep general-language examples in the mixture and check for forgetting. Teacher-generated examples need source-grounded checks and native review; they are not automatically correct training labels.
+
+For conversion, use a staged recovery recipe inspired by [MOHAWK](https://github.com/goombalab/phi-mamba) and [LoLCATs](https://github.com/HazyResearch/lolcats): align replacement blocks, distil hidden/output behaviour, then perform supervised recovery. These are precedents for cross-architecture transfer, not validated COG recipes. Use the same tokenizer for token-level distribution matching or implement an explicit alignment if tokenizers differ. Preference optimization such as [DPO](https://arxiv.org/abs/2305.18290) is a later option; it does not establish that the converted model has recovered lost knowledge or memory.
+
+An initial 10–20M reviewed-token adaptation is a **proposed pilot**, with longer exposure conditional on development results. It is not a promised winning budget. For example, [AfriqueLLM](https://github.com/McGill-NLP/AfriqueLLM) publishes a much larger continued-pretraining programme. Transfer and narrow task specialization are what make a smaller new budget plausible.
+
+## What counts as winning
+
+Choose the primary claim before the protected test is opened. A proposed quality target is a 20% relative reduction in failed sessions against a named baseline, accompanied by a paired confidence interval supporting improvement and language-specific checks. A proposed efficiency target is comparable quality within a predeclared margin at half the measured cost per correct session. These are target choices, not results.
+
+Report prefill, decode, first-audio latency, real-time factor, peak memory, persistent-state bytes, training exposure, and retries separately. Measure energy directly when making an energy claim. Do not equate tensor storage with process memory, latency with energy, or lower audio-token loss with natural-sounding speech.
+
+## Package use and next execution requirements
+
+Read [PROTOCOL.md](PROTOCOL.md) for study design, controls, acceptance criteria and recovery accounting. Read [SCORING.md](SCORING.md) for the limited local scorer. Use [AfroBench](https://github.com/McGill-NLP/AfroBench) for the broad language tasks; the included code only adds simple exact-answer and strict ASR comparisons over already-produced predictions.
+
+The next execution needs immutable model/dataset revisions and hashes, access to any gated artifacts or API targets, a fixed development corpus, a separately protected holdout, native-language evaluation, and a measured runtime budget. No null registry field may be silently filled with an assumption. Existing authorization to conduct research does not make an unavailable account, dataset or GPU available.
+
+The package contains no weights, customer conversations, protected test material, access tokens, or copied training corpora. Engineering checks of the scorer are documented in VALIDATION.md; they are not model evaluations.
