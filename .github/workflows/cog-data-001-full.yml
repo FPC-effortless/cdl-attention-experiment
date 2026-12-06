@@ -15,7 +15,6 @@ jobs:
       HF_HUB_DISABLE_PROGRESS_BARS: '1'
       HF_DATASETS_DISABLE_PROGRESS_BARS: '1'
       TOKENIZERS_PARALLELISM: 'false'
-      HF_HOME: ${{ runner.temp }}/cog-hf
     defaults:
       run:
         working-directory: research/cog-data-001
@@ -28,6 +27,7 @@ jobs:
       - name: Materialize full research corpus (ephemeral)
         shell: bash
         run: |
+          export HF_HOME="$RUNNER_TEMP/cog-hf"
           mkdir -p "$RUNNER_TEMP/cog-receipts"
           python build.py --out "$RUNNER_TEMP/cog-corpus" --pins revisions.json --acknowledge-research-only > "$RUNNER_TEMP/cog-build-private.log" 2>&1 || {
             echo "Build failed; raw error log intentionally not published."
