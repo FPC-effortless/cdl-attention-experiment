@@ -2,6 +2,12 @@
 
 This implements the five requested controls and seven additive-memory ablations, with three paired seeds each. **The combined architecture exists; preserved intelligence and full-budget superiority are not established.** Read [PROTOCOL.md](PROTOCOL.md) before interpreting results and [SYNTHESIS.md](SYNTHESIS.md) for the historical evidence behind each ingredient.
 
+## Interpretation correction: exposure and compute answer different questions
+
+The completed 001 screen measures validation quality at equal training exposure. It does not establish which model reaches the best quality within a common hardware-time budget. A faster model can consume more examples and optimizer updates in that budget and may catch up or surpass a model that initially learns more per example. Existing CPU timings came from different hosted jobs; the short 002 GPU timings are measurements of the current implementation, not equal-time learning curves. Neither justifies a general architecture decision.
+
+The separate [equal-compute pilot protocol](EQUAL_COMPUTE_PROTOCOL.md) fixes five primary arms, three paired seeds, 60 seconds of synchronized training wall time per fit, and observations at 15/30/60 seconds. Learning-rate progress follows the same time horizon for every arm. Faster models receive the additional steps their measured throughput permits. Hardware training time, target exposure, validation/setup/export time and FLOPs are kept distinct. This supplements the exposure-matched experiment without altering its frozen source or rewriting its observations.
+
 The five primary models are unmodified Native HH, COG-Walsh, COG-Band, similarly sized dense GEGLU, and historical attention A0. The combined candidate uses the unchanged HH recurrent and associative memories, Walsh-banded FFNs, physically pruned slow state and a source-separated cross-layer bus. Cross-versus-geometry pairs isolate the routing metadata. `models.py` contains every model; inherited sources remain unchanged.
 
 ## What has actually been checked

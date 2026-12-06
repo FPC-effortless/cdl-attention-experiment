@@ -8,6 +8,8 @@ All **36 arm/seed runs reached step 64**, with **2,097,152 target-byte presentat
 
 These are **paused prefixes of a fixed 3,072-step schedule**, covering 2.0833% of its planned exposure. **No full-budget fit has completed.** The full panel remains 36 × 100,663,296 targets. The language noninferiority, architecture promotion and intelligence-retention gates remain false.
 
+**Scope correction:** these loss observations are matched by exposure. They do not answer loss at equal training compute or hardware time. The recorded short-run timings cannot replace complete equal-time learning curves; no general rejection of a compressed architecture follows. A separate [60-second equal-training-time pilot](EQUAL_COMPUTE_PROTOCOL.md) tests whether extra updates available to a faster implementation compensate for lower quality per example.
+
 Do not compare these losses directly with the original 001 screen. Although both checkpoints represent 2,097,152 target presentations per fit, original 001 used 1,024 optimizer updates at batch 4/context 512 and completed its own schedule; this panel used 64 updates at batch 32/context 1024 and remains inside its 307-step warmup. It also corrects initialization and changes component RNG construction. [Original completed 15-fit results](ORIGINAL_001_RESULTS.md) are kept separate.
 
 ## Actual environment and data

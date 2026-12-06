@@ -24,6 +24,8 @@ Every recovered best checkpoint is at update 1,024. Walsh's mean BPB is **14.000
 
 This screening budget therefore does **not** establish preservation of native language quality under the mixer reduction. The results concern short, matched-exposure byte-language training; they do not establish the outcome after the full planned 100,663,296 targets per fit, or general intelligence and agentic memory performance.
 
+They also do not establish quality at equal compute. A model with greater measured throughput could process more examples within the same hardware-time budget and close or reverse a matched-exposure gap. The separate hosted-runner timings below cannot prove such a crossover. The [new equal-training-time pilot](EQUAL_COMPUTE_PROTOCOL.md) is the prospective test of that question under a common device and declared schedule.
+
 ## Does the Walsh transform help?
 
 Walsh-minus-band paired BPB differences are **+0.022459, −0.021732 and −0.009626** for seeds 17, 29 and 43. Walsh wins two of three pairs, with mean difference **−0.002966 BPB** and paired sample SD **0.022836 BPB**. Its mean advantage is **0.0979%**, with mixed direction across seeds. These results do not establish a reliable Walsh-specific benefit. The nominal paired 95% Student t interval (2 degrees of freedom) is **[−0.059694, +0.053761] BPB**, which includes zero. This interval assumes normally distributed seed-pair differences, an assumption that cannot be assessed with only three pairs; it has no multiplicity adjustment.
