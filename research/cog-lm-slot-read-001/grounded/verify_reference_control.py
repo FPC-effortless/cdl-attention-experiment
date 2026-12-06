@@ -17,10 +17,12 @@ gates={}
 for name,h in model_weights.items():
     x=json.loads((root/f"{name}.json").read_text()); rows=x["rows"]
     assert x["model"]==name and x["files"]["model.safetensors"]==h
-    assert x["script"]==hashlib.sha256(Path("reference_boundary.py" if a.boundary else "reference_control.py").read_bytes()).hexdigest()
+    runner=("reference_recovery.py" if name=="qwen" else ("reference_boundary.py" if a.boundary else "reference_control.py"))
+    assert x["script"]==hashlib.sha256(Path(runner).read_bytes()).hexdigest()
     assert len(rows)==x["n"]==len(expected)==146
     assert [(r["id"],r["article"]) for r in rows]==[(r["id"],r["article_id"]) for r in expected]
     if a.boundary:assert x["shifted"]==145 and x["prompt_mode"]=="word_boundary_aligned"
+    if name=="qwen" and not a.boundary:assert x["shifted"]==0 and x["prompt_mode"]=="exact_prompt"
     result={k:sum(r["scores"][k]["exact"] for r in rows) for k in conditions}
     assert result==x["exact"]
     ints={}
