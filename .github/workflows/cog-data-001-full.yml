@@ -47,6 +47,7 @@ jobs:
         run: |
           python audit.py "$RUNNER_TEMP/cog-corpus" --report "$RUNNER_TEMP/cog-receipts/audit.json" > "$RUNNER_TEMP/cog-audit-private.log" 2>&1 || { echo "Audit failed; raw error log intentionally not published."; exit 1; }
           cat "$RUNNER_TEMP/cog-audit-private.log"
+          python -c 'import json,sys; a=json.load(open(sys.argv[1])); print(json.dumps(a["tokenization_calibration"]["per_stage_split"]))' "$RUNNER_TEMP/cog-receipts/audit.json"
       - name: Retain only aggregate receipts
         if: always()
         uses: actions/upload-artifact@v4
