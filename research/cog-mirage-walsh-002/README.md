@@ -8,6 +8,8 @@ The completed 001 screen measures validation quality at equal training exposure.
 
 The separate [equal-compute pilot protocol](EQUAL_COMPUTE_PROTOCOL.md) fixes five primary arms, three paired seeds, 60 seconds of synchronized training wall time per fit, and observations at 15/30/60 seconds. Learning-rate progress follows the same time horizon for every arm. Faster models receive the additional steps their measured throughput permits. Hardware training time, target exposure, validation/setup/export time and FLOPs are kept distinct. This supplements the exposure-matched experiment without altering its frozen source or rewriting its observations.
 
+**The equal-time pilot is complete: 15/15 fresh fits and 45/45 exact saved-model validation replays.** At the 60-second boundary, mean validation BPB is native 3.04203, Walsh 3.43849, Band 3.40070, dense-small 3.45882 and A0 2.05191. A0 processes about 10.7× native target presentations per training second; Walsh throughput is approximately native. All 15 downloaded bundles and 14,858 timed updates passed the separate CPU consistency audit. These are budget- and implementation-specific development results. See [EQUAL_COMPUTE_RESULTS.md](EQUAL_COMPUTE_RESULTS.md) for the trajectories, uncertainty, timing scope and checkpoint provenance.
+
 The five primary models are unmodified Native HH, COG-Walsh, COG-Band, similarly sized dense GEGLU, and historical attention A0. The combined candidate uses the unchanged HH recurrent and associative memories, Walsh-banded FFNs, physically pruned slow state and a source-separated cross-layer bus. Cross-versus-geometry pairs isolate the routing metadata. `models.py` contains every model; inherited sources remain unchanged.
 
 ## What has actually been checked
