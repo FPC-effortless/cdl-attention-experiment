@@ -23,6 +23,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - run: python -m unittest -v
       - run: pip install -r requirements-verified.txt
       - name: Materialize full research corpus (ephemeral)
         shell: bash
@@ -32,11 +33,13 @@ jobs:
           python build.py --out "$RUNNER_TEMP/cog-corpus" --pins revisions.json --acknowledge-research-only > "$RUNNER_TEMP/cog-build-private.log" 2>&1 || {
             echo "Build failed; raw error log intentionally not published."
             if test -f "$RUNNER_TEMP/cog-corpus/failure.json"; then cp "$RUNNER_TEMP/cog-corpus/failure.json" "$RUNNER_TEMP/cog-receipts/"; cat "$RUNNER_TEMP/cog-receipts/failure.json"; fi
+            if test -f "$RUNNER_TEMP/cog-corpus/reservation_receipt.json"; then cp "$RUNNER_TEMP/cog-corpus/reservation_receipt.json" "$RUNNER_TEMP/cog-receipts/"; fi
             if test -f "$RUNNER_TEMP/cog-corpus/progress.json"; then cp "$RUNNER_TEMP/cog-corpus/progress.json" "$RUNNER_TEMP/cog-receipts/"; fi
             if test -f "$RUNNER_TEMP/cog-corpus/manifest.json"; then cp "$RUNNER_TEMP/cog-corpus/manifest.json" "$RUNNER_TEMP/cog-receipts/"; fi
             exit 1
           }
           cp "$RUNNER_TEMP/cog-corpus/manifest.json" "$RUNNER_TEMP/cog-receipts/"
+          cp "$RUNNER_TEMP/cog-corpus/reservation_receipt.json" "$RUNNER_TEMP/cog-receipts/"
           cp revisions.json "$RUNNER_TEMP/cog-receipts/"
           python -m pip freeze > "$RUNNER_TEMP/cog-receipts/environment.txt"
       - name: Independently audit exact integrity
