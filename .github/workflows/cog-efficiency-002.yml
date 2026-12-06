@@ -1,0 +1,60 @@
+name: COG-Efficiency-002 runtime verification
+on:
+  push:
+    branches: ['research/cog-efficiency-002']
+    paths: ['research/cog-efficiency-002/*.py', '.github/workflows/cog-efficiency-002.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install numpy==2.3.5
+      - name: Original diagnostics and targeted runtime tests
+        env:
+          OMP_NUM_THREADS: '2'
+          MKL_NUM_THREADS: '2'
+        run: |
+          python -m unittest discover -s research/cog-efficiency-001 -p 'test_checks.py' -v
+          python -m unittest discover -s research/cog-efficiency-002 -p 'test_runtime.py' -v
+          python -m py_compile research/cog-efficiency-002/run_study.py research/cog-efficiency-002/aggregate.py
+  benchmark:
+    if: github.event_name == 'workflow_dispatch'
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install numpy==2.3.5
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46564856445
+          github-token: ${{ github.token }}
+          pattern: nano-*
+          path: artifacts
+      - name: Checkpoint parity and interleaved CPU comparison
+        env:
+          OMP_NUM_THREADS: '2'
+          MKL_NUM_THREADS: '2'
+        run: python research/cog-efficiency-002/run_study.py --artifacts artifacts --out efficiency002-results
+      - name: Validate complete evidence and aggregate
+        run: python research/cog-efficiency-002/aggregate.py efficiency002-results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cog-efficiency-002-evidence
+          path: efficiency002-results/
+          if-no-files-found: error
+          retention-days: 90

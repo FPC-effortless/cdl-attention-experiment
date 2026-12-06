@@ -1,0 +1,398 @@
+{
+  "liquid-17": {
+    "identity": {
+      "config": {
+        "d": 96,
+        "ff": 248,
+        "arm": "liquid",
+        "vocab": 4096,
+        "window": 256,
+        "kernel": 7,
+        "heads": 4,
+        "kv_heads": 2
+      },
+      "params": 1699392,
+      "seed": 17,
+      "hashes": {
+        "train": "99e1c58483381f7f4c788bec6ab6cea745eec2829fae9515fd6567ca165a8994",
+        "valid": "358e3ea166eb49f7496b343aa2f5fa6a11a8bda1330b935a2bd793cfe5b5d9ea",
+        "tokenizer": "c29ef4977e083a50111db068f81bb8b71a28e9e394c5accf89d975e56b6b58b1",
+        "manifest": "01c8b7bd809874ed2f0f42e6dab902fb4ceeae6dd76778225b85c9dc395ff484"
+      },
+      "source": {
+        "model.py": "d71f1aaa6808de951d82aca1bfdf3ec7f39f2c08ce99b238a570de1afd319ae2",
+        "train.py": "99add67c81274d46db70e5a072bb2da7e87c6448116a02935aea66f01b61238e"
+      },
+      "tokens": 33996800,
+      "seq": 256,
+      "batch": 8,
+      "accum": 4,
+      "lr": 0.0003,
+      "warmup": 0.02,
+      "clip": 1.0,
+      "bf16": false,
+      "eval_batches": 128,
+      "eval_every": 400,
+      "checkpoint_every": 200,
+      "device": "cpu",
+      "torch_version": "2.10.0+cpu"
+    },
+    "checkpoint_sha256": "ae2a0ccfe1772f0a15bf4f0c12bccee6cfb92e60ca0ff91d9b38ea23df08dc65",
+    "metrics_sha256": "56ec0898c70b90369b99aea0fb8bd07c6e34f7d3326220772684b2f6f7e1f3d1",
+    "final_valid_nll": 2.9506980702281,
+    "observed_train_seconds": 5092.697617878992,
+    "training_duration_comparability": "Different hosted runners; observational, not controlled timing."
+  },
+  "gru-17": {
+    "identity": {
+      "config": {
+        "d": 96,
+        "ff": 185,
+        "arm": "gru",
+        "vocab": 4096,
+        "window": 256,
+        "kernel": 7,
+        "heads": 4,
+        "kv_heads": 2
+      },
+      "params": 1700832,
+      "seed": 17,
+      "hashes": {
+        "train": "99e1c58483381f7f4c788bec6ab6cea745eec2829fae9515fd6567ca165a8994",
+        "valid": "358e3ea166eb49f7496b343aa2f5fa6a11a8bda1330b935a2bd793cfe5b5d9ea",
+        "tokenizer": "c29ef4977e083a50111db068f81bb8b71a28e9e394c5accf89d975e56b6b58b1",
+        "manifest": "01c8b7bd809874ed2f0f42e6dab902fb4ceeae6dd76778225b85c9dc395ff484"
+      },
+      "source": {
+        "model.py": "d71f1aaa6808de951d82aca1bfdf3ec7f39f2c08ce99b238a570de1afd319ae2",
+        "train.py": "99add67c81274d46db70e5a072bb2da7e87c6448116a02935aea66f01b61238e"
+      },
+      "tokens": 33996800,
+      "seq": 256,
+      "batch": 8,
+      "accum": 4,
+      "lr": 0.0003,
+      "warmup": 0.02,
+      "clip": 1.0,
+      "bf16": false,
+      "eval_batches": 128,
+      "eval_every": 400,
+      "checkpoint_every": 200,
+      "device": "cpu",
+      "torch_version": "2.10.0+cpu"
+    },
+    "checkpoint_sha256": "1c0b35c00bb1fea80239c1284476f8290510fab6aad6a3b23bdaa6816923d598",
+    "metrics_sha256": "d11e49c7ffc5e64b099092a8c237609eeefd84798cbd94512f9485128b73d6bc",
+    "final_valid_nll": 2.9678831174969673,
+    "observed_train_seconds": 11308.243203780006,
+    "training_duration_comparability": "Different hosted runners; observational, not controlled timing."
+  },
+  "gqa-17": {
+    "identity": {
+      "config": {
+        "d": 96,
+        "ff": 281,
+        "arm": "gqa",
+        "vocab": 4096,
+        "window": 256,
+        "kernel": 7,
+        "heads": 4,
+        "kv_heads": 2
+      },
+      "params": 1698528,
+      "seed": 17,
+      "hashes": {
+        "train": "99e1c58483381f7f4c788bec6ab6cea745eec2829fae9515fd6567ca165a8994",
+        "valid": "358e3ea166eb49f7496b343aa2f5fa6a11a8bda1330b935a2bd793cfe5b5d9ea",
+        "tokenizer": "c29ef4977e083a50111db068f81bb8b71a28e9e394c5accf89d975e56b6b58b1",
+        "manifest": "01c8b7bd809874ed2f0f42e6dab902fb4ceeae6dd76778225b85c9dc395ff484"
+      },
+      "source": {
+        "model.py": "d71f1aaa6808de951d82aca1bfdf3ec7f39f2c08ce99b238a570de1afd319ae2",
+        "train.py": "99add67c81274d46db70e5a072bb2da7e87c6448116a02935aea66f01b61238e"
+      },
+      "tokens": 33996800,
+      "seq": 256,
+      "batch": 8,
+      "accum": 4,
+      "lr": 0.0003,
+      "warmup": 0.02,
+      "clip": 1.0,
+      "bf16": false,
+      "eval_batches": 128,
+      "eval_every": 400,
+      "checkpoint_every": 200,
+      "device": "cpu",
+      "torch_version": "2.10.0+cpu"
+    },
+    "checkpoint_sha256": "e784d51c9ad383943de47aebe9159610068635e2ee38d2a03fd5c788d8b48c18",
+    "metrics_sha256": "4b2cb9fbf73bc486b58f747f455c5d59e309bf3cfa69193f191a1bfd2dd95c57",
+    "final_valid_nll": 3.0667307637631893,
+    "observed_train_seconds": 4150.711824020989,
+    "training_duration_comparability": "Different hosted runners; observational, not controlled timing."
+  },
+  "liquid-29": {
+    "identity": {
+      "config": {
+        "d": 96,
+        "ff": 248,
+        "arm": "liquid",
+        "vocab": 4096,
+        "window": 256,
+        "kernel": 7,
+        "heads": 4,
+        "kv_heads": 2
+      },
+      "params": 1699392,
+      "seed": 29,
+      "hashes": {
+        "train": "99e1c58483381f7f4c788bec6ab6cea745eec2829fae9515fd6567ca165a8994",
+        "valid": "358e3ea166eb49f7496b343aa2f5fa6a11a8bda1330b935a2bd793cfe5b5d9ea",
+        "tokenizer": "c29ef4977e083a50111db068f81bb8b71a28e9e394c5accf89d975e56b6b58b1",
+        "manifest": "01c8b7bd809874ed2f0f42e6dab902fb4ceeae6dd76778225b85c9dc395ff484"
+      },
+      "source": {
+        "model.py": "d71f1aaa6808de951d82aca1bfdf3ec7f39f2c08ce99b238a570de1afd319ae2",
+        "train.py": "99add67c81274d46db70e5a072bb2da7e87c6448116a02935aea66f01b61238e"
+      },
+      "tokens": 33996800,
+      "seq": 256,
+      "batch": 8,
+      "accum": 4,
+      "lr": 0.0003,
+      "warmup": 0.02,
+      "clip": 1.0,
+      "bf16": false,
+      "eval_batches": 128,
+      "eval_every": 400,
+      "checkpoint_every": 200,
+      "device": "cpu",
+      "torch_version": "2.10.0+cpu"
+    },
+    "checkpoint_sha256": "f246d4016b0d62bbdd6595f798c83964f54eb3cac2a34e4f9d1276d070a77376",
+    "metrics_sha256": "0c0cf5c2ab26dd0e8882670b38706f2cf6a235f069c64fa3c81f3e565f9b14ad",
+    "final_valid_nll": 2.9597230702638626,
+    "observed_train_seconds": 5154.216518340985,
+    "training_duration_comparability": "Different hosted runners; observational, not controlled timing."
+  },
+  "gru-29": {
+    "identity": {
+      "config": {
+        "d": 96,
+        "ff": 185,
+        "arm": "gru",
+        "vocab": 4096,
+        "window": 256,
+        "kernel": 7,
+        "heads": 4,
+        "kv_heads": 2
+      },
+      "params": 1700832,
+      "seed": 29,
+      "hashes": {
+        "train": "99e1c58483381f7f4c788bec6ab6cea745eec2829fae9515fd6567ca165a8994",
+        "valid": "358e3ea166eb49f7496b343aa2f5fa6a11a8bda1330b935a2bd793cfe5b5d9ea",
+        "tokenizer": "c29ef4977e083a50111db068f81bb8b71a28e9e394c5accf89d975e56b6b58b1",
+        "manifest": "01c8b7bd809874ed2f0f42e6dab902fb4ceeae6dd76778225b85c9dc395ff484"
+      },
+      "source": {
+        "model.py": "d71f1aaa6808de951d82aca1bfdf3ec7f39f2c08ce99b238a570de1afd319ae2",
+        "train.py": "99add67c81274d46db70e5a072bb2da7e87c6448116a02935aea66f01b61238e"
+      },
+      "tokens": 33996800,
+      "seq": 256,
+      "batch": 8,
+      "accum": 4,
+      "lr": 0.0003,
+      "warmup": 0.02,
+      "clip": 1.0,
+      "bf16": false,
+      "eval_batches": 128,
+      "eval_every": 400,
+      "checkpoint_every": 200,
+      "device": "cpu",
+      "torch_version": "2.10.0+cpu"
+    },
+    "checkpoint_sha256": "56ef0e206e86970fe53ae8d27eb75ef545e1c445f829563ab710d441c714ae9c",
+    "metrics_sha256": "f2bddd55804c2aced9eb4d371ef7c8c0f5326f4d30c449f765241727d3d78e06",
+    "final_valid_nll": 2.96664410084486,
+    "observed_train_seconds": 13795.556619232004,
+    "training_duration_comparability": "Different hosted runners; observational, not controlled timing."
+  },
+  "gqa-29": {
+    "identity": {
+      "config": {
+        "d": 96,
+        "ff": 281,
+        "arm": "gqa",
+        "vocab": 4096,
+        "window": 256,
+        "kernel": 7,
+        "heads": 4,
+        "kv_heads": 2
+      },
+      "params": 1698528,
+      "seed": 29,
+      "hashes": {
+        "train": "99e1c58483381f7f4c788bec6ab6cea745eec2829fae9515fd6567ca165a8994",
+        "valid": "358e3ea166eb49f7496b343aa2f5fa6a11a8bda1330b935a2bd793cfe5b5d9ea",
+        "tokenizer": "c29ef4977e083a50111db068f81bb8b71a28e9e394c5accf89d975e56b6b58b1",
+        "manifest": "01c8b7bd809874ed2f0f42e6dab902fb4ceeae6dd76778225b85c9dc395ff484"
+      },
+      "source": {
+        "model.py": "d71f1aaa6808de951d82aca1bfdf3ec7f39f2c08ce99b238a570de1afd319ae2",
+        "train.py": "99add67c81274d46db70e5a072bb2da7e87c6448116a02935aea66f01b61238e"
+      },
+      "tokens": 33996800,
+      "seq": 256,
+      "batch": 8,
+      "accum": 4,
+      "lr": 0.0003,
+      "warmup": 0.02,
+      "clip": 1.0,
+      "bf16": false,
+      "eval_batches": 128,
+      "eval_every": 400,
+      "checkpoint_every": 200,
+      "device": "cpu",
+      "torch_version": "2.10.0+cpu"
+    },
+    "checkpoint_sha256": "9ae67834f5bd6e5eb79a55f753259859db990e837db8ce3c95a6545dc65c87fa",
+    "metrics_sha256": "7a7120fb9dc14b1596edd3c2dae413f8fddf88694c8cfb8e728699d8aaf108bc",
+    "final_valid_nll": 3.0487231370061636,
+    "observed_train_seconds": 4339.925698189998,
+    "training_duration_comparability": "Different hosted runners; observational, not controlled timing."
+  },
+  "liquid-43": {
+    "identity": {
+      "config": {
+        "d": 96,
+        "ff": 248,
+        "arm": "liquid",
+        "vocab": 4096,
+        "window": 256,
+        "kernel": 7,
+        "heads": 4,
+        "kv_heads": 2
+      },
+      "params": 1699392,
+      "seed": 43,
+      "hashes": {
+        "train": "99e1c58483381f7f4c788bec6ab6cea745eec2829fae9515fd6567ca165a8994",
+        "valid": "358e3ea166eb49f7496b343aa2f5fa6a11a8bda1330b935a2bd793cfe5b5d9ea",
+        "tokenizer": "c29ef4977e083a50111db068f81bb8b71a28e9e394c5accf89d975e56b6b58b1",
+        "manifest": "01c8b7bd809874ed2f0f42e6dab902fb4ceeae6dd76778225b85c9dc395ff484"
+      },
+      "source": {
+        "model.py": "d71f1aaa6808de951d82aca1bfdf3ec7f39f2c08ce99b238a570de1afd319ae2",
+        "train.py": "99add67c81274d46db70e5a072bb2da7e87c6448116a02935aea66f01b61238e"
+      },
+      "tokens": 33996800,
+      "seq": 256,
+      "batch": 8,
+      "accum": 4,
+      "lr": 0.0003,
+      "warmup": 0.02,
+      "clip": 1.0,
+      "bf16": false,
+      "eval_batches": 128,
+      "eval_every": 400,
+      "checkpoint_every": 200,
+      "device": "cpu",
+      "torch_version": "2.10.0+cpu"
+    },
+    "checkpoint_sha256": "ddf3040914b1a51686679336c3b81baba5ca26fc3f8c93aad72eb5b0248d8709",
+    "metrics_sha256": "05d67f6d33236f5d142769b3b4e43091e7b9b4a1e4a853fb013d137d2c58e8c5",
+    "final_valid_nll": 2.9738052282482386,
+    "observed_train_seconds": 5154.9723321370175,
+    "training_duration_comparability": "Different hosted runners; observational, not controlled timing."
+  },
+  "gru-43": {
+    "identity": {
+      "config": {
+        "d": 96,
+        "ff": 185,
+        "arm": "gru",
+        "vocab": 4096,
+        "window": 256,
+        "kernel": 7,
+        "heads": 4,
+        "kv_heads": 2
+      },
+      "params": 1700832,
+      "seed": 43,
+      "hashes": {
+        "train": "99e1c58483381f7f4c788bec6ab6cea745eec2829fae9515fd6567ca165a8994",
+        "valid": "358e3ea166eb49f7496b343aa2f5fa6a11a8bda1330b935a2bd793cfe5b5d9ea",
+        "tokenizer": "c29ef4977e083a50111db068f81bb8b71a28e9e394c5accf89d975e56b6b58b1",
+        "manifest": "01c8b7bd809874ed2f0f42e6dab902fb4ceeae6dd76778225b85c9dc395ff484"
+      },
+      "source": {
+        "model.py": "d71f1aaa6808de951d82aca1bfdf3ec7f39f2c08ce99b238a570de1afd319ae2",
+        "train.py": "99add67c81274d46db70e5a072bb2da7e87c6448116a02935aea66f01b61238e"
+      },
+      "tokens": 33996800,
+      "seq": 256,
+      "batch": 8,
+      "accum": 4,
+      "lr": 0.0003,
+      "warmup": 0.02,
+      "clip": 1.0,
+      "bf16": false,
+      "eval_batches": 128,
+      "eval_every": 400,
+      "checkpoint_every": 200,
+      "device": "cpu",
+      "torch_version": "2.10.0+cpu"
+    },
+    "checkpoint_sha256": "4f4811f753ce3e00bae5cc27c68f8ad77028413cf5070e177be6b3596a5d94e9",
+    "metrics_sha256": "01e7f952407255b0271d93e47e31d87856af6e84272b58cb07f7b9b8942da36f",
+    "final_valid_nll": 2.9579550102353096,
+    "observed_train_seconds": 11381.357742170054,
+    "training_duration_comparability": "Different hosted runners; observational, not controlled timing."
+  },
+  "gqa-43": {
+    "identity": {
+      "config": {
+        "d": 96,
+        "ff": 281,
+        "arm": "gqa",
+        "vocab": 4096,
+        "window": 256,
+        "kernel": 7,
+        "heads": 4,
+        "kv_heads": 2
+      },
+      "params": 1698528,
+      "seed": 43,
+      "hashes": {
+        "train": "99e1c58483381f7f4c788bec6ab6cea745eec2829fae9515fd6567ca165a8994",
+        "valid": "358e3ea166eb49f7496b343aa2f5fa6a11a8bda1330b935a2bd793cfe5b5d9ea",
+        "tokenizer": "c29ef4977e083a50111db068f81bb8b71a28e9e394c5accf89d975e56b6b58b1",
+        "manifest": "01c8b7bd809874ed2f0f42e6dab902fb4ceeae6dd76778225b85c9dc395ff484"
+      },
+      "source": {
+        "model.py": "d71f1aaa6808de951d82aca1bfdf3ec7f39f2c08ce99b238a570de1afd319ae2",
+        "train.py": "99add67c81274d46db70e5a072bb2da7e87c6448116a02935aea66f01b61238e"
+      },
+      "tokens": 33996800,
+      "seq": 256,
+      "batch": 8,
+      "accum": 4,
+      "lr": 0.0003,
+      "warmup": 0.02,
+      "clip": 1.0,
+      "bf16": false,
+      "eval_batches": 128,
+      "eval_every": 400,
+      "checkpoint_every": 200,
+      "device": "cpu",
+      "torch_version": "2.10.0+cpu"
+    },
+    "checkpoint_sha256": "a209b9152cc965e01aab01164311179c5df571a381fb0c319fb1458bdf6e50e7",
+    "metrics_sha256": "8bc4f1f1024dceb04ce3fdcad74482c3cf0d85e24149ca3bcfa1ad73cf8dd17c",
+    "final_valid_nll": 3.072465844452381,
+    "observed_train_seconds": 6024.26630342798,
+    "training_duration_comparability": "Different hosted runners; observational, not controlled timing."
+  }
+}

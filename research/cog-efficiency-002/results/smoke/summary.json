@@ -1,0 +1,1274 @@
+{
+  "cells": {
+    "liquid-original/128": {
+      "full_prefill_ms": {
+        "n": 2,
+        "median": 15.265651,
+        "p95": 15.419335,
+        "min": 15.094891,
+        "max": 15.436411
+      },
+      "chunk256_prefill_ms": {
+        "n": 2,
+        "median": 15.811978499999999,
+        "p95": 16.49767455,
+        "min": 15.050094,
+        "max": 16.573863
+      },
+      "decode_ms": {
+        "n": 64,
+        "median": 5.190538,
+        "p95": 7.5457047999999975,
+        "min": 4.296941,
+        "max": 9.083111
+      },
+      "seed_decode_medians": {
+        "17": 5.190538
+      },
+      "storage": {
+        "after_prefill": {
+          "logical_bytes": 165504,
+          "unique_storage_bytes": 581376,
+          "tensor_count": 21,
+          "unique_storage_count": 21
+        },
+        "after_one_decode": {
+          "logical_bytes": 166656,
+          "unique_storage_bytes": 168960,
+          "tensor_count": 21,
+          "unique_storage_count": 21
+        },
+        "after_32_decode": {
+          "logical_bytes": 202368,
+          "unique_storage_bytes": 204672,
+          "tensor_count": 21,
+          "unique_storage_count": 21
+        }
+      },
+      "prefill_state_file_bytes": 587428,
+      "postdecode_state_file_bytes": 210660
+    },
+    "liquid-compact/128": {
+      "full_prefill_ms": {
+        "n": 2,
+        "median": 14.562878999999999,
+        "p95": 16.1182032,
+        "min": 12.834741,
+        "max": 16.291017
+      },
+      "chunk256_prefill_ms": {
+        "n": 2,
+        "median": 13.2440325,
+        "p95": 14.262438750000001,
+        "min": 12.11247,
+        "max": 14.375595
+      },
+      "decode_ms": {
+        "n": 64,
+        "median": 4.2230975,
+        "p95": 4.815397399999999,
+        "min": 3.841632,
+        "max": 5.327034
+      },
+      "seed_decode_medians": {
+        "17": 4.2230975
+      },
+      "storage": {
+        "after_prefill": {
+          "logical_bytes": 165504,
+          "unique_storage_bytes": 165504,
+          "tensor_count": 21,
+          "unique_storage_count": 21
+        },
+        "after_one_decode": {
+          "logical_bytes": 166656,
+          "unique_storage_bytes": 166656,
+          "tensor_count": 21,
+          "unique_storage_count": 21
+        },
+        "after_32_decode": {
+          "logical_bytes": 202368,
+          "unique_storage_bytes": 202368,
+          "tensor_count": 21,
+          "unique_storage_count": 21
+        }
+      },
+      "prefill_state_file_bytes": 171492,
+      "postdecode_state_file_bytes": 208356
+    },
+    "liquid-recurrence/128": {
+      "full_prefill_ms": {
+        "n": 2,
+        "median": 13.4719815,
+        "p95": 14.15244045,
+        "min": 12.715916,
+        "max": 14.228047
+      },
+      "chunk256_prefill_ms": {
+        "n": 2,
+        "median": 13.931312,
+        "p95": 14.715572,
+        "min": 13.059912,
+        "max": 14.802712
+      },
+      "decode_ms": {
+        "n": 64,
+        "median": 4.395726,
+        "p95": 5.853101499999999,
+        "min": 3.602972,
+        "max": 8.703924
+      },
+      "seed_decode_medians": {
+        "17": 4.395726
+      },
+      "storage": {
+        "after_prefill": {
+          "logical_bytes": 165504,
+          "unique_storage_bytes": 165504,
+          "tensor_count": 21,
+          "unique_storage_count": 21
+        },
+        "after_one_decode": {
+          "logical_bytes": 166656,
+          "unique_storage_bytes": 166656,
+          "tensor_count": 21,
+          "unique_storage_count": 21
+        },
+        "after_32_decode": {
+          "logical_bytes": 202368,
+          "unique_storage_bytes": 202368,
+          "tensor_count": 21,
+          "unique_storage_count": 21
+        }
+      },
+      "prefill_state_file_bytes": 171492,
+      "postdecode_state_file_bytes": 208356
+    },
+    "liquid-conv/128": {
+      "full_prefill_ms": {
+        "n": 2,
+        "median": 15.895691,
+        "p95": 17.4702905,
+        "min": 14.146136,
+        "max": 17.645246
+      },
+      "chunk256_prefill_ms": {
+        "n": 2,
+        "median": 14.9386115,
+        "p95": 15.94998695,
+        "min": 13.814861,
+        "max": 16.062362
+      },
+      "decode_ms": {
+        "n": 64,
+        "median": 3.8669595,
+        "p95": 5.93655355,
+        "min": 3.083208,
+        "max": 6.226544
+      },
+      "seed_decode_medians": {
+        "17": 3.8669595
+      },
+      "storage": {
+        "after_prefill": {
+          "logical_bytes": 165504,
+          "unique_storage_bytes": 165504,
+          "tensor_count": 21,
+          "unique_storage_count": 21
+        },
+        "after_one_decode": {
+          "logical_bytes": 166656,
+          "unique_storage_bytes": 166656,
+          "tensor_count": 21,
+          "unique_storage_count": 21
+        },
+        "after_32_decode": {
+          "logical_bytes": 202368,
+          "unique_storage_bytes": 202368,
+          "tensor_count": 21,
+          "unique_storage_count": 21
+        }
+      },
+      "prefill_state_file_bytes": 171492,
+      "postdecode_state_file_bytes": 208356
+    },
+    "liquid-combined/128": {
+      "full_prefill_ms": {
+        "n": 2,
+        "median": 14.821404,
+        "p95": 16.7922609,
+        "min": 12.631563,
+        "max": 17.011245
+      },
+      "chunk256_prefill_ms": {
+        "n": 2,
+        "median": 14.127545,
+        "p95": 14.8393433,
+        "min": 13.336658,
+        "max": 14.918432
+      },
+      "decode_ms": {
+        "n": 64,
+        "median": 4.0590015,
+        "p95": 5.860866399999997,
+        "min": 3.314138,
+        "max": 7.742702
+      },
+      "seed_decode_medians": {
+        "17": 4.0590015
+      },
+      "storage": {
+        "after_prefill": {
+          "logical_bytes": 165504,
+          "unique_storage_bytes": 165504,
+          "tensor_count": 21,
+          "unique_storage_count": 21
+        },
+        "after_one_decode": {
+          "logical_bytes": 166656,
+          "unique_storage_bytes": 166656,
+          "tensor_count": 21,
+          "unique_storage_count": 21
+        },
+        "after_32_decode": {
+          "logical_bytes": 202368,
+          "unique_storage_bytes": 202368,
+          "tensor_count": 21,
+          "unique_storage_count": 21
+        }
+      },
+      "prefill_state_file_bytes": 171492,
+      "postdecode_state_file_bytes": 208356
+    },
+    "gru-original/128": {
+      "full_prefill_ms": {
+        "n": 2,
+        "median": 27.394283,
+        "p95": 28.9167437,
+        "min": 25.70266,
+        "max": 29.085906
+      },
+      "chunk256_prefill_ms": {
+        "n": 2,
+        "median": 26.147651500000002,
+        "p95": 29.28657205,
+        "min": 22.659962,
+        "max": 29.635341
+      },
+      "decode_ms": {
+        "n": 64,
+        "median": 1.673508,
+        "p95": 2.5396460999999992,
+        "min": 1.41657,
+        "max": 2.96831
+      },
+      "seed_decode_medians": {
+        "17": 1.673508
+      },
+      "storage": {
+        "after_prefill": {
+          "logical_bytes": 4608,
+          "unique_storage_bytes": 4608,
+          "tensor_count": 12,
+          "unique_storage_count": 12
+        },
+        "after_one_decode": {
+          "logical_bytes": 4608,
+          "unique_storage_bytes": 4608,
+          "tensor_count": 12,
+          "unique_storage_count": 12
+        },
+        "after_32_decode": {
+          "logical_bytes": 4608,
+          "unique_storage_bytes": 4608,
+          "tensor_count": 12,
+          "unique_storage_count": 12
+        }
+      },
+      "prefill_state_file_bytes": 8319,
+      "postdecode_state_file_bytes": 8319
+    },
+    "gqa-original/128": {
+      "full_prefill_ms": {
+        "n": 2,
+        "median": 9.855235,
+        "p95": 10.1014588,
+        "min": 9.581653,
+        "max": 10.128817
+      },
+      "chunk256_prefill_ms": {
+        "n": 2,
+        "median": 9.123674999999999,
+        "p95": 9.422540699999999,
+        "min": 8.791602,
+        "max": 9.455748
+      },
+      "decode_ms": {
+        "n": 64,
+        "median": 3.2430585,
+        "p95": 4.425761899999997,
+        "min": 2.911856,
+        "max": 16.608595
+      },
+      "seed_decode_medians": {
+        "17": 3.2430585
+      },
+      "storage": {
+        "after_prefill": {
+          "logical_bytes": 589824,
+          "unique_storage_bytes": 589824,
+          "tensor_count": 24,
+          "unique_storage_count": 24
+        },
+        "after_one_decode": {
+          "logical_bytes": 594432,
+          "unique_storage_bytes": 594432,
+          "tensor_count": 24,
+          "unique_storage_count": 24
+        },
+        "after_32_decode": {
+          "logical_bytes": 737280,
+          "unique_storage_bytes": 737280,
+          "tensor_count": 24,
+          "unique_storage_count": 24
+        }
+      },
+      "prefill_state_file_bytes": 596763,
+      "postdecode_state_file_bytes": 744219
+    },
+    "liquid-original/1024": {
+      "full_prefill_ms": {
+        "n": 2,
+        "median": 64.0408915,
+        "p95": 66.74636125,
+        "min": 61.034814,
+        "max": 67.046969
+      },
+      "chunk256_prefill_ms": {
+        "n": 2,
+        "median": 83.06589,
+        "p95": 85.2884445,
+        "min": 80.596385,
+        "max": 85.535395
+      },
+      "decode_ms": {
+        "n": 64,
+        "median": 3.9644500000000003,
+        "p95": 4.47798145,
+        "min": 3.758781,
+        "max": 5.101813
+      },
+      "seed_decode_medians": {
+        "17": 3.9644500000000003
+      },
+      "storage": {
+        "after_prefill": {
+          "logical_bytes": 311808,
+          "unique_storage_bytes": 2792064,
+          "tensor_count": 21,
+          "unique_storage_count": 21
+        },
+        "after_one_decode": {
+          "logical_bytes": 311808,
+          "unique_storage_bytes": 314112,
+          "tensor_count": 21,
+          "unique_storage_count": 21
+        },
+        "after_32_decode": {
+          "logical_bytes": 311808,
+          "unique_storage_bytes": 314112,
+          "tensor_count": 21,
+          "unique_storage_count": 21
+        }
+      },
+      "prefill_state_file_bytes": 2798116,
+      "postdecode_state_file_bytes": 320100
+    },
+    "liquid-compact/1024": {
+      "full_prefill_ms": {
+        "n": 2,
+        "median": 61.670447499999995,
+        "p95": 62.26277125,
+        "min": 61.01231,
+        "max": 62.328585
+      },
+      "chunk256_prefill_ms": {
+        "n": 2,
+        "median": 108.5213565,
+        "p95": 127.28272365000001,
+        "min": 87.675393,
+        "max": 129.36732
+      },
+      "decode_ms": {
+        "n": 64,
+        "median": 4.2111885000000004,
+        "p95": 4.8680803,
+        "min": 3.977512,
+        "max": 7.667602
+      },
+      "seed_decode_medians": {
+        "17": 4.2111885000000004
+      },
+      "storage": {
+        "after_prefill": {
+          "logical_bytes": 311808,
+          "unique_storage_bytes": 311808,
+          "tensor_count": 21,
+          "unique_storage_count": 21
+        },
+        "after_one_decode": {
+          "logical_bytes": 311808,
+          "unique_storage_bytes": 311808,
+          "tensor_count": 21,
+          "unique_storage_count": 21
+        },
+        "after_32_decode": {
+          "logical_bytes": 311808,
+          "unique_storage_bytes": 311808,
+          "tensor_count": 21,
+          "unique_storage_count": 21
+        }
+      },
+      "prefill_state_file_bytes": 317796,
+      "postdecode_state_file_bytes": 317796
+    },
+    "liquid-recurrence/1024": {
+      "full_prefill_ms": {
+        "n": 2,
+        "median": 63.3092745,
+        "p95": 63.46109235,
+        "min": 63.140588,
+        "max": 63.477961
+      },
+      "chunk256_prefill_ms": {
+        "n": 2,
+        "median": 81.4349945,
+        "p95": 82.50136265,
+        "min": 80.250141,
+        "max": 82.619848
+      },
+      "decode_ms": {
+        "n": 64,
+        "median": 3.9300300000000004,
+        "p95": 4.82477835,
+        "min": 3.590233,
+        "max": 5.112419
+      },
+      "seed_decode_medians": {
+        "17": 3.9300300000000004
+      },
+      "storage": {
+        "after_prefill": {
+          "logical_bytes": 311808,
+          "unique_storage_bytes": 311808,
+          "tensor_count": 21,
+          "unique_storage_count": 21
+        },
+        "after_one_decode": {
+          "logical_bytes": 311808,
+          "unique_storage_bytes": 311808,
+          "tensor_count": 21,
+          "unique_storage_count": 21
+        },
+        "after_32_decode": {
+          "logical_bytes": 311808,
+          "unique_storage_bytes": 311808,
+          "tensor_count": 21,
+          "unique_storage_count": 21
+        }
+      },
+      "prefill_state_file_bytes": 317796,
+      "postdecode_state_file_bytes": 317796
+    },
+    "liquid-conv/1024": {
+      "full_prefill_ms": {
+        "n": 2,
+        "median": 72.459254,
+        "p95": 82.48019959999999,
+        "min": 61.32487,
+        "max": 83.593638
+      },
+      "chunk256_prefill_ms": {
+        "n": 2,
+        "median": 85.0223405,
+        "p95": 88.48782785,
+        "min": 81.171799,
+        "max": 88.872882
+      },
+      "decode_ms": {
+        "n": 64,
+        "median": 3.5980415,
+        "p95": 4.42054585,
+        "min": 3.183465,
+        "max": 5.196653
+      },
+      "seed_decode_medians": {
+        "17": 3.5980415
+      },
+      "storage": {
+        "after_prefill": {
+          "logical_bytes": 311808,
+          "unique_storage_bytes": 311808,
+          "tensor_count": 21,
+          "unique_storage_count": 21
+        },
+        "after_one_decode": {
+          "logical_bytes": 311808,
+          "unique_storage_bytes": 311808,
+          "tensor_count": 21,
+          "unique_storage_count": 21
+        },
+        "after_32_decode": {
+          "logical_bytes": 311808,
+          "unique_storage_bytes": 311808,
+          "tensor_count": 21,
+          "unique_storage_count": 21
+        }
+      },
+      "prefill_state_file_bytes": 317796,
+      "postdecode_state_file_bytes": 317796
+    },
+    "liquid-combined/1024": {
+      "full_prefill_ms": {
+        "n": 2,
+        "median": 76.593065,
+        "p95": 89.4346403,
+        "min": 62.324648,
+        "max": 90.861482
+      },
+      "chunk256_prefill_ms": {
+        "n": 2,
+        "median": 81.9032695,
+        "p95": 83.24003635,
+        "min": 80.417973,
+        "max": 83.388566
+      },
+      "decode_ms": {
+        "n": 64,
+        "median": 3.3143374999999997,
+        "p95": 4.0458817499999995,
+        "min": 2.9551,
+        "max": 5.130185
+      },
+      "seed_decode_medians": {
+        "17": 3.3143374999999997
+      },
+      "storage": {
+        "after_prefill": {
+          "logical_bytes": 311808,
+          "unique_storage_bytes": 311808,
+          "tensor_count": 21,
+          "unique_storage_count": 21
+        },
+        "after_one_decode": {
+          "logical_bytes": 311808,
+          "unique_storage_bytes": 311808,
+          "tensor_count": 21,
+          "unique_storage_count": 21
+        },
+        "after_32_decode": {
+          "logical_bytes": 311808,
+          "unique_storage_bytes": 311808,
+          "tensor_count": 21,
+          "unique_storage_count": 21
+        }
+      },
+      "prefill_state_file_bytes": 317796,
+      "postdecode_state_file_bytes": 317796
+    },
+    "gru-original/1024": {
+      "full_prefill_ms": {
+        "n": 2,
+        "median": 162.09044749999998,
+        "p95": 163.48810294999998,
+        "min": 160.537497,
+        "max": 163.643398
+      },
+      "chunk256_prefill_ms": {
+        "n": 2,
+        "median": 165.86530199999999,
+        "p95": 166.6033335,
+        "min": 165.045267,
+        "max": 166.685337
+      },
+      "decode_ms": {
+        "n": 64,
+        "median": 1.5948775,
+        "p95": 1.94538455,
+        "min": 1.414137,
+        "max": 2.189546
+      },
+      "seed_decode_medians": {
+        "17": 1.5948775
+      },
+      "storage": {
+        "after_prefill": {
+          "logical_bytes": 4608,
+          "unique_storage_bytes": 4608,
+          "tensor_count": 12,
+          "unique_storage_count": 12
+        },
+        "after_one_decode": {
+          "logical_bytes": 4608,
+          "unique_storage_bytes": 4608,
+          "tensor_count": 12,
+          "unique_storage_count": 12
+        },
+        "after_32_decode": {
+          "logical_bytes": 4608,
+          "unique_storage_bytes": 4608,
+          "tensor_count": 12,
+          "unique_storage_count": 12
+        }
+      },
+      "prefill_state_file_bytes": 8319,
+      "postdecode_state_file_bytes": 8319
+    },
+    "gqa-original/1024": {
+      "full_prefill_ms": {
+        "n": 2,
+        "median": 76.16293350000001,
+        "p95": 82.08235995000001,
+        "min": 69.585793,
+        "max": 82.740074
+      },
+      "chunk256_prefill_ms": {
+        "n": 2,
+        "median": 99.4750225,
+        "p95": 101.06005435,
+        "min": 97.713876,
+        "max": 101.236169
+      },
+      "decode_ms": {
+        "n": 64,
+        "median": 3.863079,
+        "p95": 4.42544065,
+        "min": 3.405612,
+        "max": 7.331579
+      },
+      "seed_decode_medians": {
+        "17": 3.863079
+      },
+      "storage": {
+        "after_prefill": {
+          "logical_bytes": 4718592,
+          "unique_storage_bytes": 4718592,
+          "tensor_count": 24,
+          "unique_storage_count": 24
+        },
+        "after_one_decode": {
+          "logical_bytes": 4723200,
+          "unique_storage_bytes": 4723200,
+          "tensor_count": 24,
+          "unique_storage_count": 24
+        },
+        "after_32_decode": {
+          "logical_bytes": 4866048,
+          "unique_storage_bytes": 4866048,
+          "tensor_count": 24,
+          "unique_storage_count": 24
+        }
+      },
+      "prefill_state_file_bytes": 4725595,
+      "postdecode_state_file_bytes": 4873051
+    }
+  },
+  "paired_comparisons": [
+    {
+      "context": 128,
+      "numerator": "liquid-original",
+      "denominator": "liquid-compact",
+      "metric": "decode_ms",
+      "paired_blocks": 2,
+      "median_ratio": 1.2197578646779332,
+      "bootstrap_95_low": 1.1013836405619128,
+      "bootstrap_95_high": 1.3381320887939538,
+      "per_seed_median_ratio": {
+        "17": 1.2197578646779332
+      },
+      "interval_scope": "Descriptive paired-block bootstrap, resampled within each fixed training seed; not cross-hardware or population inference."
+    },
+    {
+      "context": 128,
+      "numerator": "liquid-original",
+      "denominator": "liquid-compact",
+      "metric": "full_prefill_ms",
+      "paired_blocks": 2,
+      "median_ratio": 1.0618187712664868,
+      "bootstrap_95_low": 0.9475412738197989,
+      "bootstrap_95_high": 1.1760962687131749,
+      "per_seed_median_ratio": {
+        "17": 1.0618187712664868
+      },
+      "interval_scope": "Descriptive paired-block bootstrap, resampled within each fixed training seed; not cross-hardware or population inference."
+    },
+    {
+      "context": 128,
+      "numerator": "liquid-original",
+      "denominator": "liquid-compact",
+      "metric": "chunk256_prefill_ms",
+      "paired_blocks": 2,
+      "median_ratio": 1.1977227798943235,
+      "bootstrap_95_low": 1.152916661884256,
+      "bootstrap_95_high": 1.2425288979043911,
+      "per_seed_median_ratio": {
+        "17": 1.1977227798943235
+      },
+      "interval_scope": "Descriptive paired-block bootstrap, resampled within each fixed training seed; not cross-hardware or population inference."
+    },
+    {
+      "context": 128,
+      "numerator": "liquid-original",
+      "denominator": "liquid-recurrence",
+      "metric": "decode_ms",
+      "paired_blocks": 2,
+      "median_ratio": 1.2074334906402981,
+      "bootstrap_95_low": 1.1713622647424518,
+      "bootstrap_95_high": 1.2435047165381443,
+      "per_seed_median_ratio": {
+        "17": 1.2074334906402981
+      },
+      "interval_scope": "Descriptive paired-block bootstrap, resampled within each fixed training seed; not cross-hardware or population inference."
+    },
+    {
+      "context": 128,
+      "numerator": "liquid-original",
+      "denominator": "liquid-recurrence",
+      "metric": "full_prefill_ms",
+      "paired_blocks": 2,
+      "median_ratio": 1.1374345502788614,
+      "bootstrap_95_low": 1.0609250166238557,
+      "bootstrap_95_high": 1.2139440839338669,
+      "per_seed_median_ratio": {
+        "17": 1.1374345502788614
+      },
+      "interval_scope": "Descriptive paired-block bootstrap, resampled within each fixed training seed; not cross-hardware or population inference."
+    },
+    {
+      "context": 128,
+      "numerator": "liquid-original",
+      "denominator": "liquid-recurrence",
+      "metric": "chunk256_prefill_ms",
+      "paired_blocks": 2,
+      "median_ratio": 1.1428879243238002,
+      "bootstrap_95_low": 1.0167119376503442,
+      "bootstrap_95_high": 1.2690639109972561,
+      "per_seed_median_ratio": {
+        "17": 1.1428879243238002
+      },
+      "interval_scope": "Descriptive paired-block bootstrap, resampled within each fixed training seed; not cross-hardware or population inference."
+    },
+    {
+      "context": 128,
+      "numerator": "liquid-original",
+      "denominator": "liquid-conv",
+      "metric": "decode_ms",
+      "paired_blocks": 2,
+      "median_ratio": 1.3264714574662135,
+      "bootstrap_95_low": 1.194911748082694,
+      "bootstrap_95_high": 1.458031166849733,
+      "per_seed_median_ratio": {
+        "17": 1.3264714574662135
+      },
+      "interval_scope": "Descriptive paired-block bootstrap, resampled within each fixed training seed; not cross-hardware or population inference."
+    },
+    {
+      "context": 128,
+      "numerator": "liquid-original",
+      "denominator": "liquid-conv",
+      "metric": "full_prefill_ms",
+      "paired_blocks": 2,
+      "median_ratio": 0.9709439809455541,
+      "bootstrap_95_low": 0.8748198239911191,
+      "bootstrap_95_high": 1.067068137899989,
+      "per_seed_median_ratio": {
+        "17": 0.9709439809455541
+      },
+      "interval_scope": "Descriptive paired-block bootstrap, resampled within each fixed training seed; not cross-hardware or population inference."
+    },
+    {
+      "context": 128,
+      "numerator": "liquid-original",
+      "denominator": "liquid-conv",
+      "metric": "chunk256_prefill_ms",
+      "paired_blocks": 2,
+      "median_ratio": 1.060629021847672,
+      "bootstrap_95_low": 1.0318446938252295,
+      "bootstrap_95_high": 1.0894133498701144,
+      "per_seed_median_ratio": {
+        "17": 1.060629021847672
+      },
+      "interval_scope": "Descriptive paired-block bootstrap, resampled within each fixed training seed; not cross-hardware or population inference."
+    },
+    {
+      "context": 128,
+      "numerator": "liquid-original",
+      "denominator": "liquid-combined",
+      "metric": "decode_ms",
+      "paired_blocks": 2,
+      "median_ratio": 1.2538334193631524,
+      "bootstrap_95_low": 1.1574797193736315,
+      "bootstrap_95_high": 1.3501871193526733,
+      "per_seed_median_ratio": {
+        "17": 1.2538334193631524
+      },
+      "interval_scope": "Descriptive paired-block bootstrap, resampled within each fixed training seed; not cross-hardware or population inference."
+    },
+    {
+      "context": 128,
+      "numerator": "liquid-original",
+      "denominator": "liquid-combined",
+      "metric": "full_prefill_ms",
+      "paired_blocks": 2,
+      "median_ratio": 1.0546992786168081,
+      "bootstrap_95_low": 0.8873478102278817,
+      "bootstrap_95_high": 1.2220507470057347,
+      "per_seed_median_ratio": {
+        "17": 1.0546992786168081
+      },
+      "interval_scope": "Descriptive paired-block bootstrap, resampled within each fixed training seed; not cross-hardware or population inference."
+    },
+    {
+      "context": 128,
+      "numerator": "liquid-original",
+      "denominator": "liquid-combined",
+      "metric": "chunk256_prefill_ms",
+      "paired_blocks": 2,
+      "median_ratio": 1.1257776543220874,
+      "bootstrap_95_low": 1.0088254583323502,
+      "bootstrap_95_high": 1.2427298503118247,
+      "per_seed_median_ratio": {
+        "17": 1.1257776543220874
+      },
+      "interval_scope": "Descriptive paired-block bootstrap, resampled within each fixed training seed; not cross-hardware or population inference."
+    },
+    {
+      "context": 128,
+      "numerator": "liquid-original",
+      "denominator": "gru-original",
+      "metric": "decode_ms",
+      "paired_blocks": 2,
+      "median_ratio": 3.072574795004714,
+      "bootstrap_95_low": 3.0222716624453674,
+      "bootstrap_95_high": 3.122877927564061,
+      "per_seed_median_ratio": {
+        "17": 3.072574795004714
+      },
+      "interval_scope": "Descriptive paired-block bootstrap, resampled within each fixed training seed; not cross-hardware or population inference."
+    },
+    {
+      "context": 128,
+      "numerator": "liquid-original",
+      "denominator": "gru-original",
+      "metric": "full_prefill_ms",
+      "paired_blocks": 2,
+      "median_ratio": 0.5590034802254644,
+      "bootstrap_95_low": 0.5307179016531236,
+      "bootstrap_95_high": 0.5872890587978054,
+      "per_seed_median_ratio": {
+        "17": 0.5590034802254644
+      },
+      "interval_scope": "Descriptive paired-block bootstrap, resampled within each fixed training seed; not cross-hardware or population inference."
+    },
+    {
+      "context": 128,
+      "numerator": "liquid-original",
+      "denominator": "gru-original",
+      "metric": "chunk256_prefill_ms",
+      "paired_blocks": 2,
+      "median_ratio": 0.6117156336016999,
+      "bootstrap_95_low": 0.5592600739772152,
+      "bootstrap_95_high": 0.6641711932261846,
+      "per_seed_median_ratio": {
+        "17": 0.6117156336016999
+      },
+      "interval_scope": "Descriptive paired-block bootstrap, resampled within each fixed training seed; not cross-hardware or population inference."
+    },
+    {
+      "context": 128,
+      "numerator": "liquid-combined",
+      "denominator": "gru-original",
+      "metric": "decode_ms",
+      "paired_blocks": 2,
+      "median_ratio": 2.4682037280196765,
+      "bootstrap_95_low": 2.238409490896602,
+      "bootstrap_95_high": 2.6979979651427515,
+      "per_seed_median_ratio": {
+        "17": 2.4682037280196765
+      },
+      "interval_scope": "Descriptive paired-block bootstrap, resampled within each fixed training seed; not cross-hardware or population inference."
+    },
+    {
+      "context": 128,
+      "numerator": "liquid-combined",
+      "denominator": "gru-original",
+      "metric": "full_prefill_ms",
+      "paired_blocks": 2,
+      "median_ratio": 0.5480661561429325,
+      "bootstrap_95_low": 0.434284666944877,
+      "bootstrap_95_high": 0.661847645340988,
+      "per_seed_median_ratio": {
+        "17": 0.5480661561429325
+      },
+      "interval_scope": "Descriptive paired-block bootstrap, resampled within each fixed training seed; not cross-hardware or population inference."
+    },
+    {
+      "context": 128,
+      "numerator": "liquid-combined",
+      "denominator": "gru-original",
+      "metric": "chunk256_prefill_ms",
+      "paired_blocks": 2,
+      "median_ratio": 0.5541931590352316,
+      "bootstrap_95_low": 0.45002546115463965,
+      "bootstrap_95_high": 0.6583608569158236,
+      "per_seed_median_ratio": {
+        "17": 0.5541931590352316
+      },
+      "interval_scope": "Descriptive paired-block bootstrap, resampled within each fixed training seed; not cross-hardware or population inference."
+    },
+    {
+      "context": 128,
+      "numerator": "liquid-combined",
+      "denominator": "gqa-original",
+      "metric": "decode_ms",
+      "paired_blocks": 2,
+      "median_ratio": 1.271991485044611,
+      "bootstrap_95_low": 1.2370020012475629,
+      "bootstrap_95_high": 1.3069809688416594,
+      "per_seed_median_ratio": {
+        "17": 1.271991485044611
+      },
+      "interval_scope": "Descriptive paired-block bootstrap, resampled within each fixed training seed; not cross-hardware or population inference."
+    },
+    {
+      "context": 128,
+      "numerator": "liquid-combined",
+      "denominator": "gqa-original",
+      "metric": "full_prefill_ms",
+      "paired_blocks": 2,
+      "median_ratio": 1.5112446855514268,
+      "bootstrap_95_low": 1.247091639625832,
+      "bootstrap_95_high": 1.7753977314770217,
+      "per_seed_median_ratio": {
+        "17": 1.5112446855514268
+      },
+      "interval_scope": "Descriptive paired-block bootstrap, resampled within each fixed training seed; not cross-hardware or population inference."
+    },
+    {
+      "context": 128,
+      "numerator": "liquid-combined",
+      "denominator": "gqa-original",
+      "metric": "chunk256_prefill_ms",
+      "paired_blocks": 2,
+      "median_ratio": 1.5536622020558228,
+      "bootstrap_95_low": 1.4104286620159505,
+      "bootstrap_95_high": 1.6968957420956954,
+      "per_seed_median_ratio": {
+        "17": 1.5536622020558228
+      },
+      "interval_scope": "Descriptive paired-block bootstrap, resampled within each fixed training seed; not cross-hardware or population inference."
+    },
+    {
+      "context": 1024,
+      "numerator": "liquid-original",
+      "denominator": "liquid-compact",
+      "metric": "decode_ms",
+      "paired_blocks": 2,
+      "median_ratio": 0.9340993254074424,
+      "bootstrap_95_low": 0.932292003718573,
+      "bootstrap_95_high": 0.9359066470963119,
+      "per_seed_median_ratio": {
+        "17": 0.9340993254074424
+      },
+      "interval_scope": "Descriptive paired-block bootstrap, resampled within each fixed training seed; not cross-hardware or population inference."
+    },
+    {
+      "context": 1024,
+      "numerator": "liquid-original",
+      "denominator": "liquid-compact",
+      "metric": "full_prefill_ms",
+      "paired_blocks": 2,
+      "median_ratio": 1.0390758051114504,
+      "bootstrap_95_low": 0.9792427342927807,
+      "bootstrap_95_high": 1.0989088759301198,
+      "per_seed_median_ratio": {
+        "17": 1.0390758051114504
+      },
+      "interval_scope": "Descriptive paired-block bootstrap, resampled within each fixed training seed; not cross-hardware or population inference."
+    },
+    {
+      "context": 1024,
+      "numerator": "liquid-original",
+      "denominator": "liquid-compact",
+      "metric": "chunk256_prefill_ms",
+      "paired_blocks": 2,
+      "median_ratio": 0.7902206476788769,
+      "bootstrap_95_low": 0.6611823990788399,
+      "bootstrap_95_high": 0.9192588962789138,
+      "per_seed_median_ratio": {
+        "17": 0.7902206476788769
+      },
+      "interval_scope": "Descriptive paired-block bootstrap, resampled within each fixed training seed; not cross-hardware or population inference."
+    },
+    {
+      "context": 1024,
+      "numerator": "liquid-original",
+      "denominator": "liquid-recurrence",
+      "metric": "decode_ms",
+      "paired_blocks": 2,
+      "median_ratio": 1.0071626352655587,
+      "bootstrap_95_low": 0.9952174769930882,
+      "bootstrap_95_high": 1.0191077935380293,
+      "per_seed_median_ratio": {
+        "17": 1.0071626352655587
+      },
+      "interval_scope": "Descriptive paired-block bootstrap, resampled within each fixed training seed; not cross-hardware or population inference."
+    },
+    {
+      "context": 1024,
+      "numerator": "liquid-original",
+      "denominator": "liquid-recurrence",
+      "metric": "full_prefill_ms",
+      "paired_blocks": 2,
+      "median_ratio": 1.011436901867035,
+      "bootstrap_95_low": 0.966649439501577,
+      "bootstrap_95_high": 1.0562243642324933,
+      "per_seed_median_ratio": {
+        "17": 1.011436901867035
+      },
+      "interval_scope": "Descriptive paired-block bootstrap, resampled within each fixed training seed; not cross-hardware or population inference."
+    },
+    {
+      "context": 1024,
+      "numerator": "liquid-original",
+      "denominator": "liquid-recurrence",
+      "metric": "chunk256_prefill_ms",
+      "paired_blocks": 2,
+      "median_ratio": 1.0206842507383145,
+      "bootstrap_95_low": 0.9755087542644716,
+      "bootstrap_95_high": 1.0658597472121574,
+      "per_seed_median_ratio": {
+        "17": 1.0206842507383145
+      },
+      "interval_scope": "Descriptive paired-block bootstrap, resampled within each fixed training seed; not cross-hardware or population inference."
+    },
+    {
+      "context": 1024,
+      "numerator": "liquid-original",
+      "denominator": "liquid-conv",
+      "metric": "decode_ms",
+      "paired_blocks": 2,
+      "median_ratio": 1.109654783642755,
+      "bootstrap_95_low": 1.0485345212807295,
+      "bootstrap_95_high": 1.1707750460047803,
+      "per_seed_median_ratio": {
+        "17": 1.109654783642755
+      },
+      "interval_scope": "Descriptive paired-block bootstrap, resampled within each fixed training seed; not cross-hardware or population inference."
+    },
+    {
+      "context": 1024,
+      "numerator": "liquid-original",
+      "denominator": "liquid-conv",
+      "metric": "full_prefill_ms",
+      "paired_blocks": 2,
+      "median_ratio": 0.9117225194170678,
+      "bootstrap_95_low": 0.7301370709574813,
+      "bootstrap_95_high": 1.0933079678766544,
+      "per_seed_median_ratio": {
+        "17": 0.9117225194170678
+      },
+      "interval_scope": "Descriptive paired-block bootstrap, resampled within each fixed training seed; not cross-hardware or population inference."
+    },
+    {
+      "context": 1024,
+      "numerator": "liquid-original",
+      "denominator": "liquid-conv",
+      "metric": "chunk256_prefill_ms",
+      "paired_blocks": 2,
+      "median_ratio": 0.9803150878770965,
+      "bootstrap_95_low": 0.9068726386075788,
+      "bootstrap_95_high": 1.0537575371466141,
+      "per_seed_median_ratio": {
+        "17": 0.9803150878770965
+      },
+      "interval_scope": "Descriptive paired-block bootstrap, resampled within each fixed training seed; not cross-hardware or population inference."
+    },
+    {
+      "context": 1024,
+      "numerator": "liquid-original",
+      "denominator": "liquid-combined",
+      "metric": "decode_ms",
+      "paired_blocks": 2,
+      "median_ratio": 1.1940524850203373,
+      "bootstrap_95_low": 1.173176432949139,
+      "bootstrap_95_high": 1.214928537091536,
+      "per_seed_median_ratio": {
+        "17": 1.1940524850203373
+      },
+      "interval_scope": "Descriptive paired-block bootstrap, resampled within each fixed training seed; not cross-hardware or population inference."
+    },
+    {
+      "context": 1024,
+      "numerator": "liquid-original",
+      "denominator": "liquid-combined",
+      "metric": "full_prefill_ms",
+      "paired_blocks": 2,
+      "median_ratio": 0.8737522290426201,
+      "bootstrap_95_low": 0.6717347401399418,
+      "bootstrap_95_high": 1.0757697179452983,
+      "per_seed_median_ratio": {
+        "17": 0.8737522290426201
+      },
+      "interval_scope": "Descriptive paired-block bootstrap, resampled within each fixed training seed; not cross-hardware or population inference."
+    },
+    {
+      "context": 1024,
+      "numerator": "liquid-original",
+      "denominator": "liquid-combined",
+      "metric": "chunk256_prefill_ms",
+      "paired_blocks": 2,
+      "median_ratio": 1.0150756614686534,
+      "bootstrap_95_low": 0.9665160209134668,
+      "bootstrap_95_high": 1.0636353020238398,
+      "per_seed_median_ratio": {
+        "17": 1.0150756614686534
+      },
+      "interval_scope": "Descriptive paired-block bootstrap, resampled within each fixed training seed; not cross-hardware or population inference."
+    },
+    {
+      "context": 1024,
+      "numerator": "liquid-original",
+      "denominator": "gru-original",
+      "metric": "decode_ms",
+      "paired_blocks": 2,
+      "median_ratio": 2.5030226336871264,
+      "bootstrap_95_low": 2.3753969309204948,
+      "bootstrap_95_high": 2.6306483364537576,
+      "per_seed_median_ratio": {
+        "17": 2.5030226336871264
+      },
+      "interval_scope": "Descriptive paired-block bootstrap, resampled within each fixed training seed; not cross-hardware or population inference."
+    },
+    {
+      "context": 1024,
+      "numerator": "liquid-original",
+      "denominator": "gru-original",
+      "metric": "full_prefill_ms",
+      "paired_blocks": 2,
+      "median_ratio": 0.394952128531165,
+      "bootstrap_95_low": 0.3801903925286688,
+      "bootstrap_95_high": 0.4097138645336612,
+      "per_seed_median_ratio": {
+        "17": 0.394952128531165
+      },
+      "interval_scope": "Descriptive paired-block bootstrap, resampled within each fixed training seed; not cross-hardware or population inference."
+    },
+    {
+      "context": 1024,
+      "numerator": "liquid-original",
+      "denominator": "gru-original",
+      "metric": "chunk256_prefill_ms",
+      "paired_blocks": 2,
+      "median_ratio": 0.5008891486602591,
+      "bootstrap_95_low": 0.48352414465826704,
+      "bootstrap_95_high": 0.5182541526622512,
+      "per_seed_median_ratio": {
+        "17": 0.5008891486602591
+      },
+      "interval_scope": "Descriptive paired-block bootstrap, resampled within each fixed training seed; not cross-hardware or population inference."
+    },
+    {
+      "context": 1024,
+      "numerator": "liquid-combined",
+      "denominator": "gru-original",
+      "metric": "decode_ms",
+      "paired_blocks": 2,
+      "median_ratio": 2.0987519405619537,
+      "bootstrap_95_low": 1.9551742002925117,
+      "bootstrap_95_high": 2.2423296808313955,
+      "per_seed_median_ratio": {
+        "17": 2.0987519405619537
+      },
+      "interval_scope": "Descriptive paired-block bootstrap, resampled within each fixed training seed; not cross-hardware or population inference."
+    },
+    {
+      "context": 1024,
+      "numerator": "liquid-combined",
+      "denominator": "gru-original",
+      "metric": "full_prefill_ms",
+      "paired_blocks": 2,
+      "median_ratio": 0.4734197004707052,
+      "bootstrap_95_low": 0.38085647671530265,
+      "bootstrap_95_high": 0.5659829242261077,
+      "per_seed_median_ratio": {
+        "17": 0.4734197004707052
+      },
+      "interval_scope": "Descriptive paired-block bootstrap, resampled within each fixed training seed; not cross-hardware or population inference."
+    },
+    {
+      "context": 1024,
+      "numerator": "liquid-combined",
+      "denominator": "gru-original",
+      "metric": "chunk256_prefill_ms",
+      "paired_blocks": 2,
+      "median_ratio": 0.49376166721555304,
+      "bootstrap_95_low": 0.4872479802768292,
+      "bootstrap_95_high": 0.5002753541542769,
+      "per_seed_median_ratio": {
+        "17": 0.49376166721555304
+      },
+      "interval_scope": "Descriptive paired-block bootstrap, resampled within each fixed training seed; not cross-hardware or population inference."
+    },
+    {
+      "context": 1024,
+      "numerator": "liquid-combined",
+      "denominator": "gqa-original",
+      "metric": "decode_ms",
+      "paired_blocks": 2,
+      "median_ratio": 0.8660637781204474,
+      "bootstrap_95_low": 0.8207888390656313,
+      "bootstrap_95_high": 0.9113387171752636,
+      "per_seed_median_ratio": {
+        "17": 0.8660637781204474
+      },
+      "interval_scope": "Descriptive paired-block bootstrap, resampled within each fixed training seed; not cross-hardware or population inference."
+    },
+    {
+      "context": 1024,
+      "numerator": "liquid-combined",
+      "denominator": "gqa-original",
+      "metric": "full_prefill_ms",
+      "paired_blocks": 2,
+      "median_ratio": 1.029502951658836,
+      "bootstrap_95_low": 0.7532583062471034,
+      "bootstrap_95_high": 1.3057475970705688,
+      "per_seed_median_ratio": {
+        "17": 1.029502951658836
+      },
+      "interval_scope": "Descriptive paired-block bootstrap, resampled within each fixed training seed; not cross-hardware or population inference."
+    },
+    {
+      "context": 1024,
+      "numerator": "liquid-combined",
+      "denominator": "gqa-original",
+      "metric": "chunk256_prefill_ms",
+      "paired_blocks": 2,
+      "median_ratio": 0.823877716158697,
+      "bootstrap_95_low": 0.7943600967357822,
+      "bootstrap_95_high": 0.8533953355816117,
+      "per_seed_median_ratio": {
+        "17": 0.823877716158697
+      },
+      "interval_scope": "Descriptive paired-block bootstrap, resampled within each fixed training seed; not cross-hardware or population inference."
+    }
+  ],
+  "validation": {
+    "timing_rows": 28,
+    "decode_calls": 896,
+    "checkpoint_gates": 7,
+    "context_gates": 14,
+    "timing_sha256": "bd5050143a6c012ad049f240d941dbfb6640203b0101df1151066bbf2122108c"
+  },
+  "interval_warning": "Repeated measurements on one host, 3 fixed trained seeds. Bootstrap intervals describe within-run timing variability only."
+}

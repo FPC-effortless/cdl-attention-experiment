@@ -1,0 +1,569 @@
+{
+  "liquid-original-17": {
+    "passed": true,
+    "tolerance_abs": 0.0002,
+    "tolerance_relative": 0.0,
+    "prompt_tokens": 273,
+    "continuation_tokens": 32,
+    "chunk_ends": [
+      1,
+      7,
+      31,
+      32,
+      33,
+      63,
+      64,
+      65,
+      127,
+      255,
+      256,
+      257,
+      273
+    ],
+    "checks": {
+      "full_finite": {
+        "passed": true
+      },
+      "irregular_chunk_parity": {
+        "passed": true,
+        "finite": true,
+        "max_abs_error": 1.1444091796875e-05,
+        "argmax_disagreements": 0,
+        "positions": 273,
+        "state_finite": true
+      },
+      "single_token_parity": {
+        "passed": true,
+        "finite": true,
+        "max_abs_error": 1.52587890625e-05,
+        "argmax_disagreements": 0,
+        "positions": 273,
+        "state_finite": true
+      },
+      "causal_prefix": {
+        "passed": true,
+        "finite": true,
+        "max_abs_error": 0.0,
+        "argmax_disagreements": 0,
+        "positions": 136,
+        "unchanged_prefix_tokens": 136
+      },
+      "serialization_resume": {
+        "passed": true,
+        "roundtrip_state_exact": true,
+        "continued_logits_exact": true,
+        "continued_state_exact": true,
+        "finite": true,
+        "max_abs_error": 0.0,
+        "serialized_bytes": 976750,
+        "test_scope": "same-process serialization round trip; no power-loss claim"
+      }
+    },
+    "state_memory": {
+      "after_full_prefill": {
+        "logical_bytes": 311808,
+        "unique_storage_bytes": 971520,
+        "tensor_count": 21,
+        "unique_storage_count": 21
+      },
+      "after_irregular_prefill": {
+        "logical_bytes": 311808,
+        "unique_storage_bytes": 377472,
+        "tensor_count": 21,
+        "unique_storage_count": 21
+      },
+      "after_single_token_prefill": {
+        "logical_bytes": 311808,
+        "unique_storage_bytes": 314112,
+        "tensor_count": 21,
+        "unique_storage_count": 21
+      }
+    }
+  },
+  "liquid-compact-17": {
+    "passed": true,
+    "tolerance_abs": 0.0002,
+    "tolerance_relative": 0.0,
+    "prompt_tokens": 273,
+    "continuation_tokens": 32,
+    "chunk_ends": [
+      1,
+      7,
+      31,
+      32,
+      33,
+      63,
+      64,
+      65,
+      127,
+      255,
+      256,
+      257,
+      273
+    ],
+    "checks": {
+      "full_finite": {
+        "passed": true
+      },
+      "irregular_chunk_parity": {
+        "passed": true,
+        "finite": true,
+        "max_abs_error": 1.1444091796875e-05,
+        "argmax_disagreements": 0,
+        "positions": 273,
+        "state_finite": true
+      },
+      "single_token_parity": {
+        "passed": true,
+        "finite": true,
+        "max_abs_error": 1.52587890625e-05,
+        "argmax_disagreements": 0,
+        "positions": 273,
+        "state_finite": true
+      },
+      "causal_prefix": {
+        "passed": true,
+        "finite": true,
+        "max_abs_error": 0.0,
+        "argmax_disagreements": 0,
+        "positions": 136,
+        "unchanged_prefix_tokens": 136
+      },
+      "serialization_resume": {
+        "passed": true,
+        "roundtrip_state_exact": true,
+        "continued_logits_exact": true,
+        "continued_state_exact": true,
+        "finite": true,
+        "max_abs_error": 0.0,
+        "serialized_bytes": 317038,
+        "test_scope": "same-process serialization round trip; no power-loss claim"
+      }
+    },
+    "state_memory": {
+      "after_full_prefill": {
+        "logical_bytes": 311808,
+        "unique_storage_bytes": 311808,
+        "tensor_count": 21,
+        "unique_storage_count": 21
+      },
+      "after_irregular_prefill": {
+        "logical_bytes": 311808,
+        "unique_storage_bytes": 311808,
+        "tensor_count": 21,
+        "unique_storage_count": 21
+      },
+      "after_single_token_prefill": {
+        "logical_bytes": 311808,
+        "unique_storage_bytes": 311808,
+        "tensor_count": 21,
+        "unique_storage_count": 21
+      }
+    }
+  },
+  "liquid-recurrence-17": {
+    "passed": true,
+    "tolerance_abs": 0.0002,
+    "tolerance_relative": 0.0,
+    "prompt_tokens": 273,
+    "continuation_tokens": 32,
+    "chunk_ends": [
+      1,
+      7,
+      31,
+      32,
+      33,
+      63,
+      64,
+      65,
+      127,
+      255,
+      256,
+      257,
+      273
+    ],
+    "checks": {
+      "full_finite": {
+        "passed": true
+      },
+      "irregular_chunk_parity": {
+        "passed": true,
+        "finite": true,
+        "max_abs_error": 1.1444091796875e-05,
+        "argmax_disagreements": 0,
+        "positions": 273,
+        "state_finite": true
+      },
+      "single_token_parity": {
+        "passed": true,
+        "finite": true,
+        "max_abs_error": 1.52587890625e-05,
+        "argmax_disagreements": 0,
+        "positions": 273,
+        "state_finite": true
+      },
+      "causal_prefix": {
+        "passed": true,
+        "finite": true,
+        "max_abs_error": 0.0,
+        "argmax_disagreements": 0,
+        "positions": 136,
+        "unchanged_prefix_tokens": 136
+      },
+      "serialization_resume": {
+        "passed": true,
+        "roundtrip_state_exact": true,
+        "continued_logits_exact": true,
+        "continued_state_exact": true,
+        "finite": true,
+        "max_abs_error": 0.0,
+        "serialized_bytes": 317038,
+        "test_scope": "same-process serialization round trip; no power-loss claim"
+      }
+    },
+    "state_memory": {
+      "after_full_prefill": {
+        "logical_bytes": 311808,
+        "unique_storage_bytes": 311808,
+        "tensor_count": 21,
+        "unique_storage_count": 21
+      },
+      "after_irregular_prefill": {
+        "logical_bytes": 311808,
+        "unique_storage_bytes": 311808,
+        "tensor_count": 21,
+        "unique_storage_count": 21
+      },
+      "after_single_token_prefill": {
+        "logical_bytes": 311808,
+        "unique_storage_bytes": 311808,
+        "tensor_count": 21,
+        "unique_storage_count": 21
+      }
+    }
+  },
+  "liquid-conv-17": {
+    "passed": true,
+    "tolerance_abs": 0.0002,
+    "tolerance_relative": 0.0,
+    "prompt_tokens": 273,
+    "continuation_tokens": 32,
+    "chunk_ends": [
+      1,
+      7,
+      31,
+      32,
+      33,
+      63,
+      64,
+      65,
+      127,
+      255,
+      256,
+      257,
+      273
+    ],
+    "checks": {
+      "full_finite": {
+        "passed": true
+      },
+      "irregular_chunk_parity": {
+        "passed": true,
+        "finite": true,
+        "max_abs_error": 1.1920928955078125e-05,
+        "argmax_disagreements": 0,
+        "positions": 273,
+        "state_finite": true
+      },
+      "single_token_parity": {
+        "passed": true,
+        "finite": true,
+        "max_abs_error": 1.52587890625e-05,
+        "argmax_disagreements": 0,
+        "positions": 273,
+        "state_finite": true
+      },
+      "causal_prefix": {
+        "passed": true,
+        "finite": true,
+        "max_abs_error": 0.0,
+        "argmax_disagreements": 0,
+        "positions": 136,
+        "unchanged_prefix_tokens": 136
+      },
+      "serialization_resume": {
+        "passed": true,
+        "roundtrip_state_exact": true,
+        "continued_logits_exact": true,
+        "continued_state_exact": true,
+        "finite": true,
+        "max_abs_error": 0.0,
+        "serialized_bytes": 317038,
+        "test_scope": "same-process serialization round trip; no power-loss claim"
+      }
+    },
+    "state_memory": {
+      "after_full_prefill": {
+        "logical_bytes": 311808,
+        "unique_storage_bytes": 311808,
+        "tensor_count": 21,
+        "unique_storage_count": 21
+      },
+      "after_irregular_prefill": {
+        "logical_bytes": 311808,
+        "unique_storage_bytes": 311808,
+        "tensor_count": 21,
+        "unique_storage_count": 21
+      },
+      "after_single_token_prefill": {
+        "logical_bytes": 311808,
+        "unique_storage_bytes": 311808,
+        "tensor_count": 21,
+        "unique_storage_count": 21
+      }
+    }
+  },
+  "liquid-combined-17": {
+    "passed": true,
+    "tolerance_abs": 0.0002,
+    "tolerance_relative": 0.0,
+    "prompt_tokens": 273,
+    "continuation_tokens": 32,
+    "chunk_ends": [
+      1,
+      7,
+      31,
+      32,
+      33,
+      63,
+      64,
+      65,
+      127,
+      255,
+      256,
+      257,
+      273
+    ],
+    "checks": {
+      "full_finite": {
+        "passed": true
+      },
+      "irregular_chunk_parity": {
+        "passed": true,
+        "finite": true,
+        "max_abs_error": 1.1920928955078125e-05,
+        "argmax_disagreements": 0,
+        "positions": 273,
+        "state_finite": true
+      },
+      "single_token_parity": {
+        "passed": true,
+        "finite": true,
+        "max_abs_error": 1.52587890625e-05,
+        "argmax_disagreements": 0,
+        "positions": 273,
+        "state_finite": true
+      },
+      "causal_prefix": {
+        "passed": true,
+        "finite": true,
+        "max_abs_error": 0.0,
+        "argmax_disagreements": 0,
+        "positions": 136,
+        "unchanged_prefix_tokens": 136
+      },
+      "serialization_resume": {
+        "passed": true,
+        "roundtrip_state_exact": true,
+        "continued_logits_exact": true,
+        "continued_state_exact": true,
+        "finite": true,
+        "max_abs_error": 0.0,
+        "serialized_bytes": 317038,
+        "test_scope": "same-process serialization round trip; no power-loss claim"
+      }
+    },
+    "state_memory": {
+      "after_full_prefill": {
+        "logical_bytes": 311808,
+        "unique_storage_bytes": 311808,
+        "tensor_count": 21,
+        "unique_storage_count": 21
+      },
+      "after_irregular_prefill": {
+        "logical_bytes": 311808,
+        "unique_storage_bytes": 311808,
+        "tensor_count": 21,
+        "unique_storage_count": 21
+      },
+      "after_single_token_prefill": {
+        "logical_bytes": 311808,
+        "unique_storage_bytes": 311808,
+        "tensor_count": 21,
+        "unique_storage_count": 21
+      }
+    }
+  },
+  "gru-original-17": {
+    "passed": true,
+    "tolerance_abs": 0.0002,
+    "tolerance_relative": 0.0,
+    "prompt_tokens": 273,
+    "continuation_tokens": 32,
+    "chunk_ends": [
+      1,
+      7,
+      31,
+      32,
+      33,
+      63,
+      64,
+      65,
+      127,
+      255,
+      256,
+      257,
+      273
+    ],
+    "checks": {
+      "full_finite": {
+        "passed": true
+      },
+      "irregular_chunk_parity": {
+        "passed": true,
+        "finite": true,
+        "max_abs_error": 1.430511474609375e-05,
+        "argmax_disagreements": 0,
+        "positions": 273,
+        "state_finite": true
+      },
+      "single_token_parity": {
+        "passed": true,
+        "finite": true,
+        "max_abs_error": 1.049041748046875e-05,
+        "argmax_disagreements": 0,
+        "positions": 273,
+        "state_finite": true
+      },
+      "causal_prefix": {
+        "passed": true,
+        "finite": true,
+        "max_abs_error": 0.0,
+        "argmax_disagreements": 0,
+        "positions": 136,
+        "unchanged_prefix_tokens": 136
+      },
+      "serialization_resume": {
+        "passed": true,
+        "roundtrip_state_exact": true,
+        "continued_logits_exact": true,
+        "continued_state_exact": true,
+        "finite": true,
+        "max_abs_error": 0.0,
+        "serialized_bytes": 8155,
+        "test_scope": "same-process serialization round trip; no power-loss claim"
+      }
+    },
+    "state_memory": {
+      "after_full_prefill": {
+        "logical_bytes": 4608,
+        "unique_storage_bytes": 4608,
+        "tensor_count": 12,
+        "unique_storage_count": 12
+      },
+      "after_irregular_prefill": {
+        "logical_bytes": 4608,
+        "unique_storage_bytes": 4608,
+        "tensor_count": 12,
+        "unique_storage_count": 12
+      },
+      "after_single_token_prefill": {
+        "logical_bytes": 4608,
+        "unique_storage_bytes": 4608,
+        "tensor_count": 12,
+        "unique_storage_count": 12
+      }
+    }
+  },
+  "gqa-original-17": {
+    "passed": true,
+    "tolerance_abs": 0.0002,
+    "tolerance_relative": 0.0,
+    "prompt_tokens": 273,
+    "continuation_tokens": 32,
+    "chunk_ends": [
+      1,
+      7,
+      31,
+      32,
+      33,
+      63,
+      64,
+      65,
+      127,
+      255,
+      256,
+      257,
+      273
+    ],
+    "checks": {
+      "full_finite": {
+        "passed": true
+      },
+      "irregular_chunk_parity": {
+        "passed": true,
+        "finite": true,
+        "max_abs_error": 1.52587890625e-05,
+        "argmax_disagreements": 0,
+        "positions": 273,
+        "state_finite": true
+      },
+      "single_token_parity": {
+        "passed": true,
+        "finite": true,
+        "max_abs_error": 1.33514404296875e-05,
+        "argmax_disagreements": 0,
+        "positions": 273,
+        "state_finite": true
+      },
+      "causal_prefix": {
+        "passed": true,
+        "finite": true,
+        "max_abs_error": 0.0,
+        "argmax_disagreements": 0,
+        "positions": 136,
+        "unchanged_prefix_tokens": 136
+      },
+      "serialization_resume": {
+        "passed": true,
+        "roundtrip_state_exact": true,
+        "continued_logits_exact": true,
+        "continued_state_exact": true,
+        "finite": true,
+        "max_abs_error": 0.0,
+        "serialized_bytes": 1263967,
+        "test_scope": "same-process serialization round trip; no power-loss claim"
+      }
+    },
+    "state_memory": {
+      "after_full_prefill": {
+        "logical_bytes": 1257984,
+        "unique_storage_bytes": 1257984,
+        "tensor_count": 24,
+        "unique_storage_count": 24
+      },
+      "after_irregular_prefill": {
+        "logical_bytes": 1257984,
+        "unique_storage_bytes": 1257984,
+        "tensor_count": 24,
+        "unique_storage_count": 24
+      },
+      "after_single_token_prefill": {
+        "logical_bytes": 1257984,
+        "unique_storage_bytes": 1257984,
+        "tensor_count": 24,
+        "unique_storage_count": 24
+      }
+    }
+  }
+}

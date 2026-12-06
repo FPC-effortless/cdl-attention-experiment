@@ -1,0 +1,57 @@
+{
+  "study": "COG-EFFICIENCY-002",
+  "question": "Can inference-only compaction and single-token specialization reduce the checkpoint-backed Liquid COG retained storage and CPU decode cost without changing continuation?",
+  "parent_pr": "https://github.com/FPC-effortless/cdl-attention-experiment/pull/160",
+  "parent_commit": "8ae1285541fbdfe58027883855599e3e59878ab9",
+  "training_commit": "e6db89219a1b18c2a03b49c1568bb4d7b5ba6dfc",
+  "training_run": 46564856445,
+  "original_evidence_sha256": "2265837442e61d10d6d29d46d396b95f872a92a96761c88c8f8b85fcc2bf9798",
+  "original_timings_sha256": "c7d805c61d793d37a0a20eb8265f27bbc4eaaa1f6d02c99c0fa5035f31c6d623",
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "contexts": [
+    128,
+    256,
+    1024,
+    4096
+  ],
+  "model_arms": [
+    "liquid",
+    "gru",
+    "gqa"
+  ],
+  "entries": [
+    "liquid-original",
+    "liquid-compact",
+    "liquid-recurrence",
+    "liquid-conv",
+    "liquid-combined",
+    "gru-original",
+    "gqa-original"
+  ],
+  "batch": 1,
+  "device": "cpu",
+  "dtype": "float32",
+  "threads": 2,
+  "interop_threads": 1,
+  "warmups": 2,
+  "repetitions": 10,
+  "decode_tokens": 32,
+  "chunk_size": 256,
+  "order_seed": 20261206,
+  "correctness_abs_tolerance": 0.0002,
+  "correctness_relative_tolerance": 0.0,
+  "parity": "Original check_model gates for trained checkpoints and candidates; explicit same-checkpoint candidate vs original full/chunked/32-token continuation at all contexts, exact compaction parity, exact saved/restored continuation, unchanged-input-state ownership, plus batch2 and scan/cache boundaries in targeted tests. Failures disqualify equivalent-inference claims without widening tolerance.",
+  "timing": "Same-host interleaving within seed/context/repetition blocks. Full all-position vocabulary projection; full and chunk256 prefill separately; 32 teacher-forced single-token decode calls from full prefill. Include all per-call compaction/specialization overhead. Profile only outside timing. Construction excluded from steady state but recorded separately. No sampling, tokenization, retraining, or last-token-only head optimization.",
+  "storage": "Reuse original storage_stats and compact_clone. Record logical and deduplicated retained tensor storage after prefill, one decode, and 32 decode tokens, plus per-layer breakdown and serialized-state file bytes. No allocator or process-RSS claim from tensor sizes.",
+  "scope": "The primary liquid arm is a 6-convolution, 3-COG-memory, 3-sliding-attention hybrid. Nine unique checkpoint weights are timed; all21 original artifacts verified. Nano TinyStories, fixed checkpoint quality, no new training or quality improvement claim. Contexts above256 test systems behavior, not long-context understanding.",
+  "performance_falsifier": "No optimization claim if same-host paired decode latency does not improve, or if required parity fails. Report compaction-only overhead and ablations even when slower. Preserve all raw timing rows and failed exploratory attempts.",
+  "energy": "unmeasured",
+  "gpu": "untested",
+  "original_evidence": "Read-only; new evidence is written exclusively to cog-efficiency-002. Do not overwrite or recompute parent result files in place. Original amended RSS figures remain separate.",
+  "analysis": "Pooled medians, empirical p95, per-seed medians, matched-block latency ratios and paired-block bootstrap intervals. No cross-host ratio from historical timings. Do not equate per-token timings, tensor storage, whole-process memory, or energy.",
+  "run_kind": "primary"
+}

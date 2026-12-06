@@ -1,0 +1,4121 @@
+{
+  "liquid": {
+    "variant": "original",
+    "checkpoint_sha256": "ae2a0ccfe1772f0a15bf4f0c12bccee6cfb92e60ca0ff91d9b38ea23df08dc65",
+    "source_sha256": {
+      "model.py": "d71f1aaa6808de951d82aca1bfdf3ec7f39f2c08ce99b238a570de1afd319ae2",
+      "train.py": "99add67c81274d46db70e5a072bb2da7e87c6448116a02935aea66f01b61238e"
+    },
+    "input_sha256": "b2b27472349d721ec5d1692dcfda817848379bacebcb4c09b21c3e565406d0f2",
+    "seed": 17,
+    "context": 1024,
+    "state_after_prefill": {
+      "total": {
+        "logical_bytes": 311808,
+        "unique_storage_bytes": 2792064,
+        "tensor_count": 21,
+        "unique_storage_count": 21
+      },
+      "compact_diagnostic": {
+        "logical_bytes": 311808,
+        "unique_storage_bytes": 311808,
+        "tensor_count": 21,
+        "unique_storage_count": 21
+      },
+      "layers": [
+        {
+          "index": 0,
+          "kind": "Conv",
+          "logical_bytes": 2304,
+          "unique_storage_bytes": 395520,
+          "tensor_count": 1,
+          "unique_storage_count": 1,
+          "leaves": [
+            {
+              "path": "state",
+              "shape": [
+                1,
+                6,
+                96
+              ],
+              "stride": [
+                98880,
+                96,
+                1
+              ],
+              "offset": 98304,
+              "contiguous": true,
+              "logical_bytes": 2304,
+              "backing_bytes": 395520
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "kind": "Conv",
+          "logical_bytes": 2304,
+          "unique_storage_bytes": 395520,
+          "tensor_count": 1,
+          "unique_storage_count": 1,
+          "leaves": [
+            {
+              "path": "state",
+              "shape": [
+                1,
+                6,
+                96
+              ],
+              "stride": [
+                98880,
+                96,
+                1
+              ],
+              "offset": 98304,
+              "contiguous": true,
+              "logical_bytes": 2304,
+              "backing_bytes": 395520
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "kind": "Memory",
+          "logical_bytes": 1408,
+          "unique_storage_bytes": 41728,
+          "tensor_count": 3,
+          "unique_storage_count": 3,
+          "leaves": [
+            {
+              "path": "state[0]",
+              "shape": [
+                1,
+                96
+              ],
+              "stride": [
+                6144,
+                1
+              ],
+              "offset": 6048,
+              "contiguous": true,
+              "logical_bytes": 384,
+              "backing_bytes": 24576
+            },
+            {
+              "path": "state[1]",
+              "shape": [
+                1,
+                8,
+                8
+              ],
+              "stride": [
+                64,
+                8,
+                1
+              ],
+              "offset": 4032,
+              "contiguous": true,
+              "logical_bytes": 256,
+              "backing_bytes": 16384
+            },
+            {
+              "path": "state[2]",
+              "shape": [
+                1,
+                24,
+                8
+              ],
+              "stride": [
+                192,
+                8,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 768,
+              "backing_bytes": 768
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "kind": "Attention",
+          "logical_bytes": 97920,
+          "unique_storage_bytes": 97920,
+          "tensor_count": 2,
+          "unique_storage_count": 2,
+          "leaves": [
+            {
+              "path": "state[0]",
+              "shape": [
+                1,
+                2,
+                255,
+                24
+              ],
+              "stride": [
+                12240,
+                6120,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 48960,
+              "backing_bytes": 48960
+            },
+            {
+              "path": "state[1]",
+              "shape": [
+                1,
+                2,
+                255,
+                24
+              ],
+              "stride": [
+                12240,
+                6120,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 48960,
+              "backing_bytes": 48960
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "kind": "Conv",
+          "logical_bytes": 2304,
+          "unique_storage_bytes": 395520,
+          "tensor_count": 1,
+          "unique_storage_count": 1,
+          "leaves": [
+            {
+              "path": "state",
+              "shape": [
+                1,
+                6,
+                96
+              ],
+              "stride": [
+                98880,
+                96,
+                1
+              ],
+              "offset": 98304,
+              "contiguous": true,
+              "logical_bytes": 2304,
+              "backing_bytes": 395520
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "kind": "Memory",
+          "logical_bytes": 1408,
+          "unique_storage_bytes": 41728,
+          "tensor_count": 3,
+          "unique_storage_count": 3,
+          "leaves": [
+            {
+              "path": "state[0]",
+              "shape": [
+                1,
+                96
+              ],
+              "stride": [
+                6144,
+                1
+              ],
+              "offset": 6048,
+              "contiguous": true,
+              "logical_bytes": 384,
+              "backing_bytes": 24576
+            },
+            {
+              "path": "state[1]",
+              "shape": [
+                1,
+                8,
+                8
+              ],
+              "stride": [
+                64,
+                8,
+                1
+              ],
+              "offset": 4032,
+              "contiguous": true,
+              "logical_bytes": 256,
+              "backing_bytes": 16384
+            },
+            {
+              "path": "state[2]",
+              "shape": [
+                1,
+                24,
+                8
+              ],
+              "stride": [
+                192,
+                8,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 768,
+              "backing_bytes": 768
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "kind": "Conv",
+          "logical_bytes": 2304,
+          "unique_storage_bytes": 395520,
+          "tensor_count": 1,
+          "unique_storage_count": 1,
+          "leaves": [
+            {
+              "path": "state",
+              "shape": [
+                1,
+                6,
+                96
+              ],
+              "stride": [
+                98880,
+                96,
+                1
+              ],
+              "offset": 98304,
+              "contiguous": true,
+              "logical_bytes": 2304,
+              "backing_bytes": 395520
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "kind": "Attention",
+          "logical_bytes": 97920,
+          "unique_storage_bytes": 97920,
+          "tensor_count": 2,
+          "unique_storage_count": 2,
+          "leaves": [
+            {
+              "path": "state[0]",
+              "shape": [
+                1,
+                2,
+                255,
+                24
+              ],
+              "stride": [
+                12240,
+                6120,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 48960,
+              "backing_bytes": 48960
+            },
+            {
+              "path": "state[1]",
+              "shape": [
+                1,
+                2,
+                255,
+                24
+              ],
+              "stride": [
+                12240,
+                6120,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 48960,
+              "backing_bytes": 48960
+            }
+          ]
+        },
+        {
+          "index": 8,
+          "kind": "Conv",
+          "logical_bytes": 2304,
+          "unique_storage_bytes": 395520,
+          "tensor_count": 1,
+          "unique_storage_count": 1,
+          "leaves": [
+            {
+              "path": "state",
+              "shape": [
+                1,
+                6,
+                96
+              ],
+              "stride": [
+                98880,
+                96,
+                1
+              ],
+              "offset": 98304,
+              "contiguous": true,
+              "logical_bytes": 2304,
+              "backing_bytes": 395520
+            }
+          ]
+        },
+        {
+          "index": 9,
+          "kind": "Memory",
+          "logical_bytes": 1408,
+          "unique_storage_bytes": 41728,
+          "tensor_count": 3,
+          "unique_storage_count": 3,
+          "leaves": [
+            {
+              "path": "state[0]",
+              "shape": [
+                1,
+                96
+              ],
+              "stride": [
+                6144,
+                1
+              ],
+              "offset": 6048,
+              "contiguous": true,
+              "logical_bytes": 384,
+              "backing_bytes": 24576
+            },
+            {
+              "path": "state[1]",
+              "shape": [
+                1,
+                8,
+                8
+              ],
+              "stride": [
+                64,
+                8,
+                1
+              ],
+              "offset": 4032,
+              "contiguous": true,
+              "logical_bytes": 256,
+              "backing_bytes": 16384
+            },
+            {
+              "path": "state[2]",
+              "shape": [
+                1,
+                24,
+                8
+              ],
+              "stride": [
+                192,
+                8,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 768,
+              "backing_bytes": 768
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "kind": "Conv",
+          "logical_bytes": 2304,
+          "unique_storage_bytes": 395520,
+          "tensor_count": 1,
+          "unique_storage_count": 1,
+          "leaves": [
+            {
+              "path": "state",
+              "shape": [
+                1,
+                6,
+                96
+              ],
+              "stride": [
+                98880,
+                96,
+                1
+              ],
+              "offset": 98304,
+              "contiguous": true,
+              "logical_bytes": 2304,
+              "backing_bytes": 395520
+            }
+          ]
+        },
+        {
+          "index": 11,
+          "kind": "Attention",
+          "logical_bytes": 97920,
+          "unique_storage_bytes": 97920,
+          "tensor_count": 2,
+          "unique_storage_count": 2,
+          "leaves": [
+            {
+              "path": "state[0]",
+              "shape": [
+                1,
+                2,
+                255,
+                24
+              ],
+              "stride": [
+                12240,
+                6120,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 48960,
+              "backing_bytes": 48960
+            },
+            {
+              "path": "state[1]",
+              "shape": [
+                1,
+                2,
+                255,
+                24
+              ],
+              "stride": [
+                12240,
+                6120,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 48960,
+              "backing_bytes": 48960
+            }
+          ]
+        }
+      ]
+    },
+    "state_after_one_decode": {
+      "total": {
+        "logical_bytes": 311808,
+        "unique_storage_bytes": 314112,
+        "tensor_count": 21,
+        "unique_storage_count": 21
+      },
+      "compact_diagnostic": {
+        "logical_bytes": 311808,
+        "unique_storage_bytes": 311808,
+        "tensor_count": 21,
+        "unique_storage_count": 21
+      },
+      "layers": [
+        {
+          "index": 0,
+          "kind": "Conv",
+          "logical_bytes": 2304,
+          "unique_storage_bytes": 2688,
+          "tensor_count": 1,
+          "unique_storage_count": 1,
+          "leaves": [
+            {
+              "path": "state",
+              "shape": [
+                1,
+                6,
+                96
+              ],
+              "stride": [
+                672,
+                96,
+                1
+              ],
+              "offset": 96,
+              "contiguous": true,
+              "logical_bytes": 2304,
+              "backing_bytes": 2688
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "kind": "Conv",
+          "logical_bytes": 2304,
+          "unique_storage_bytes": 2688,
+          "tensor_count": 1,
+          "unique_storage_count": 1,
+          "leaves": [
+            {
+              "path": "state",
+              "shape": [
+                1,
+                6,
+                96
+              ],
+              "stride": [
+                672,
+                96,
+                1
+              ],
+              "offset": 96,
+              "contiguous": true,
+              "logical_bytes": 2304,
+              "backing_bytes": 2688
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "kind": "Memory",
+          "logical_bytes": 1408,
+          "unique_storage_bytes": 1408,
+          "tensor_count": 3,
+          "unique_storage_count": 3,
+          "leaves": [
+            {
+              "path": "state[0]",
+              "shape": [
+                1,
+                96
+              ],
+              "stride": [
+                96,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 384,
+              "backing_bytes": 384
+            },
+            {
+              "path": "state[1]",
+              "shape": [
+                1,
+                8,
+                8
+              ],
+              "stride": [
+                64,
+                8,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 256,
+              "backing_bytes": 256
+            },
+            {
+              "path": "state[2]",
+              "shape": [
+                1,
+                24,
+                8
+              ],
+              "stride": [
+                192,
+                8,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 768,
+              "backing_bytes": 768
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "kind": "Attention",
+          "logical_bytes": 97920,
+          "unique_storage_bytes": 97920,
+          "tensor_count": 2,
+          "unique_storage_count": 2,
+          "leaves": [
+            {
+              "path": "state[0]",
+              "shape": [
+                1,
+                2,
+                255,
+                24
+              ],
+              "stride": [
+                12240,
+                6120,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 48960,
+              "backing_bytes": 48960
+            },
+            {
+              "path": "state[1]",
+              "shape": [
+                1,
+                2,
+                255,
+                24
+              ],
+              "stride": [
+                12240,
+                6120,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 48960,
+              "backing_bytes": 48960
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "kind": "Conv",
+          "logical_bytes": 2304,
+          "unique_storage_bytes": 2688,
+          "tensor_count": 1,
+          "unique_storage_count": 1,
+          "leaves": [
+            {
+              "path": "state",
+              "shape": [
+                1,
+                6,
+                96
+              ],
+              "stride": [
+                672,
+                96,
+                1
+              ],
+              "offset": 96,
+              "contiguous": true,
+              "logical_bytes": 2304,
+              "backing_bytes": 2688
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "kind": "Memory",
+          "logical_bytes": 1408,
+          "unique_storage_bytes": 1408,
+          "tensor_count": 3,
+          "unique_storage_count": 3,
+          "leaves": [
+            {
+              "path": "state[0]",
+              "shape": [
+                1,
+                96
+              ],
+              "stride": [
+                96,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 384,
+              "backing_bytes": 384
+            },
+            {
+              "path": "state[1]",
+              "shape": [
+                1,
+                8,
+                8
+              ],
+              "stride": [
+                64,
+                8,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 256,
+              "backing_bytes": 256
+            },
+            {
+              "path": "state[2]",
+              "shape": [
+                1,
+                24,
+                8
+              ],
+              "stride": [
+                192,
+                8,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 768,
+              "backing_bytes": 768
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "kind": "Conv",
+          "logical_bytes": 2304,
+          "unique_storage_bytes": 2688,
+          "tensor_count": 1,
+          "unique_storage_count": 1,
+          "leaves": [
+            {
+              "path": "state",
+              "shape": [
+                1,
+                6,
+                96
+              ],
+              "stride": [
+                672,
+                96,
+                1
+              ],
+              "offset": 96,
+              "contiguous": true,
+              "logical_bytes": 2304,
+              "backing_bytes": 2688
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "kind": "Attention",
+          "logical_bytes": 97920,
+          "unique_storage_bytes": 97920,
+          "tensor_count": 2,
+          "unique_storage_count": 2,
+          "leaves": [
+            {
+              "path": "state[0]",
+              "shape": [
+                1,
+                2,
+                255,
+                24
+              ],
+              "stride": [
+                12240,
+                6120,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 48960,
+              "backing_bytes": 48960
+            },
+            {
+              "path": "state[1]",
+              "shape": [
+                1,
+                2,
+                255,
+                24
+              ],
+              "stride": [
+                12240,
+                6120,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 48960,
+              "backing_bytes": 48960
+            }
+          ]
+        },
+        {
+          "index": 8,
+          "kind": "Conv",
+          "logical_bytes": 2304,
+          "unique_storage_bytes": 2688,
+          "tensor_count": 1,
+          "unique_storage_count": 1,
+          "leaves": [
+            {
+              "path": "state",
+              "shape": [
+                1,
+                6,
+                96
+              ],
+              "stride": [
+                672,
+                96,
+                1
+              ],
+              "offset": 96,
+              "contiguous": true,
+              "logical_bytes": 2304,
+              "backing_bytes": 2688
+            }
+          ]
+        },
+        {
+          "index": 9,
+          "kind": "Memory",
+          "logical_bytes": 1408,
+          "unique_storage_bytes": 1408,
+          "tensor_count": 3,
+          "unique_storage_count": 3,
+          "leaves": [
+            {
+              "path": "state[0]",
+              "shape": [
+                1,
+                96
+              ],
+              "stride": [
+                96,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 384,
+              "backing_bytes": 384
+            },
+            {
+              "path": "state[1]",
+              "shape": [
+                1,
+                8,
+                8
+              ],
+              "stride": [
+                64,
+                8,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 256,
+              "backing_bytes": 256
+            },
+            {
+              "path": "state[2]",
+              "shape": [
+                1,
+                24,
+                8
+              ],
+              "stride": [
+                192,
+                8,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 768,
+              "backing_bytes": 768
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "kind": "Conv",
+          "logical_bytes": 2304,
+          "unique_storage_bytes": 2688,
+          "tensor_count": 1,
+          "unique_storage_count": 1,
+          "leaves": [
+            {
+              "path": "state",
+              "shape": [
+                1,
+                6,
+                96
+              ],
+              "stride": [
+                672,
+                96,
+                1
+              ],
+              "offset": 96,
+              "contiguous": true,
+              "logical_bytes": 2304,
+              "backing_bytes": 2688
+            }
+          ]
+        },
+        {
+          "index": 11,
+          "kind": "Attention",
+          "logical_bytes": 97920,
+          "unique_storage_bytes": 97920,
+          "tensor_count": 2,
+          "unique_storage_count": 2,
+          "leaves": [
+            {
+              "path": "state[0]",
+              "shape": [
+                1,
+                2,
+                255,
+                24
+              ],
+              "stride": [
+                12240,
+                6120,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 48960,
+              "backing_bytes": 48960
+            },
+            {
+              "path": "state[1]",
+              "shape": [
+                1,
+                2,
+                255,
+                24
+              ],
+              "stride": [
+                12240,
+                6120,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 48960,
+              "backing_bytes": 48960
+            }
+          ]
+        }
+      ]
+    },
+    "profile_decode_calls": 31,
+    "events": [
+      {
+        "name": "aten::copy_",
+        "count": 4805,
+        "self_cpu_us": 53249.563000000475,
+        "total_cpu_us": 53249.563000000475
+      },
+      {
+        "name": "mixer::Memory",
+        "count": 93,
+        "self_cpu_us": 35169.992999999995,
+        "total_cpu_us": 76224.5030000001
+      },
+      {
+        "name": "aten::mm",
+        "count": 2635,
+        "self_cpu_us": 25673.717000000972,
+        "total_cpu_us": 25973.275999999645
+      },
+      {
+        "name": "aten::mkldnn_convolution",
+        "count": 186,
+        "self_cpu_us": 24524.569999999963,
+        "total_cpu_us": 25121.755999999965
+      },
+      {
+        "name": "mixer::Attention",
+        "count": 93,
+        "self_cpu_us": 23072.677000001117,
+        "total_cpu_us": 114732.47499999998
+      },
+      {
+        "name": "aten::cat",
+        "count": 1116,
+        "self_cpu_us": 18871.747000000258,
+        "total_cpu_us": 18871.747000000258
+      },
+      {
+        "name": "mixer::Conv",
+        "count": 186,
+        "self_cpu_us": 14554.116000000096,
+        "total_cpu_us": 53755.959999999905
+      },
+      {
+        "name": "aten::_fused_rms_norm",
+        "count": 1519,
+        "self_cpu_us": 7294.978000002682,
+        "total_cpu_us": 42893.63999999995
+      },
+      {
+        "name": "aten::mul",
+        "count": 6014,
+        "self_cpu_us": 7153.477999997522,
+        "total_cpu_us": 7455.751999997494
+      },
+      {
+        "name": "aten::matmul",
+        "count": 3193,
+        "self_cpu_us": 6551.022000000555,
+        "total_cpu_us": 38939.0690000006
+      },
+      {
+        "name": "aten::_to_copy",
+        "count": 3875,
+        "self_cpu_us": 5119.161999999345,
+        "total_cpu_us": 12195.316000000043
+      },
+      {
+        "name": "aten::empty",
+        "count": 2542,
+        "self_cpu_us": 4729.465999999749,
+        "total_cpu_us": 4729.465999999749
+      },
+      {
+        "name": "aten::div_",
+        "count": 1612,
+        "self_cpu_us": 4700.24499999983,
+        "total_cpu_us": 10461.253999999528
+      },
+      {
+        "name": "aten::pow",
+        "count": 1612,
+        "self_cpu_us": 4464.907000000792,
+        "total_cpu_us": 4884.056999999834
+      },
+      {
+        "name": "aten::rms_norm",
+        "count": 1519,
+        "self_cpu_us": 4248.8410000000895,
+        "total_cpu_us": 47142.48100000004
+      },
+      {
+        "name": "aten::as_strided",
+        "count": 12959,
+        "self_cpu_us": 4100.251000000715,
+        "total_cpu_us": 4100.251000000715
+      },
+      {
+        "name": "aten::sum",
+        "count": 1705,
+        "self_cpu_us": 3825.500000000473,
+        "total_cpu_us": 4517.505000000336
+      },
+      {
+        "name": "aten::add_",
+        "count": 1519,
+        "self_cpu_us": 3796.6710000002413,
+        "total_cpu_us": 9672.753000000077
+      },
+      {
+        "name": "aten::linear",
+        "count": 2635,
+        "self_cpu_us": 3580.030999999341,
+        "total_cpu_us": 43442.82199999942
+      },
+      {
+        "name": "aten::t",
+        "count": 2635,
+        "self_cpu_us": 3328.5939999988823,
+        "total_cpu_us": 6494.939999999941
+      },
+      {
+        "name": "aten::transpose",
+        "count": 4495,
+        "self_cpu_us": 3267.0060000007647,
+        "total_cpu_us": 4903.224000001642
+      },
+      {
+        "name": "aten::to",
+        "count": 9641,
+        "self_cpu_us": 2675.132999999586,
+        "total_cpu_us": 14870.44899999963
+      },
+      {
+        "name": "aten::_scaled_dot_product_flash_attention_for_cpu",
+        "count": 93,
+        "self_cpu_us": 2567.1270000005616,
+        "total_cpu_us": 3735.359999999902
+      },
+      {
+        "name": "aten::mean",
+        "count": 1612,
+        "self_cpu_us": 2522.680999999895,
+        "total_cpu_us": 16927.664999999906
+      },
+      {
+        "name": "aten::slice",
+        "count": 3287,
+        "self_cpu_us": 2465.9599999998627,
+        "total_cpu_us": 3339.722999999738
+      },
+      {
+        "name": "aten::expand",
+        "count": 1860,
+        "self_cpu_us": 2236.945999999869,
+        "total_cpu_us": 2709.9480000000003
+      },
+      {
+        "name": "aten::add",
+        "count": 2046,
+        "self_cpu_us": 2043.8169999998377,
+        "total_cpu_us": 2236.401999999942
+      },
+      {
+        "name": "aten::empty_strided",
+        "count": 3968,
+        "self_cpu_us": 2042.5010000000996,
+        "total_cpu_us": 2042.5010000000996
+      },
+      {
+        "name": "aten::view",
+        "count": 5208,
+        "self_cpu_us": 1926.8980000002462,
+        "total_cpu_us": 1926.8980000002462
+      },
+      {
+        "name": "aten::narrow",
+        "count": 2263,
+        "self_cpu_us": 1802.8970000014583,
+        "total_cpu_us": 3680.473000001364
+      },
+      {
+        "name": "aten::unsqueeze",
+        "count": 2046,
+        "self_cpu_us": 1755.3880000003971,
+        "total_cpu_us": 2520.294000000322
+      },
+      {
+        "name": "aten::split",
+        "count": 1396,
+        "self_cpu_us": 1613.4139999987233,
+        "total_cpu_us": 5293.887000000088
+      },
+      {
+        "name": "aten::reshape",
+        "count": 3875,
+        "self_cpu_us": 1602.8610000002989,
+        "total_cpu_us": 2931.831000001102
+      },
+      {
+        "name": "aten::sub",
+        "count": 837,
+        "self_cpu_us": 1483.7899999996648,
+        "total_cpu_us": 2426.8389999995757
+      },
+      {
+        "name": "aten::bmm",
+        "count": 558,
+        "self_cpu_us": 1453.4279999998166,
+        "total_cpu_us": 1505.2359999999849
+      },
+      {
+        "name": "aten::_convolution",
+        "count": 186,
+        "self_cpu_us": 1390.5730000002898,
+        "total_cpu_us": 28580.48700000051
+      },
+      {
+        "name": "aten::rsqrt",
+        "count": 1519,
+        "self_cpu_us": 1371.535999998864,
+        "total_cpu_us": 1371.535999998864
+      },
+      {
+        "name": "aten::arange",
+        "count": 558,
+        "self_cpu_us": 1351.1730000002467,
+        "total_cpu_us": 2549.9510000002124
+      },
+      {
+        "name": "aten::clone",
+        "count": 837,
+        "self_cpu_us": 1328.8660000000089,
+        "total_cpu_us": 53909.26299999992
+      },
+      {
+        "name": "aten::_unsafe_view",
+        "count": 3472,
+        "self_cpu_us": 1025.6139999998688,
+        "total_cpu_us": 1025.6139999998688
+      },
+      {
+        "name": "aten::chunk",
+        "count": 651,
+        "self_cpu_us": 990.7850000001149,
+        "total_cpu_us": 4634.138000000518
+      },
+      {
+        "name": "aten::repeat_interleave",
+        "count": 186,
+        "self_cpu_us": 984.5000000001301,
+        "total_cpu_us": 52286.74900000017
+      },
+      {
+        "name": "aten::select",
+        "count": 713,
+        "self_cpu_us": 981.8800000002351,
+        "total_cpu_us": 1192.1679999998792
+      },
+      {
+        "name": "aten::linalg_solve_triangular",
+        "count": 93,
+        "self_cpu_us": 878.6220000005428,
+        "total_cpu_us": 1631.2389999999937
+      },
+      {
+        "name": "aten::where",
+        "count": 186,
+        "self_cpu_us": 863.5669999999686,
+        "total_cpu_us": 1446.998999999665
+      },
+      {
+        "name": "aten::silu",
+        "count": 372,
+        "self_cpu_us": 854.7210000003661,
+        "total_cpu_us": 854.7210000003661
+      },
+      {
+        "name": "aten::type_as",
+        "count": 1519,
+        "self_cpu_us": 841.6189999986835,
+        "total_cpu_us": 1103.015999999598
+      },
+      {
+        "name": "aten::empty_like",
+        "count": 930,
+        "self_cpu_us": 813.3199999997555,
+        "total_cpu_us": 4767.290999999641
+      },
+      {
+        "name": "aten::flatten",
+        "count": 744,
+        "self_cpu_us": 787.8439999997877,
+        "total_cpu_us": 2129.542999999724
+      },
+      {
+        "name": "aten::argmax",
+        "count": 186,
+        "self_cpu_us": 781.2269999998084,
+        "total_cpu_us": 820.3619999999619
+      },
+      {
+        "name": "aten::one_hot",
+        "count": 186,
+        "self_cpu_us": 768.6479999999647,
+        "total_cpu_us": 2828.024000000383
+      },
+      {
+        "name": "aten::fill_",
+        "count": 2077,
+        "self_cpu_us": 709.0979999999925,
+        "total_cpu_us": 709.0979999999925
+      },
+      {
+        "name": "aten::tanh",
+        "count": 279,
+        "self_cpu_us": 678.8730000000687,
+        "total_cpu_us": 678.8730000000687
+      },
+      {
+        "name": "aten::linalg_vector_norm",
+        "count": 186,
+        "self_cpu_us": 639.1470000002419,
+        "total_cpu_us": 639.1470000002419
+      },
+      {
+        "name": "aten::sigmoid",
+        "count": 372,
+        "self_cpu_us": 620.4170000000254,
+        "total_cpu_us": 620.4170000000254
+      },
+      {
+        "name": "aten::scaled_dot_product_attention",
+        "count": 93,
+        "self_cpu_us": 548.8530000001688,
+        "total_cpu_us": 5422.312999999842
+      },
+      {
+        "name": "aten::unflatten",
+        "count": 465,
+        "self_cpu_us": 546.0479999998975,
+        "total_cpu_us": 738.2139999997526
+      },
+      {
+        "name": "aten::stack",
+        "count": 186,
+        "self_cpu_us": 533.4630000000216,
+        "total_cpu_us": 1430.97299999993
+      },
+      {
+        "name": "aten::as_strided_",
+        "count": 465,
+        "self_cpu_us": 516.2270000004578,
+        "total_cpu_us": 516.2270000004578
+      },
+      {
+        "name": "aten::scatter_",
+        "count": 186,
+        "self_cpu_us": 508.4189999999612,
+        "total_cpu_us": 524.1909999997783
+      },
+      {
+        "name": "aten::clamp_min",
+        "count": 186,
+        "self_cpu_us": 463.54900000008047,
+        "total_cpu_us": 463.54900000008047
+      },
+      {
+        "name": "aten::rsub",
+        "count": 279,
+        "self_cpu_us": 374.36299999957737,
+        "total_cpu_us": 1987.6239999997374
+      },
+      {
+        "name": "aten::max",
+        "count": 186,
+        "self_cpu_us": 373.4149999997758,
+        "total_cpu_us": 447.8729999999364
+      },
+      {
+        "name": "aten::resolve_conj",
+        "count": 6386,
+        "self_cpu_us": 351.3669999988433,
+        "total_cpu_us": 351.3669999988433
+      },
+      {
+        "name": "aten::resize_",
+        "count": 558,
+        "self_cpu_us": 331.0309999993533,
+        "total_cpu_us": 331.0309999993533
+      },
+      {
+        "name": "aten::squeeze",
+        "count": 279,
+        "self_cpu_us": 302.8870000000943,
+        "total_cpu_us": 384.47600000018065
+      },
+      {
+        "name": "aten::result_type",
+        "count": 1612,
+        "self_cpu_us": 294.05299999967724,
+        "total_cpu_us": 294.05299999967724
+      },
+      {
+        "name": "aten::div",
+        "count": 186,
+        "self_cpu_us": 288.5490000000582,
+        "total_cpu_us": 288.5490000000582
+      },
+      {
+        "name": "aten::min",
+        "count": 186,
+        "self_cpu_us": 286.6820000001658,
+        "total_cpu_us": 427.00900000007096
+      },
+      {
+        "name": "aten::convolution",
+        "count": 186,
+        "self_cpu_us": 272.6589999993132,
+        "total_cpu_us": 28853.145999999822
+      },
+      {
+        "name": "aten::cos",
+        "count": 93,
+        "self_cpu_us": 268.7999999999811,
+        "total_cpu_us": 268.7999999999811
+      },
+      {
+        "name": "aten::gt",
+        "count": 93,
+        "self_cpu_us": 266.20799999978135,
+        "total_cpu_us": 266.20799999978135
+      },
+      {
+        "name": "aten::le",
+        "count": 93,
+        "self_cpu_us": 260.3830000000621,
+        "total_cpu_us": 260.3830000000621
+      },
+      {
+        "name": "aten::conv1d",
+        "count": 186,
+        "self_cpu_us": 257.3350000003211,
+        "total_cpu_us": 29110.48100000014
+      },
+      {
+        "name": "aten::sin",
+        "count": 93,
+        "self_cpu_us": 245.1749999998292,
+        "total_cpu_us": 245.1749999998292
+      },
+      {
+        "name": "aten::_softmax",
+        "count": 186,
+        "self_cpu_us": 243.745000000069,
+        "total_cpu_us": 243.745000000069
+      },
+      {
+        "name": "aten::tril",
+        "count": 186,
+        "self_cpu_us": 239.63600000003134,
+        "total_cpu_us": 239.63600000003134
+      },
+      {
+        "name": "aten::index_select",
+        "count": 31,
+        "self_cpu_us": 235.40100000000564,
+        "total_cpu_us": 426.42900000011235
+      },
+      {
+        "name": "aten::contiguous",
+        "count": 372,
+        "self_cpu_us": 209.5020000001232,
+        "total_cpu_us": 2598.2780000000425
+      },
+      {
+        "name": "aten::scalar_tensor",
+        "count": 186,
+        "self_cpu_us": 205.76499999980842,
+        "total_cpu_us": 205.76499999980842
+      },
+      {
+        "name": "aten::alias",
+        "count": 465,
+        "self_cpu_us": 200.5080000007879,
+        "total_cpu_us": 200.5080000007879
+      },
+      {
+        "name": "aten::zeros",
+        "count": 186,
+        "self_cpu_us": 197.15699999977687,
+        "total_cpu_us": 353.46400000017184
+      },
+      {
+        "name": "aten::softmax",
+        "count": 186,
+        "self_cpu_us": 188.25899999996227,
+        "total_cpu_us": 432.0040000000313
+      },
+      {
+        "name": "aten::transpose_",
+        "count": 279,
+        "self_cpu_us": 184.90699999951585,
+        "total_cpu_us": 370.2209999997722
+      },
+      {
+        "name": "aten::bitwise_and",
+        "count": 93,
+        "self_cpu_us": 178.71400000016774,
+        "total_cpu_us": 178.71400000016774
+      },
+      {
+        "name": "aten::item",
+        "count": 372,
+        "self_cpu_us": 163.1080000002621,
+        "total_cpu_us": 201.92100000015898
+      },
+      {
+        "name": "aten::embedding",
+        "count": 31,
+        "self_cpu_us": 161.75999999997742,
+        "total_cpu_us": 702.5359999999903
+      },
+      {
+        "name": "aten::unbind",
+        "count": 186,
+        "self_cpu_us": 157.121999999722,
+        "total_cpu_us": 558.3819999997122
+      },
+      {
+        "name": "aten::expand_as",
+        "count": 279,
+        "self_cpu_us": 146.8929999998436,
+        "total_cpu_us": 1012.3270000000575
+      },
+      {
+        "name": "aten::__and__",
+        "count": 93,
+        "self_cpu_us": 110.8369999998431,
+        "total_cpu_us": 289.55100000001084
+      },
+      {
+        "name": "aten::detach",
+        "count": 186,
+        "self_cpu_us": 106.70699999973203,
+        "total_cpu_us": 106.70699999973203
+      },
+      {
+        "name": "aten::zero_",
+        "count": 186,
+        "self_cpu_us": 68.55500000016991,
+        "total_cpu_us": 68.55500000016991
+      },
+      {
+        "name": "aten::square",
+        "count": 93,
+        "self_cpu_us": 54.97799999983681,
+        "total_cpu_us": 448.03600000003917
+      },
+      {
+        "name": "aten::_local_scalar_dense",
+        "count": 372,
+        "self_cpu_us": 38.812999999896874,
+        "total_cpu_us": 38.812999999896874
+      }
+    ],
+    "profile_scope": "Instrumented diagnostic; never used as benchmark latency."
+  },
+  "gru": {
+    "variant": "original",
+    "checkpoint_sha256": "1c0b35c00bb1fea80239c1284476f8290510fab6aad6a3b23bdaa6816923d598",
+    "source_sha256": {
+      "model.py": "d71f1aaa6808de951d82aca1bfdf3ec7f39f2c08ce99b238a570de1afd319ae2",
+      "train.py": "99add67c81274d46db70e5a072bb2da7e87c6448116a02935aea66f01b61238e"
+    },
+    "input_sha256": "b2b27472349d721ec5d1692dcfda817848379bacebcb4c09b21c3e565406d0f2",
+    "seed": 17,
+    "context": 1024,
+    "state_after_prefill": {
+      "total": {
+        "logical_bytes": 4608,
+        "unique_storage_bytes": 4608,
+        "tensor_count": 12,
+        "unique_storage_count": 12
+      },
+      "compact_diagnostic": {
+        "logical_bytes": 4608,
+        "unique_storage_bytes": 4608,
+        "tensor_count": 12,
+        "unique_storage_count": 12
+      },
+      "layers": [
+        {
+          "index": 0,
+          "kind": "GRU",
+          "logical_bytes": 384,
+          "unique_storage_bytes": 384,
+          "tensor_count": 1,
+          "unique_storage_count": 1,
+          "leaves": [
+            {
+              "path": "state",
+              "shape": [
+                1,
+                1,
+                96
+              ],
+              "stride": [
+                96,
+                96,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 384,
+              "backing_bytes": 384
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "kind": "GRU",
+          "logical_bytes": 384,
+          "unique_storage_bytes": 384,
+          "tensor_count": 1,
+          "unique_storage_count": 1,
+          "leaves": [
+            {
+              "path": "state",
+              "shape": [
+                1,
+                1,
+                96
+              ],
+              "stride": [
+                96,
+                96,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 384,
+              "backing_bytes": 384
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "kind": "GRU",
+          "logical_bytes": 384,
+          "unique_storage_bytes": 384,
+          "tensor_count": 1,
+          "unique_storage_count": 1,
+          "leaves": [
+            {
+              "path": "state",
+              "shape": [
+                1,
+                1,
+                96
+              ],
+              "stride": [
+                96,
+                96,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 384,
+              "backing_bytes": 384
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "kind": "GRU",
+          "logical_bytes": 384,
+          "unique_storage_bytes": 384,
+          "tensor_count": 1,
+          "unique_storage_count": 1,
+          "leaves": [
+            {
+              "path": "state",
+              "shape": [
+                1,
+                1,
+                96
+              ],
+              "stride": [
+                96,
+                96,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 384,
+              "backing_bytes": 384
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "kind": "GRU",
+          "logical_bytes": 384,
+          "unique_storage_bytes": 384,
+          "tensor_count": 1,
+          "unique_storage_count": 1,
+          "leaves": [
+            {
+              "path": "state",
+              "shape": [
+                1,
+                1,
+                96
+              ],
+              "stride": [
+                96,
+                96,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 384,
+              "backing_bytes": 384
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "kind": "GRU",
+          "logical_bytes": 384,
+          "unique_storage_bytes": 384,
+          "tensor_count": 1,
+          "unique_storage_count": 1,
+          "leaves": [
+            {
+              "path": "state",
+              "shape": [
+                1,
+                1,
+                96
+              ],
+              "stride": [
+                96,
+                96,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 384,
+              "backing_bytes": 384
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "kind": "GRU",
+          "logical_bytes": 384,
+          "unique_storage_bytes": 384,
+          "tensor_count": 1,
+          "unique_storage_count": 1,
+          "leaves": [
+            {
+              "path": "state",
+              "shape": [
+                1,
+                1,
+                96
+              ],
+              "stride": [
+                96,
+                96,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 384,
+              "backing_bytes": 384
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "kind": "GRU",
+          "logical_bytes": 384,
+          "unique_storage_bytes": 384,
+          "tensor_count": 1,
+          "unique_storage_count": 1,
+          "leaves": [
+            {
+              "path": "state",
+              "shape": [
+                1,
+                1,
+                96
+              ],
+              "stride": [
+                96,
+                96,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 384,
+              "backing_bytes": 384
+            }
+          ]
+        },
+        {
+          "index": 8,
+          "kind": "GRU",
+          "logical_bytes": 384,
+          "unique_storage_bytes": 384,
+          "tensor_count": 1,
+          "unique_storage_count": 1,
+          "leaves": [
+            {
+              "path": "state",
+              "shape": [
+                1,
+                1,
+                96
+              ],
+              "stride": [
+                96,
+                96,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 384,
+              "backing_bytes": 384
+            }
+          ]
+        },
+        {
+          "index": 9,
+          "kind": "GRU",
+          "logical_bytes": 384,
+          "unique_storage_bytes": 384,
+          "tensor_count": 1,
+          "unique_storage_count": 1,
+          "leaves": [
+            {
+              "path": "state",
+              "shape": [
+                1,
+                1,
+                96
+              ],
+              "stride": [
+                96,
+                96,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 384,
+              "backing_bytes": 384
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "kind": "GRU",
+          "logical_bytes": 384,
+          "unique_storage_bytes": 384,
+          "tensor_count": 1,
+          "unique_storage_count": 1,
+          "leaves": [
+            {
+              "path": "state",
+              "shape": [
+                1,
+                1,
+                96
+              ],
+              "stride": [
+                96,
+                96,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 384,
+              "backing_bytes": 384
+            }
+          ]
+        },
+        {
+          "index": 11,
+          "kind": "GRU",
+          "logical_bytes": 384,
+          "unique_storage_bytes": 384,
+          "tensor_count": 1,
+          "unique_storage_count": 1,
+          "leaves": [
+            {
+              "path": "state",
+              "shape": [
+                1,
+                1,
+                96
+              ],
+              "stride": [
+                96,
+                96,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 384,
+              "backing_bytes": 384
+            }
+          ]
+        }
+      ]
+    },
+    "state_after_one_decode": {
+      "total": {
+        "logical_bytes": 4608,
+        "unique_storage_bytes": 4608,
+        "tensor_count": 12,
+        "unique_storage_count": 12
+      },
+      "compact_diagnostic": {
+        "logical_bytes": 4608,
+        "unique_storage_bytes": 4608,
+        "tensor_count": 12,
+        "unique_storage_count": 12
+      },
+      "layers": [
+        {
+          "index": 0,
+          "kind": "GRU",
+          "logical_bytes": 384,
+          "unique_storage_bytes": 384,
+          "tensor_count": 1,
+          "unique_storage_count": 1,
+          "leaves": [
+            {
+              "path": "state",
+              "shape": [
+                1,
+                1,
+                96
+              ],
+              "stride": [
+                96,
+                96,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 384,
+              "backing_bytes": 384
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "kind": "GRU",
+          "logical_bytes": 384,
+          "unique_storage_bytes": 384,
+          "tensor_count": 1,
+          "unique_storage_count": 1,
+          "leaves": [
+            {
+              "path": "state",
+              "shape": [
+                1,
+                1,
+                96
+              ],
+              "stride": [
+                96,
+                96,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 384,
+              "backing_bytes": 384
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "kind": "GRU",
+          "logical_bytes": 384,
+          "unique_storage_bytes": 384,
+          "tensor_count": 1,
+          "unique_storage_count": 1,
+          "leaves": [
+            {
+              "path": "state",
+              "shape": [
+                1,
+                1,
+                96
+              ],
+              "stride": [
+                96,
+                96,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 384,
+              "backing_bytes": 384
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "kind": "GRU",
+          "logical_bytes": 384,
+          "unique_storage_bytes": 384,
+          "tensor_count": 1,
+          "unique_storage_count": 1,
+          "leaves": [
+            {
+              "path": "state",
+              "shape": [
+                1,
+                1,
+                96
+              ],
+              "stride": [
+                96,
+                96,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 384,
+              "backing_bytes": 384
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "kind": "GRU",
+          "logical_bytes": 384,
+          "unique_storage_bytes": 384,
+          "tensor_count": 1,
+          "unique_storage_count": 1,
+          "leaves": [
+            {
+              "path": "state",
+              "shape": [
+                1,
+                1,
+                96
+              ],
+              "stride": [
+                96,
+                96,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 384,
+              "backing_bytes": 384
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "kind": "GRU",
+          "logical_bytes": 384,
+          "unique_storage_bytes": 384,
+          "tensor_count": 1,
+          "unique_storage_count": 1,
+          "leaves": [
+            {
+              "path": "state",
+              "shape": [
+                1,
+                1,
+                96
+              ],
+              "stride": [
+                96,
+                96,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 384,
+              "backing_bytes": 384
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "kind": "GRU",
+          "logical_bytes": 384,
+          "unique_storage_bytes": 384,
+          "tensor_count": 1,
+          "unique_storage_count": 1,
+          "leaves": [
+            {
+              "path": "state",
+              "shape": [
+                1,
+                1,
+                96
+              ],
+              "stride": [
+                96,
+                96,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 384,
+              "backing_bytes": 384
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "kind": "GRU",
+          "logical_bytes": 384,
+          "unique_storage_bytes": 384,
+          "tensor_count": 1,
+          "unique_storage_count": 1,
+          "leaves": [
+            {
+              "path": "state",
+              "shape": [
+                1,
+                1,
+                96
+              ],
+              "stride": [
+                96,
+                96,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 384,
+              "backing_bytes": 384
+            }
+          ]
+        },
+        {
+          "index": 8,
+          "kind": "GRU",
+          "logical_bytes": 384,
+          "unique_storage_bytes": 384,
+          "tensor_count": 1,
+          "unique_storage_count": 1,
+          "leaves": [
+            {
+              "path": "state",
+              "shape": [
+                1,
+                1,
+                96
+              ],
+              "stride": [
+                96,
+                96,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 384,
+              "backing_bytes": 384
+            }
+          ]
+        },
+        {
+          "index": 9,
+          "kind": "GRU",
+          "logical_bytes": 384,
+          "unique_storage_bytes": 384,
+          "tensor_count": 1,
+          "unique_storage_count": 1,
+          "leaves": [
+            {
+              "path": "state",
+              "shape": [
+                1,
+                1,
+                96
+              ],
+              "stride": [
+                96,
+                96,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 384,
+              "backing_bytes": 384
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "kind": "GRU",
+          "logical_bytes": 384,
+          "unique_storage_bytes": 384,
+          "tensor_count": 1,
+          "unique_storage_count": 1,
+          "leaves": [
+            {
+              "path": "state",
+              "shape": [
+                1,
+                1,
+                96
+              ],
+              "stride": [
+                96,
+                96,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 384,
+              "backing_bytes": 384
+            }
+          ]
+        },
+        {
+          "index": 11,
+          "kind": "GRU",
+          "logical_bytes": 384,
+          "unique_storage_bytes": 384,
+          "tensor_count": 1,
+          "unique_storage_count": 1,
+          "leaves": [
+            {
+              "path": "state",
+              "shape": [
+                1,
+                1,
+                96
+              ],
+              "stride": [
+                96,
+                96,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 384,
+              "backing_bytes": 384
+            }
+          ]
+        }
+      ]
+    },
+    "profile_decode_calls": 31,
+    "events": [
+      {
+        "name": "aten::mm",
+        "count": 1519,
+        "self_cpu_us": 25331.187000000733,
+        "total_cpu_us": 25481.716999999997
+      },
+      {
+        "name": "mixer::GRU",
+        "count": 372,
+        "self_cpu_us": 21024.54500000007,
+        "total_cpu_us": 52391.262000000046
+      },
+      {
+        "name": "aten::_fused_rms_norm",
+        "count": 1519,
+        "self_cpu_us": 5819.203999999816,
+        "total_cpu_us": 35368.43399999995
+      },
+      {
+        "name": "aten::matmul",
+        "count": 1519,
+        "self_cpu_us": 4676.718000000016,
+        "total_cpu_us": 31975.252000000066
+      },
+      {
+        "name": "aten::gru",
+        "count": 372,
+        "self_cpu_us": 4590.506999999487,
+        "total_cpu_us": 31366.71699999997
+      },
+      {
+        "name": "aten::add_",
+        "count": 2635,
+        "self_cpu_us": 4053.3490000003335,
+        "total_cpu_us": 7066.398999999822
+      },
+      {
+        "name": "aten::div_",
+        "count": 1519,
+        "self_cpu_us": 3948.0509999994556,
+        "total_cpu_us": 9464.337999999992
+      },
+      {
+        "name": "aten::rms_norm",
+        "count": 1519,
+        "self_cpu_us": 3714.7010000001274,
+        "total_cpu_us": 39083.135000000075
+      },
+      {
+        "name": "aten::_to_copy",
+        "count": 3038,
+        "self_cpu_us": 3530.5380000002106,
+        "total_cpu_us": 7538.680000000019
+      },
+      {
+        "name": "aten::mul",
+        "count": 3410,
+        "self_cpu_us": 3309.686000000037,
+        "total_cpu_us": 3309.686000000037
+      },
+      {
+        "name": "aten::pow",
+        "count": 1519,
+        "self_cpu_us": 3167.9909999999127,
+        "total_cpu_us": 3424.5959999996458
+      },
+      {
+        "name": "aten::sum",
+        "count": 1519,
+        "self_cpu_us": 2775.0989999998883,
+        "total_cpu_us": 3255.7110000000735
+      },
+      {
+        "name": "aten::narrow",
+        "count": 3007,
+        "self_cpu_us": 2572.645000000348,
+        "total_cpu_us": 4822.705000000158
+      },
+      {
+        "name": "aten::t",
+        "count": 1519,
+        "self_cpu_us": 2402.498999999456,
+        "total_cpu_us": 4239.5259999994205
+      },
+      {
+        "name": "aten::mean",
+        "count": 1519,
+        "self_cpu_us": 2362.7600000000148,
+        "total_cpu_us": 15082.809000000081
+      },
+      {
+        "name": "aten::as_strided",
+        "count": 5705,
+        "self_cpu_us": 2273.00700000037,
+        "total_cpu_us": 2273.00700000037
+      },
+      {
+        "name": "aten::copy_",
+        "count": 3038,
+        "self_cpu_us": 2212.8379999993667,
+        "total_cpu_us": 2212.8379999993667
+      },
+      {
+        "name": "aten::empty_strided",
+        "count": 3038,
+        "self_cpu_us": 1795.3040000004426,
+        "total_cpu_us": 1795.3040000004426
+      },
+      {
+        "name": "aten::linear",
+        "count": 1519,
+        "self_cpu_us": 1703.6460000005277,
+        "total_cpu_us": 37918.42400000001
+      },
+      {
+        "name": "aten::slice",
+        "count": 3008,
+        "self_cpu_us": 1581.799999999298,
+        "total_cpu_us": 2258.862999999811
+      },
+      {
+        "name": "aten::to",
+        "count": 7595,
+        "self_cpu_us": 1574.1919999993788,
+        "total_cpu_us": 9112.8719999994
+      },
+      {
+        "name": "aten::select",
+        "count": 806,
+        "self_cpu_us": 1408.219000000032,
+        "total_cpu_us": 1681.142000000245
+      },
+      {
+        "name": "aten::silu",
+        "count": 372,
+        "self_cpu_us": 1276.2070000000817,
+        "total_cpu_us": 1276.2070000000817
+      },
+      {
+        "name": "aten::rsqrt",
+        "count": 1519,
+        "self_cpu_us": 1180.693000000386,
+        "total_cpu_us": 1180.693000000386
+      },
+      {
+        "name": "aten::split",
+        "count": 373,
+        "self_cpu_us": 1160.6060000000048,
+        "total_cpu_us": 3107.0800000002578
+      },
+      {
+        "name": "aten::transpose",
+        "count": 1891,
+        "self_cpu_us": 1074.5850000004157,
+        "total_cpu_us": 2397.60600000006
+      },
+      {
+        "name": "aten::add",
+        "count": 1116,
+        "self_cpu_us": 1028.7630000004024,
+        "total_cpu_us": 1028.7630000004024
+      },
+      {
+        "name": "aten::tanh_",
+        "count": 372,
+        "self_cpu_us": 1020.1410000002269,
+        "total_cpu_us": 1020.1410000002269
+      },
+      {
+        "name": "aten::unsafe_split",
+        "count": 744,
+        "self_cpu_us": 899.0219999996677,
+        "total_cpu_us": 3775.2529999995736
+      },
+      {
+        "name": "aten::_unsafe_view",
+        "count": 1147,
+        "self_cpu_us": 890.4399999998777,
+        "total_cpu_us": 890.4399999998777
+      },
+      {
+        "name": "aten::cat",
+        "count": 744,
+        "self_cpu_us": 881.7979999998714,
+        "total_cpu_us": 881.7979999998714
+      },
+      {
+        "name": "aten::stack",
+        "count": 744,
+        "self_cpu_us": 877.3690000001535,
+        "total_cpu_us": 1897.8019999998824
+      },
+      {
+        "name": "aten::view",
+        "count": 1953,
+        "self_cpu_us": 774.5369999996427,
+        "total_cpu_us": 774.5369999996427
+      },
+      {
+        "name": "aten::unbind",
+        "count": 744,
+        "self_cpu_us": 641.4769999999763,
+        "total_cpu_us": 2162.0600000001955
+      },
+      {
+        "name": "aten::sigmoid_",
+        "count": 744,
+        "self_cpu_us": 606.5050000001244,
+        "total_cpu_us": 606.5050000001244
+      },
+      {
+        "name": "aten::type_as",
+        "count": 1519,
+        "self_cpu_us": 599.9860000005345,
+        "total_cpu_us": 923.9690000002479
+      },
+      {
+        "name": "aten::transpose_",
+        "count": 372,
+        "self_cpu_us": 585.8080000004106,
+        "total_cpu_us": 1023.2130000000526
+      },
+      {
+        "name": "aten::chunk",
+        "count": 372,
+        "self_cpu_us": 584.6979999995389,
+        "total_cpu_us": 3635.3659999997963
+      },
+      {
+        "name": "aten::mul_",
+        "count": 744,
+        "self_cpu_us": 494.86600000007445,
+        "total_cpu_us": 494.86600000007445
+      },
+      {
+        "name": "aten::fill_",
+        "count": 1519,
+        "self_cpu_us": 480.61200000018556,
+        "total_cpu_us": 480.61200000018556
+      },
+      {
+        "name": "aten::unsafe_chunk",
+        "count": 744,
+        "self_cpu_us": 441.9600000003116,
+        "total_cpu_us": 4217.212999999885
+      },
+      {
+        "name": "aten::as_strided_",
+        "count": 372,
+        "self_cpu_us": 437.404999999642,
+        "total_cpu_us": 437.404999999642
+      },
+      {
+        "name": "aten::sub",
+        "count": 372,
+        "self_cpu_us": 418.3719999997652,
+        "total_cpu_us": 418.3719999997652
+      },
+      {
+        "name": "aten::reshape",
+        "count": 1178,
+        "self_cpu_us": 417.7880000003447,
+        "total_cpu_us": 1047.2330000000827
+      },
+      {
+        "name": "aten::index_select",
+        "count": 31,
+        "self_cpu_us": 217.331000000051,
+        "total_cpu_us": 417.28600000004207
+      },
+      {
+        "name": "aten::result_type",
+        "count": 1519,
+        "self_cpu_us": 202.74600000005756,
+        "total_cpu_us": 202.74600000005756
+      },
+      {
+        "name": "aten::resolve_conj",
+        "count": 3038,
+        "self_cpu_us": 150.52999999926539,
+        "total_cpu_us": 150.52999999926539
+      },
+      {
+        "name": "aten::cudnn_is_acceptable",
+        "count": 372,
+        "self_cpu_us": 109.1020000000371,
+        "total_cpu_us": 109.1020000000371
+      },
+      {
+        "name": "aten::embedding",
+        "count": 31,
+        "self_cpu_us": 95.24100000001752,
+        "total_cpu_us": 639.8400000000166
+      },
+      {
+        "name": "aten::empty",
+        "count": 31,
+        "self_cpu_us": 39.39599999996534,
+        "total_cpu_us": 39.39599999996534
+      }
+    ],
+    "profile_scope": "Instrumented diagnostic; never used as benchmark latency."
+  },
+  "gqa": {
+    "variant": "original",
+    "checkpoint_sha256": "e784d51c9ad383943de47aebe9159610068635e2ee38d2a03fd5c788d8b48c18",
+    "source_sha256": {
+      "model.py": "d71f1aaa6808de951d82aca1bfdf3ec7f39f2c08ce99b238a570de1afd319ae2",
+      "train.py": "99add67c81274d46db70e5a072bb2da7e87c6448116a02935aea66f01b61238e"
+    },
+    "input_sha256": "b2b27472349d721ec5d1692dcfda817848379bacebcb4c09b21c3e565406d0f2",
+    "seed": 17,
+    "context": 1024,
+    "state_after_prefill": {
+      "total": {
+        "logical_bytes": 4718592,
+        "unique_storage_bytes": 4718592,
+        "tensor_count": 24,
+        "unique_storage_count": 24
+      },
+      "compact_diagnostic": {
+        "logical_bytes": 4718592,
+        "unique_storage_bytes": 4718592,
+        "tensor_count": 24,
+        "unique_storage_count": 24
+      },
+      "layers": [
+        {
+          "index": 0,
+          "kind": "Attention",
+          "logical_bytes": 393216,
+          "unique_storage_bytes": 393216,
+          "tensor_count": 2,
+          "unique_storage_count": 2,
+          "leaves": [
+            {
+              "path": "state[0]",
+              "shape": [
+                1,
+                2,
+                1024,
+                24
+              ],
+              "stride": [
+                49152,
+                24576,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 196608,
+              "backing_bytes": 196608
+            },
+            {
+              "path": "state[1]",
+              "shape": [
+                1,
+                2,
+                1024,
+                24
+              ],
+              "stride": [
+                49152,
+                24576,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 196608,
+              "backing_bytes": 196608
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "kind": "Attention",
+          "logical_bytes": 393216,
+          "unique_storage_bytes": 393216,
+          "tensor_count": 2,
+          "unique_storage_count": 2,
+          "leaves": [
+            {
+              "path": "state[0]",
+              "shape": [
+                1,
+                2,
+                1024,
+                24
+              ],
+              "stride": [
+                49152,
+                24576,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 196608,
+              "backing_bytes": 196608
+            },
+            {
+              "path": "state[1]",
+              "shape": [
+                1,
+                2,
+                1024,
+                24
+              ],
+              "stride": [
+                49152,
+                24576,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 196608,
+              "backing_bytes": 196608
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "kind": "Attention",
+          "logical_bytes": 393216,
+          "unique_storage_bytes": 393216,
+          "tensor_count": 2,
+          "unique_storage_count": 2,
+          "leaves": [
+            {
+              "path": "state[0]",
+              "shape": [
+                1,
+                2,
+                1024,
+                24
+              ],
+              "stride": [
+                49152,
+                24576,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 196608,
+              "backing_bytes": 196608
+            },
+            {
+              "path": "state[1]",
+              "shape": [
+                1,
+                2,
+                1024,
+                24
+              ],
+              "stride": [
+                49152,
+                24576,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 196608,
+              "backing_bytes": 196608
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "kind": "Attention",
+          "logical_bytes": 393216,
+          "unique_storage_bytes": 393216,
+          "tensor_count": 2,
+          "unique_storage_count": 2,
+          "leaves": [
+            {
+              "path": "state[0]",
+              "shape": [
+                1,
+                2,
+                1024,
+                24
+              ],
+              "stride": [
+                49152,
+                24576,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 196608,
+              "backing_bytes": 196608
+            },
+            {
+              "path": "state[1]",
+              "shape": [
+                1,
+                2,
+                1024,
+                24
+              ],
+              "stride": [
+                49152,
+                24576,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 196608,
+              "backing_bytes": 196608
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "kind": "Attention",
+          "logical_bytes": 393216,
+          "unique_storage_bytes": 393216,
+          "tensor_count": 2,
+          "unique_storage_count": 2,
+          "leaves": [
+            {
+              "path": "state[0]",
+              "shape": [
+                1,
+                2,
+                1024,
+                24
+              ],
+              "stride": [
+                49152,
+                24576,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 196608,
+              "backing_bytes": 196608
+            },
+            {
+              "path": "state[1]",
+              "shape": [
+                1,
+                2,
+                1024,
+                24
+              ],
+              "stride": [
+                49152,
+                24576,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 196608,
+              "backing_bytes": 196608
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "kind": "Attention",
+          "logical_bytes": 393216,
+          "unique_storage_bytes": 393216,
+          "tensor_count": 2,
+          "unique_storage_count": 2,
+          "leaves": [
+            {
+              "path": "state[0]",
+              "shape": [
+                1,
+                2,
+                1024,
+                24
+              ],
+              "stride": [
+                49152,
+                24576,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 196608,
+              "backing_bytes": 196608
+            },
+            {
+              "path": "state[1]",
+              "shape": [
+                1,
+                2,
+                1024,
+                24
+              ],
+              "stride": [
+                49152,
+                24576,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 196608,
+              "backing_bytes": 196608
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "kind": "Attention",
+          "logical_bytes": 393216,
+          "unique_storage_bytes": 393216,
+          "tensor_count": 2,
+          "unique_storage_count": 2,
+          "leaves": [
+            {
+              "path": "state[0]",
+              "shape": [
+                1,
+                2,
+                1024,
+                24
+              ],
+              "stride": [
+                49152,
+                24576,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 196608,
+              "backing_bytes": 196608
+            },
+            {
+              "path": "state[1]",
+              "shape": [
+                1,
+                2,
+                1024,
+                24
+              ],
+              "stride": [
+                49152,
+                24576,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 196608,
+              "backing_bytes": 196608
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "kind": "Attention",
+          "logical_bytes": 393216,
+          "unique_storage_bytes": 393216,
+          "tensor_count": 2,
+          "unique_storage_count": 2,
+          "leaves": [
+            {
+              "path": "state[0]",
+              "shape": [
+                1,
+                2,
+                1024,
+                24
+              ],
+              "stride": [
+                49152,
+                24576,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 196608,
+              "backing_bytes": 196608
+            },
+            {
+              "path": "state[1]",
+              "shape": [
+                1,
+                2,
+                1024,
+                24
+              ],
+              "stride": [
+                49152,
+                24576,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 196608,
+              "backing_bytes": 196608
+            }
+          ]
+        },
+        {
+          "index": 8,
+          "kind": "Attention",
+          "logical_bytes": 393216,
+          "unique_storage_bytes": 393216,
+          "tensor_count": 2,
+          "unique_storage_count": 2,
+          "leaves": [
+            {
+              "path": "state[0]",
+              "shape": [
+                1,
+                2,
+                1024,
+                24
+              ],
+              "stride": [
+                49152,
+                24576,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 196608,
+              "backing_bytes": 196608
+            },
+            {
+              "path": "state[1]",
+              "shape": [
+                1,
+                2,
+                1024,
+                24
+              ],
+              "stride": [
+                49152,
+                24576,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 196608,
+              "backing_bytes": 196608
+            }
+          ]
+        },
+        {
+          "index": 9,
+          "kind": "Attention",
+          "logical_bytes": 393216,
+          "unique_storage_bytes": 393216,
+          "tensor_count": 2,
+          "unique_storage_count": 2,
+          "leaves": [
+            {
+              "path": "state[0]",
+              "shape": [
+                1,
+                2,
+                1024,
+                24
+              ],
+              "stride": [
+                49152,
+                24576,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 196608,
+              "backing_bytes": 196608
+            },
+            {
+              "path": "state[1]",
+              "shape": [
+                1,
+                2,
+                1024,
+                24
+              ],
+              "stride": [
+                49152,
+                24576,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 196608,
+              "backing_bytes": 196608
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "kind": "Attention",
+          "logical_bytes": 393216,
+          "unique_storage_bytes": 393216,
+          "tensor_count": 2,
+          "unique_storage_count": 2,
+          "leaves": [
+            {
+              "path": "state[0]",
+              "shape": [
+                1,
+                2,
+                1024,
+                24
+              ],
+              "stride": [
+                49152,
+                24576,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 196608,
+              "backing_bytes": 196608
+            },
+            {
+              "path": "state[1]",
+              "shape": [
+                1,
+                2,
+                1024,
+                24
+              ],
+              "stride": [
+                49152,
+                24576,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 196608,
+              "backing_bytes": 196608
+            }
+          ]
+        },
+        {
+          "index": 11,
+          "kind": "Attention",
+          "logical_bytes": 393216,
+          "unique_storage_bytes": 393216,
+          "tensor_count": 2,
+          "unique_storage_count": 2,
+          "leaves": [
+            {
+              "path": "state[0]",
+              "shape": [
+                1,
+                2,
+                1024,
+                24
+              ],
+              "stride": [
+                49152,
+                24576,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 196608,
+              "backing_bytes": 196608
+            },
+            {
+              "path": "state[1]",
+              "shape": [
+                1,
+                2,
+                1024,
+                24
+              ],
+              "stride": [
+                49152,
+                24576,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 196608,
+              "backing_bytes": 196608
+            }
+          ]
+        }
+      ]
+    },
+    "state_after_one_decode": {
+      "total": {
+        "logical_bytes": 4723200,
+        "unique_storage_bytes": 4723200,
+        "tensor_count": 24,
+        "unique_storage_count": 24
+      },
+      "compact_diagnostic": {
+        "logical_bytes": 4723200,
+        "unique_storage_bytes": 4723200,
+        "tensor_count": 24,
+        "unique_storage_count": 24
+      },
+      "layers": [
+        {
+          "index": 0,
+          "kind": "Attention",
+          "logical_bytes": 393600,
+          "unique_storage_bytes": 393600,
+          "tensor_count": 2,
+          "unique_storage_count": 2,
+          "leaves": [
+            {
+              "path": "state[0]",
+              "shape": [
+                1,
+                2,
+                1025,
+                24
+              ],
+              "stride": [
+                49200,
+                24600,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 196800,
+              "backing_bytes": 196800
+            },
+            {
+              "path": "state[1]",
+              "shape": [
+                1,
+                2,
+                1025,
+                24
+              ],
+              "stride": [
+                49200,
+                24600,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 196800,
+              "backing_bytes": 196800
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "kind": "Attention",
+          "logical_bytes": 393600,
+          "unique_storage_bytes": 393600,
+          "tensor_count": 2,
+          "unique_storage_count": 2,
+          "leaves": [
+            {
+              "path": "state[0]",
+              "shape": [
+                1,
+                2,
+                1025,
+                24
+              ],
+              "stride": [
+                49200,
+                24600,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 196800,
+              "backing_bytes": 196800
+            },
+            {
+              "path": "state[1]",
+              "shape": [
+                1,
+                2,
+                1025,
+                24
+              ],
+              "stride": [
+                49200,
+                24600,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 196800,
+              "backing_bytes": 196800
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "kind": "Attention",
+          "logical_bytes": 393600,
+          "unique_storage_bytes": 393600,
+          "tensor_count": 2,
+          "unique_storage_count": 2,
+          "leaves": [
+            {
+              "path": "state[0]",
+              "shape": [
+                1,
+                2,
+                1025,
+                24
+              ],
+              "stride": [
+                49200,
+                24600,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 196800,
+              "backing_bytes": 196800
+            },
+            {
+              "path": "state[1]",
+              "shape": [
+                1,
+                2,
+                1025,
+                24
+              ],
+              "stride": [
+                49200,
+                24600,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 196800,
+              "backing_bytes": 196800
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "kind": "Attention",
+          "logical_bytes": 393600,
+          "unique_storage_bytes": 393600,
+          "tensor_count": 2,
+          "unique_storage_count": 2,
+          "leaves": [
+            {
+              "path": "state[0]",
+              "shape": [
+                1,
+                2,
+                1025,
+                24
+              ],
+              "stride": [
+                49200,
+                24600,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 196800,
+              "backing_bytes": 196800
+            },
+            {
+              "path": "state[1]",
+              "shape": [
+                1,
+                2,
+                1025,
+                24
+              ],
+              "stride": [
+                49200,
+                24600,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 196800,
+              "backing_bytes": 196800
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "kind": "Attention",
+          "logical_bytes": 393600,
+          "unique_storage_bytes": 393600,
+          "tensor_count": 2,
+          "unique_storage_count": 2,
+          "leaves": [
+            {
+              "path": "state[0]",
+              "shape": [
+                1,
+                2,
+                1025,
+                24
+              ],
+              "stride": [
+                49200,
+                24600,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 196800,
+              "backing_bytes": 196800
+            },
+            {
+              "path": "state[1]",
+              "shape": [
+                1,
+                2,
+                1025,
+                24
+              ],
+              "stride": [
+                49200,
+                24600,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 196800,
+              "backing_bytes": 196800
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "kind": "Attention",
+          "logical_bytes": 393600,
+          "unique_storage_bytes": 393600,
+          "tensor_count": 2,
+          "unique_storage_count": 2,
+          "leaves": [
+            {
+              "path": "state[0]",
+              "shape": [
+                1,
+                2,
+                1025,
+                24
+              ],
+              "stride": [
+                49200,
+                24600,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 196800,
+              "backing_bytes": 196800
+            },
+            {
+              "path": "state[1]",
+              "shape": [
+                1,
+                2,
+                1025,
+                24
+              ],
+              "stride": [
+                49200,
+                24600,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 196800,
+              "backing_bytes": 196800
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "kind": "Attention",
+          "logical_bytes": 393600,
+          "unique_storage_bytes": 393600,
+          "tensor_count": 2,
+          "unique_storage_count": 2,
+          "leaves": [
+            {
+              "path": "state[0]",
+              "shape": [
+                1,
+                2,
+                1025,
+                24
+              ],
+              "stride": [
+                49200,
+                24600,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 196800,
+              "backing_bytes": 196800
+            },
+            {
+              "path": "state[1]",
+              "shape": [
+                1,
+                2,
+                1025,
+                24
+              ],
+              "stride": [
+                49200,
+                24600,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 196800,
+              "backing_bytes": 196800
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "kind": "Attention",
+          "logical_bytes": 393600,
+          "unique_storage_bytes": 393600,
+          "tensor_count": 2,
+          "unique_storage_count": 2,
+          "leaves": [
+            {
+              "path": "state[0]",
+              "shape": [
+                1,
+                2,
+                1025,
+                24
+              ],
+              "stride": [
+                49200,
+                24600,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 196800,
+              "backing_bytes": 196800
+            },
+            {
+              "path": "state[1]",
+              "shape": [
+                1,
+                2,
+                1025,
+                24
+              ],
+              "stride": [
+                49200,
+                24600,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 196800,
+              "backing_bytes": 196800
+            }
+          ]
+        },
+        {
+          "index": 8,
+          "kind": "Attention",
+          "logical_bytes": 393600,
+          "unique_storage_bytes": 393600,
+          "tensor_count": 2,
+          "unique_storage_count": 2,
+          "leaves": [
+            {
+              "path": "state[0]",
+              "shape": [
+                1,
+                2,
+                1025,
+                24
+              ],
+              "stride": [
+                49200,
+                24600,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 196800,
+              "backing_bytes": 196800
+            },
+            {
+              "path": "state[1]",
+              "shape": [
+                1,
+                2,
+                1025,
+                24
+              ],
+              "stride": [
+                49200,
+                24600,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 196800,
+              "backing_bytes": 196800
+            }
+          ]
+        },
+        {
+          "index": 9,
+          "kind": "Attention",
+          "logical_bytes": 393600,
+          "unique_storage_bytes": 393600,
+          "tensor_count": 2,
+          "unique_storage_count": 2,
+          "leaves": [
+            {
+              "path": "state[0]",
+              "shape": [
+                1,
+                2,
+                1025,
+                24
+              ],
+              "stride": [
+                49200,
+                24600,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 196800,
+              "backing_bytes": 196800
+            },
+            {
+              "path": "state[1]",
+              "shape": [
+                1,
+                2,
+                1025,
+                24
+              ],
+              "stride": [
+                49200,
+                24600,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 196800,
+              "backing_bytes": 196800
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "kind": "Attention",
+          "logical_bytes": 393600,
+          "unique_storage_bytes": 393600,
+          "tensor_count": 2,
+          "unique_storage_count": 2,
+          "leaves": [
+            {
+              "path": "state[0]",
+              "shape": [
+                1,
+                2,
+                1025,
+                24
+              ],
+              "stride": [
+                49200,
+                24600,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 196800,
+              "backing_bytes": 196800
+            },
+            {
+              "path": "state[1]",
+              "shape": [
+                1,
+                2,
+                1025,
+                24
+              ],
+              "stride": [
+                49200,
+                24600,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 196800,
+              "backing_bytes": 196800
+            }
+          ]
+        },
+        {
+          "index": 11,
+          "kind": "Attention",
+          "logical_bytes": 393600,
+          "unique_storage_bytes": 393600,
+          "tensor_count": 2,
+          "unique_storage_count": 2,
+          "leaves": [
+            {
+              "path": "state[0]",
+              "shape": [
+                1,
+                2,
+                1025,
+                24
+              ],
+              "stride": [
+                49200,
+                24600,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 196800,
+              "backing_bytes": 196800
+            },
+            {
+              "path": "state[1]",
+              "shape": [
+                1,
+                2,
+                1025,
+                24
+              ],
+              "stride": [
+                49200,
+                24600,
+                24,
+                1
+              ],
+              "offset": 0,
+              "contiguous": true,
+              "logical_bytes": 196800,
+              "backing_bytes": 196800
+            }
+          ]
+        }
+      ]
+    },
+    "profile_decode_calls": 31,
+    "events": [
+      {
+        "name": "mixer::Attention",
+        "count": 372,
+        "self_cpu_us": 64112.958999997805,
+        "total_cpu_us": 168077.28699999995
+      },
+      {
+        "name": "aten::mm",
+        "count": 2263,
+        "self_cpu_us": 25692.10999999973,
+        "total_cpu_us": 25926.084999999744
+      },
+      {
+        "name": "aten::cat",
+        "count": 2604,
+        "self_cpu_us": 13801.300999998979,
+        "total_cpu_us": 17848.16599999928
+      },
+      {
+        "name": "aten::copy_",
+        "count": 2666,
+        "self_cpu_us": 12090.101999999586,
+        "total_cpu_us": 12090.101999999586
+      },
+      {
+        "name": "aten::_scaled_dot_product_flash_attention_for_cpu",
+        "count": 372,
+        "self_cpu_us": 11845.167000000198,
+        "total_cpu_us": 16061.338000000109
+      },
+      {
+        "name": "aten::as_strided",
+        "count": 15749,
+        "self_cpu_us": 7946.375999999053,
+        "total_cpu_us": 7946.375999999053
+      },
+      {
+        "name": "aten::mul",
+        "count": 5270,
+        "self_cpu_us": 6723.94099999943,
+        "total_cpu_us": 6723.94099999943
+      },
+      {
+        "name": "aten::arange",
+        "count": 2232,
+        "self_cpu_us": 4015.425000000503,
+        "total_cpu_us": 8498.23000000032
+      },
+      {
+        "name": "aten::transpose",
+        "count": 5983,
+        "self_cpu_us": 3522.880000000504,
+        "total_cpu_us": 5509.559999999761
+      },
+      {
+        "name": "aten::_fused_rms_norm",
+        "count": 775,
+        "self_cpu_us": 3366.596000000023,
+        "total_cpu_us": 24034.77499999985
+      },
+      {
+        "name": "aten::matmul",
+        "count": 2263,
+        "self_cpu_us": 3346.0630000004912,
+        "total_cpu_us": 32165.54000000078
+      },
+      {
+        "name": "aten::div_",
+        "count": 775,
+        "self_cpu_us": 2996.9090000007272,
+        "total_cpu_us": 6465.679000000434
+      },
+      {
+        "name": "aten::rms_norm",
+        "count": 775,
+        "self_cpu_us": 2846.531000000277,
+        "total_cpu_us": 26881.306000000124
+      },
+      {
+        "name": "aten::add_",
+        "count": 775,
+        "self_cpu_us": 2786.4959999997495,
+        "total_cpu_us": 4549.042999999721
+      },
+      {
+        "name": "aten::t",
+        "count": 2263,
+        "self_cpu_us": 2785.450000000564,
+        "total_cpu_us": 5653.05299999988
+      },
+      {
+        "name": "aten::_to_copy",
+        "count": 1922,
+        "self_cpu_us": 2487.6420000003964,
+        "total_cpu_us": 5778.173000000432
+      },
+      {
+        "name": "aten::add",
+        "count": 1488,
+        "self_cpu_us": 2479.9659999999667,
+        "total_cpu_us": 2479.9659999999667
+      },
+      {
+        "name": "aten::where",
+        "count": 744,
+        "self_cpu_us": 2341.9570000003637,
+        "total_cpu_us": 4613.509999999738
+      },
+      {
+        "name": "aten::view",
+        "count": 6417,
+        "self_cpu_us": 2286.6719999997067,
+        "total_cpu_us": 2286.6719999997067
+      },
+      {
+        "name": "aten::le",
+        "count": 372,
+        "self_cpu_us": 2267.9130000001087,
+        "total_cpu_us": 2267.9130000001087
+      },
+      {
+        "name": "aten::slice",
+        "count": 3752,
+        "self_cpu_us": 2228.6460000002758,
+        "total_cpu_us": 4808.2930000002725
+      },
+      {
+        "name": "aten::sub",
+        "count": 744,
+        "self_cpu_us": 2204.86200000011,
+        "total_cpu_us": 2204.86200000011
+      },
+      {
+        "name": "aten::sum",
+        "count": 775,
+        "self_cpu_us": 2186.8940000009347,
+        "total_cpu_us": 2489.5410000003426
+      },
+      {
+        "name": "aten::linear",
+        "count": 2263,
+        "self_cpu_us": 2186.881999999556,
+        "total_cpu_us": 40005.47500000021
+      },
+      {
+        "name": "aten::unsqueeze",
+        "count": 3348,
+        "self_cpu_us": 1980.4489999997222,
+        "total_cpu_us": 4501.25100000029
+      },
+      {
+        "name": "aten::narrow",
+        "count": 2263,
+        "self_cpu_us": 1854.3390000007093,
+        "total_cpu_us": 5390.148000000258
+      },
+      {
+        "name": "aten::scaled_dot_product_attention",
+        "count": 372,
+        "self_cpu_us": 1838.103999999761,
+        "total_cpu_us": 21075.58399999984
+      },
+      {
+        "name": "aten::pow",
+        "count": 775,
+        "self_cpu_us": 1832.137000000299,
+        "total_cpu_us": 2033.012000000107
+      },
+      {
+        "name": "aten::empty",
+        "count": 3379,
+        "self_cpu_us": 1790.4749999996595,
+        "total_cpu_us": 1790.4749999996595
+      },
+      {
+        "name": "aten::mean",
+        "count": 775,
+        "self_cpu_us": 1761.0059999995005,
+        "total_cpu_us": 10716.226000000277
+      },
+      {
+        "name": "aten::empty_like",
+        "count": 1116,
+        "self_cpu_us": 1754.5089999997329,
+        "total_cpu_us": 2708.362999999699
+      },
+      {
+        "name": "aten::empty_strided",
+        "count": 2294,
+        "self_cpu_us": 1569.2809999998788,
+        "total_cpu_us": 1569.2809999998788
+      },
+      {
+        "name": "aten::_unsafe_view",
+        "count": 2263,
+        "self_cpu_us": 1567.7560000000638,
+        "total_cpu_us": 1567.7560000000638
+      },
+      {
+        "name": "aten::repeat_interleave",
+        "count": 744,
+        "self_cpu_us": 1552.9040000003345,
+        "total_cpu_us": 17477.53900000039
+      },
+      {
+        "name": "aten::to",
+        "count": 5735,
+        "self_cpu_us": 1527.8839999994896,
+        "total_cpu_us": 7306.056999999922
+      },
+      {
+        "name": "aten::select",
+        "count": 1550,
+        "self_cpu_us": 1297.4950000009508,
+        "total_cpu_us": 1857.0660000005528
+      },
+      {
+        "name": "aten::silu",
+        "count": 372,
+        "self_cpu_us": 1069.670000000088,
+        "total_cpu_us": 1069.670000000088
+      },
+      {
+        "name": "aten::unflatten",
+        "count": 744,
+        "self_cpu_us": 978.810999999851,
+        "total_cpu_us": 1381.3150000000282
+      },
+      {
+        "name": "aten::cos",
+        "count": 372,
+        "self_cpu_us": 958.9509999998993,
+        "total_cpu_us": 958.9509999998993
+      },
+      {
+        "name": "aten::stack",
+        "count": 744,
+        "self_cpu_us": 871.8320000008854,
+        "total_cpu_us": 3395.3540000004614
+      },
+      {
+        "name": "aten::reshape",
+        "count": 2666,
+        "self_cpu_us": 822.556000000719,
+        "total_cpu_us": 1714.2910000004729
+      },
+      {
+        "name": "aten::clone",
+        "count": 744,
+        "self_cpu_us": 819.5420000002699,
+        "total_cpu_us": 11967.733999999682
+      },
+      {
+        "name": "aten::rsqrt",
+        "count": 775,
+        "self_cpu_us": 814.3799999995225,
+        "total_cpu_us": 814.3799999995225
+      },
+      {
+        "name": "aten::expand",
+        "count": 1116,
+        "self_cpu_us": 782.3200000006264,
+        "total_cpu_us": 1081.9960000002552
+      },
+      {
+        "name": "aten::flatten",
+        "count": 1488,
+        "self_cpu_us": 726.116000000684,
+        "total_cpu_us": 1319.7990000004656
+      },
+      {
+        "name": "aten::split",
+        "count": 373,
+        "self_cpu_us": 720.4029999999534,
+        "total_cpu_us": 2063.6859999999106
+      },
+      {
+        "name": "aten::alias",
+        "count": 1860,
+        "self_cpu_us": 695.7029999999363,
+        "total_cpu_us": 695.7029999999363
+      },
+      {
+        "name": "aten::resize_",
+        "count": 1116,
+        "self_cpu_us": 692.9410000000507,
+        "total_cpu_us": 692.9410000000507
+      },
+      {
+        "name": "aten::sin",
+        "count": 372,
+        "self_cpu_us": 664.8539999998449,
+        "total_cpu_us": 664.8539999998449
+      },
+      {
+        "name": "aten::unbind",
+        "count": 744,
+        "self_cpu_us": 650.9199999998231,
+        "total_cpu_us": 2303.6130000003914
+      },
+      {
+        "name": "aten::type_as",
+        "count": 775,
+        "self_cpu_us": 614.7250000001025,
+        "total_cpu_us": 801.651000000046
+      },
+      {
+        "name": "aten::scalar_tensor",
+        "count": 744,
+        "self_cpu_us": 574.8119999996378,
+        "total_cpu_us": 574.8119999996378
+      },
+      {
+        "name": "aten::chunk",
+        "count": 372,
+        "self_cpu_us": 461.4780000002256,
+        "total_cpu_us": 2464.7150000001366
+      },
+      {
+        "name": "aten::fill_",
+        "count": 775,
+        "self_cpu_us": 302.646999999408,
+        "total_cpu_us": 302.646999999408
+      },
+      {
+        "name": "aten::index_select",
+        "count": 31,
+        "self_cpu_us": 248.63200000005767,
+        "total_cpu_us": 479.3440000000473
+      },
+      {
+        "name": "aten::resolve_conj",
+        "count": 4526,
+        "self_cpu_us": 233.97500000001327,
+        "total_cpu_us": 233.97500000001327
+      },
+      {
+        "name": "aten::result_type",
+        "count": 775,
+        "self_cpu_us": 164.62099999982024,
+        "total_cpu_us": 164.62099999982024
+      },
+      {
+        "name": "aten::embedding",
+        "count": 31,
+        "self_cpu_us": 141.2099999998504,
+        "total_cpu_us": 815.9879999999641
+      }
+    ],
+    "profile_scope": "Instrumented diagnostic; never used as benchmark latency."
+  }
+}
