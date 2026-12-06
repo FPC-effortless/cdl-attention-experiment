@@ -1,0 +1,266 @@
+{
+  "runtime": {
+    "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "pytorch": "2.11.0+cu130",
+    "cuda": "13.0",
+    "math_precision": "high",
+    "precision": "FP32 tensors, CUDA matmul high; no autocast"
+  },
+  "pairs": {
+    "cog-512": {
+      "samples_s": [
+        0.43758386,
+        0.408294597,
+        0.433432337,
+        0.523774212,
+        0.40865232,
+        0.434276311,
+        0.399738298,
+        0.413383737,
+        0.426789097
+      ],
+      "peak_bytes": 2859700224,
+      "ops": {
+        "aten::mul": [
+          9584,
+          18917.61,
+          911884289
+        ],
+        "aten::add": [
+          2646,
+          4513.456,
+          295542785
+        ],
+        "aten::copy_": [
+          8794,
+          14738.05,
+          0
+        ],
+        "aten::cat": [
+          2452,
+          5971.86,
+          0
+        ],
+        "aten::slice_backward": [
+          8132,
+          0.0,
+          0
+        ],
+        "aten::bmm": [
+          3600,
+          8855.868,
+          1516240896
+        ],
+        "aten::linalg_solve_triangular": [
+          384,
+          3373.412,
+          0
+        ],
+        "aten::mm": [
+          282,
+          5292.989,
+          278487105536
+        ],
+        "aten::addmm": [
+          138,
+          2638.193,
+          137733603328
+        ]
+      }
+    },
+    "cog-768": {
+      "samples_s": [
+        0.759110087,
+        0.811489891,
+        0.803970693,
+        0.801156214,
+        0.761075824,
+        0.808291666,
+        0.785919142,
+        0.760495689,
+        0.808103495
+      ],
+      "peak_bytes": 4196771328,
+      "ops": {
+        "aten::mul": [
+          14192,
+          28095.618,
+          1369202689
+        ],
+        "aten::add": [
+          3894,
+          6723.993,
+          444653569
+        ],
+        "aten::copy_": [
+          13114,
+          21956.792,
+          0
+        ],
+        "aten::cat": [
+          3604,
+          8889.098,
+          0
+        ],
+        "aten::slice_backward": [
+          12164,
+          0.0,
+          0
+        ],
+        "aten::bmm": [
+          5424,
+          13352.406,
+          2283798528
+        ],
+        "aten::linalg_solve_triangular": [
+          576,
+          5072.36,
+          0
+        ],
+        "aten::mm": [
+          282,
+          6769.202,
+          417730658304
+        ],
+        "aten::addmm": [
+          138,
+          3182.39,
+          206600404992
+        ]
+      }
+    },
+    "attention-512": {
+      "samples_s": [
+        0.017966221,
+        0.018523989,
+        0.022343013,
+        0.017570754,
+        0.01749851,
+        0.016793076,
+        0.017859218,
+        0.017432613,
+        0.017879417
+      ],
+      "peak_bytes": 1475479552,
+      "ops": {
+        "aten::mul": [
+          224,
+          966.433,
+          170678273
+        ],
+        "aten::add": [
+          52,
+          212.304,
+          58687489
+        ],
+        "aten::copy_": [
+          46,
+          238.472,
+          0
+        ],
+        "aten::cat": [
+          64,
+          600.718,
+          0
+        ],
+        "aten::slice_backward": [
+          8,
+          0.0,
+          0
+        ],
+        "aten::mm": [
+          134,
+          4763.524,
+          336976674816
+        ],
+        "aten::addmm": [
+          30,
+          1276.039,
+          80009494528
+        ],
+        "aten::_efficient_attention_forward": [
+          12,
+          843.629,
+          0
+        ],
+        "aten::_efficient_attention_backward": [
+          12,
+          2889.037,
+          0
+        ]
+      }
+    },
+    "attention-768": {
+      "samples_s": [
+        0.022640587,
+        0.022672907,
+        0.022736992,
+        0.022749738,
+        0.022514769,
+        0.02262294,
+        0.02267003,
+        0.022735582,
+        0.022557422
+      ],
+      "peak_bytes": 2109499392,
+      "ops": {
+        "aten::mul": [
+          224,
+          1262.805,
+          256017409
+        ],
+        "aten::add": [
+          52,
+          307.342,
+          87982081
+        ],
+        "aten::copy_": [
+          46,
+          306.799,
+          0
+        ],
+        "aten::cat": [
+          64,
+          799.831,
+          0
+        ],
+        "aten::slice_backward": [
+          8,
+          0.0,
+          0
+        ],
+        "aten::mm": [
+          134,
+          6494.297,
+          505465012224
+        ],
+        "aten::addmm": [
+          30,
+          1599.721,
+          120014241792
+        ],
+        "aten::_efficient_attention_forward": [
+          12,
+          1627.398,
+          0
+        ],
+        "aten::_efficient_attention_backward": [
+          12,
+          5402.936,
+          0
+        ]
+      }
+    }
+  },
+  "full_archive_sha256_reported_by_notebook": "aea5e8e45c7bbff603d84bccc967b97c77c10082f8ce1aa99422ad42a0f7e7c7",
+  "raw_archive_export_status": "Full operator CSVs produced in MoLab; browser download timed out. This is the rendered compact receipt only.",
+  "columns_for_ops": [
+    "operator_calls",
+    "operator_self_device_microseconds",
+    "profiler_counted_flops"
+  ],
+  "n_warmup_per_condition": 4,
+  "n_timed_per_condition": 9,
+  "additional_traced_steps_per_condition": 1,
+  "persistent_optimizer_updates": 0
+}
