@@ -1,5 +1,5 @@
 import unittest
-from build import normalize, keys, partition, digest, norm
+from build import normalize, keys, partition, digest, norm, reserved_keys
 
 def m(r,c): return {'role':r,'content':c}
 class Tests(unittest.TestCase):
@@ -25,4 +25,17 @@ class Tests(unittest.TestCase):
         p=normalize({'question':'Q','answer':'A'},'gsm8k'); self.assertEqual(p['messages'][-1]['content'],'A')
     def test_reject_empty_chat(self):
         with self.assertRaises(ValueError): normalize({'messages':[m('user','Q'),m('assistant','')]},'chat')
+    def test_protect_unanswered_chat(self):
+        row={'messages':[m('user','Protected question')]}
+        with self.assertRaises(ValueError): normalize(row,'chat')
+        self.assertEqual(reserved_keys(row,'chat'),[digest('protected question')])
+    def test_protect_multiturn_chat(self):
+        row={'messages':[m('user','First'),m('assistant','Response'),m('user','Second')]}
+        self.assertEqual(set(reserved_keys(row,'chat')),{digest('first'),digest('second')})
+    def test_protect_missing_prompt_fails_closed(self):
+        with self.assertRaises(ValueError): reserved_keys({'messages':[m('assistant','Answer')]},'chat')
+        with self.assertRaises(ValueError): reserved_keys({'messages':[m('user',' ')]},'chat')
+    def test_protect_question_without_answer(self):
+        self.assertEqual(reserved_keys({'question':'Math question'},'gsm8k'),[digest('math question')])
+        self.assertEqual(set(reserved_keys({'question':'Q','choices':['a','b']},'mmlu')),{digest('q'),digest(norm('Q\nA. a\nB. b'))})
 if __name__=='__main__': unittest.main()
