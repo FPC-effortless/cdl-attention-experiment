@@ -1,0 +1,51 @@
+name: COG geometric fusion CPU reproducibility
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'research/cog-geo-fusion/**'
+      - '.github/workflows/cog-geo-fusion-cpu.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install CPU dependencies
+        run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install 'numpy>=1.26' 'datasets>=3.0'
+      - name: Verify archived inputs and replay full-model CPU audits
+        shell: bash
+        working-directory: research/cog-geo-fusion
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS.txt
+          mkdir -p replay
+          python -m pip freeze > replay/environment.txt
+          git rev-parse HEAD > replay/source_commit.txt
+          lscpu > replay/cpu.txt
+          (cd cog-geo-001 && python -m unittest discover -v) 2>&1 | tee replay/geometry.log
+          (cd cog_geo_fusion_001 && python -m unittest discover -v) 2>&1 | tee replay/fusion_fixture.log
+          (cd cog_geo_fusion_002 && python full_audit.py) 2>&1 | tee replay/native_audit.log
+          cp cog_geo_fusion_002/audit_results.json replay/native_audit.json
+          (cd cog_geo_fusion_002 && python sweep.py) 2>&1 | tee replay/interval_sweep.log
+          cp cog_geo_fusion_002/sweep_results.json replay/interval_sweep.json
+          python cog_fusion_value_audit/benchmark.py 2>&1 | tee replay/value_audit.log
+          cp cog_fusion_value_audit/results.json replay/value_audit.json
+      - name: Preserve replay logs and receipts, even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cog-geo-fusion-cpu-${{ github.run_id }}
+          path: research/cog-geo-fusion/replay/
+          retention-days: 90
+          if-no-files-found: warn
