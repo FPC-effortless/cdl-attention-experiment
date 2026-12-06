@@ -1,0 +1,52 @@
+name: COG Mirage Walsh real WikiText screening
+on:
+  push:
+    branches: [research/cog-mirage-walsh-001]
+    paths:
+      - '.github/workflows/cog-mirage-walsh-001.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pin-data:
+    runs-on: ubuntu-latest
+    outputs:
+      revision: ${{ steps.pin.outputs.revision }}
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install huggingface_hub==0.34.4
+      - id: pin
+        run: python -c "from huggingface_hub import HfApi; print('revision='+HfApi().dataset_info('Salesforce/wikitext').sha)" >> "$GITHUB_OUTPUT"
+  train:
+    needs: pin-data
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        mode: [native, walsh, band, dense_small, transformer]
+        seed: [17, 29, 43]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install numpy==1.26.4 pyarrow==19.0.1 pandas==2.2.3 datasets==3.6.0 huggingface_hub==0.34.4
+      - name: Train on real text
+        env:
+          OMP_NUM_THREADS: '2'
+          MKL_NUM_THREADS: '2'
+        run: |
+          python research/cog-mirage-walsh-001/train.py --device cpu --mode ${{ matrix.mode }} --seed ${{ matrix.seed }} --steps 1024 --seq 512 --batch 4 --eval-every 512 --revision ${{ needs.pin-data.outputs.revision }} --out runs/${{ matrix.mode }}-${{ matrix.seed }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cog-mirage-walsh-${{ matrix.mode }}-${{ matrix.seed }}
+          path: runs/
+          retention-days: 90
+          if-no-files-found: warn
