@@ -66,17 +66,8 @@ def set_mix(model, value):
             raise ValueError("Slot patch not installed")
         layer.slot_mix = float(value)
 
-def compact_carry(state):
-    """Detach backing storage from scan views, preserving values and autograd."""
-    layers, last = state
-    def own(t):
-        if (t.storage_offset() != 0 or
-                t.untyped_storage().nbytes() != t.numel() * t.element_size()):
-            return t.contiguous().clone()
-        return t
-    return ([(own(recurrent), own(memory)) for recurrent, memory in layers], own(last))
-
 def stream(model, x, state=None):
-    """Use this same entry point for both native COG arms."""
+    """Use the existing Sparse 002 compaction for both native COG arms."""
+    from state_compaction import compact_state
     logits, state = model(x, state=state, carry=True)
-    return logits, compact_carry(state)
+    return logits, compact_state(state)
