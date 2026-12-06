@@ -22,6 +22,7 @@ def grid(device,dtype):
 class DenseSight(PyramidSight):
     def __init__(self,mode):
         super().__init__(mode,'pyramid')
+        with torch.no_grad():self.cls.bias[:20].fill_(-4.59511985013459);self.cls.bias[20].zero_()
     def readout(self,x,pos):
         if x.shape[1]!=720:raise ValueError('SIGHT-005 expects 192px input')
         raw=self.box(x)
@@ -78,6 +79,23 @@ def evaluate(m,loader,dev,out):
             records.append({'id':id,'gt':t[i].tolist(),'pred':pred})
     out.write_text(json.dumps(records));return train.score(records)
 
+@torch.inference_mode()
+def bench(m,loader,dev):
+    import time,numpy as np
+    base=original_bench(m,loader,dev);elapsed=[]
+    for i,(x,_,_) in enumerate(loader):
+        if i>=51:break
+        x=x[:1].to(dev);train.sync(dev);t=time.perf_counter()
+        l,b=m(x);s,c=(l[0,:,:20].sigmoid()*l[0,:,20:].sigmoid()).sqrt().max(-1)
+        keep=batched_nms(b[0],s,c,.5)[:64]
+        result=torch.cat([c[keep,None],s[keep,None],b[0,keep]],-1)
+        train.sync(dev)
+        if i:elapsed.append((time.perf_counter()-t)*1000)
+    base['tensor_to_detections_ms_median']=float(np.median(elapsed))
+    base['tensor_to_detections_ms_samples']=elapsed
+    return base
+original_bench=train.bench
+
 def train_assignment_audit(root):
     ds=train.Data(root,'train',192);pos,step=grid(torch.device('cpu'),torch.float32)
     covered=total=assigned=0;size_counts=torch.zeros(3,dtype=torch.long);size_covered=size_counts.clone()
@@ -99,7 +117,7 @@ def main():
     if a.size!=192:raise ValueError('fixed 192px geometry')
     a.root.mkdir(parents=True,exist_ok=True);torch.set_num_threads(2)
     stats=train_assignment_audit(a.root);print(json.dumps({'training_assignment':stats}),flush=True)
-    train.Sight=DenseSight;train.loss=loss;train.evaluate=evaluate
+    train.Sight=DenseSight;train.loss=loss;train.evaluate=evaluate;train.bench=bench
     train.main()
     (a.out/'assignment.json').write_text(json.dumps(stats,indent=2))
 if __name__=='__main__':main()
