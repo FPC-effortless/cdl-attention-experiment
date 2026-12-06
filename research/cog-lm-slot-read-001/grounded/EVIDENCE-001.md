@@ -11,3 +11,18 @@ Does the original context improve native COG continuation relative to a same-len
 
 ## Scoring and interpretation
 Report exact span generation with a following word boundary, and separately mean bits per target byte from teacher-forced scoring. Count pairs gained and lost when genuine context is supplied. Report the paired change by model and paired between-model contrast; resample by article for descriptive intervals, not across training seeds. The unrelated replacement changes the topic, not just the target fact, so a positive result establishes earlier-context sensitivity on natural continuation, not unambiguous fact revision or robust long-context binding. If attention also fails to use earlier evidence, this panel cannot qualify a COG-specific memory deficit. No architecture change on lowered prediction loss alone.
+
+## Completed CUDA replay
+The exact trained checkpoints were recovered from MoLab and their full snapshot hashes matched both original receipts. The evaluator completed all 876 model–case–condition combinations on the RTX PRO 6000. Its summary was independently recalculated from per-case receipts.
+
+| Context | COG bits/target byte | Matched attention bits/target byte | Exact greedy span, COG / attention |
+| --- | ---: | ---: | ---: |
+| Full genuine passage | 2.78818 | 2.78001 | 0/146 / 0/146 |
+| Same-length unrelated early prefix | 2.81157 | 2.83133 | 0/146 / 0/146 |
+| Last 64 bytes only | 2.79426 | 2.81712 | 0/146 / 0/146 |
+
+The genuine-context gain over the unrelated control was **0.02339 bits/byte** for COG and **0.05132** for attention. With the last-64-byte comparison, the gains were **0.00608** and **0.03711**, respectively. The descriptive paired 95% article-bootstrap interval for attention's extra gain was [0.00875, 0.04819] versus the unrelated prefix and [0.01214, 0.05085] versus the local baseline (10,000 draws, seed 9833; all cases of an article resampled together, case-weighted means). COG's gain over local alone was not clear at this resolution (interval [-0.00083, 0.01314]). These intervals describe the panel from one trained pair; they do not estimate uncertainty across training runs.
+
+**Decision:** Native COG does show some prediction sensitivity to earlier context, but matched attention uses that context more strongly on this panel. Neither produced the complete target span in greedy generation. This is not a valid positive generation control for declaring COG broken, and it does not establish fact binding, correction, or coherence. Retain both checkpoints without architecture changes. Qualify the evaluation first with an independently capable positive control on authentic passages, then test precise evidence changes against a matched, generation-capable pair instead of adding another memory module on this evidence.
+
+Raw receipts and inference-only weight exports were preserved separately under owner control. Receipt archive SHA-256: `2d1b8cc2766698307583a962a2018c13a043a772286e8d69dfda62b31980df42`.
