@@ -1,0 +1,137 @@
+{
+  "scope": "Source-addressed real COCO caption calibration corpus. Image archives are distributed upstream.",
+  "source_annotations": {
+    "sha256": "113a836d90195ee1f884e704da6304dfaaecff1f023f49b6ca93c4aaae470268",
+    "url": "https://s3.amazonaws.com/images.cocodataset.org/annotations/annotations_trainval2017.zip"
+  },
+  "archives": {
+    "train2017": {
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/zips/train2017.zip",
+      "bytes": 19336861798,
+      "etag": "\"62ff7d7fbcc7e0c0604cbb0f9047ce77-2306\"",
+      "images": 80000,
+      "scan_complete": false,
+      "reason": "Network policy interrupted the source transfer; committed records only. Whole train archive SHA-256 unavailable."
+    },
+    "val2017": {
+      "url": "https://s3.amazonaws.com/images.cocodataset.org/zips/val2017.zip",
+      "etag": "\"d366be60d3dc737327160d62453e3973-98\"",
+      "bytes": 815585330,
+      "sha256": "4f7e2ccb2866ec5041993c9cf2a952bbed69647b115d0f74da7ce8f4bef82f05",
+      "images": 5000
+    }
+  },
+  "karpathy_sources": {
+    "val": {
+      "sha256": "51f6dcf544cc0d3bd7086b1cd5aa3dcc9a26fcc718e623099027a902da06a848",
+      "url": "https://storage.googleapis.com/sfr-vision-language-research/datasets/coco_karpathy_val.json"
+    },
+    "test": {
+      "sha256": "5b202a235ee2a4e13f82b984ef9293b8e2d34f9b1f92147bf8340580f20faf15",
+      "url": "https://storage.googleapis.com/sfr-vision-language-research/datasets/coco_karpathy_test.json"
+    }
+  },
+  "official_train_caption_rows": 591753,
+  "protected_counts": {
+    "official_val_ids": 5000,
+    "karpathy_val_ids": 5000,
+    "karpathy_val_ids_in_official_train": 4392,
+    "karpathy_test_ids": 5000,
+    "karpathy_test_ids_in_official_train": 4407,
+    "train2017_unscanned_images": 38287,
+    "train2017_protected_ids_without_pixel_check": 2874,
+    "val2017_unscanned_images": 0,
+    "val2017_protected_ids_without_pixel_check": 0
+  },
+  "excluded": {
+    "protected_id_images": 5928,
+    "empty_or_exact_repeat_caption_rows_on_retained_images": 85,
+    "duplicate_pixel_images": 9,
+    "protected_pixel_alias_images": 1
+  },
+  "splits": {
+    "train": {
+      "caption_rows": 366737,
+      "caption_utf8_bytes": 19247977,
+      "unique_images": 73323,
+      "encoded_image_bytes": 11982242695,
+      "manifest_sha256": "7e8def1c908c565272b1313404317d444c4dcf93a7198add4a59cbca94cf55ca",
+      "compressed_sha256": "88439622ceab74dd68e7d89d72dbbed50b1cf4557a0b88ddf828c1ee2d09b6a4",
+      "images_by_license": {
+        "3": 19907,
+        "1": 20410,
+        "4": 12078,
+        "6": 3612,
+        "2": 10223,
+        "5": 6793,
+        "7": 300
+      }
+    },
+    "dev": {
+      "caption_rows": 3696,
+      "caption_utf8_bytes": 194839,
+      "unique_images": 739,
+      "encoded_image_bytes": 118461996,
+      "manifest_sha256": "23903d12a2f248693049b220dabd1a783267c8a729d16a2f726d6bf5d4c4581b",
+      "compressed_sha256": "e7117a57b1ea01945d888415da60830077d3813f31d19fa76c5f6bbbbd786cf0",
+      "images_by_license": {
+        "4": 128,
+        "5": 65,
+        "1": 198,
+        "3": 192,
+        "6": 38,
+        "2": 112,
+        "7": 6
+      }
+    }
+  },
+  "licenses": {
+    "1": {
+      "url": "http://creativecommons.org/licenses/by-nc-sa/2.0/",
+      "id": 1,
+      "name": "Attribution-NonCommercial-ShareAlike License"
+    },
+    "2": {
+      "url": "http://creativecommons.org/licenses/by-nc/2.0/",
+      "id": 2,
+      "name": "Attribution-NonCommercial License"
+    },
+    "3": {
+      "url": "http://creativecommons.org/licenses/by-nc-nd/2.0/",
+      "id": 3,
+      "name": "Attribution-NonCommercial-NoDerivs License"
+    },
+    "4": {
+      "url": "http://creativecommons.org/licenses/by/2.0/",
+      "id": 4,
+      "name": "Attribution License"
+    },
+    "5": {
+      "url": "http://creativecommons.org/licenses/by-sa/2.0/",
+      "id": 5,
+      "name": "Attribution-ShareAlike License"
+    },
+    "6": {
+      "url": "http://creativecommons.org/licenses/by-nd/2.0/",
+      "id": 6,
+      "name": "Attribution-NoDerivs License"
+    },
+    "7": {
+      "url": "http://flickr.com/commons/usage/",
+      "id": 7,
+      "name": "No known copyright restrictions"
+    },
+    "8": {
+      "url": "http://www.usa.gov/copyright.shtml",
+      "id": 8,
+      "name": "United States Government Work"
+    }
+  },
+  "split_rule": "After exclusions, sort by numeric image ID, retain first exact RGB pixel identity, assign dev if first 64 bits of dimension-prefixed RGB SHA-256 modulo 100 equal zero.",
+  "limits": [
+    "No approximate visual deduplication or cross-benchmark review beyond named COCO splits.",
+    "Image license fields preserve source metadata. Usage rights and planned deployment require separate review.",
+    "All captions of one image share a split. Caption-row counts exceed independent visual examples.",
+    "This corpus supports real-data calibration. No training-budget adequacy or foundation pretraining claim."
+  ]
+}
