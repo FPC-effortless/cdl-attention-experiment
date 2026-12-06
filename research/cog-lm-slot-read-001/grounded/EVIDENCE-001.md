@@ -1,0 +1,13 @@
+# COG-LM-EVIDENCE-001: frozen native language continuation
+
+## Question
+Does the original context improve native COG continuation relative to a same-length unrelated prefix and a 64-byte local baseline? Run the same test on the matched attention checkpoint. No new training, changes to COG, separate reader, question prompt, supplied record address, or answer injection during free generation.
+
+## Frozen inputs
+- [Evaluator at f45d5a6](https://github.com/FPC-effortless/cdl-attention-experiment/blob/f45d5a63be4a194d13efa1d32d70c9667edcc4fe/research/cog-lm-slot-read-001/grounded/native_evidence.py) (SHA-256 49bf86ca935cc9c53485e8a5421861a8c3076135f5a524646fa5b329e623305e).
+- [Final matched CUDA training receipts and report](FOUNDATION-FINAL.md); exact optimizer snapshots are digest-pinned by the evaluator. For owner-held inference exports, the state dictionary is unchanged but its serialized container and digest differ because the optimizer was removed.
+- SQuAD 1.1 official development file (SHA-256 95aa6a52d5d6a735563366753ca50492a658031da74f301ac5238b03966972c9). Extract genuine article text, not question-answer formatting or generated passages. A target is a naturally repeated, annotated span of 5–24 ASCII bytes, absent from the final 64 bytes of the prefix but present earlier in that same paragraph. Deterministic selection with at most one target per paragraph and four per article yielded 146 cases from 47 articles. Ordered case-ID hash: 4b5f068e47736af0028ffaabf3f5e970ce1e17243775e79756e1dbc5545377ab. No claim of deduplication against WikiText pretraining.
+- Full original prefix versus a byte-length-matched unrelated prefix from a different article, both with exactly the same final 64 bytes. A separate local-only condition uses just those 64 bytes. Original prefixes are 128–511 bytes; target text is never given in autoregressive mode.
+
+## Scoring and interpretation
+Report exact span generation with a following word boundary, and separately mean bits per target byte from teacher-forced scoring. Count pairs gained and lost when genuine context is supplied. Report the paired change by model and paired between-model contrast; resample by article for descriptive intervals, not across training seeds. The unrelated replacement changes the topic, not just the target fact, so a positive result establishes earlier-context sensitivity on natural continuation, not unambiguous fact revision or robust long-context binding. If attention also fails to use earlier evidence, this panel cannot qualify a COG-specific memory deficit. No architecture change on lowered prediction loss alone.
