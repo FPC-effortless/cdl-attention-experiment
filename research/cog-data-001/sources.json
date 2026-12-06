@@ -1,0 +1,149 @@
+{
+  "version": "0.1-proposed",
+  "seed": 17,
+  "vocab_size": 8192,
+  "sources": [
+    {
+      "id": "climbmix",
+      "repo": "karpathy/climbmix-400b-shuffle",
+      "kind": "text",
+      "stage": "pretrain",
+      "tokens": 160000000,
+      "license": "MIT dataset label; underlying rights review"
+    },
+    {
+      "id": "fineweb",
+      "repo": "karpathy/fineweb-edu-100b-shuffle",
+      "kind": "text",
+      "stage": "pretrain",
+      "tokens": 80000000,
+      "license": "ODC-BY; underlying rights review"
+    },
+    {
+      "id": "openwebtext",
+      "repo": "Skylion007/openwebtext",
+      "kind": "text",
+      "stage": "pretrain",
+      "tokens": 48000000,
+      "license": "CC0 dataset label; underlying rights review"
+    },
+    {
+      "id": "minimind_pre",
+      "repo": "jingyaogong/minimind_dataset",
+      "file": "pretrain_t2t_mini.jsonl",
+      "kind": "text",
+      "stage": "pretrain",
+      "tokens": 32000000,
+      "license": "mixed Apache-2.0 / CC-BY-NC-2.0; research only pending review"
+    },
+    {
+      "id": "climbmix_long",
+      "repo": "karpathy/climbmix-400b-shuffle",
+      "kind": "text",
+      "stage": "midtrain",
+      "tokens": 24000000,
+      "min_tokens": 2048,
+      "license": "MIT dataset label; underlying rights review"
+    },
+    {
+      "id": "fineweb_long",
+      "repo": "karpathy/fineweb-edu-100b-shuffle",
+      "kind": "text",
+      "stage": "midtrain",
+      "tokens": 8000000,
+      "min_tokens": 2048,
+      "license": "ODC-BY; underlying rights review"
+    },
+    {
+      "id": "smoltalk",
+      "repo": "HuggingFaceTB/smol-smoltalk",
+      "kind": "chat",
+      "stage": "sft",
+      "rows": 30000,
+      "license": "mixed upstream; includes synthetic teacher data"
+    },
+    {
+      "id": "minimind_sft",
+      "repo": "jingyaogong/minimind_dataset",
+      "file": "sft_t2t_mini.jsonl",
+      "kind": "chat",
+      "stage": "sft",
+      "rows": 10000,
+      "license": "mixed Apache-2.0 / CC-BY-NC-2.0; research only pending review"
+    },
+    {
+      "id": "mmlu",
+      "repo": "cais/mmlu",
+      "config": "all",
+      "split": "auxiliary_train",
+      "kind": "mmlu",
+      "stage": "sft",
+      "rows": 10000,
+      "license": "review upstream terms"
+    },
+    {
+      "id": "gsm8k",
+      "repo": "openai/gsm8k",
+      "config": "main",
+      "kind": "gsm8k",
+      "stage": "sft",
+      "rows": 5000,
+      "license": "review upstream terms"
+    },
+    {
+      "id": "minimind_dpo",
+      "repo": "jingyaogong/minimind_dataset",
+      "file": "dpo.jsonl",
+      "kind": "preference",
+      "stage": "preference",
+      "rows": 5000,
+      "license": "mixed; research only pending review"
+    },
+    {
+      "id": "minimind_rlaif",
+      "repo": "jingyaogong/minimind_dataset",
+      "file": "rlaif.jsonl",
+      "kind": "rollout",
+      "stage": "rlaif",
+      "rows": 2000,
+      "license": "mixed; research only pending review"
+    },
+    {
+      "id": "minimind_agent",
+      "repo": "jingyaogong/minimind_dataset",
+      "file": "agent_rl.jsonl",
+      "kind": "rollout",
+      "stage": "agent_rl",
+      "rows": 2000,
+      "license": "mixed; research only pending review"
+    },
+    {
+      "id": "minimind_math",
+      "repo": "jingyaogong/minimind_dataset",
+      "file": "agent_rl_math.jsonl",
+      "kind": "rollout",
+      "stage": "agent_rl",
+      "rows": 2000,
+      "license": "mixed; research only pending review"
+    }
+  ],
+  "reserved": [
+    {
+      "repo": "cais/mmlu",
+      "config": "all",
+      "split": "test",
+      "kind": "mmlu"
+    },
+    {
+      "repo": "openai/gsm8k",
+      "config": "main",
+      "split": "test",
+      "kind": "gsm8k"
+    },
+    {
+      "repo": "HuggingFaceTB/smol-smoltalk",
+      "split": "test",
+      "kind": "chat"
+    }
+  ]
+}

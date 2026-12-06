@@ -1,0 +1,57 @@
+name: COG-DATA-001 validation
+on:
+  push:
+    branches: ['research/cog-data-001']
+    paths:
+      - 'research/cog-data-001/**'
+      - '.github/workflows/cog-data-001.yml'
+  workflow_dispatch:
+    inputs:
+      upstream_probe:
+        description: 'Probe real upstream source schemas (no corpus upload)'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  schema-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: research/cog-data-001
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest -v
+      - run: python -m py_compile build.py
+      - name: Calculate measured-corpus scaling budgets
+        run: |
+          python budget.py CALIBRATION_RECEIPT.json --out "$RUNNER_TEMP/cog-training-budget.json"
+          cat "$RUNNER_TEMP/cog-training-budget.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cog-measured-training-budget
+          path: ${{ runner.temp }}/cog-training-budget.json
+          retention-days: 14
+  upstream-probe:
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.upstream_probe)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_DISABLE_PROGRESS_BARS: '1'
+      HF_DATASETS_DISABLE_PROGRESS_BARS: '1'
+    defaults:
+      run:
+        working-directory: research/cog-data-001
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - name: Probe each source without publishing raw data
+        run: python probe.py
