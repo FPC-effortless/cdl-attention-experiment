@@ -1,0 +1,278 @@
+{
+  "schema": "cog-walsh001-independent-paired-statistics-v1",
+  "evidence_scope": "Original 001 CPU 2,097,152-target screen, not 002 GPU prefix and not intelligence qualification",
+  "source_sha256": "6e47073d64d2629dac9765418ef2d09eae187b5a307d2f55d4c39d97f40be6e5",
+  "addendum_sha256": "8ea9538e08de695ef9ca2a0c37ee2afe048863c4003da30aebc195959ea25707",
+  "source_head_sha": "b9d7b907680e57532db0bbe906015d4c9f150cf2",
+  "successful_fits": 15,
+  "training_seeds": [
+    17,
+    29,
+    43
+  ],
+  "t_critical_df2_975": 4.302652729749464,
+  "all_sample_hashes_matched": true,
+  "reported_aggregates_independently_verified": true,
+  "aggregates": [
+    {
+      "arm": "native",
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "validation_bpb": [
+        2.6659913607760783,
+        2.6560579486515237,
+        2.6477112154041116
+      ],
+      "mean": 2.6565868416105713,
+      "sample_sd": 0.0091515421938959,
+      "two_sided_95_t_df2_ci": [
+        2.6338531505260403,
+        2.6793205326951024
+      ],
+      "training_seconds_mean": 204.28306192233325
+    },
+    {
+      "arm": "walsh",
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "validation_bpb": [
+        3.0392887515216445,
+        3.0174506180881715,
+        3.0288095341931416
+      ],
+      "mean": 3.0285163012676524,
+      "sample_sd": 0.010922019370335576,
+      "two_sided_95_t_df2_ci": [
+        3.001384501061334,
+        3.0556481014739707
+      ],
+      "training_seconds_mean": 146.15856157699943
+    },
+    {
+      "arm": "band",
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "validation_bpb": [
+        3.0168298564227234,
+        3.039182985525679,
+        3.0384350832476894
+      ],
+      "mean": 3.0314826417320306,
+      "sample_sd": 0.012695193084189121,
+      "two_sided_95_t_df2_ci": [
+        2.9999460338336443,
+        3.063019249630417
+      ],
+      "training_seconds_mean": 149.07740518866694
+    },
+    {
+      "arm": "dense_small",
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "validation_bpb": [
+        3.050299583287615,
+        3.0333777472195456,
+        3.0366904361217273
+      ],
+      "mean": 3.040122588876296,
+      "sample_sd": 0.008967825175407555,
+      "two_sided_95_t_df2_ci": [
+        3.017845276165682,
+        3.0623999015869097
+      ],
+      "training_seconds_mean": 108.77946003500035
+    },
+    {
+      "arm": "transformer",
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "validation_bpb": [
+        2.9497467444064345,
+        2.95921953410464,
+        2.920332220019177
+      ],
+      "mean": 2.9430994995100836,
+      "sample_sd": 0.02027794855821006,
+      "two_sided_95_t_df2_ci": [
+        2.8927262827797007,
+        2.9934727162404666
+      ],
+      "training_seconds_mean": 155.90602727566622
+    }
+  ],
+  "contrasts": [
+    {
+      "candidate": "walsh",
+      "reference": "native",
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "paired_delta_bpb": [
+        0.3732973907455661,
+        0.36139266943664783,
+        0.38109831878903
+      ],
+      "delta_bpb_summary": {
+        "mean": 0.3719294596570813,
+        "sample_sd": 0.009923788626169563,
+        "two_sided_95_t_df2_ci": [
+          0.34727740208737445,
+          0.39658151722678814
+        ]
+      },
+      "paired_relative_delta_percent": [
+        14.002198065521787,
+        13.606354847044134,
+        14.393500188836272
+      ],
+      "relative_percent_summary": {
+        "mean": 14.000684367134065,
+        "sample_sd": 0.3935748540473239,
+        "two_sided_95_t_df2_ci": [
+          13.022990229798475,
+          14.978378504469655
+        ]
+      },
+      "ratio_of_means_delta_percent": 14.000274857628847,
+      "original_dense_initialization_confound": false
+    },
+    {
+      "candidate": "walsh",
+      "reference": "band",
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "paired_delta_bpb": [
+        0.022458895098921072,
+        -0.021732367437507616,
+        -0.009625549054547822
+      ],
+      "delta_bpb_summary": {
+        "mean": -0.002966340464378122,
+        "sample_sd": 0.022835842778983085,
+        "two_sided_95_t_df2_ci": [
+          -0.05969371869125148,
+          0.05376103776249523
+        ]
+      },
+      "paired_relative_delta_percent": [
+        0.7444534881908105,
+        -0.7150726870020496,
+        -0.3167929802949554
+      ],
+      "relative_percent_summary": {
+        "mean": -0.09580405970206485,
+        "sample_sd": 0.754441012463455,
+        "two_sided_95_t_df2_ci": [
+          -1.969939430053635,
+          1.7783313106495053
+        ]
+      },
+      "ratio_of_means_delta_percent": -0.09785114463606304,
+      "original_dense_initialization_confound": false
+    },
+    {
+      "candidate": "walsh",
+      "reference": "dense_small",
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "paired_delta_bpb": [
+        -0.011010831765970508,
+        -0.015927129131374063,
+        -0.007880901928585704
+      ],
+      "delta_bpb_summary": {
+        "mean": -0.011606287608643425,
+        "sample_sd": 0.004056028697525799,
+        "two_sided_95_t_df2_ci": [
+          -0.02168202145610884,
+          -0.0015305537611780117
+        ]
+      },
+      "paired_relative_delta_percent": [
+        -0.3609754211126748,
+        -0.5250625032102607,
+        -0.25952273023426287
+      ],
+      "relative_percent_summary": {
+        "mean": -0.38185355151906614,
+        "sample_sd": 0.13399539173040925,
+        "two_sided_95_t_df2_ci": [
+          -0.7147165573173342,
+          -0.048990545720798084
+        ]
+      },
+      "ratio_of_means_delta_percent": -0.38177038159943333,
+      "original_dense_initialization_confound": true
+    },
+    {
+      "candidate": "native",
+      "reference": "transformer",
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "paired_delta_bpb": [
+        -0.28375538363035613,
+        -0.30316158545311644,
+        -0.2726210046150652
+      ],
+      "delta_bpb_summary": {
+        "mean": -0.2865126578995126,
+        "sample_sd": 0.01545586265880684,
+        "two_sided_95_t_df2_ci": [
+          -0.3249071491978884,
+          -0.24811816660113678
+        ]
+      },
+      "paired_relative_delta_percent": [
+        -9.619652404683132,
+        -10.244646669813328,
+        -9.335273663257226
+      ],
+      "relative_percent_summary": {
+        "mean": -9.733190912584561,
+        "sample_sd": 0.46519679797434477,
+        "two_sided_95_t_df2_ci": [
+          -10.888803821818131,
+          -8.577578003350991
+        ]
+      },
+      "ratio_of_means_delta_percent": -9.735065292464828,
+      "original_dense_initialization_confound": false
+    }
+  ],
+  "limitations": [
+    "Statistics are conditional on the fixed real-text dataset and short training schedule; three seeds do not characterize dataset/domain variability.",
+    "Intervals are nominal two-sided95% Student t intervals without multiplicity correction; normality is not assessable with three observations.",
+    "Dense-small uses its original confounded initialization; a nominal interval excluding zero does not attribute the effect to structured mixing.",
+    "Artifacts/checkpoints have not been replayed; final metrics recovered from successful job logs.",
+    "No intelligence retention or full-horizon noninferiority claim is licensed by this screen."
+  ],
+  "initial_input_snapshot_sha256": "c1fa173d02b00916c135fb6387d2103cce742747e02a64a9bdd89a748a8c9eab",
+  "source_file": "original_001_screen.json",
+  "final_snapshot_equivalence": "All 15 exact per-seed BPB inputs matched the terminal screen evidence; aggregates and intervals are unchanged from the independent calculation."
+}

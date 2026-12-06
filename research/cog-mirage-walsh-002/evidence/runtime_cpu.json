@@ -1,0 +1,3683 @@
+{
+  "scope": "Untrained models; fixed random-byte engineering fixture; CPU runtime and state storage only, no intelligence or trained-quality evidence",
+  "created_utc": "2026-12-06T16:15:01.578543+00:00",
+  "fixture_seed": 892741,
+  "fixture_sha256": "b7dfbc8eea4735844a5b76a7d4b0ca8fb8521424f0913ce7cec6a59e7ce5a4f7",
+  "model_seed": 17,
+  "hardware": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "logical_cpus": 9,
+    "affinity_cpu_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "torch": "2.10.0+cpu",
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "torch_threads": 1,
+    "torch_interop_threads": 9,
+    "cuda_available": false
+  },
+  "source_sha256": {
+    "research/cog-mirage-walsh-002/runtime.py": "f7aa1cdf0c5ac1efaf2e79ee66f08dc578c1cf900bf1c232f8a1630192f36fa6",
+    "research/cog-mirage-walsh-002/test_runtime.py": "4867963c1ed5eea3c6fb28aabfa301d4f6bcbf6a4014f4f0db418430dac18182",
+    "research/cog-mirage-walsh-002/models.py": "64de1f7f81f217d0b1b8199bd0098e28a0a988b904f4eecb829783fef2995393",
+    "research/cog-geo-fusion/cog_geo_fusion_002/model.py": "eaf5ae7973957bc68330fe754a8aa6cdb1199189413fee6995aa749f809e75c8",
+    "research/cog-geo-fusion/cog_geo_fusion_002/fusion.py": "75cba6712f7535db0c932c454693f7e3350162d9393f765c203961b6eaf73a6c"
+  },
+  "arms": {
+    "native": {
+      "parameters": {
+        "total": 1077504,
+        "trainable": 1077504,
+        "mixer": 812890,
+        "mixer_inactive_edge_taps": 0,
+        "mixer_effective": 812890,
+        "inherited_nonmixer": 264614,
+        "slow": 0,
+        "bus": 0
+      },
+      "runtime": {
+        "schema": "cog-walsh002-runtime-v1",
+        "batch": 1,
+        "device": "cpu",
+        "dtype": "torch.float32",
+        "cpu_threads": 1,
+        "warmup_samples_discarded_per_context": 1,
+        "timed_repeats": 3,
+        "decode_tokens": 16,
+        "decoding": "teacher-forced, cached, eager; no sampling or tokenization",
+        "compact_policy": "clone/detach after prefill and after every generated-state step; timed decode includes these per-step clones",
+        "memory_scope": "CUDA per-phase peaks above allocated baseline; absolute peaks include model and benchmark fixture; CPU phase peaks unavailable; tensor storage excludes Python objects and allocator reserves",
+        "contexts": [
+          {
+            "context": 128,
+            "parity": {
+              "passed": true,
+              "decode_tokens": 16,
+              "max_logit_abs_error": 0.0,
+              "max_state_abs_error": 0.0,
+              "atol": 1e-06,
+              "rtol": 1e-05
+            },
+            "prefill_raw_state": {
+              "logical_bytes": 3104,
+              "backing_storage_bytes": 67616,
+              "retained_bytes": 67616,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "prefill_compact_state": {
+              "logical_bytes": 3104,
+              "backing_storage_bytes": 3104,
+              "retained_bytes": 3104,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "final_raw_state": {
+              "logical_bytes": 3104,
+              "backing_storage_bytes": 3104,
+              "retained_bytes": 3104,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "final_compact_state": {
+              "logical_bytes": 3104,
+              "backing_storage_bytes": 3104,
+              "retained_bytes": 3104,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "cuda_phase_memory_samples": {
+              "prefill_raw": [
+                null,
+                null,
+                null
+              ],
+              "compact_clone": [
+                null,
+                null,
+                null
+              ],
+              "decode_raw": [
+                null,
+                null,
+                null
+              ],
+              "decode_compact": [
+                null,
+                null,
+                null
+              ]
+            },
+            "prefill_raw_ms_samples": [
+              7.433077,
+              7.244059,
+              6.989215
+            ],
+            "prefill_raw_ms_median": 7.244059,
+            "compact_clone_ms_samples": [
+              0.023264,
+              0.021251,
+              0.019388
+            ],
+            "compact_clone_ms_median": 0.021251,
+            "decode_raw_ms_per_token_samples": [
+              1.34827075,
+              1.4041709375,
+              1.232425625
+            ],
+            "decode_raw_ms_per_token_median": 1.34827075,
+            "decode_compact_ms_per_token_samples": [
+              1.693221125,
+              1.2709271875,
+              1.591528
+            ],
+            "decode_compact_ms_per_token_median": 1.591528,
+            "prefill_raw_tokens_per_s": 17669.65177947888,
+            "decode_raw_tokens_per_s": 741.690791704856,
+            "decode_compact_tokens_per_s": 628.3269914195666
+          },
+          {
+            "context": 512,
+            "parity": {
+              "passed": true,
+              "decode_tokens": 16,
+              "max_logit_abs_error": 0.0,
+              "max_state_abs_error": 0.0,
+              "atol": 1e-06,
+              "rtol": 1e-05
+            },
+            "prefill_raw_state": {
+              "logical_bytes": 3104,
+              "backing_storage_bytes": 67616,
+              "retained_bytes": 67616,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "prefill_compact_state": {
+              "logical_bytes": 3104,
+              "backing_storage_bytes": 3104,
+              "retained_bytes": 3104,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "final_raw_state": {
+              "logical_bytes": 3104,
+              "backing_storage_bytes": 3104,
+              "retained_bytes": 3104,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "final_compact_state": {
+              "logical_bytes": 3104,
+              "backing_storage_bytes": 3104,
+              "retained_bytes": 3104,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "cuda_phase_memory_samples": {
+              "prefill_raw": [
+                null,
+                null,
+                null
+              ],
+              "compact_clone": [
+                null,
+                null,
+                null
+              ],
+              "decode_raw": [
+                null,
+                null,
+                null
+              ],
+              "decode_compact": [
+                null,
+                null,
+                null
+              ]
+            },
+            "prefill_raw_ms_samples": [
+              25.458791,
+              28.570741,
+              26.308978
+            ],
+            "prefill_raw_ms_median": 26.308978,
+            "compact_clone_ms_samples": [
+              0.029894,
+              0.031005,
+              0.024396
+            ],
+            "compact_clone_ms_median": 0.029894,
+            "decode_raw_ms_per_token_samples": [
+              1.10443075,
+              1.23077075,
+              1.44700325
+            ],
+            "decode_raw_ms_per_token_median": 1.23077075,
+            "decode_compact_ms_per_token_samples": [
+              1.4133745,
+              1.4455605625,
+              1.45568975
+            ],
+            "decode_compact_ms_per_token_median": 1.4455605625,
+            "prefill_raw_tokens_per_s": 19461.03721702911,
+            "decode_raw_tokens_per_s": 812.4989970715504,
+            "decode_compact_tokens_per_s": 691.7731611815468
+          },
+          {
+            "context": 1024,
+            "parity": {
+              "passed": true,
+              "decode_tokens": 16,
+              "max_logit_abs_error": 0.0,
+              "max_state_abs_error": 0.0,
+              "atol": 1e-06,
+              "rtol": 1e-05
+            },
+            "prefill_raw_state": {
+              "logical_bytes": 3104,
+              "backing_storage_bytes": 67616,
+              "retained_bytes": 67616,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "prefill_compact_state": {
+              "logical_bytes": 3104,
+              "backing_storage_bytes": 3104,
+              "retained_bytes": 3104,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "final_raw_state": {
+              "logical_bytes": 3104,
+              "backing_storage_bytes": 3104,
+              "retained_bytes": 3104,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "final_compact_state": {
+              "logical_bytes": 3104,
+              "backing_storage_bytes": 3104,
+              "retained_bytes": 3104,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "cuda_phase_memory_samples": {
+              "prefill_raw": [
+                null,
+                null,
+                null
+              ],
+              "compact_clone": [
+                null,
+                null,
+                null
+              ],
+              "decode_raw": [
+                null,
+                null,
+                null
+              ],
+              "decode_compact": [
+                null,
+                null,
+                null
+              ]
+            },
+            "prefill_raw_ms_samples": [
+              46.244507,
+              55.34997,
+              79.448067
+            ],
+            "prefill_raw_ms_median": 55.34997,
+            "compact_clone_ms_samples": [
+              0.045877,
+              0.039778,
+              0.039979
+            ],
+            "compact_clone_ms_median": 0.039979,
+            "decode_raw_ms_per_token_samples": [
+              1.303515,
+              1.451401625,
+              1.3796286875
+            ],
+            "decode_raw_ms_per_token_median": 1.3796286875,
+            "decode_compact_ms_per_token_samples": [
+              1.743306,
+              1.43994975,
+              1.507812
+            ],
+            "decode_compact_ms_per_token_median": 1.507812,
+            "prefill_raw_tokens_per_s": 18500.461698533894,
+            "decode_raw_tokens_per_s": 724.8327097431425,
+            "decode_compact_tokens_per_s": 663.2126551586007
+          }
+        ]
+      }
+    },
+    "walsh": {
+      "parameters": {
+        "total": 277926,
+        "trainable": 277926,
+        "mixer": 13312,
+        "mixer_inactive_edge_taps": 432,
+        "mixer_effective": 12880,
+        "inherited_nonmixer": 264614,
+        "slow": 0,
+        "bus": 0
+      },
+      "runtime": {
+        "schema": "cog-walsh002-runtime-v1",
+        "batch": 1,
+        "device": "cpu",
+        "dtype": "torch.float32",
+        "cpu_threads": 1,
+        "warmup_samples_discarded_per_context": 1,
+        "timed_repeats": 3,
+        "decode_tokens": 16,
+        "decoding": "teacher-forced, cached, eager; no sampling or tokenization",
+        "compact_policy": "clone/detach after prefill and after every generated-state step; timed decode includes these per-step clones",
+        "memory_scope": "CUDA per-phase peaks above allocated baseline; absolute peaks include model and benchmark fixture; CPU phase peaks unavailable; tensor storage excludes Python objects and allocator reserves",
+        "contexts": [
+          {
+            "context": 128,
+            "parity": {
+              "passed": true,
+              "decode_tokens": 16,
+              "max_logit_abs_error": 0.0,
+              "max_state_abs_error": 0.0,
+              "atol": 1e-06,
+              "rtol": 1e-05
+            },
+            "prefill_raw_state": {
+              "logical_bytes": 3104,
+              "backing_storage_bytes": 67616,
+              "retained_bytes": 67616,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "prefill_compact_state": {
+              "logical_bytes": 3104,
+              "backing_storage_bytes": 3104,
+              "retained_bytes": 3104,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "final_raw_state": {
+              "logical_bytes": 3104,
+              "backing_storage_bytes": 3104,
+              "retained_bytes": 3104,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "final_compact_state": {
+              "logical_bytes": 3104,
+              "backing_storage_bytes": 3104,
+              "retained_bytes": 3104,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "cuda_phase_memory_samples": {
+              "prefill_raw": [
+                null,
+                null,
+                null
+              ],
+              "compact_clone": [
+                null,
+                null,
+                null
+              ],
+              "decode_raw": [
+                null,
+                null,
+                null
+              ],
+              "decode_compact": [
+                null,
+                null,
+                null
+              ]
+            },
+            "prefill_raw_ms_samples": [
+              5.915999,
+              5.724588,
+              5.338821
+            ],
+            "prefill_raw_ms_median": 5.724588,
+            "compact_clone_ms_samples": [
+              0.015733,
+              0.017495,
+              0.015643
+            ],
+            "compact_clone_ms_median": 0.015733,
+            "decode_raw_ms_per_token_samples": [
+              1.4572795625,
+              1.463508125,
+              1.4617418125
+            ],
+            "decode_raw_ms_per_token_median": 1.4617418125,
+            "decode_compact_ms_per_token_samples": [
+              1.5054485,
+              1.4474826875,
+              1.584373125
+            ],
+            "decode_compact_ms_per_token_median": 1.5054485,
+            "prefill_raw_tokens_per_s": 22359.687719011396,
+            "decode_raw_tokens_per_s": 684.115342017693,
+            "decode_compact_tokens_per_s": 664.253875174076
+          },
+          {
+            "context": 512,
+            "parity": {
+              "passed": true,
+              "decode_tokens": 16,
+              "max_logit_abs_error": 0.0,
+              "max_state_abs_error": 0.0,
+              "atol": 1e-06,
+              "rtol": 1e-05
+            },
+            "prefill_raw_state": {
+              "logical_bytes": 3104,
+              "backing_storage_bytes": 67616,
+              "retained_bytes": 67616,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "prefill_compact_state": {
+              "logical_bytes": 3104,
+              "backing_storage_bytes": 3104,
+              "retained_bytes": 3104,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "final_raw_state": {
+              "logical_bytes": 3104,
+              "backing_storage_bytes": 3104,
+              "retained_bytes": 3104,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "final_compact_state": {
+              "logical_bytes": 3104,
+              "backing_storage_bytes": 3104,
+              "retained_bytes": 3104,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "cuda_phase_memory_samples": {
+              "prefill_raw": [
+                null,
+                null,
+                null
+              ],
+              "compact_clone": [
+                null,
+                null,
+                null
+              ],
+              "decode_raw": [
+                null,
+                null,
+                null
+              ],
+              "decode_compact": [
+                null,
+                null,
+                null
+              ]
+            },
+            "prefill_raw_ms_samples": [
+              16.936254,
+              16.92722,
+              20.176266
+            ],
+            "prefill_raw_ms_median": 16.936254,
+            "compact_clone_ms_samples": [
+              0.017616,
+              0.022793,
+              0.021832
+            ],
+            "compact_clone_ms_median": 0.021832,
+            "decode_raw_ms_per_token_samples": [
+              1.50017075,
+              1.4980976875,
+              1.595705375
+            ],
+            "decode_raw_ms_per_token_median": 1.50017075,
+            "decode_compact_ms_per_token_samples": [
+              1.358829375,
+              1.3341781875,
+              1.3834318125
+            ],
+            "decode_compact_ms_per_token_median": 1.358829375,
+            "prefill_raw_tokens_per_s": 30231.00621896672,
+            "decode_raw_tokens_per_s": 666.5907864154797,
+            "decode_compact_tokens_per_s": 735.9275700085598
+          },
+          {
+            "context": 1024,
+            "parity": {
+              "passed": true,
+              "decode_tokens": 16,
+              "max_logit_abs_error": 0.0,
+              "max_state_abs_error": 0.0,
+              "atol": 1e-06,
+              "rtol": 1e-05
+            },
+            "prefill_raw_state": {
+              "logical_bytes": 3104,
+              "backing_storage_bytes": 67616,
+              "retained_bytes": 67616,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "prefill_compact_state": {
+              "logical_bytes": 3104,
+              "backing_storage_bytes": 3104,
+              "retained_bytes": 3104,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "final_raw_state": {
+              "logical_bytes": 3104,
+              "backing_storage_bytes": 3104,
+              "retained_bytes": 3104,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "final_compact_state": {
+              "logical_bytes": 3104,
+              "backing_storage_bytes": 3104,
+              "retained_bytes": 3104,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "cuda_phase_memory_samples": {
+              "prefill_raw": [
+                null,
+                null,
+                null
+              ],
+              "compact_clone": [
+                null,
+                null,
+                null
+              ],
+              "decode_raw": [
+                null,
+                null,
+                null
+              ],
+              "decode_compact": [
+                null,
+                null,
+                null
+              ]
+            },
+            "prefill_raw_ms_samples": [
+              34.393843,
+              34.327175,
+              32.298625
+            ],
+            "prefill_raw_ms_median": 34.327175,
+            "compact_clone_ms_samples": [
+              0.030194,
+              0.030034,
+              0.02762
+            ],
+            "compact_clone_ms_median": 0.030034,
+            "decode_raw_ms_per_token_samples": [
+              1.3156346875,
+              1.50192275,
+              1.6146595
+            ],
+            "decode_raw_ms_per_token_median": 1.50192275,
+            "decode_compact_ms_per_token_samples": [
+              1.692295375,
+              1.456089125,
+              1.6388775625
+            ],
+            "decode_compact_ms_per_token_median": 1.6388775625,
+            "prefill_raw_tokens_per_s": 29830.59340012687,
+            "decode_raw_tokens_per_s": 665.8132051065875,
+            "decode_compact_tokens_per_s": 610.1737084462648
+          }
+        ]
+      }
+    },
+    "band": {
+      "parameters": {
+        "total": 277926,
+        "trainable": 277926,
+        "mixer": 13312,
+        "mixer_inactive_edge_taps": 432,
+        "mixer_effective": 12880,
+        "inherited_nonmixer": 264614,
+        "slow": 0,
+        "bus": 0
+      },
+      "runtime": {
+        "schema": "cog-walsh002-runtime-v1",
+        "batch": 1,
+        "device": "cpu",
+        "dtype": "torch.float32",
+        "cpu_threads": 1,
+        "warmup_samples_discarded_per_context": 1,
+        "timed_repeats": 3,
+        "decode_tokens": 16,
+        "decoding": "teacher-forced, cached, eager; no sampling or tokenization",
+        "compact_policy": "clone/detach after prefill and after every generated-state step; timed decode includes these per-step clones",
+        "memory_scope": "CUDA per-phase peaks above allocated baseline; absolute peaks include model and benchmark fixture; CPU phase peaks unavailable; tensor storage excludes Python objects and allocator reserves",
+        "contexts": [
+          {
+            "context": 128,
+            "parity": {
+              "passed": true,
+              "decode_tokens": 16,
+              "max_logit_abs_error": 0.0,
+              "max_state_abs_error": 0.0,
+              "atol": 1e-06,
+              "rtol": 1e-05
+            },
+            "prefill_raw_state": {
+              "logical_bytes": 3104,
+              "backing_storage_bytes": 67616,
+              "retained_bytes": 67616,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "prefill_compact_state": {
+              "logical_bytes": 3104,
+              "backing_storage_bytes": 3104,
+              "retained_bytes": 3104,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "final_raw_state": {
+              "logical_bytes": 3104,
+              "backing_storage_bytes": 3104,
+              "retained_bytes": 3104,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "final_compact_state": {
+              "logical_bytes": 3104,
+              "backing_storage_bytes": 3104,
+              "retained_bytes": 3104,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "cuda_phase_memory_samples": {
+              "prefill_raw": [
+                null,
+                null,
+                null
+              ],
+              "compact_clone": [
+                null,
+                null,
+                null
+              ],
+              "decode_raw": [
+                null,
+                null,
+                null
+              ],
+              "decode_compact": [
+                null,
+                null,
+                null
+              ]
+            },
+            "prefill_raw_ms_samples": [
+              4.694805,
+              4.256902,
+              4.614677
+            ],
+            "prefill_raw_ms_median": 4.614677,
+            "compact_clone_ms_samples": [
+              0.016193,
+              0.016134,
+              0.016294
+            ],
+            "compact_clone_ms_median": 0.016193,
+            "decode_raw_ms_per_token_samples": [
+              1.05897275,
+              1.1959270625,
+              1.08566075
+            ],
+            "decode_raw_ms_per_token_median": 1.08566075,
+            "decode_compact_ms_per_token_samples": [
+              1.167136625,
+              1.0716395,
+              1.11890075
+            ],
+            "decode_compact_ms_per_token_median": 1.11890075,
+            "prefill_raw_tokens_per_s": 27737.585967555257,
+            "decode_raw_tokens_per_s": 921.09805019662,
+            "decode_compact_tokens_per_s": 893.7343191520785
+          },
+          {
+            "context": 512,
+            "parity": {
+              "passed": true,
+              "decode_tokens": 16,
+              "max_logit_abs_error": 0.0,
+              "max_state_abs_error": 0.0,
+              "atol": 1e-06,
+              "rtol": 1e-05
+            },
+            "prefill_raw_state": {
+              "logical_bytes": 3104,
+              "backing_storage_bytes": 67616,
+              "retained_bytes": 67616,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "prefill_compact_state": {
+              "logical_bytes": 3104,
+              "backing_storage_bytes": 3104,
+              "retained_bytes": 3104,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "final_raw_state": {
+              "logical_bytes": 3104,
+              "backing_storage_bytes": 3104,
+              "retained_bytes": 3104,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "final_compact_state": {
+              "logical_bytes": 3104,
+              "backing_storage_bytes": 3104,
+              "retained_bytes": 3104,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "cuda_phase_memory_samples": {
+              "prefill_raw": [
+                null,
+                null,
+                null
+              ],
+              "compact_clone": [
+                null,
+                null,
+                null
+              ],
+              "decode_raw": [
+                null,
+                null,
+                null
+              ],
+              "decode_compact": [
+                null,
+                null,
+                null
+              ]
+            },
+            "prefill_raw_ms_samples": [
+              14.378848,
+              15.178862,
+              14.225001
+            ],
+            "prefill_raw_ms_median": 14.378848,
+            "compact_clone_ms_samples": [
+              0.025288,
+              0.02015,
+              0.040369
+            ],
+            "compact_clone_ms_median": 0.025288,
+            "decode_raw_ms_per_token_samples": [
+              1.0935223125,
+              1.1992813125,
+              1.50776975
+            ],
+            "decode_raw_ms_per_token_median": 1.1992813125,
+            "decode_compact_ms_per_token_samples": [
+              1.23086775,
+              1.1173196875,
+              1.2854835625
+            ],
+            "decode_compact_ms_per_token_median": 1.23086775,
+            "prefill_raw_tokens_per_s": 35607.859544798026,
+            "decode_raw_tokens_per_s": 833.8327209613717,
+            "decode_compact_tokens_per_s": 812.4349671197413
+          },
+          {
+            "context": 1024,
+            "parity": {
+              "passed": true,
+              "decode_tokens": 16,
+              "max_logit_abs_error": 0.0,
+              "max_state_abs_error": 0.0,
+              "atol": 1e-06,
+              "rtol": 1e-05
+            },
+            "prefill_raw_state": {
+              "logical_bytes": 3104,
+              "backing_storage_bytes": 67616,
+              "retained_bytes": 67616,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "prefill_compact_state": {
+              "logical_bytes": 3104,
+              "backing_storage_bytes": 3104,
+              "retained_bytes": 3104,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "final_raw_state": {
+              "logical_bytes": 3104,
+              "backing_storage_bytes": 3104,
+              "retained_bytes": 3104,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "final_compact_state": {
+              "logical_bytes": 3104,
+              "backing_storage_bytes": 3104,
+              "retained_bytes": 3104,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "cuda_phase_memory_samples": {
+              "prefill_raw": [
+                null,
+                null,
+                null
+              ],
+              "compact_clone": [
+                null,
+                null,
+                null
+              ],
+              "decode_raw": [
+                null,
+                null,
+                null
+              ],
+              "decode_compact": [
+                null,
+                null,
+                null
+              ]
+            },
+            "prefill_raw_ms_samples": [
+              30.70822,
+              28.042675,
+              35.375234
+            ],
+            "prefill_raw_ms_median": 30.70822,
+            "compact_clone_ms_samples": [
+              0.02717,
+              0.031106,
+              0.028241
+            ],
+            "compact_clone_ms_median": 0.028241,
+            "decode_raw_ms_per_token_samples": [
+              1.594892375,
+              1.27169075,
+              1.3654848125
+            ],
+            "decode_raw_ms_per_token_median": 1.3654848125,
+            "decode_compact_ms_per_token_samples": [
+              1.23199,
+              1.446660875,
+              1.142047875
+            ],
+            "decode_compact_ms_per_token_median": 1.23199,
+            "prefill_raw_tokens_per_s": 33346.120354745406,
+            "decode_raw_tokens_per_s": 732.3406242572178,
+            "decode_compact_tokens_per_s": 811.6949001209426
+          }
+        ]
+      }
+    },
+    "dense_small": {
+      "parameters": {
+        "total": 277704,
+        "trainable": 277704,
+        "mixer": 13090,
+        "mixer_inactive_edge_taps": 0,
+        "mixer_effective": 13090,
+        "inherited_nonmixer": 264614,
+        "slow": 0,
+        "bus": 0
+      },
+      "runtime": {
+        "schema": "cog-walsh002-runtime-v1",
+        "batch": 1,
+        "device": "cpu",
+        "dtype": "torch.float32",
+        "cpu_threads": 1,
+        "warmup_samples_discarded_per_context": 1,
+        "timed_repeats": 3,
+        "decode_tokens": 16,
+        "decoding": "teacher-forced, cached, eager; no sampling or tokenization",
+        "compact_policy": "clone/detach after prefill and after every generated-state step; timed decode includes these per-step clones",
+        "memory_scope": "CUDA per-phase peaks above allocated baseline; absolute peaks include model and benchmark fixture; CPU phase peaks unavailable; tensor storage excludes Python objects and allocator reserves",
+        "contexts": [
+          {
+            "context": 128,
+            "parity": {
+              "passed": true,
+              "decode_tokens": 16,
+              "max_logit_abs_error": 0.0,
+              "max_state_abs_error": 0.0,
+              "atol": 1e-06,
+              "rtol": 1e-05
+            },
+            "prefill_raw_state": {
+              "logical_bytes": 3104,
+              "backing_storage_bytes": 67616,
+              "retained_bytes": 67616,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "prefill_compact_state": {
+              "logical_bytes": 3104,
+              "backing_storage_bytes": 3104,
+              "retained_bytes": 3104,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "final_raw_state": {
+              "logical_bytes": 3104,
+              "backing_storage_bytes": 3104,
+              "retained_bytes": 3104,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "final_compact_state": {
+              "logical_bytes": 3104,
+              "backing_storage_bytes": 3104,
+              "retained_bytes": 3104,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "cuda_phase_memory_samples": {
+              "prefill_raw": [
+                null,
+                null,
+                null
+              ],
+              "compact_clone": [
+                null,
+                null,
+                null
+              ],
+              "decode_raw": [
+                null,
+                null,
+                null
+              ],
+              "decode_compact": [
+                null,
+                null,
+                null
+              ]
+            },
+            "prefill_raw_ms_samples": [
+              3.5138,
+              3.457397,
+              3.634799
+            ],
+            "prefill_raw_ms_median": 3.5138,
+            "compact_clone_ms_samples": [
+              0.015092,
+              0.015964,
+              0.016715
+            ],
+            "compact_clone_ms_median": 0.015964,
+            "decode_raw_ms_per_token_samples": [
+              1.0494800625,
+              1.06126925,
+              1.0659060625
+            ],
+            "decode_raw_ms_per_token_median": 1.06126925,
+            "decode_compact_ms_per_token_samples": [
+              1.0711744375,
+              1.003391125,
+              1.0836665625
+            ],
+            "decode_compact_ms_per_token_median": 1.0711744375,
+            "prefill_raw_tokens_per_s": 36427.79896408447,
+            "decode_raw_tokens_per_s": 942.2679494388441,
+            "decode_compact_tokens_per_s": 933.5547647439075
+          },
+          {
+            "context": 512,
+            "parity": {
+              "passed": true,
+              "decode_tokens": 16,
+              "max_logit_abs_error": 0.0,
+              "max_state_abs_error": 0.0,
+              "atol": 1e-06,
+              "rtol": 1e-05
+            },
+            "prefill_raw_state": {
+              "logical_bytes": 3104,
+              "backing_storage_bytes": 67616,
+              "retained_bytes": 67616,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "prefill_compact_state": {
+              "logical_bytes": 3104,
+              "backing_storage_bytes": 3104,
+              "retained_bytes": 3104,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "final_raw_state": {
+              "logical_bytes": 3104,
+              "backing_storage_bytes": 3104,
+              "retained_bytes": 3104,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "final_compact_state": {
+              "logical_bytes": 3104,
+              "backing_storage_bytes": 3104,
+              "retained_bytes": 3104,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "cuda_phase_memory_samples": {
+              "prefill_raw": [
+                null,
+                null,
+                null
+              ],
+              "compact_clone": [
+                null,
+                null,
+                null
+              ],
+              "decode_raw": [
+                null,
+                null,
+                null
+              ],
+              "decode_compact": [
+                null,
+                null,
+                null
+              ]
+            },
+            "prefill_raw_ms_samples": [
+              11.09897,
+              10.295991,
+              10.884506
+            ],
+            "prefill_raw_ms_median": 10.884506,
+            "compact_clone_ms_samples": [
+              0.018127,
+              0.017977,
+              0.01998
+            ],
+            "compact_clone_ms_median": 0.018127,
+            "decode_raw_ms_per_token_samples": [
+              1.3330969375,
+              1.0023539375,
+              1.294737125
+            ],
+            "decode_raw_ms_per_token_median": 1.294737125,
+            "decode_compact_ms_per_token_samples": [
+              1.10081925,
+              1.3589934375,
+              1.20888225
+            ],
+            "decode_compact_ms_per_token_median": 1.20888225,
+            "prefill_raw_tokens_per_s": 47039.3419784049,
+            "decode_raw_tokens_per_s": 772.3575548202498,
+            "decode_compact_tokens_per_s": 827.2104251675463
+          },
+          {
+            "context": 1024,
+            "parity": {
+              "passed": true,
+              "decode_tokens": 16,
+              "max_logit_abs_error": 0.0,
+              "max_state_abs_error": 0.0,
+              "atol": 1e-06,
+              "rtol": 1e-05
+            },
+            "prefill_raw_state": {
+              "logical_bytes": 3104,
+              "backing_storage_bytes": 67616,
+              "retained_bytes": 67616,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "prefill_compact_state": {
+              "logical_bytes": 3104,
+              "backing_storage_bytes": 3104,
+              "retained_bytes": 3104,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "final_raw_state": {
+              "logical_bytes": 3104,
+              "backing_storage_bytes": 3104,
+              "retained_bytes": 3104,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "final_compact_state": {
+              "logical_bytes": 3104,
+              "backing_storage_bytes": 3104,
+              "retained_bytes": 3104,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "cuda_phase_memory_samples": {
+              "prefill_raw": [
+                null,
+                null,
+                null
+              ],
+              "compact_clone": [
+                null,
+                null,
+                null
+              ],
+              "decode_raw": [
+                null,
+                null,
+                null
+              ],
+              "decode_compact": [
+                null,
+                null,
+                null
+              ]
+            },
+            "prefill_raw_ms_samples": [
+              19.935449,
+              23.770766,
+              31.067648
+            ],
+            "prefill_raw_ms_median": 23.770766,
+            "compact_clone_ms_samples": [
+              0.021361,
+              0.032698,
+              0.041982
+            ],
+            "compact_clone_ms_median": 0.032698,
+            "decode_raw_ms_per_token_samples": [
+              1.46689875,
+              1.3025166875,
+              1.678535125
+            ],
+            "decode_raw_ms_per_token_median": 1.46689875,
+            "decode_compact_ms_per_token_samples": [
+              1.188956125,
+              1.275389,
+              1.4409775625
+            ],
+            "decode_compact_ms_per_token_median": 1.275389,
+            "prefill_raw_tokens_per_s": 43078.123776070155,
+            "decode_raw_tokens_per_s": 681.7103089085051,
+            "decode_compact_tokens_per_s": 784.0745058958482
+          }
+        ]
+      }
+    },
+    "transformer": {
+      "parameters": {
+        "total": 1077024,
+        "trainable": 1077024,
+        "mixer": 866860,
+        "mixer_inactive_edge_taps": 0,
+        "mixer_effective": 866860,
+        "inherited_nonmixer": 210164,
+        "slow": 0,
+        "bus": 0
+      },
+      "runtime": {
+        "schema": "cog-walsh002-runtime-v1",
+        "batch": 1,
+        "device": "cpu",
+        "dtype": "torch.float32",
+        "cpu_threads": 1,
+        "warmup_samples_discarded_per_context": 1,
+        "timed_repeats": 3,
+        "decode_tokens": 16,
+        "decoding": "teacher-forced, cached, eager; no sampling or tokenization",
+        "compact_policy": "clone/detach after prefill and after every generated-state step; timed decode includes these per-step clones",
+        "memory_scope": "CUDA per-phase peaks above allocated baseline; absolute peaks include model and benchmark fixture; CPU phase peaks unavailable; tensor storage excludes Python objects and allocator reserves",
+        "contexts": [
+          {
+            "context": 128,
+            "parity": {
+              "passed": true,
+              "decode_tokens": 16,
+              "max_logit_abs_error": 0.0,
+              "max_state_abs_error": 0.0,
+              "atol": 1e-06,
+              "rtol": 1e-05
+            },
+            "prefill_raw_state": {
+              "logical_bytes": 131104,
+              "backing_storage_bytes": 327712,
+              "retained_bytes": 327712,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "prefill_compact_state": {
+              "logical_bytes": 131104,
+              "backing_storage_bytes": 131104,
+              "retained_bytes": 131104,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "final_raw_state": {
+              "logical_bytes": 147488,
+              "backing_storage_bytes": 147488,
+              "retained_bytes": 147488,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "final_compact_state": {
+              "logical_bytes": 147488,
+              "backing_storage_bytes": 147488,
+              "retained_bytes": 147488,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "cuda_phase_memory_samples": {
+              "prefill_raw": [
+                null,
+                null,
+                null
+              ],
+              "compact_clone": [
+                null,
+                null,
+                null
+              ],
+              "decode_raw": [
+                null,
+                null,
+                null
+              ],
+              "decode_compact": [
+                null,
+                null,
+                null
+              ]
+            },
+            "prefill_raw_ms_samples": [
+              5.902118,
+              10.262252,
+              7.246367
+            ],
+            "prefill_raw_ms_median": 7.246367,
+            "compact_clone_ms_samples": [
+              0.036744,
+              0.057334,
+              0.029764
+            ],
+            "compact_clone_ms_median": 0.036744,
+            "decode_raw_ms_per_token_samples": [
+              1.0263943125,
+              1.1275159375,
+              0.8997918125
+            ],
+            "decode_raw_ms_per_token_median": 1.0263943125,
+            "decode_compact_ms_per_token_samples": [
+              1.0263683125,
+              0.6693255,
+              0.754975625
+            ],
+            "decode_compact_ms_per_token_median": 0.754975625,
+            "prefill_raw_tokens_per_s": 17664.023917088383,
+            "decode_raw_tokens_per_s": 974.2844322317892,
+            "decode_compact_tokens_per_s": 1324.5460739212606
+          },
+          {
+            "context": 512,
+            "parity": {
+              "passed": true,
+              "decode_tokens": 16,
+              "max_logit_abs_error": 0.0,
+              "max_state_abs_error": 0.0,
+              "atol": 1e-06,
+              "rtol": 1e-05
+            },
+            "prefill_raw_state": {
+              "logical_bytes": 524320,
+              "backing_storage_bytes": 1310752,
+              "retained_bytes": 1310752,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "prefill_compact_state": {
+              "logical_bytes": 524320,
+              "backing_storage_bytes": 524320,
+              "retained_bytes": 524320,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "final_raw_state": {
+              "logical_bytes": 540704,
+              "backing_storage_bytes": 540704,
+              "retained_bytes": 540704,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "final_compact_state": {
+              "logical_bytes": 540704,
+              "backing_storage_bytes": 540704,
+              "retained_bytes": 540704,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "cuda_phase_memory_samples": {
+              "prefill_raw": [
+                null,
+                null,
+                null
+              ],
+              "compact_clone": [
+                null,
+                null,
+                null
+              ],
+              "decode_raw": [
+                null,
+                null,
+                null
+              ],
+              "decode_compact": [
+                null,
+                null,
+                null
+              ]
+            },
+            "prefill_raw_ms_samples": [
+              23.065385,
+              20.819436,
+              23.452859
+            ],
+            "prefill_raw_ms_median": 23.065385,
+            "compact_clone_ms_samples": [
+              0.137071,
+              0.097103,
+              0.093447
+            ],
+            "compact_clone_ms_median": 0.097103,
+            "decode_raw_ms_per_token_samples": [
+              0.7062003125,
+              0.9083571875,
+              0.760136375
+            ],
+            "decode_raw_ms_per_token_median": 0.760136375,
+            "decode_compact_ms_per_token_samples": [
+              0.85248075,
+              0.76858625,
+              1.062595875
+            ],
+            "decode_compact_ms_per_token_median": 0.85248075,
+            "prefill_raw_tokens_per_s": 22197.76517929356,
+            "decode_raw_tokens_per_s": 1315.5534097417717,
+            "decode_compact_tokens_per_s": 1173.0470160176637
+          },
+          {
+            "context": 1024,
+            "parity": {
+              "passed": true,
+              "decode_tokens": 16,
+              "max_logit_abs_error": 0.0,
+              "max_state_abs_error": 0.0,
+              "atol": 1e-06,
+              "rtol": 1e-05
+            },
+            "prefill_raw_state": {
+              "logical_bytes": 1048608,
+              "backing_storage_bytes": 2621472,
+              "retained_bytes": 2621472,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "prefill_compact_state": {
+              "logical_bytes": 1048608,
+              "backing_storage_bytes": 1048608,
+              "retained_bytes": 1048608,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "final_raw_state": {
+              "logical_bytes": 1064992,
+              "backing_storage_bytes": 1064992,
+              "retained_bytes": 1064992,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "final_compact_state": {
+              "logical_bytes": 1064992,
+              "backing_storage_bytes": 1064992,
+              "retained_bytes": 1064992,
+              "tensor_count": 5,
+              "unique_tensor_count": 5,
+              "storage_count": 5
+            },
+            "cuda_phase_memory_samples": {
+              "prefill_raw": [
+                null,
+                null,
+                null
+              ],
+              "compact_clone": [
+                null,
+                null,
+                null
+              ],
+              "decode_raw": [
+                null,
+                null,
+                null
+              ],
+              "decode_compact": [
+                null,
+                null,
+                null
+              ]
+            },
+            "prefill_raw_ms_samples": [
+              54.002852,
+              49.168146,
+              49.183013
+            ],
+            "prefill_raw_ms_median": 49.183013,
+            "compact_clone_ms_samples": [
+              0.154297,
+              0.156229,
+              0.173425
+            ],
+            "compact_clone_ms_median": 0.156229,
+            "decode_raw_ms_per_token_samples": [
+              0.7945745,
+              0.8804411875,
+              1.008768375
+            ],
+            "decode_raw_ms_per_token_median": 0.8804411875,
+            "decode_compact_ms_per_token_samples": [
+              0.98284725,
+              0.9137983125,
+              0.9448976875
+            ],
+            "decode_compact_ms_per_token_median": 0.9448976875,
+            "prefill_raw_tokens_per_s": 20820.196599179475,
+            "decode_raw_tokens_per_s": 1135.7942065835034,
+            "decode_compact_tokens_per_s": 1058.3156390675365
+          }
+        ]
+      }
+    },
+    "native_slow": {
+      "parameters": {
+        "total": 1084192,
+        "trainable": 1084192,
+        "mixer": 812890,
+        "mixer_inactive_edge_taps": 0,
+        "mixer_effective": 812890,
+        "inherited_nonmixer": 264614,
+        "slow": 6688,
+        "bus": 0
+      },
+      "runtime": {
+        "schema": "cog-walsh002-runtime-v1",
+        "batch": 1,
+        "device": "cpu",
+        "dtype": "torch.float32",
+        "cpu_threads": 1,
+        "warmup_samples_discarded_per_context": 1,
+        "timed_repeats": 3,
+        "decode_tokens": 16,
+        "decoding": "teacher-forced, cached, eager; no sampling or tokenization",
+        "compact_policy": "clone/detach after prefill and after every generated-state step; timed decode includes these per-step clones",
+        "memory_scope": "CUDA per-phase peaks above allocated baseline; absolute peaks include model and benchmark fixture; CPU phase peaks unavailable; tensor storage excludes Python objects and allocator reserves",
+        "contexts": [
+          {
+            "context": 128,
+            "parity": {
+              "passed": true,
+              "decode_tokens": 16,
+              "max_logit_abs_error": 0.0,
+              "max_state_abs_error": 0.0,
+              "atol": 1e-06,
+              "rtol": 1e-05
+            },
+            "prefill_raw_state": {
+              "logical_bytes": 3168,
+              "backing_storage_bytes": 71712,
+              "retained_bytes": 71712,
+              "tensor_count": 7,
+              "unique_tensor_count": 7,
+              "storage_count": 7
+            },
+            "prefill_compact_state": {
+              "logical_bytes": 3168,
+              "backing_storage_bytes": 3168,
+              "retained_bytes": 3168,
+              "tensor_count": 7,
+              "unique_tensor_count": 7,
+              "storage_count": 7
+            },
+            "final_raw_state": {
+              "logical_bytes": 3168,
+              "backing_storage_bytes": 3168,
+              "retained_bytes": 3168,
+              "tensor_count": 7,
+              "unique_tensor_count": 7,
+              "storage_count": 7
+            },
+            "final_compact_state": {
+              "logical_bytes": 3168,
+              "backing_storage_bytes": 3168,
+              "retained_bytes": 3168,
+              "tensor_count": 7,
+              "unique_tensor_count": 7,
+              "storage_count": 7
+            },
+            "cuda_phase_memory_samples": {
+              "prefill_raw": [
+                null,
+                null,
+                null
+              ],
+              "compact_clone": [
+                null,
+                null,
+                null
+              ],
+              "decode_raw": [
+                null,
+                null,
+                null
+              ],
+              "decode_compact": [
+                null,
+                null,
+                null
+              ]
+            },
+            "prefill_raw_ms_samples": [
+              7.903578,
+              12.231233,
+              7.7892
+            ],
+            "prefill_raw_ms_median": 7.903578,
+            "compact_clone_ms_samples": [
+              0.031727,
+              0.032618,
+              0.046959
+            ],
+            "compact_clone_ms_median": 0.032618,
+            "decode_raw_ms_per_token_samples": [
+              1.4659004375,
+              1.5371069375,
+              1.562021
+            ],
+            "decode_raw_ms_per_token_median": 1.5371069375,
+            "decode_compact_ms_per_token_samples": [
+              1.6981451875,
+              1.9059021875,
+              1.5184438125
+            ],
+            "decode_compact_ms_per_token_median": 1.6981451875,
+            "prefill_raw_tokens_per_s": 16195.19665650165,
+            "decode_raw_tokens_per_s": 650.5728232717706,
+            "decode_compact_tokens_per_s": 588.877798765955
+          },
+          {
+            "context": 512,
+            "parity": {
+              "passed": true,
+              "decode_tokens": 16,
+              "max_logit_abs_error": 0.0,
+              "max_state_abs_error": 0.0,
+              "atol": 1e-06,
+              "rtol": 1e-05
+            },
+            "prefill_raw_state": {
+              "logical_bytes": 3168,
+              "backing_storage_bytes": 71712,
+              "retained_bytes": 71712,
+              "tensor_count": 7,
+              "unique_tensor_count": 7,
+              "storage_count": 7
+            },
+            "prefill_compact_state": {
+              "logical_bytes": 3168,
+              "backing_storage_bytes": 3168,
+              "retained_bytes": 3168,
+              "tensor_count": 7,
+              "unique_tensor_count": 7,
+              "storage_count": 7
+            },
+            "final_raw_state": {
+              "logical_bytes": 3168,
+              "backing_storage_bytes": 3168,
+              "retained_bytes": 3168,
+              "tensor_count": 7,
+              "unique_tensor_count": 7,
+              "storage_count": 7
+            },
+            "final_compact_state": {
+              "logical_bytes": 3168,
+              "backing_storage_bytes": 3168,
+              "retained_bytes": 3168,
+              "tensor_count": 7,
+              "unique_tensor_count": 7,
+              "storage_count": 7
+            },
+            "cuda_phase_memory_samples": {
+              "prefill_raw": [
+                null,
+                null,
+                null
+              ],
+              "compact_clone": [
+                null,
+                null,
+                null
+              ],
+              "decode_raw": [
+                null,
+                null,
+                null
+              ],
+              "decode_compact": [
+                null,
+                null,
+                null
+              ]
+            },
+            "prefill_raw_ms_samples": [
+              26.031651,
+              27.673683,
+              26.157366
+            ],
+            "prefill_raw_ms_median": 26.157366,
+            "compact_clone_ms_samples": [
+              0.040159,
+              0.036503,
+              0.120577
+            ],
+            "compact_clone_ms_median": 0.040159,
+            "decode_raw_ms_per_token_samples": [
+              1.3700996875,
+              1.7515680625,
+              1.48807925
+            ],
+            "decode_raw_ms_per_token_median": 1.48807925,
+            "decode_compact_ms_per_token_samples": [
+              1.588626875,
+              1.5600318125,
+              1.4927416875
+            ],
+            "decode_compact_ms_per_token_median": 1.5600318125,
+            "prefill_raw_tokens_per_s": 19573.836295290588,
+            "decode_raw_tokens_per_s": 672.0072200455722,
+            "decode_compact_tokens_per_s": 641.0125690946447
+          },
+          {
+            "context": 1024,
+            "parity": {
+              "passed": true,
+              "decode_tokens": 16,
+              "max_logit_abs_error": 0.0,
+              "max_state_abs_error": 0.0,
+              "atol": 1e-06,
+              "rtol": 1e-05
+            },
+            "prefill_raw_state": {
+              "logical_bytes": 3168,
+              "backing_storage_bytes": 71712,
+              "retained_bytes": 71712,
+              "tensor_count": 7,
+              "unique_tensor_count": 7,
+              "storage_count": 7
+            },
+            "prefill_compact_state": {
+              "logical_bytes": 3168,
+              "backing_storage_bytes": 3168,
+              "retained_bytes": 3168,
+              "tensor_count": 7,
+              "unique_tensor_count": 7,
+              "storage_count": 7
+            },
+            "final_raw_state": {
+              "logical_bytes": 3168,
+              "backing_storage_bytes": 3168,
+              "retained_bytes": 3168,
+              "tensor_count": 7,
+              "unique_tensor_count": 7,
+              "storage_count": 7
+            },
+            "final_compact_state": {
+              "logical_bytes": 3168,
+              "backing_storage_bytes": 3168,
+              "retained_bytes": 3168,
+              "tensor_count": 7,
+              "unique_tensor_count": 7,
+              "storage_count": 7
+            },
+            "cuda_phase_memory_samples": {
+              "prefill_raw": [
+                null,
+                null,
+                null
+              ],
+              "compact_clone": [
+                null,
+                null,
+                null
+              ],
+              "decode_raw": [
+                null,
+                null,
+                null
+              ],
+              "decode_compact": [
+                null,
+                null,
+                null
+              ]
+            },
+            "prefill_raw_ms_samples": [
+              58.636506,
+              49.046984,
+              52.689963
+            ],
+            "prefill_raw_ms_median": 52.689963,
+            "compact_clone_ms_samples": [
+              0.044325,
+              0.039919,
+              0.041841
+            ],
+            "compact_clone_ms_median": 0.041841,
+            "decode_raw_ms_per_token_samples": [
+              1.7106576875,
+              1.73679825,
+              1.535486375
+            ],
+            "decode_raw_ms_per_token_median": 1.7106576875,
+            "decode_compact_ms_per_token_samples": [
+              1.8407299375,
+              1.272327375,
+              1.686457375
+            ],
+            "decode_compact_ms_per_token_median": 1.686457375,
+            "prefill_raw_tokens_per_s": 19434.44143242234,
+            "decode_raw_tokens_per_s": 584.5704884776956,
+            "decode_compact_tokens_per_s": 592.9589533800106
+          }
+        ]
+      }
+    },
+    "walsh_slow": {
+      "parameters": {
+        "total": 284614,
+        "trainable": 284614,
+        "mixer": 13312,
+        "mixer_inactive_edge_taps": 432,
+        "mixer_effective": 12880,
+        "inherited_nonmixer": 264614,
+        "slow": 6688,
+        "bus": 0
+      },
+      "runtime": {
+        "schema": "cog-walsh002-runtime-v1",
+        "batch": 1,
+        "device": "cpu",
+        "dtype": "torch.float32",
+        "cpu_threads": 1,
+        "warmup_samples_discarded_per_context": 1,
+        "timed_repeats": 3,
+        "decode_tokens": 16,
+        "decoding": "teacher-forced, cached, eager; no sampling or tokenization",
+        "compact_policy": "clone/detach after prefill and after every generated-state step; timed decode includes these per-step clones",
+        "memory_scope": "CUDA per-phase peaks above allocated baseline; absolute peaks include model and benchmark fixture; CPU phase peaks unavailable; tensor storage excludes Python objects and allocator reserves",
+        "contexts": [
+          {
+            "context": 128,
+            "parity": {
+              "passed": true,
+              "decode_tokens": 16,
+              "max_logit_abs_error": 0.0,
+              "max_state_abs_error": 0.0,
+              "atol": 1e-06,
+              "rtol": 1e-05
+            },
+            "prefill_raw_state": {
+              "logical_bytes": 3168,
+              "backing_storage_bytes": 71712,
+              "retained_bytes": 71712,
+              "tensor_count": 7,
+              "unique_tensor_count": 7,
+              "storage_count": 7
+            },
+            "prefill_compact_state": {
+              "logical_bytes": 3168,
+              "backing_storage_bytes": 3168,
+              "retained_bytes": 3168,
+              "tensor_count": 7,
+              "unique_tensor_count": 7,
+              "storage_count": 7
+            },
+            "final_raw_state": {
+              "logical_bytes": 3168,
+              "backing_storage_bytes": 3168,
+              "retained_bytes": 3168,
+              "tensor_count": 7,
+              "unique_tensor_count": 7,
+              "storage_count": 7
+            },
+            "final_compact_state": {
+              "logical_bytes": 3168,
+              "backing_storage_bytes": 3168,
+              "retained_bytes": 3168,
+              "tensor_count": 7,
+              "unique_tensor_count": 7,
+              "storage_count": 7
+            },
+            "cuda_phase_memory_samples": {
+              "prefill_raw": [
+                null,
+                null,
+                null
+              ],
+              "compact_clone": [
+                null,
+                null,
+                null
+              ],
+              "decode_raw": [
+                null,
+                null,
+                null
+              ],
+              "decode_compact": [
+                null,
+                null,
+                null
+              ]
+            },
+            "prefill_raw_ms_samples": [
+              6.659621,
+              6.829179,
+              6.038478
+            ],
+            "prefill_raw_ms_median": 6.659621,
+            "compact_clone_ms_samples": [
+              0.025787,
+              0.025798,
+              0.023444
+            ],
+            "compact_clone_ms_median": 0.025787,
+            "decode_raw_ms_per_token_samples": [
+              1.9840945625,
+              1.5725489375,
+              1.663250875
+            ],
+            "decode_raw_ms_per_token_median": 1.663250875,
+            "decode_compact_ms_per_token_samples": [
+              1.64810675,
+              1.6090900625,
+              1.7376380625
+            ],
+            "decode_compact_ms_per_token_median": 1.64810675,
+            "prefill_raw_tokens_per_s": 19220.312987781137,
+            "decode_raw_tokens_per_s": 601.2322103843776,
+            "decode_compact_tokens_per_s": 606.7568135377153
+          },
+          {
+            "context": 512,
+            "parity": {
+              "passed": true,
+              "decode_tokens": 16,
+              "max_logit_abs_error": 0.0,
+              "max_state_abs_error": 0.0,
+              "atol": 1e-06,
+              "rtol": 1e-05
+            },
+            "prefill_raw_state": {
+              "logical_bytes": 3168,
+              "backing_storage_bytes": 71712,
+              "retained_bytes": 71712,
+              "tensor_count": 7,
+              "unique_tensor_count": 7,
+              "storage_count": 7
+            },
+            "prefill_compact_state": {
+              "logical_bytes": 3168,
+              "backing_storage_bytes": 3168,
+              "retained_bytes": 3168,
+              "tensor_count": 7,
+              "unique_tensor_count": 7,
+              "storage_count": 7
+            },
+            "final_raw_state": {
+              "logical_bytes": 3168,
+              "backing_storage_bytes": 3168,
+              "retained_bytes": 3168,
+              "tensor_count": 7,
+              "unique_tensor_count": 7,
+              "storage_count": 7
+            },
+            "final_compact_state": {
+              "logical_bytes": 3168,
+              "backing_storage_bytes": 3168,
+              "retained_bytes": 3168,
+              "tensor_count": 7,
+              "unique_tensor_count": 7,
+              "storage_count": 7
+            },
+            "cuda_phase_memory_samples": {
+              "prefill_raw": [
+                null,
+                null,
+                null
+              ],
+              "compact_clone": [
+                null,
+                null,
+                null
+              ],
+              "decode_raw": [
+                null,
+                null,
+                null
+              ],
+              "decode_compact": [
+                null,
+                null,
+                null
+              ]
+            },
+            "prefill_raw_ms_samples": [
+              22.218203,
+              23.013364,
+              24.300809
+            ],
+            "prefill_raw_ms_median": 23.013364,
+            "compact_clone_ms_samples": [
+              0.032328,
+              0.031116,
+              0.034672
+            ],
+            "compact_clone_ms_median": 0.032328,
+            "decode_raw_ms_per_token_samples": [
+              1.7080340625,
+              1.7995795,
+              2.1627825
+            ],
+            "decode_raw_ms_per_token_median": 1.7995795,
+            "decode_compact_ms_per_token_samples": [
+              1.7155620625,
+              2.1708740625,
+              2.300543125
+            ],
+            "decode_compact_ms_per_token_median": 2.1708740625,
+            "prefill_raw_tokens_per_s": 22247.942543297886,
+            "decode_raw_tokens_per_s": 555.6853698322302,
+            "decode_compact_tokens_per_s": 460.6439485708306
+          },
+          {
+            "context": 1024,
+            "parity": {
+              "passed": true,
+              "decode_tokens": 16,
+              "max_logit_abs_error": 0.0,
+              "max_state_abs_error": 0.0,
+              "atol": 1e-06,
+              "rtol": 1e-05
+            },
+            "prefill_raw_state": {
+              "logical_bytes": 3168,
+              "backing_storage_bytes": 71712,
+              "retained_bytes": 71712,
+              "tensor_count": 7,
+              "unique_tensor_count": 7,
+              "storage_count": 7
+            },
+            "prefill_compact_state": {
+              "logical_bytes": 3168,
+              "backing_storage_bytes": 3168,
+              "retained_bytes": 3168,
+              "tensor_count": 7,
+              "unique_tensor_count": 7,
+              "storage_count": 7
+            },
+            "final_raw_state": {
+              "logical_bytes": 3168,
+              "backing_storage_bytes": 3168,
+              "retained_bytes": 3168,
+              "tensor_count": 7,
+              "unique_tensor_count": 7,
+              "storage_count": 7
+            },
+            "final_compact_state": {
+              "logical_bytes": 3168,
+              "backing_storage_bytes": 3168,
+              "retained_bytes": 3168,
+              "tensor_count": 7,
+              "unique_tensor_count": 7,
+              "storage_count": 7
+            },
+            "cuda_phase_memory_samples": {
+              "prefill_raw": [
+                null,
+                null,
+                null
+              ],
+              "compact_clone": [
+                null,
+                null,
+                null
+              ],
+              "decode_raw": [
+                null,
+                null,
+                null
+              ],
+              "decode_compact": [
+                null,
+                null,
+                null
+              ]
+            },
+            "prefill_raw_ms_samples": [
+              40.213211,
+              39.990213,
+              43.291662
+            ],
+            "prefill_raw_ms_median": 40.213211,
+            "compact_clone_ms_samples": [
+              0.116201,
+              0.038687,
+              0.044696
+            ],
+            "compact_clone_ms_median": 0.044696,
+            "decode_raw_ms_per_token_samples": [
+              1.5769780625,
+              1.863139875,
+              1.6100974375
+            ],
+            "decode_raw_ms_per_token_median": 1.6100974375,
+            "decode_compact_ms_per_token_samples": [
+              1.8899411875,
+              1.7882171875,
+              2.1518160625
+            ],
+            "decode_compact_ms_per_token_median": 1.8899411875,
+            "prefill_raw_tokens_per_s": 25464.2684465063,
+            "decode_raw_tokens_per_s": 621.0804245193391,
+            "decode_compact_tokens_per_s": 529.1169940175718
+          }
+        ]
+      }
+    },
+    "band_slow": {
+      "parameters": {
+        "total": 284614,
+        "trainable": 284614,
+        "mixer": 13312,
+        "mixer_inactive_edge_taps": 432,
+        "mixer_effective": 12880,
+        "inherited_nonmixer": 264614,
+        "slow": 6688,
+        "bus": 0
+      },
+      "runtime": {
+        "schema": "cog-walsh002-runtime-v1",
+        "batch": 1,
+        "device": "cpu",
+        "dtype": "torch.float32",
+        "cpu_threads": 1,
+        "warmup_samples_discarded_per_context": 1,
+        "timed_repeats": 3,
+        "decode_tokens": 16,
+        "decoding": "teacher-forced, cached, eager; no sampling or tokenization",
+        "compact_policy": "clone/detach after prefill and after every generated-state step; timed decode includes these per-step clones",
+        "memory_scope": "CUDA per-phase peaks above allocated baseline; absolute peaks include model and benchmark fixture; CPU phase peaks unavailable; tensor storage excludes Python objects and allocator reserves",
+        "contexts": [
+          {
+            "context": 128,
+            "parity": {
+              "passed": true,
+              "decode_tokens": 16,
+              "max_logit_abs_error": 0.0,
+              "max_state_abs_error": 0.0,
+              "atol": 1e-06,
+              "rtol": 1e-05
+            },
+            "prefill_raw_state": {
+              "logical_bytes": 3168,
+              "backing_storage_bytes": 71712,
+              "retained_bytes": 71712,
+              "tensor_count": 7,
+              "unique_tensor_count": 7,
+              "storage_count": 7
+            },
+            "prefill_compact_state": {
+              "logical_bytes": 3168,
+              "backing_storage_bytes": 3168,
+              "retained_bytes": 3168,
+              "tensor_count": 7,
+              "unique_tensor_count": 7,
+              "storage_count": 7
+            },
+            "final_raw_state": {
+              "logical_bytes": 3168,
+              "backing_storage_bytes": 3168,
+              "retained_bytes": 3168,
+              "tensor_count": 7,
+              "unique_tensor_count": 7,
+              "storage_count": 7
+            },
+            "final_compact_state": {
+              "logical_bytes": 3168,
+              "backing_storage_bytes": 3168,
+              "retained_bytes": 3168,
+              "tensor_count": 7,
+              "unique_tensor_count": 7,
+              "storage_count": 7
+            },
+            "cuda_phase_memory_samples": {
+              "prefill_raw": [
+                null,
+                null,
+                null
+              ],
+              "compact_clone": [
+                null,
+                null,
+                null
+              ],
+              "decode_raw": [
+                null,
+                null,
+                null
+              ],
+              "decode_compact": [
+                null,
+                null,
+                null
+              ]
+            },
+            "prefill_raw_ms_samples": [
+              5.107768,
+              5.552253,
+              5.998549
+            ],
+            "prefill_raw_ms_median": 5.552253,
+            "compact_clone_ms_samples": [
+              0.022162,
+              0.044556,
+              0.025007
+            ],
+            "compact_clone_ms_median": 0.025007,
+            "decode_raw_ms_per_token_samples": [
+              1.5013335625,
+              1.328024125,
+              1.4759969375
+            ],
+            "decode_raw_ms_per_token_median": 1.4759969375,
+            "decode_compact_ms_per_token_samples": [
+              1.317655125,
+              1.286328375,
+              1.467391125
+            ],
+            "decode_compact_ms_per_token_median": 1.317655125,
+            "prefill_raw_tokens_per_s": 23053.704505180147,
+            "decode_raw_tokens_per_s": 677.5081808054226,
+            "decode_compact_tokens_per_s": 758.9239255605673
+          },
+          {
+            "context": 512,
+            "parity": {
+              "passed": true,
+              "decode_tokens": 16,
+              "max_logit_abs_error": 0.0,
+              "max_state_abs_error": 0.0,
+              "atol": 1e-06,
+              "rtol": 1e-05
+            },
+            "prefill_raw_state": {
+              "logical_bytes": 3168,
+              "backing_storage_bytes": 71712,
+              "retained_bytes": 71712,
+              "tensor_count": 7,
+              "unique_tensor_count": 7,
+              "storage_count": 7
+            },
+            "prefill_compact_state": {
+              "logical_bytes": 3168,
+              "backing_storage_bytes": 3168,
+              "retained_bytes": 3168,
+              "tensor_count": 7,
+              "unique_tensor_count": 7,
+              "storage_count": 7
+            },
+            "final_raw_state": {
+              "logical_bytes": 3168,
+              "backing_storage_bytes": 3168,
+              "retained_bytes": 3168,
+              "tensor_count": 7,
+              "unique_tensor_count": 7,
+              "storage_count": 7
+            },
+            "final_compact_state": {
+              "logical_bytes": 3168,
+              "backing_storage_bytes": 3168,
+              "retained_bytes": 3168,
+              "tensor_count": 7,
+              "unique_tensor_count": 7,
+              "storage_count": 7
+            },
+            "cuda_phase_memory_samples": {
+              "prefill_raw": [
+                null,
+                null,
+                null
+              ],
+              "compact_clone": [
+                null,
+                null,
+                null
+              ],
+              "decode_raw": [
+                null,
+                null,
+                null
+              ],
+              "decode_compact": [
+                null,
+                null,
+                null
+              ]
+            },
+            "prefill_raw_ms_samples": [
+              28.94469,
+              16.495219,
+              20.623311
+            ],
+            "prefill_raw_ms_median": 20.623311,
+            "compact_clone_ms_samples": [
+              0.033159,
+              0.057995,
+              0.037466
+            ],
+            "compact_clone_ms_median": 0.037466,
+            "decode_raw_ms_per_token_samples": [
+              1.3462904375,
+              1.562509875,
+              1.4699461875
+            ],
+            "decode_raw_ms_per_token_median": 1.4699461875,
+            "decode_compact_ms_per_token_samples": [
+              1.371002375,
+              1.37107375,
+              1.7566538125
+            ],
+            "decode_compact_ms_per_token_median": 1.37107375,
+            "prefill_raw_tokens_per_s": 24826.275470510045,
+            "decode_raw_tokens_per_s": 680.297012573462,
+            "decode_compact_tokens_per_s": 729.3553683746042
+          },
+          {
+            "context": 1024,
+            "parity": {
+              "passed": true,
+              "decode_tokens": 16,
+              "max_logit_abs_error": 0.0,
+              "max_state_abs_error": 0.0,
+              "atol": 1e-06,
+              "rtol": 1e-05
+            },
+            "prefill_raw_state": {
+              "logical_bytes": 3168,
+              "backing_storage_bytes": 71712,
+              "retained_bytes": 71712,
+              "tensor_count": 7,
+              "unique_tensor_count": 7,
+              "storage_count": 7
+            },
+            "prefill_compact_state": {
+              "logical_bytes": 3168,
+              "backing_storage_bytes": 3168,
+              "retained_bytes": 3168,
+              "tensor_count": 7,
+              "unique_tensor_count": 7,
+              "storage_count": 7
+            },
+            "final_raw_state": {
+              "logical_bytes": 3168,
+              "backing_storage_bytes": 3168,
+              "retained_bytes": 3168,
+              "tensor_count": 7,
+              "unique_tensor_count": 7,
+              "storage_count": 7
+            },
+            "final_compact_state": {
+              "logical_bytes": 3168,
+              "backing_storage_bytes": 3168,
+              "retained_bytes": 3168,
+              "tensor_count": 7,
+              "unique_tensor_count": 7,
+              "storage_count": 7
+            },
+            "cuda_phase_memory_samples": {
+              "prefill_raw": [
+                null,
+                null,
+                null
+              ],
+              "compact_clone": [
+                null,
+                null,
+                null
+              ],
+              "decode_raw": [
+                null,
+                null,
+                null
+              ],
+              "decode_compact": [
+                null,
+                null,
+                null
+              ]
+            },
+            "prefill_raw_ms_samples": [
+              35.312888,
+              41.102024,
+              31.787369
+            ],
+            "prefill_raw_ms_median": 35.312888,
+            "compact_clone_ms_samples": [
+              0.039689,
+              0.04076,
+              0.039908
+            ],
+            "compact_clone_ms_median": 0.039908,
+            "decode_raw_ms_per_token_samples": [
+              1.4630346875,
+              1.472120625,
+              1.6480658125
+            ],
+            "decode_raw_ms_per_token_median": 1.472120625,
+            "decode_compact_ms_per_token_samples": [
+              1.517908,
+              1.4061078125,
+              1.5593859375
+            ],
+            "decode_compact_ms_per_token_median": 1.517908,
+            "prefill_raw_tokens_per_s": 28997.911470735555,
+            "decode_raw_tokens_per_s": 679.292160586365,
+            "decode_compact_tokens_per_s": 658.8014556876965
+          }
+        ]
+      }
+    },
+    "native_cross": {
+      "parameters": {
+        "total": 1086930,
+        "trainable": 1086930,
+        "mixer": 812890,
+        "mixer_inactive_edge_taps": 0,
+        "mixer_effective": 812890,
+        "inherited_nonmixer": 264614,
+        "slow": 0,
+        "bus": 9426
+      },
+      "runtime": {
+        "schema": "cog-walsh002-runtime-v1",
+        "batch": 1,
+        "device": "cpu",
+        "dtype": "torch.float32",
+        "cpu_threads": 1,
+        "warmup_samples_discarded_per_context": 1,
+        "timed_repeats": 3,
+        "decode_tokens": 16,
+        "decoding": "teacher-forced, cached, eager; no sampling or tokenization",
+        "compact_policy": "clone/detach after prefill and after every generated-state step; timed decode includes these per-step clones",
+        "memory_scope": "CUDA per-phase peaks above allocated baseline; absolute peaks include model and benchmark fixture; CPU phase peaks unavailable; tensor storage excludes Python objects and allocator reserves",
+        "contexts": [
+          {
+            "context": 128,
+            "parity": {
+              "passed": true,
+              "decode_tokens": 16,
+              "max_logit_abs_error": 0.0,
+              "max_state_abs_error": 0.0,
+              "atol": 1e-06,
+              "rtol": 1e-05
+            },
+            "prefill_raw_state": {
+              "logical_bytes": 4004,
+              "backing_storage_bytes": 35748,
+              "retained_bytes": 35748,
+              "tensor_count": 10,
+              "unique_tensor_count": 10,
+              "storage_count": 10
+            },
+            "prefill_compact_state": {
+              "logical_bytes": 4004,
+              "backing_storage_bytes": 4004,
+              "retained_bytes": 4004,
+              "tensor_count": 10,
+              "unique_tensor_count": 10,
+              "storage_count": 10
+            },
+            "final_raw_state": {
+              "logical_bytes": 4004,
+              "backing_storage_bytes": 4004,
+              "retained_bytes": 4004,
+              "tensor_count": 10,
+              "unique_tensor_count": 10,
+              "storage_count": 10
+            },
+            "final_compact_state": {
+              "logical_bytes": 4004,
+              "backing_storage_bytes": 4004,
+              "retained_bytes": 4004,
+              "tensor_count": 10,
+              "unique_tensor_count": 10,
+              "storage_count": 10
+            },
+            "cuda_phase_memory_samples": {
+              "prefill_raw": [
+                null,
+                null,
+                null
+              ],
+              "compact_clone": [
+                null,
+                null,
+                null
+              ],
+              "decode_raw": [
+                null,
+                null,
+                null
+              ],
+              "decode_compact": [
+                null,
+                null,
+                null
+              ]
+            },
+            "prefill_raw_ms_samples": [
+              14.729181,
+              12.761855,
+              13.610033
+            ],
+            "prefill_raw_ms_median": 13.610033,
+            "compact_clone_ms_samples": [
+              0.053238,
+              0.053248,
+              0.051616
+            ],
+            "compact_clone_ms_median": 0.053238,
+            "decode_raw_ms_per_token_samples": [
+              1.4554954375,
+              1.4601460625,
+              1.414722375
+            ],
+            "decode_raw_ms_per_token_median": 1.4554954375,
+            "decode_compact_ms_per_token_samples": [
+              1.6000883125,
+              1.5841154375,
+              1.41269125
+            ],
+            "decode_compact_ms_per_token_median": 1.5841154375,
+            "prefill_raw_tokens_per_s": 9404.826571691634,
+            "decode_raw_tokens_per_s": 687.0512776856438,
+            "decode_compact_tokens_per_s": 631.267126326455
+          },
+          {
+            "context": 512,
+            "parity": {
+              "passed": true,
+              "decode_tokens": 16,
+              "max_logit_abs_error": 0.0,
+              "max_state_abs_error": 0.0,
+              "atol": 1e-06,
+              "rtol": 1e-05
+            },
+            "prefill_raw_state": {
+              "logical_bytes": 4004,
+              "backing_storage_bytes": 35748,
+              "retained_bytes": 35748,
+              "tensor_count": 10,
+              "unique_tensor_count": 10,
+              "storage_count": 10
+            },
+            "prefill_compact_state": {
+              "logical_bytes": 4004,
+              "backing_storage_bytes": 4004,
+              "retained_bytes": 4004,
+              "tensor_count": 10,
+              "unique_tensor_count": 10,
+              "storage_count": 10
+            },
+            "final_raw_state": {
+              "logical_bytes": 4004,
+              "backing_storage_bytes": 4004,
+              "retained_bytes": 4004,
+              "tensor_count": 10,
+              "unique_tensor_count": 10,
+              "storage_count": 10
+            },
+            "final_compact_state": {
+              "logical_bytes": 4004,
+              "backing_storage_bytes": 4004,
+              "retained_bytes": 4004,
+              "tensor_count": 10,
+              "unique_tensor_count": 10,
+              "storage_count": 10
+            },
+            "cuda_phase_memory_samples": {
+              "prefill_raw": [
+                null,
+                null,
+                null
+              ],
+              "compact_clone": [
+                null,
+                null,
+                null
+              ],
+              "decode_raw": [
+                null,
+                null,
+                null
+              ],
+              "decode_compact": [
+                null,
+                null,
+                null
+              ]
+            },
+            "prefill_raw_ms_samples": [
+              45.118431,
+              68.893526,
+              55.42418
+            ],
+            "prefill_raw_ms_median": 55.42418,
+            "compact_clone_ms_samples": [
+              0.052797,
+              0.063604,
+              0.058336
+            ],
+            "compact_clone_ms_median": 0.058336,
+            "decode_raw_ms_per_token_samples": [
+              1.3988045,
+              1.4122293125,
+              1.646126125
+            ],
+            "decode_raw_ms_per_token_median": 1.4122293125,
+            "decode_compact_ms_per_token_samples": [
+              1.4986753125,
+              1.62162625,
+              1.620417
+            ],
+            "decode_compact_ms_per_token_median": 1.620417,
+            "prefill_raw_tokens_per_s": 9237.845287020935,
+            "decode_raw_tokens_per_s": 708.100300106184,
+            "decode_compact_tokens_per_s": 617.12509804575
+          },
+          {
+            "context": 1024,
+            "parity": {
+              "passed": true,
+              "decode_tokens": 16,
+              "max_logit_abs_error": 0.0,
+              "max_state_abs_error": 0.0,
+              "atol": 1e-06,
+              "rtol": 1e-05
+            },
+            "prefill_raw_state": {
+              "logical_bytes": 4004,
+              "backing_storage_bytes": 35748,
+              "retained_bytes": 35748,
+              "tensor_count": 10,
+              "unique_tensor_count": 10,
+              "storage_count": 10
+            },
+            "prefill_compact_state": {
+              "logical_bytes": 4004,
+              "backing_storage_bytes": 4004,
+              "retained_bytes": 4004,
+              "tensor_count": 10,
+              "unique_tensor_count": 10,
+              "storage_count": 10
+            },
+            "final_raw_state": {
+              "logical_bytes": 4004,
+              "backing_storage_bytes": 4004,
+              "retained_bytes": 4004,
+              "tensor_count": 10,
+              "unique_tensor_count": 10,
+              "storage_count": 10
+            },
+            "final_compact_state": {
+              "logical_bytes": 4004,
+              "backing_storage_bytes": 4004,
+              "retained_bytes": 4004,
+              "tensor_count": 10,
+              "unique_tensor_count": 10,
+              "storage_count": 10
+            },
+            "cuda_phase_memory_samples": {
+              "prefill_raw": [
+                null,
+                null,
+                null
+              ],
+              "compact_clone": [
+                null,
+                null,
+                null
+              ],
+              "decode_raw": [
+                null,
+                null,
+                null
+              ],
+              "decode_compact": [
+                null,
+                null,
+                null
+              ]
+            },
+            "prefill_raw_ms_samples": [
+              107.34232,
+              110.967145,
+              107.513802
+            ],
+            "prefill_raw_ms_median": 107.513802,
+            "compact_clone_ms_samples": [
+              0.054761,
+              0.05464,
+              0.058556
+            ],
+            "compact_clone_ms_median": 0.054761,
+            "decode_raw_ms_per_token_samples": [
+              1.399719,
+              3.4236268125,
+              1.3634975625
+            ],
+            "decode_raw_ms_per_token_median": 1.399719,
+            "decode_compact_ms_per_token_samples": [
+              1.5380056875,
+              1.870510125,
+              2.0280194375
+            ],
+            "decode_compact_ms_per_token_median": 1.870510125,
+            "prefill_raw_tokens_per_s": 9524.358556308891,
+            "decode_raw_tokens_per_s": 714.4291104143047,
+            "decode_compact_tokens_per_s": 534.613518865609
+          }
+        ]
+      }
+    },
+    "native_geo": {
+      "parameters": {
+        "total": 1086930,
+        "trainable": 1086930,
+        "mixer": 812890,
+        "mixer_inactive_edge_taps": 0,
+        "mixer_effective": 812890,
+        "inherited_nonmixer": 264614,
+        "slow": 0,
+        "bus": 9426
+      },
+      "runtime": {
+        "schema": "cog-walsh002-runtime-v1",
+        "batch": 1,
+        "device": "cpu",
+        "dtype": "torch.float32",
+        "cpu_threads": 1,
+        "warmup_samples_discarded_per_context": 1,
+        "timed_repeats": 3,
+        "decode_tokens": 16,
+        "decoding": "teacher-forced, cached, eager; no sampling or tokenization",
+        "compact_policy": "clone/detach after prefill and after every generated-state step; timed decode includes these per-step clones",
+        "memory_scope": "CUDA per-phase peaks above allocated baseline; absolute peaks include model and benchmark fixture; CPU phase peaks unavailable; tensor storage excludes Python objects and allocator reserves",
+        "contexts": [
+          {
+            "context": 128,
+            "parity": {
+              "passed": true,
+              "decode_tokens": 16,
+              "max_logit_abs_error": 0.0,
+              "max_state_abs_error": 0.0,
+              "atol": 1e-06,
+              "rtol": 1e-05
+            },
+            "prefill_raw_state": {
+              "logical_bytes": 4004,
+              "backing_storage_bytes": 35748,
+              "retained_bytes": 35748,
+              "tensor_count": 10,
+              "unique_tensor_count": 10,
+              "storage_count": 10
+            },
+            "prefill_compact_state": {
+              "logical_bytes": 4004,
+              "backing_storage_bytes": 4004,
+              "retained_bytes": 4004,
+              "tensor_count": 10,
+              "unique_tensor_count": 10,
+              "storage_count": 10
+            },
+            "final_raw_state": {
+              "logical_bytes": 4004,
+              "backing_storage_bytes": 4004,
+              "retained_bytes": 4004,
+              "tensor_count": 10,
+              "unique_tensor_count": 10,
+              "storage_count": 10
+            },
+            "final_compact_state": {
+              "logical_bytes": 4004,
+              "backing_storage_bytes": 4004,
+              "retained_bytes": 4004,
+              "tensor_count": 10,
+              "unique_tensor_count": 10,
+              "storage_count": 10
+            },
+            "cuda_phase_memory_samples": {
+              "prefill_raw": [
+                null,
+                null,
+                null
+              ],
+              "compact_clone": [
+                null,
+                null,
+                null
+              ],
+              "decode_raw": [
+                null,
+                null,
+                null
+              ],
+              "decode_compact": [
+                null,
+                null,
+                null
+              ]
+            },
+            "prefill_raw_ms_samples": [
+              11.81418,
+              14.339078,
+              13.111176
+            ],
+            "prefill_raw_ms_median": 13.111176,
+            "compact_clone_ms_samples": [
+              0.080919,
+              0.055551,
+              0.045537
+            ],
+            "compact_clone_ms_median": 0.055551,
+            "decode_raw_ms_per_token_samples": [
+              1.379947875,
+              1.3561416875,
+              1.7734295625
+            ],
+            "decode_raw_ms_per_token_median": 1.379947875,
+            "decode_compact_ms_per_token_samples": [
+              1.6280009375,
+              1.536825875,
+              1.391280875
+            ],
+            "decode_compact_ms_per_token_median": 1.536825875,
+            "prefill_raw_tokens_per_s": 9762.663547495664,
+            "decode_raw_tokens_per_s": 724.6650530187599,
+            "decode_compact_tokens_per_s": 650.6918033248237
+          },
+          {
+            "context": 512,
+            "parity": {
+              "passed": true,
+              "decode_tokens": 16,
+              "max_logit_abs_error": 0.0,
+              "max_state_abs_error": 0.0,
+              "atol": 1e-06,
+              "rtol": 1e-05
+            },
+            "prefill_raw_state": {
+              "logical_bytes": 4004,
+              "backing_storage_bytes": 35748,
+              "retained_bytes": 35748,
+              "tensor_count": 10,
+              "unique_tensor_count": 10,
+              "storage_count": 10
+            },
+            "prefill_compact_state": {
+              "logical_bytes": 4004,
+              "backing_storage_bytes": 4004,
+              "retained_bytes": 4004,
+              "tensor_count": 10,
+              "unique_tensor_count": 10,
+              "storage_count": 10
+            },
+            "final_raw_state": {
+              "logical_bytes": 4004,
+              "backing_storage_bytes": 4004,
+              "retained_bytes": 4004,
+              "tensor_count": 10,
+              "unique_tensor_count": 10,
+              "storage_count": 10
+            },
+            "final_compact_state": {
+              "logical_bytes": 4004,
+              "backing_storage_bytes": 4004,
+              "retained_bytes": 4004,
+              "tensor_count": 10,
+              "unique_tensor_count": 10,
+              "storage_count": 10
+            },
+            "cuda_phase_memory_samples": {
+              "prefill_raw": [
+                null,
+                null,
+                null
+              ],
+              "compact_clone": [
+                null,
+                null,
+                null
+              ],
+              "decode_raw": [
+                null,
+                null,
+                null
+              ],
+              "decode_compact": [
+                null,
+                null,
+                null
+              ]
+            },
+            "prefill_raw_ms_samples": [
+              48.928039,
+              52.839714,
+              53.471543
+            ],
+            "prefill_raw_ms_median": 52.839714,
+            "compact_clone_ms_samples": [
+              0.052837,
+              0.056884,
+              0.092346
+            ],
+            "compact_clone_ms_median": 0.056884,
+            "decode_raw_ms_per_token_samples": [
+              1.5510148125,
+              1.5780025625,
+              1.1933908125
+            ],
+            "decode_raw_ms_per_token_median": 1.5510148125,
+            "decode_compact_ms_per_token_samples": [
+              1.458053,
+              1.600272125,
+              1.6620271875
+            ],
+            "decode_compact_ms_per_token_median": 1.600272125,
+            "prefill_raw_tokens_per_s": 9689.681514930227,
+            "decode_raw_tokens_per_s": 644.7391681502719,
+            "decode_compact_tokens_per_s": 624.893719247906
+          },
+          {
+            "context": 1024,
+            "parity": {
+              "passed": true,
+              "decode_tokens": 16,
+              "max_logit_abs_error": 0.0,
+              "max_state_abs_error": 0.0,
+              "atol": 1e-06,
+              "rtol": 1e-05
+            },
+            "prefill_raw_state": {
+              "logical_bytes": 4004,
+              "backing_storage_bytes": 35748,
+              "retained_bytes": 35748,
+              "tensor_count": 10,
+              "unique_tensor_count": 10,
+              "storage_count": 10
+            },
+            "prefill_compact_state": {
+              "logical_bytes": 4004,
+              "backing_storage_bytes": 4004,
+              "retained_bytes": 4004,
+              "tensor_count": 10,
+              "unique_tensor_count": 10,
+              "storage_count": 10
+            },
+            "final_raw_state": {
+              "logical_bytes": 4004,
+              "backing_storage_bytes": 4004,
+              "retained_bytes": 4004,
+              "tensor_count": 10,
+              "unique_tensor_count": 10,
+              "storage_count": 10
+            },
+            "final_compact_state": {
+              "logical_bytes": 4004,
+              "backing_storage_bytes": 4004,
+              "retained_bytes": 4004,
+              "tensor_count": 10,
+              "unique_tensor_count": 10,
+              "storage_count": 10
+            },
+            "cuda_phase_memory_samples": {
+              "prefill_raw": [
+                null,
+                null,
+                null
+              ],
+              "compact_clone": [
+                null,
+                null,
+                null
+              ],
+              "decode_raw": [
+                null,
+                null,
+                null
+              ],
+              "decode_compact": [
+                null,
+                null,
+                null
+              ]
+            },
+            "prefill_raw_ms_samples": [
+              120.933597,
+              109.280651,
+              105.410609
+            ],
+            "prefill_raw_ms_median": 109.280651,
+            "compact_clone_ms_samples": [
+              0.066778,
+              0.055702,
+              0.062822
+            ],
+            "compact_clone_ms_median": 0.062822,
+            "decode_raw_ms_per_token_samples": [
+              1.457447375,
+              1.36042425,
+              1.39386275
+            ],
+            "decode_raw_ms_per_token_median": 1.39386275,
+            "decode_compact_ms_per_token_samples": [
+              1.6002771875,
+              1.7798301875,
+              1.3939960625
+            ],
+            "decode_compact_ms_per_token_median": 1.6002771875,
+            "prefill_raw_tokens_per_s": 9370.368776445155,
+            "decode_raw_tokens_per_s": 717.4307513419094,
+            "decode_compact_tokens_per_s": 624.8917423875981
+          }
+        ]
+      }
+    },
+    "combined_cross": {
+      "parameters": {
+        "total": 294040,
+        "trainable": 294040,
+        "mixer": 13312,
+        "mixer_inactive_edge_taps": 432,
+        "mixer_effective": 12880,
+        "inherited_nonmixer": 264614,
+        "slow": 6688,
+        "bus": 9426
+      },
+      "runtime": {
+        "schema": "cog-walsh002-runtime-v1",
+        "batch": 1,
+        "device": "cpu",
+        "dtype": "torch.float32",
+        "cpu_threads": 1,
+        "warmup_samples_discarded_per_context": 1,
+        "timed_repeats": 3,
+        "decode_tokens": 16,
+        "decoding": "teacher-forced, cached, eager; no sampling or tokenization",
+        "compact_policy": "clone/detach after prefill and after every generated-state step; timed decode includes these per-step clones",
+        "memory_scope": "CUDA per-phase peaks above allocated baseline; absolute peaks include model and benchmark fixture; CPU phase peaks unavailable; tensor storage excludes Python objects and allocator reserves",
+        "contexts": [
+          {
+            "context": 128,
+            "parity": {
+              "passed": true,
+              "decode_tokens": 16,
+              "max_logit_abs_error": 0.0,
+              "max_state_abs_error": 0.0,
+              "atol": 1e-06,
+              "rtol": 1e-05
+            },
+            "prefill_raw_state": {
+              "logical_bytes": 4068,
+              "backing_storage_bytes": 37796,
+              "retained_bytes": 37796,
+              "tensor_count": 12,
+              "unique_tensor_count": 12,
+              "storage_count": 12
+            },
+            "prefill_compact_state": {
+              "logical_bytes": 4068,
+              "backing_storage_bytes": 4068,
+              "retained_bytes": 4068,
+              "tensor_count": 12,
+              "unique_tensor_count": 12,
+              "storage_count": 12
+            },
+            "final_raw_state": {
+              "logical_bytes": 4068,
+              "backing_storage_bytes": 4068,
+              "retained_bytes": 4068,
+              "tensor_count": 12,
+              "unique_tensor_count": 12,
+              "storage_count": 12
+            },
+            "final_compact_state": {
+              "logical_bytes": 4068,
+              "backing_storage_bytes": 4068,
+              "retained_bytes": 4068,
+              "tensor_count": 12,
+              "unique_tensor_count": 12,
+              "storage_count": 12
+            },
+            "cuda_phase_memory_samples": {
+              "prefill_raw": [
+                null,
+                null,
+                null
+              ],
+              "compact_clone": [
+                null,
+                null,
+                null
+              ],
+              "decode_raw": [
+                null,
+                null,
+                null
+              ],
+              "decode_compact": [
+                null,
+                null,
+                null
+              ]
+            },
+            "prefill_raw_ms_samples": [
+              15.515558,
+              14.092367,
+              16.535906
+            ],
+            "prefill_raw_ms_median": 15.515558,
+            "compact_clone_ms_samples": [
+              0.058997,
+              0.052637,
+              0.055131
+            ],
+            "compact_clone_ms_median": 0.055131,
+            "decode_raw_ms_per_token_samples": [
+              1.8811390625,
+              2.10008125,
+              1.858825625
+            ],
+            "decode_raw_ms_per_token_median": 1.8811390625,
+            "decode_compact_ms_per_token_samples": [
+              2.0116995625,
+              1.87878625,
+              2.0815045625
+            ],
+            "decode_compact_ms_per_token_median": 2.0116995625,
+            "prefill_raw_tokens_per_s": 8249.783862107955,
+            "decode_raw_tokens_per_s": 531.592809875001,
+            "decode_compact_tokens_per_s": 497.0921198378498
+          },
+          {
+            "context": 512,
+            "parity": {
+              "passed": true,
+              "decode_tokens": 16,
+              "max_logit_abs_error": 0.0,
+              "max_state_abs_error": 0.0,
+              "atol": 1e-06,
+              "rtol": 1e-05
+            },
+            "prefill_raw_state": {
+              "logical_bytes": 4068,
+              "backing_storage_bytes": 37796,
+              "retained_bytes": 37796,
+              "tensor_count": 12,
+              "unique_tensor_count": 12,
+              "storage_count": 12
+            },
+            "prefill_compact_state": {
+              "logical_bytes": 4068,
+              "backing_storage_bytes": 4068,
+              "retained_bytes": 4068,
+              "tensor_count": 12,
+              "unique_tensor_count": 12,
+              "storage_count": 12
+            },
+            "final_raw_state": {
+              "logical_bytes": 4068,
+              "backing_storage_bytes": 4068,
+              "retained_bytes": 4068,
+              "tensor_count": 12,
+              "unique_tensor_count": 12,
+              "storage_count": 12
+            },
+            "final_compact_state": {
+              "logical_bytes": 4068,
+              "backing_storage_bytes": 4068,
+              "retained_bytes": 4068,
+              "tensor_count": 12,
+              "unique_tensor_count": 12,
+              "storage_count": 12
+            },
+            "cuda_phase_memory_samples": {
+              "prefill_raw": [
+                null,
+                null,
+                null
+              ],
+              "compact_clone": [
+                null,
+                null,
+                null
+              ],
+              "decode_raw": [
+                null,
+                null,
+                null
+              ],
+              "decode_compact": [
+                null,
+                null,
+                null
+              ]
+            },
+            "prefill_raw_ms_samples": [
+              61.75648,
+              56.622259,
+              58.731767
+            ],
+            "prefill_raw_ms_median": 58.731767,
+            "compact_clone_ms_samples": [
+              0.056553,
+              0.057545,
+              0.084995
+            ],
+            "compact_clone_ms_median": 0.057545,
+            "decode_raw_ms_per_token_samples": [
+              1.7858171875,
+              1.607044625,
+              2.38633225
+            ],
+            "decode_raw_ms_per_token_median": 1.7858171875,
+            "decode_compact_ms_per_token_samples": [
+              2.2566611875,
+              1.9574668125,
+              1.7870364375
+            ],
+            "decode_compact_ms_per_token_median": 1.9574668125,
+            "prefill_raw_tokens_per_s": 8717.599114632461,
+            "decode_raw_tokens_per_s": 559.9677318594516,
+            "decode_compact_tokens_per_s": 510.8643444753166
+          },
+          {
+            "context": 1024,
+            "parity": {
+              "passed": true,
+              "decode_tokens": 16,
+              "max_logit_abs_error": 0.0,
+              "max_state_abs_error": 0.0,
+              "atol": 1e-06,
+              "rtol": 1e-05
+            },
+            "prefill_raw_state": {
+              "logical_bytes": 4068,
+              "backing_storage_bytes": 37796,
+              "retained_bytes": 37796,
+              "tensor_count": 12,
+              "unique_tensor_count": 12,
+              "storage_count": 12
+            },
+            "prefill_compact_state": {
+              "logical_bytes": 4068,
+              "backing_storage_bytes": 4068,
+              "retained_bytes": 4068,
+              "tensor_count": 12,
+              "unique_tensor_count": 12,
+              "storage_count": 12
+            },
+            "final_raw_state": {
+              "logical_bytes": 4068,
+              "backing_storage_bytes": 4068,
+              "retained_bytes": 4068,
+              "tensor_count": 12,
+              "unique_tensor_count": 12,
+              "storage_count": 12
+            },
+            "final_compact_state": {
+              "logical_bytes": 4068,
+              "backing_storage_bytes": 4068,
+              "retained_bytes": 4068,
+              "tensor_count": 12,
+              "unique_tensor_count": 12,
+              "storage_count": 12
+            },
+            "cuda_phase_memory_samples": {
+              "prefill_raw": [
+                null,
+                null,
+                null
+              ],
+              "compact_clone": [
+                null,
+                null,
+                null
+              ],
+              "decode_raw": [
+                null,
+                null,
+                null
+              ],
+              "decode_compact": [
+                null,
+                null,
+                null
+              ]
+            },
+            "prefill_raw_ms_samples": [
+              109.526709,
+              102.271173,
+              112.273764
+            ],
+            "prefill_raw_ms_median": 109.526709,
+            "compact_clone_ms_samples": [
+              0.056463,
+              0.057264,
+              0.055661
+            ],
+            "compact_clone_ms_median": 0.056463,
+            "decode_raw_ms_per_token_samples": [
+              1.7007585,
+              1.6868418125,
+              2.002765125
+            ],
+            "decode_raw_ms_per_token_median": 1.7007585,
+            "decode_compact_ms_per_token_samples": [
+              1.6332825625,
+              1.641182875,
+              1.9746920625
+            ],
+            "decode_compact_ms_per_token_median": 1.641182875,
+            "prefill_raw_tokens_per_s": 9349.317708432196,
+            "decode_raw_tokens_per_s": 587.9729544200426,
+            "decode_compact_tokens_per_s": 609.316618661403
+          }
+        ]
+      }
+    },
+    "combined_geo": {
+      "parameters": {
+        "total": 294040,
+        "trainable": 294040,
+        "mixer": 13312,
+        "mixer_inactive_edge_taps": 432,
+        "mixer_effective": 12880,
+        "inherited_nonmixer": 264614,
+        "slow": 6688,
+        "bus": 9426
+      },
+      "runtime": {
+        "schema": "cog-walsh002-runtime-v1",
+        "batch": 1,
+        "device": "cpu",
+        "dtype": "torch.float32",
+        "cpu_threads": 1,
+        "warmup_samples_discarded_per_context": 1,
+        "timed_repeats": 3,
+        "decode_tokens": 16,
+        "decoding": "teacher-forced, cached, eager; no sampling or tokenization",
+        "compact_policy": "clone/detach after prefill and after every generated-state step; timed decode includes these per-step clones",
+        "memory_scope": "CUDA per-phase peaks above allocated baseline; absolute peaks include model and benchmark fixture; CPU phase peaks unavailable; tensor storage excludes Python objects and allocator reserves",
+        "contexts": [
+          {
+            "context": 128,
+            "parity": {
+              "passed": true,
+              "decode_tokens": 16,
+              "max_logit_abs_error": 0.0,
+              "max_state_abs_error": 0.0,
+              "atol": 1e-06,
+              "rtol": 1e-05
+            },
+            "prefill_raw_state": {
+              "logical_bytes": 4068,
+              "backing_storage_bytes": 37796,
+              "retained_bytes": 37796,
+              "tensor_count": 12,
+              "unique_tensor_count": 12,
+              "storage_count": 12
+            },
+            "prefill_compact_state": {
+              "logical_bytes": 4068,
+              "backing_storage_bytes": 4068,
+              "retained_bytes": 4068,
+              "tensor_count": 12,
+              "unique_tensor_count": 12,
+              "storage_count": 12
+            },
+            "final_raw_state": {
+              "logical_bytes": 4068,
+              "backing_storage_bytes": 4068,
+              "retained_bytes": 4068,
+              "tensor_count": 12,
+              "unique_tensor_count": 12,
+              "storage_count": 12
+            },
+            "final_compact_state": {
+              "logical_bytes": 4068,
+              "backing_storage_bytes": 4068,
+              "retained_bytes": 4068,
+              "tensor_count": 12,
+              "unique_tensor_count": 12,
+              "storage_count": 12
+            },
+            "cuda_phase_memory_samples": {
+              "prefill_raw": [
+                null,
+                null,
+                null
+              ],
+              "compact_clone": [
+                null,
+                null,
+                null
+              ],
+              "decode_raw": [
+                null,
+                null,
+                null
+              ],
+              "decode_compact": [
+                null,
+                null,
+                null
+              ]
+            },
+            "prefill_raw_ms_samples": [
+              12.978832,
+              22.616116,
+              16.92647
+            ],
+            "prefill_raw_ms_median": 16.92647,
+            "compact_clone_ms_samples": [
+              0.045087,
+              0.128719,
+              0.049182
+            ],
+            "compact_clone_ms_median": 0.049182,
+            "decode_raw_ms_per_token_samples": [
+              2.0361631875,
+              2.17252825,
+              1.9232070625
+            ],
+            "decode_raw_ms_per_token_median": 2.0361631875,
+            "decode_compact_ms_per_token_samples": [
+              1.84389375,
+              1.990146,
+              1.9789595625
+            ],
+            "decode_compact_ms_per_token_median": 1.9789595625,
+            "prefill_raw_tokens_per_s": 7562.120158544576,
+            "decode_raw_tokens_per_s": 491.1197718036536,
+            "decode_compact_tokens_per_s": 505.3160352284864
+          },
+          {
+            "context": 512,
+            "parity": {
+              "passed": true,
+              "decode_tokens": 16,
+              "max_logit_abs_error": 0.0,
+              "max_state_abs_error": 0.0,
+              "atol": 1e-06,
+              "rtol": 1e-05
+            },
+            "prefill_raw_state": {
+              "logical_bytes": 4068,
+              "backing_storage_bytes": 37796,
+              "retained_bytes": 37796,
+              "tensor_count": 12,
+              "unique_tensor_count": 12,
+              "storage_count": 12
+            },
+            "prefill_compact_state": {
+              "logical_bytes": 4068,
+              "backing_storage_bytes": 4068,
+              "retained_bytes": 4068,
+              "tensor_count": 12,
+              "unique_tensor_count": 12,
+              "storage_count": 12
+            },
+            "final_raw_state": {
+              "logical_bytes": 4068,
+              "backing_storage_bytes": 4068,
+              "retained_bytes": 4068,
+              "tensor_count": 12,
+              "unique_tensor_count": 12,
+              "storage_count": 12
+            },
+            "final_compact_state": {
+              "logical_bytes": 4068,
+              "backing_storage_bytes": 4068,
+              "retained_bytes": 4068,
+              "tensor_count": 12,
+              "unique_tensor_count": 12,
+              "storage_count": 12
+            },
+            "cuda_phase_memory_samples": {
+              "prefill_raw": [
+                null,
+                null,
+                null
+              ],
+              "compact_clone": [
+                null,
+                null,
+                null
+              ],
+              "decode_raw": [
+                null,
+                null,
+                null
+              ],
+              "decode_compact": [
+                null,
+                null,
+                null
+              ]
+            },
+            "prefill_raw_ms_samples": [
+              56.15307,
+              60.844967,
+              54.389623
+            ],
+            "prefill_raw_ms_median": 56.15307,
+            "compact_clone_ms_samples": [
+              0.05445,
+              0.056543,
+              0.060449
+            ],
+            "compact_clone_ms_median": 0.056543,
+            "decode_raw_ms_per_token_samples": [
+              2.0734599375,
+              2.08311275,
+              2.1109730625
+            ],
+            "decode_raw_ms_per_token_median": 2.08311275,
+            "decode_compact_ms_per_token_samples": [
+              1.6631195,
+              1.966919,
+              1.8569180625
+            ],
+            "decode_compact_ms_per_token_median": 1.8569180625,
+            "prefill_raw_tokens_per_s": 9117.934246515819,
+            "decode_raw_tokens_per_s": 480.05082778164547,
+            "decode_compact_tokens_per_s": 538.5267234967187
+          },
+          {
+            "context": 1024,
+            "parity": {
+              "passed": true,
+              "decode_tokens": 16,
+              "max_logit_abs_error": 0.0,
+              "max_state_abs_error": 0.0,
+              "atol": 1e-06,
+              "rtol": 1e-05
+            },
+            "prefill_raw_state": {
+              "logical_bytes": 4068,
+              "backing_storage_bytes": 37796,
+              "retained_bytes": 37796,
+              "tensor_count": 12,
+              "unique_tensor_count": 12,
+              "storage_count": 12
+            },
+            "prefill_compact_state": {
+              "logical_bytes": 4068,
+              "backing_storage_bytes": 4068,
+              "retained_bytes": 4068,
+              "tensor_count": 12,
+              "unique_tensor_count": 12,
+              "storage_count": 12
+            },
+            "final_raw_state": {
+              "logical_bytes": 4068,
+              "backing_storage_bytes": 4068,
+              "retained_bytes": 4068,
+              "tensor_count": 12,
+              "unique_tensor_count": 12,
+              "storage_count": 12
+            },
+            "final_compact_state": {
+              "logical_bytes": 4068,
+              "backing_storage_bytes": 4068,
+              "retained_bytes": 4068,
+              "tensor_count": 12,
+              "unique_tensor_count": 12,
+              "storage_count": 12
+            },
+            "cuda_phase_memory_samples": {
+              "prefill_raw": [
+                null,
+                null,
+                null
+              ],
+              "compact_clone": [
+                null,
+                null,
+                null
+              ],
+              "decode_raw": [
+                null,
+                null,
+                null
+              ],
+              "decode_compact": [
+                null,
+                null,
+                null
+              ]
+            },
+            "prefill_raw_ms_samples": [
+              115.120473,
+              100.288994,
+              98.119347
+            ],
+            "prefill_raw_ms_median": 100.288994,
+            "compact_clone_ms_samples": [
+              0.064154,
+              0.055722,
+              0.061019
+            ],
+            "compact_clone_ms_median": 0.061019,
+            "decode_raw_ms_per_token_samples": [
+              1.664264375,
+              1.6161593125,
+              1.6217255625
+            ],
+            "decode_raw_ms_per_token_median": 1.6217255625,
+            "decode_compact_ms_per_token_samples": [
+              2.1679959375,
+              1.6275003125,
+              2.1948610625
+            ],
+            "decode_compact_ms_per_token_median": 2.1679959375,
+            "prefill_raw_tokens_per_s": 10210.492289911692,
+            "decode_raw_tokens_per_s": 616.6271427937734,
+            "decode_compact_tokens_per_s": 461.255476868254
+          }
+        ]
+      }
+    }
+  },
+  "source_sha256_after_run": {
+    "research/cog-mirage-walsh-002/runtime.py": "f7aa1cdf0c5ac1efaf2e79ee66f08dc578c1cf900bf1c232f8a1630192f36fa6",
+    "research/cog-mirage-walsh-002/test_runtime.py": "4867963c1ed5eea3c6fb28aabfa301d4f6bcbf6a4014f4f0db418430dac18182",
+    "research/cog-mirage-walsh-002/models.py": "64de1f7f81f217d0b1b8199bd0098e28a0a988b904f4eecb829783fef2995393",
+    "research/cog-geo-fusion/cog_geo_fusion_002/model.py": "eaf5ae7973957bc68330fe754a8aa6cdb1199189413fee6995aa749f809e75c8",
+    "research/cog-geo-fusion/cog_geo_fusion_002/fusion.py": "75cba6712f7535db0c932c454693f7e3350162d9393f765c203961b6eaf73a6c"
+  },
+  "sources_unchanged_during_profile": true,
+  "completed_utc": "2026-12-06T16:15:17.022429+00:00"
+}

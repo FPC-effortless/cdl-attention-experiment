@@ -1,0 +1,435 @@
+{
+  "schema": "cog-walsh002-verified-panel-v1",
+  "valid_receipt_panel": true,
+  "scientific_source_commit": "b5bd460557a90f577e7da2d42071e74a27303d14",
+  "source_manifest_sha256": "7a1d6d3cd68106262997468f7ba7aa93f79f6731d60aaa8da5adc74b446b5a54",
+  "corpus_hash_provenance": "https://molab.marimo.io/notebooks/nb_Sp7mBGJvo5tVWuWsoMVwmN",
+  "dataset": {
+    "dataset": "Salesforce/wikitext",
+    "config": "wikitext-103-raw-v1",
+    "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "encoding": "UTF-8 row + newline; continuous split stream",
+    "evidence_kind": "real_text",
+    "splits": {
+      "train": {
+        "bytes": 541096899,
+        "sha256": "41804ed6e092c369f049a4a29114eea709e848b076cbb716d7a14e6945c336c1"
+      },
+      "validation": {
+        "bytes": 1148008,
+        "sha256": "a42356f6a8ff1d25daf25ec9db49e10a537c265581b61c74604bb63231dee719"
+      }
+    }
+  },
+  "verified_fits": 36,
+  "expected_fits": 36,
+  "step": 64,
+  "full_horizon_panel": false,
+  "prefix_descriptive_only": true,
+  "architecture_promotion_approved": false,
+  "intelligence_retention_established": false,
+  "environment": {
+    "torch_version": "2.11.0+cu130",
+    "numpy_version": "2.4.6",
+    "hardware": "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+  },
+  "language_noninferiority_vs_native": {
+    "candidate": "walsh",
+    "reference": "native",
+    "relative_margin_percent": 1.0,
+    "nominal_95_percent_interval": [
+      2.0247737419670218,
+      5.319791717653294
+    ],
+    "passed": false
+  },
+  "exploratory_incremental_benefits": [
+    {
+      "candidate": "walsh",
+      "reference": "band",
+      "nominal_95_percent_interval": [
+        -4.198845302406364,
+        2.5089435210682507
+      ],
+      "benefit_supported": false
+    },
+    {
+      "candidate": "native_geo",
+      "reference": "native_cross",
+      "nominal_95_percent_interval": [
+        -0.000640522070105823,
+        7.367445599174862e-05
+      ],
+      "benefit_supported": false
+    },
+    {
+      "candidate": "combined_geo",
+      "reference": "combined_cross",
+      "nominal_95_percent_interval": [
+        -0.003366978148095519,
+        0.0020692696394954777
+      ],
+      "benefit_supported": false
+    }
+  ],
+  "analysis": {
+    "missing": [],
+    "fit_count": 36,
+    "all_full_horizon": false,
+    "intelligence_retention_established": false,
+    "contrasts": [
+      {
+        "candidate": "walsh",
+        "reference": "native",
+        "seeds": [
+          17,
+          29,
+          43
+        ],
+        "relative_bpb_difference_percent": [
+          3.230848616929527,
+          4.434942210722981,
+          3.351057361777965
+        ],
+        "mean_percent": 3.6722827298101577,
+        "paired_t_95_percent_interval": [
+          2.0247737419670218,
+          5.319791717653294
+        ],
+        "full_horizon_complete": false
+      },
+      {
+        "candidate": "walsh",
+        "reference": "band",
+        "seeds": [
+          17,
+          29,
+          43
+        ],
+        "relative_bpb_difference_percent": [
+          -0.6146807485900796,
+          0.3752293830635578,
+          -2.295401306480649
+        ],
+        "mean_percent": -0.8449508906690569,
+        "paired_t_95_percent_interval": [
+          -4.198845302406364,
+          2.5089435210682507
+        ],
+        "full_horizon_complete": false
+      },
+      {
+        "candidate": "walsh",
+        "reference": "dense_small",
+        "seeds": [
+          17,
+          29,
+          43
+        ],
+        "relative_bpb_difference_percent": [
+          -0.38625449740292694,
+          0.6632827603091807,
+          -0.8352306694770273
+        ],
+        "mean_percent": -0.18606746885692452,
+        "paired_t_95_percent_interval": [
+          -2.096499805640762,
+          1.7243648679269132
+        ],
+        "full_horizon_complete": false
+      },
+      {
+        "candidate": "native_slow",
+        "reference": "native",
+        "seeds": [
+          17,
+          29,
+          43
+        ],
+        "relative_bpb_difference_percent": [
+          -0.0015958615168898405,
+          -0.0021130074575603786,
+          -0.0011936874667939357
+        ],
+        "mean_percent": -0.0016341854804147182,
+        "paired_t_95_percent_interval": [
+          -0.002779016875596044,
+          -0.0004893540852333922
+        ],
+        "full_horizon_complete": false
+      },
+      {
+        "candidate": "walsh_slow",
+        "reference": "walsh",
+        "seeds": [
+          17,
+          29,
+          43
+        ],
+        "relative_bpb_difference_percent": [
+          -0.015965032704057247,
+          -0.029798099249189747,
+          -0.0210966764761622
+        ],
+        "mean_percent": -0.022286602809803064,
+        "paired_t_95_percent_interval": [
+          -0.03965788067815308,
+          -0.004915324941453043
+        ],
+        "full_horizon_complete": false
+      },
+      {
+        "candidate": "walsh_slow",
+        "reference": "band_slow",
+        "seeds": [
+          17,
+          29,
+          43
+        ],
+        "relative_bpb_difference_percent": [
+          -0.6120913279422657,
+          0.3739610273306937,
+          -2.276543304848222
+        ],
+        "mean_percent": -0.8382245351532647,
+        "paired_t_95_percent_interval": [
+          -4.166084185235832,
+          2.489635114929302
+        ],
+        "full_horizon_complete": false
+      },
+      {
+        "candidate": "native_cross",
+        "reference": "native",
+        "seeds": [
+          17,
+          29,
+          43
+        ],
+        "relative_bpb_difference_percent": [
+          0.0607472545329335,
+          0.08158420978217062,
+          0.05047587991022784
+        ],
+        "mean_percent": 0.06426911474177732,
+        "paired_t_95_percent_interval": [
+          0.02489457822508758,
+          0.10364365125846706
+        ],
+        "full_horizon_complete": false
+      },
+      {
+        "candidate": "native_geo",
+        "reference": "native_cross",
+        "seeds": [
+          17,
+          29,
+          43
+        ],
+        "relative_bpb_difference_percent": [
+          -0.00034853353747532623,
+          -0.0003830998232756677,
+          -0.0001186380604201176
+        ],
+        "mean_percent": -0.0002834238070570372,
+        "paired_t_95_percent_interval": [
+          -0.000640522070105823,
+          7.367445599174862e-05
+        ],
+        "full_horizon_complete": false
+      },
+      {
+        "candidate": "combined_cross",
+        "reference": "walsh_slow",
+        "seeds": [
+          17,
+          29,
+          43
+        ],
+        "relative_bpb_difference_percent": [
+          0.10164096972247183,
+          0.018495593201639515,
+          0.19384168421321402
+        ],
+        "mean_percent": 0.10465941571244179,
+        "paired_t_95_percent_interval": [
+          -0.11322928863563621,
+          0.3225481200605198
+        ],
+        "full_horizon_complete": false
+      },
+      {
+        "candidate": "combined_geo",
+        "reference": "combined_cross",
+        "seeds": [
+          17,
+          29,
+          43
+        ],
+        "relative_bpb_difference_percent": [
+          -0.00016394740245395667,
+          0.00011909094932427422,
+          -0.001901706309770379
+        ],
+        "mean_percent": -0.0006488542543000205,
+        "paired_t_95_percent_interval": [
+          -0.003366978148095519,
+          0.0020692696394954777
+        ],
+        "full_horizon_complete": false
+      }
+    ],
+    "limitations": "Three training seeds; exploratory multiple contrasts. BPB alone cannot establish task competence; no training/inference compute matching is implied."
+  },
+  "verified_inputs": [
+    {
+      "input": "/workspace/scratch/5e0e13a70d27/checkpoint_stage64/fits/band-17.zip",
+      "identity_sha256": "61699db9c586d85d08c225bcd1d5a4b74d396c792b4bcc8ab67073f0d536df00"
+    },
+    {
+      "input": "/workspace/scratch/5e0e13a70d27/checkpoint_stage64/fits/band-29.zip",
+      "identity_sha256": "c48379422a69b01d6fb0ce332943276eec18b677fc1d0a4f804837cd0121eeae"
+    },
+    {
+      "input": "/workspace/scratch/5e0e13a70d27/checkpoint_stage64/fits/band-43.zip",
+      "identity_sha256": "980b2b69fc40d7898c566ea869407bf9a1d05ca805902ed6891bed904311049f"
+    },
+    {
+      "input": "/workspace/scratch/5e0e13a70d27/checkpoint_stage64/fits/band_slow-17.zip",
+      "identity_sha256": "21368f96375ff69bf9416def50d0daeb7db15e3586aed8bee45c9872e3716fa1"
+    },
+    {
+      "input": "/workspace/scratch/5e0e13a70d27/checkpoint_stage64/fits/band_slow-29.zip",
+      "identity_sha256": "e32d52524b1083a7ff37447c73238af0eb8d869b2717dac1be336c78f7bc30a6"
+    },
+    {
+      "input": "/workspace/scratch/5e0e13a70d27/checkpoint_stage64/fits/band_slow-43.zip",
+      "identity_sha256": "fa50ec728d8b62da180135c6fbd93239d79da4c3adadd0d331935009ce430ed1"
+    },
+    {
+      "input": "/workspace/scratch/5e0e13a70d27/checkpoint_stage64/fits/combined_cross-17.zip",
+      "identity_sha256": "f811d6f43188070bc6e6848599de73ffda4d1680827f5e6c6dd615f6cba22baa"
+    },
+    {
+      "input": "/workspace/scratch/5e0e13a70d27/checkpoint_stage64/fits/combined_cross-29.zip",
+      "identity_sha256": "b52dc73c2fa6bfa4b90c48bb35e454f977982a9fc1983190b4ff3b743d3b905d"
+    },
+    {
+      "input": "/workspace/scratch/5e0e13a70d27/checkpoint_stage64/fits/combined_cross-43.zip",
+      "identity_sha256": "111ee8907926ead87c6a83de627fb9f6610e37dc6c50f8d216aae51d1c511dd8"
+    },
+    {
+      "input": "/workspace/scratch/5e0e13a70d27/checkpoint_stage64/fits/combined_geo-17.zip",
+      "identity_sha256": "01c7b96b73f751c542f4863ad48fb9fdd1d73b5a9d861dd1f343af0ef58e4f6a"
+    },
+    {
+      "input": "/workspace/scratch/5e0e13a70d27/checkpoint_stage64/fits/combined_geo-29.zip",
+      "identity_sha256": "94a735812c32ec0db3377a41afd678c663f923efbd017eea481418d16b3abdcb"
+    },
+    {
+      "input": "/workspace/scratch/5e0e13a70d27/checkpoint_stage64/fits/combined_geo-43.zip",
+      "identity_sha256": "98540a8ce0ecfddcf5940770a5f38308c8a5ed0d83e697c8054cde72e24c6f1a"
+    },
+    {
+      "input": "/workspace/scratch/5e0e13a70d27/checkpoint_stage64/fits/dense_small-17.zip",
+      "identity_sha256": "a21282f512586d0d04159548eb595664b9e2bc5124aca89276bb207d338b5721"
+    },
+    {
+      "input": "/workspace/scratch/5e0e13a70d27/checkpoint_stage64/fits/dense_small-29.zip",
+      "identity_sha256": "09f4fb9d00a33c2935f226cb610834276f774ea7e7d406014d9cb1fdcad8e512"
+    },
+    {
+      "input": "/workspace/scratch/5e0e13a70d27/checkpoint_stage64/fits/dense_small-43.zip",
+      "identity_sha256": "29a52f8f91022b800bc756f7ab975ce81f63d8305627113dcd85edec3c05be96"
+    },
+    {
+      "input": "/workspace/scratch/5e0e13a70d27/checkpoint_stage64/fits/native-17.zip",
+      "identity_sha256": "ec075a3645c57b19474d98b1cbfc4a335e1df9f1cb7a42b27cb9a8143b7bd004"
+    },
+    {
+      "input": "/workspace/scratch/5e0e13a70d27/checkpoint_stage64/fits/native-29.zip",
+      "identity_sha256": "435871e64810178e49d92e958904f2631207dbaeda44f177177c89ec69eda42b"
+    },
+    {
+      "input": "/workspace/scratch/5e0e13a70d27/checkpoint_stage64/fits/native-43.zip",
+      "identity_sha256": "853fbf7e0fec267b38063e3bcb7cb08a99721c7c1080b2998e561fc478199469"
+    },
+    {
+      "input": "/workspace/scratch/5e0e13a70d27/checkpoint_stage64/fits/native_cross-17.zip",
+      "identity_sha256": "7366fb82290006b8cee39944483cbb15053ec77b2565c4efd0799366f7040a89"
+    },
+    {
+      "input": "/workspace/scratch/5e0e13a70d27/checkpoint_stage64/fits/native_cross-29.zip",
+      "identity_sha256": "ceddb1b4310498fbaed048654793a23a94942c75cd5839a85b64705b808f390f"
+    },
+    {
+      "input": "/workspace/scratch/5e0e13a70d27/checkpoint_stage64/fits/native_cross-43.zip",
+      "identity_sha256": "ab0612473a6df510db9d46a7caf9dd62d438bce2c00dba3bd80fb5adec98b36c"
+    },
+    {
+      "input": "/workspace/scratch/5e0e13a70d27/checkpoint_stage64/fits/native_geo-17.zip",
+      "identity_sha256": "79297fbbfd522842048a4b81fb5cc026b8b872d1a05dafe33e174c3ffc9c310c"
+    },
+    {
+      "input": "/workspace/scratch/5e0e13a70d27/checkpoint_stage64/fits/native_geo-29.zip",
+      "identity_sha256": "86c7a788545a8e7cd5f53b24bd48bdf74ff58072fe81c3b82ce9346d2b9a1cfc"
+    },
+    {
+      "input": "/workspace/scratch/5e0e13a70d27/checkpoint_stage64/fits/native_geo-43.zip",
+      "identity_sha256": "a4dabab52719cfee0feb1380a7996ff00da60ac7fff4be6ea9a091ada594badd"
+    },
+    {
+      "input": "/workspace/scratch/5e0e13a70d27/checkpoint_stage64/fits/native_slow-17.zip",
+      "identity_sha256": "7ef91cdb4fc7e8eefb98a4dd8fc9d45dfc047c4d5ef88e375d1a752b3750fb6e"
+    },
+    {
+      "input": "/workspace/scratch/5e0e13a70d27/checkpoint_stage64/fits/native_slow-29.zip",
+      "identity_sha256": "d26ae3795f57de4bf0fcadbcb5af66432cdc797a9a60f09fa04553473ec02159"
+    },
+    {
+      "input": "/workspace/scratch/5e0e13a70d27/checkpoint_stage64/fits/native_slow-43.zip",
+      "identity_sha256": "67fc750aa77b9d6a36d26bfb402aefdb7867160e200d88a820e85ef820a661cc"
+    },
+    {
+      "input": "/workspace/scratch/5e0e13a70d27/checkpoint_stage64/fits/transformer-17.zip",
+      "identity_sha256": "a0c4b0be64bd413d0a5bf49404a6b28047a23e00923227dd5fabd552d0beff5a"
+    },
+    {
+      "input": "/workspace/scratch/5e0e13a70d27/checkpoint_stage64/fits/transformer-29.zip",
+      "identity_sha256": "a32afc88e8e991065a7b762d5281a90eb8e14fd3c0c9c3afc73610993dd7189e"
+    },
+    {
+      "input": "/workspace/scratch/5e0e13a70d27/checkpoint_stage64/fits/transformer-43.zip",
+      "identity_sha256": "839494557012cfed2ef44ed5a8b56c941aa19c2b15a8910a2aafc88bef3fe85f"
+    },
+    {
+      "input": "/workspace/scratch/5e0e13a70d27/checkpoint_stage64/fits/walsh-17.zip",
+      "identity_sha256": "50076dd08ec28ab43eec227f4d88788bf37f5b75548b01f47c2e98b6d2a16f36"
+    },
+    {
+      "input": "/workspace/scratch/5e0e13a70d27/checkpoint_stage64/fits/walsh-29.zip",
+      "identity_sha256": "05c6cf5fcb372878de35eedbac4fdeba56551e72dfd832f01feb141b2058ad60"
+    },
+    {
+      "input": "/workspace/scratch/5e0e13a70d27/checkpoint_stage64/fits/walsh-43.zip",
+      "identity_sha256": "e5e08680cd5facd122f5cad6c4ce329fbfa72010119c49f75b05d7fed575948c"
+    },
+    {
+      "input": "/workspace/scratch/5e0e13a70d27/checkpoint_stage64/fits/walsh_slow-17.zip",
+      "identity_sha256": "bfc83e8104571ca158521c31d66d7f560e5ee2b0fa522561397731a6e35e57d7"
+    },
+    {
+      "input": "/workspace/scratch/5e0e13a70d27/checkpoint_stage64/fits/walsh_slow-29.zip",
+      "identity_sha256": "e4a852ab09f0cb1a581e51026c8d73b6ec4c07834a6ab1b54f97b1896f6eb7b9"
+    },
+    {
+      "input": "/workspace/scratch/5e0e13a70d27/checkpoint_stage64/fits/walsh_slow-43.zip",
+      "identity_sha256": "b5e42d4b5e767b26113c4d6f8f51e7d6c3d98dc80b39d95bea47193a8cdbcc5a"
+    }
+  ],
+  "limitations": [
+    "Receipt and byte integrity are verified; training execution and inference scores are not independently replayed here.",
+    "Three paired seeds and nominal unadjusted intervals remain exploratory across multiple comparisons.",
+    "A language-loss gate alone cannot authorize architecture promotion; semantic competence and measured lifecycle cost remain separate."
+  ]
+}
