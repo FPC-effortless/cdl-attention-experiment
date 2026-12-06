@@ -8,9 +8,26 @@ import paired_objective as p
 STEPS=240
 B=4
 SEED=9491
+NATIVE_ROLLING_SHA='da274a54bde412f27f48258898ad64a21b62c8c92595118b3997b8dd75913b2a'
+TENSOR_SHA='0ff7916976663c993cb819b760f8e6ed05c15d9628884f942aaeb2610eccf252'
+def native_state(path):
+ digest=g.sha(path)
+ assert digest in (g.PIN,NATIVE_ROLLING_SHA),digest
+ obj=torch.load(path,map_location='cpu',weights_only=True)
+ if digest==g.PIN: assert obj['arm']=='native' and obj['steps']==320
+ else: assert obj['meta']['phase']=='native' and obj['step']==320
+ model=obj['model'];h=hashlib.sha256()
+ for k in sorted(model):
+  x=model[k].detach().cpu().contiguous()
+  h.update(k.encode()+bytes([0])+str(x.dtype).encode()+bytes([0])+str(tuple(x.shape)).encode()+bytes([0]))
+  h.update(x.numpy().tobytes())
+ assert h.hexdigest()==TENSOR_SHA
+ return model,digest
 def write(root,k,name,x):g.put(root/k/name,x)
 def run(root,parent):
- assert g.sha(parent)==g.PIN and torch.cuda.is_available()
+ assert torch.cuda.is_available()
+ parent_state,container_sha=native_state(parent)
+ print("GROUND_PAIR_PARENT",container_sha,TENSOR_SHA,flush=True)
  root.mkdir(parents=True,exist_ok=True)
  g.fetch(Path(g.__file__).resolve().parent)
  src=Path(g.__file__).resolve().parent
@@ -27,11 +44,11 @@ def run(root,parent):
   return [dict(article=a['title'],doc=pp['context'].encode()) for a in json.loads((src/name).read_bytes())['data'] for pp in a['paragraphs']]
  contrast=diag.contrast_panel(rows,bank('train-v1.1.json')); dev_contrast=diag.contrast_panel(chosen,bank('dev-v1.1.json'))
  torch.set_num_threads(2);torch.set_float32_matmul_precision('high')
- meta=dict(parent=g.PIN,steps=STEPS,batch=B,seed=SEED,draw=diag.sha(json.dumps(orig_draw).encode()),train_negative_digest=diag.sha(''.join(row['wrong_sha'] for row in contrast).encode()),test_untouched=True,gpu=torch.cuda.get_device_name(),torch=str(torch.__version__),source_sha256={n:g.sha(src/n) for n in ('grounded_train.py','answer_trace.py','paired_objective.py','run_paired_ground.py')},absolute_gate=48,gain_both_controls=39)
+ meta=dict(parent=g.PIN,actual_container=container_sha,parent_tensors=TENSOR_SHA,steps=STEPS,batch=B,seed=SEED,draw=diag.sha(json.dumps(orig_draw).encode()),train_negative_digest=diag.sha(''.join(row['wrong_sha'] for row in contrast).encode()),test_untouched=True,gpu=torch.cuda.get_device_name(),torch=str(torch.__version__),source_sha256={n:g.sha(src/n) for n in ('grounded_train.py','answer_trace.py','paired_objective.py','run_paired_ground.py')},absolute_gate=48,gain_both_controls=39)
  g.put(root/'LOCKED_PROTOCOL.json',meta)
  for arm in ('matched_ce','evidence_margin'):
   path=root/arm;path.mkdir(exist_ok=True)
-  m=diag.loader(parent,'parent','cuda'); torch.manual_seed(SEED)
+  m=diag.tri.build('17m','H'*12,9301);m.load_state_dict(parent_state,strict=True);m.to('cuda');torch.manual_seed(SEED)
   opt=torch.optim.AdamW(m.parameters(),lr=2e-4,betas=(.9,.95),weight_decay=.01,fused=True)
   records=[]
   def trace(i,loss,ce,sep,grad):
