@@ -106,7 +106,7 @@ class CogPerception(nn.Module):
         self.mem_key=nn.Linear(D,S);self.mem_value=nn.Linear(D,TD)
         self.language=LanguageSkill()
         self.ocr=nn.Sequential(nn.Linear(192,TD),nn.GELU(),nn.Linear(TD,2*TD),nn.GELU(),nn.Linear(2*TD,257))
-    def encode(self,image):
+    def visual_core(self,image):
         if image.ndim!=4 or image.shape[1]!=3 or image.shape[-2:]!=(512,512):raise ValueError('expected Bx3x512x512')
         z=image;features=[]
         for layer in self.stem:
@@ -118,7 +118,13 @@ class CogPerception(nn.Module):
         for u in self.units:x=u(x,h,w)
         x=self.norm(x)
         a=self.mem_key(x).softmax(-1);memory=a.transpose(1,2)@self.mem_value(x)/(1+a.sum(1)[...,None])
-        up=self.lat32(x.transpose(1,2).reshape(b,d,h,w))
+        return fine,mid,x.transpose(1,2).reshape(b,d,h,w),memory
+    def encode_semantic(self,image):
+        # Caption pretraining does not allocate or execute unused dense/mask heads.
+        return self.visual_core(image)[-1]
+    def encode(self,image):
+        fine,mid,coarse,memory=self.visual_core(image)
+        up=self.lat32(coarse)
         p16=F.gelu(self.fuse16(self.lat16(mid)+F.interpolate(up,size=mid.shape[-2:],mode='bilinear',align_corners=False)))
         p8=F.gelu(self.fuse8(self.lat8(fine)+F.interpolate(p16,size=fine.shape[-2:],mode='bilinear',align_corners=False)))
         return {'p8':p8,'p16':p16,'memory':memory}
