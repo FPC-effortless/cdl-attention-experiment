@@ -31,3 +31,21 @@ Both unchanged 17M models completed all 2,400 additional optimizer updates (9,83
 Final COG loss is 1.54% lower than the matched Transformer; COG had lower loss on 55/60 articles. Paired mean difference −0.02644 bits/byte, article-bootstrap 95% interval [−0.03160, −0.02148]; this describes the article panel, not training-seed uncertainty. Both models still improved from +1,600 to +2,400, and both remained 0/60 on the strict measured 32-byte exact continuation. This establishes a real-text prediction advantage in this one matched-seed comparison, not any claim of fluent generation, binding, throughput, or enough training to reach a plateau.
 
 Final training-checkpoint SHA-256: native COG `758d943e6d680c5e40eba424c1308a6869c216c840d20a47c6e096d8e346e839`; cached Transformer `a7a0a3245698a1d79849c20087f3028c3bcbf59d712135b7a466249936e7fd49`. Final score receipt archive SHA-256 `6bc5a89cb10473af0b633d898d9622b59a867bebec30f3d808e6376c14e5e92b`. Inference-only exports were derived from the exact verified training snapshots and do not include AdamW state.
+
+## COG-LM-FRESH-BOUNDARY-001: did the gain reach generation?
+
+Five frozen inference evaluations on the locked real passages, with identical evaluation IDs and three conditions. The exact word was produced by greedy decoding with no answer token fed to the model. Development dates and source splits are unchanged; no new weights were trained for this evaluation. COG and the matched Transformer are each evaluated before and after the 2,400-update continuation. Public GPT-2 is larger (124.4M parameters) and uses a different tokenizer/training history. It is a sensitivity control, not a fair comparison of architectures.
+
+| Checkpoint | Exact word: genuine / unrelated / local | Target bits/byte with genuine | Gain vs unrelated (bits/target byte) |
+| --- | ---: | ---: | ---: |
+| COG before | 0 / 0 / 0 of 256 | 3.18130 | 0.00147 |
+| Cached Transformer before | 0 / 0 / 0 of 256 | 3.17526 | 0.01777 |
+| COG after | **0 / 0 / 0** of 256 | 3.15405 | 0.00422 |
+| Cached Transformer after | **0 / 0 / 0** of 256 | 3.12656 | 0.02953 |
+| Public GPT-2 positive control | **75 / 0 / 0** of 256 | n/a | n/a |
+
+The progress in general WikiText prediction did not produce a successful free completion in this specific test. The final matched Transformer assigned the reference higher probability with genuine context than with an unrelated prefix on 150/256 passages; COG did on 131/256. This is a useful direction signal, not a diagnosis that the COG memory is broken or that the Transformer can solve the task. Both near/far inference architectures are unchanged; no end-to-end efficiency, long-distance recall, revision, or coherence claim is supported by this panel. It tests natural repeated-word endings, not handling of contradictory facts.
+
+**Development decision:** Do not add a standalone reader, promote a writer/routing change, or repeat the same short WikiText recipe just to lower loss. Keep the native model and matched Transformer architecture fixed. Next use a common, larger real-text training mix with whole passages and more naturally occurring cases where earlier text determines the continuation, using the existing next-byte objective. Reserve a new article/book-disjoint generation panel and freeze the acceptance rule before scoring. Require a clear improvement in unaided completion over equally long unrelated context before treating changed-fact tests as an architecture verdict.
+
+[Training and replay source](https://github.com/FPC-effortless/cdl-attention-experiment/tree/db5c91dfd78da0794f647ad72211124a93ee7bd8/research/cog-lm-slot-read-001/grounded) (native scorer, public control, independent score verifiers). Private evidence archive SHA-256 `710fa870e04070e8863ab047e95cdafb7461a8300306f346b5006c9e32a62d5d`. Both exact model-plus-AdamW checkpoints were separately recovered, verified at optimizer step 4200, and preserved in the private research archives; inference exports remain separate.
