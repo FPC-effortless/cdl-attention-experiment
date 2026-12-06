@@ -19,6 +19,7 @@ def audit(root):
     specs={s['id']:s for s in cfg['sources']}
     counts=collections.defaultdict(collections.Counter)
     checked=0
+    text_counts=collections.defaultdict(collections.Counter)
     with tempfile.TemporaryDirectory() as td:
         db=sqlite3.connect(pathlib.Path(td)/'audit.sqlite')
         db.execute('CREATE TABLE ids (h TEXT PRIMARY KEY)')
@@ -42,6 +43,13 @@ def audit(root):
                         n=r['token_count_inventory']
                         require(type(n)==int and n>0 and n>=s.get('min_tokens',0),'invalid token count')
                         if split=='train': c['train_tokens']+=n
+                        if s['kind']=='text':
+                            # Counts use original UTF-8, not normalized hashes or JSON serialization.
+                            t=text_counts[(stage,split,s['id'])]
+                            t['documents']+=1
+                            t['utf8_bytes']+=len(p['text'].encode('utf-8'))
+                            t['bpe_content_tokens']+=n-1
+                            t['document_end_tokens']+=1
                         # Full counting uses the saved inventory; independently retokenize a deterministic subset.
                         if int(h[:8],16)%101==0 or c[split+'_rows']==1:
                             from build import text_for_count
@@ -55,7 +63,17 @@ def audit(root):
             require(c[k]==expected[k],'source count mismatch: '+sid+' '+k)
         unit='train_tokens' if 'tokens' in s else 'train_rows'
         require(c[unit]>=s.get('tokens',s.get('rows')),'quota not met: '+sid)
-    return {'status':'exact_integrity_pass_pending_contamination_audit','sources':{k:dict(v) for k,v in counts.items()},'total_rows':sum(v[k] for v in counts.values() for k in ('train_rows','validation_rows','test_rows')),'retokenized_rows':checked,'vocab_size':tok.get_vocab_size(),'limitations':['not a privacy, near-duplicate, or benchmark substring contamination audit','inventory counts are not packed training loss tokens','source rights still apply','RL rewards unverified']}
+    profiles=[]
+    totals=collections.defaultdict(collections.Counter)
+    def summarize(t):
+        result=dict(t)
+        result['bytes_per_bpe_content_token']=t['utf8_bytes']/t['bpe_content_tokens'] if t['bpe_content_tokens'] else None
+        return result
+    for (stage,split,sid),t in sorted(text_counts.items()):
+        profiles.append({'stage':stage,'split':split,'source':sid,**summarize(t)})
+        totals[(stage,split)].update(t)
+    calibration={'basis':'UTF-8 original text / saved BPE content-token inventory (excluding EOS); subset independently retokenized','per_source':profiles,'per_stage_split':[{'stage':stage,'split':split,**summarize(t)} for (stage,split),t in sorted(totals.items())],'limitations':['corpus inventory, not actual training presentations or packed targets','exact-deduplicated documents, not globally unique byte substrings','native byte model special tokens and context packing must be measured separately']}
+    return {'status':'exact_integrity_pass_pending_contamination_audit','sources':{k:dict(v) for k,v in counts.items()},'total_rows':sum(v[k] for v in counts.values() for k in ('train_rows','validation_rows','test_rows')),'retokenized_rows':checked,'vocab_size':tok.get_vocab_size(),'tokenization_calibration':calibration,'limitations':['not a privacy, near-duplicate, or benchmark substring contamination audit','inventory counts are not packed training loss tokens','source rights still apply','RL rewards unverified']}
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(); parser.add_argument('corpus',type=pathlib.Path); parser.add_argument('--report',type=pathlib.Path,required=True)
