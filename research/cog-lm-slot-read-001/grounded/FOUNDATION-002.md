@@ -10,8 +10,24 @@ Both arms receive 2,400 additional optimizer steps, with 9,830,400 next-byte tar
 
 ## First paired GPU checkpoint
 
-Both arms completed +300 optimizer updates on the RTX PRO 6000, with the correct saved input states and identical sampled windows. COG improved from 1.754963 to **1.748822** bits/byte; attention improved from 1.782704 to **1.773917** on the same 60 development articles. Both remained 0/60 on exact 32-byte continuation. The lower losses support continuing the bounded run, not a binding or generation claim. The archived paired score ZIP checksum is `6ab2ee5942b985665145f3bbd198ee95505a2bd3ac4c9c4957b597639ee960d1`. +900, +1600 and +2400 are still pending at this checkpoint.
+Both arms completed +300 optimizer updates on the RTX PRO 6000, with the correct saved input states and identical sampled windows. COG improved from 1.754963 to **1.748822** bits/byte; attention improved from 1.782704 to **1.773917** on the same 60 development articles. Both remained 0/60 on exact 32-byte continuation. The lower losses support continuing the bounded run, not a binding or generation claim. The archived paired score ZIP checksum is `6ab2ee5942b985665145f3bbd198ee95505a2bd3ac4c9c4957b597639ee960d1`. Three further paired checkpoints are reported below.
 
 ## Fresh natural-generation panel locked before scoring
 
-[Deterministic panel builder](https://github.com/FPC-effortless/cdl-attention-experiment/blob/56482c9dc705f82f2ef5b33ca89f2636837e6990/research/cog-lm-slot-read-001/grounded/fresh_boundary_panel.py) identifies 256 unused LAMBADA development excerpts. It excludes all previous 256 cases and any shared 13-word sequence with those cases or the exact WikiText training corpus; 2,721 candidate passages made it through prior-panel screening, and the train scan rejected zero. No claim of book-level deduplication or of no overlap with public references’ pretraining. The original ending word is repeated earlier, not in the last 96 bytes. Shift one original trailing space into the target as in EVIDENCE-002; all conditions share the final 95-byte suffix after alignment (or the local condition is precisely that suffix). Full and unrelated conditions are equal-length. Ordered case IDs SHA-256 `cf5d3f376603faffcb21540cb580c10b2ae2f720ae06ad4c9a87993e707739b3`; full panel digest `4ada5b32fc7bef693728eae89b2af0465528a09926f80cadd9b61c88b66b48d1`. No checkpoint has been evaluated on the panel; qualify with the same independently capable positive control before interpreting a floor.
+[Deterministic panel builder](https://github.com/FPC-effortless/cdl-attention-experiment/blob/56482c9dc705f82f2ef5b33ca89f2636837e6990/research/cog-lm-slot-read-001/grounded/fresh_boundary_panel.py) identifies 256 unused LAMBADA development excerpts. It excludes all previous 256 cases and any shared 13-word sequence with those cases or the exact WikiText training corpus; 2,721 candidate passages made it through prior-panel screening, and the train scan rejected zero. No claim of book-level deduplication or of no overlap with public references’ pretraining. The original ending word is repeated earlier, not in the last 96 bytes. Shift one original trailing space into the target as in EVIDENCE-002; all conditions share the final 95-byte suffix after alignment (or the local condition is precisely that suffix). Full and unrelated conditions are equal-length. Ordered case IDs SHA-256 `cf5d3f376603faffcb21540cb580c10b2ae2f720ae06ad4c9a87993e707739b3`; full panel digest `4ada5b32fc7bef693728eae89b2af0465528a09926f80cadd9b61c88b66b48d1`. Panel scoring is a separate evaluation, not part of the training receipts.
+
+## Completed matched GPU continuation
+
+Both unchanged 17M models completed all 2,400 additional optimizer updates (9,830,400 next-byte targets per arm). The interrupted MoLab session resumed from the exact +840 COG and +300 attention model/optimizer states; all eight score receipts survived and were verified on the same ordered 60 development articles. The original +300 receipts are byte-for-byte unchanged.
+
+| Added updates | Native COG (bits/byte) | Cached Transformer (bits/byte) |
+| --- | ---: | ---: |
+| 0 | 1.754963 | 1.782704 |
+| 300 | 1.748822 | 1.773917 |
+| 900 | 1.724917 | 1.751546 |
+| 1,600 | 1.703050 | 1.729581 |
+| 2,400 | **1.685404** | **1.711843** |
+
+Final COG loss is 1.54% lower than the matched Transformer; COG had lower loss on 55/60 articles. Paired mean difference −0.02644 bits/byte, article-bootstrap 95% interval [−0.03160, −0.02148]; this describes the article panel, not training-seed uncertainty. Both models still improved from +1,600 to +2,400, and both remained 0/60 on the strict measured 32-byte exact continuation. This establishes a real-text prediction advantage in this one matched-seed comparison, not any claim of fluent generation, binding, throughput, or enough training to reach a plateau.
+
+Final training-checkpoint SHA-256: native COG `758d943e6d680c5e40eba424c1308a6869c216c840d20a47c6e096d8e346e839`; cached Transformer `a7a0a3245698a1d79849c20087f3028c3bcbf59d712135b7a466249936e7fd49`. Final score receipt archive SHA-256 `6bc5a89cb10473af0b633d898d9622b59a867bebec30f3d808e6376c14e5e92b`. Inference-only exports were derived from the exact verified training snapshots and do not include AdamW state.
