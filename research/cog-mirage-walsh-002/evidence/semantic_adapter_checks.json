@@ -1,0 +1,41 @@
+{
+  "schema": "cog-walsh002-semantic-adapter-checks-v1",
+  "created_utc": "2026-12-06T16:19:52.711338+00:00",
+  "scope": "Engineering-only fake fixtures plus untrained Native HH and combined_geo numerical/restore checks. No benchmark dataset, trained model quality, scientific performance or training credited.",
+  "command": "python -m unittest discover -s research/cog-mirage-walsh-002 -p 'test_semantic_eval.py' -v",
+  "tests": [
+    "test_semantic_eval.SemanticAdapterTests.test_actual_native_and_combined_models_finite_and_restore",
+    "test_semantic_eval.SemanticAdapterTests.test_checksum_and_protected_split_rejected_before_model_use",
+    "test_semantic_eval.SemanticAdapterTests.test_duplicate_ids_and_truncation_are_rejected",
+    "test_semantic_eval.SemanticAdapterTests.test_exact_rows_and_strict_families_are_distinct",
+    "test_semantic_eval.SemanticAdapterTests.test_serialization_preserves_dataclass_metadata_and_compacts_views",
+    "test_semantic_eval.SemanticAdapterTests.test_teacher_forced_prefix_is_separate_from_greedy",
+    "test_semantic_eval.SemanticAdapterTests.test_utf8_and_only_declared_terminator_removed",
+    "test_semantic_eval.SemanticAdapterTests.test_zero_success_has_no_cost_ratio_and_no_answer_based_stopping"
+  ],
+  "tests_run": 8,
+  "failures": 0,
+  "errors": 0,
+  "passed": true,
+  "elapsed_seconds": 0.11213984799542231,
+  "torch": "2.10.0+cpu",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "source_sha256": {
+    "research/cog-mirage-walsh-002/semantic_eval.py": "25d366760de35717dd8149885fd8978248630209cd0a70c20e496590e7d0dfe8",
+    "research/cog-mirage-walsh-002/test_semantic_eval.py": "e9a243377fc1964aa309920a617b316d7509e495454cf279cf722867a6578a47",
+    "research/cog-mirage-walsh-002/runtime.py": "f7aa1cdf0c5ac1efaf2e79ee66f08dc578c1cf900bf1c232f8a1630192f36fa6",
+    "research/cog-mirage-walsh-002/models.py": "64de1f7f81f217d0b1b8199bd0098e28a0a988b904f4eecb829783fef2995393",
+    "research/cog-geo-fusion/cog_geo_fusion_002/model.py": "eaf5ae7973957bc68330fe754a8aa6cdb1199189413fee6995aa749f809e75c8",
+    "research/cog-geo-fusion/cog_geo_fusion_002/fusion.py": "75cba6712f7535db0c932c454693f7e3350162d9393f765c203961b6eaf73a6c"
+  },
+  "source_sha256_after": {
+    "research/cog-mirage-walsh-002/semantic_eval.py": "25d366760de35717dd8149885fd8978248630209cd0a70c20e496590e7d0dfe8",
+    "research/cog-mirage-walsh-002/test_semantic_eval.py": "e9a243377fc1964aa309920a617b316d7509e495454cf279cf722867a6578a47",
+    "research/cog-mirage-walsh-002/runtime.py": "f7aa1cdf0c5ac1efaf2e79ee66f08dc578c1cf900bf1c232f8a1630192f36fa6",
+    "research/cog-mirage-walsh-002/models.py": "64de1f7f81f217d0b1b8199bd0098e28a0a988b904f4eecb829783fef2995393",
+    "research/cog-geo-fusion/cog_geo_fusion_002/model.py": "eaf5ae7973957bc68330fe754a8aa6cdb1199189413fee6995aa749f809e75c8",
+    "research/cog-geo-fusion/cog_geo_fusion_002/fusion.py": "75cba6712f7535db0c932c454693f7e3350162d9393f765c203961b6eaf73a6c"
+  },
+  "sources_unchanged": true,
+  "log": "test_actual_native_and_combined_models_finite_and_restore (test_semantic_eval.SemanticAdapterTests.test_actual_native_and_combined_models_finite_and_restore) ... ok\ntest_checksum_and_protected_split_rejected_before_model_use (test_semantic_eval.SemanticAdapterTests.test_checksum_and_protected_split_rejected_before_model_use) ... ok\ntest_duplicate_ids_and_truncation_are_rejected (test_semantic_eval.SemanticAdapterTests.test_duplicate_ids_and_truncation_are_rejected) ... ok\ntest_exact_rows_and_strict_families_are_distinct (test_semantic_eval.SemanticAdapterTests.test_exact_rows_and_strict_families_are_distinct) ... ok\ntest_serialization_preserves_dataclass_metadata_and_compacts_views (test_semantic_eval.SemanticAdapterTests.test_serialization_preserves_dataclass_metadata_and_compacts_views) ... ok\ntest_teacher_forced_prefix_is_separate_from_greedy (test_semantic_eval.SemanticAdapterTests.test_teacher_forced_prefix_is_separate_from_greedy) ... ok\ntest_utf8_and_only_declared_terminator_removed (test_semantic_eval.SemanticAdapterTests.test_utf8_and_only_declared_terminator_removed) ... ok\ntest_zero_success_has_no_cost_ratio_and_no_answer_based_stopping (test_semantic_eval.SemanticAdapterTests.test_zero_success_has_no_cost_ratio_and_no_answer_based_stopping) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.112s\n\nOK\n"
+}
