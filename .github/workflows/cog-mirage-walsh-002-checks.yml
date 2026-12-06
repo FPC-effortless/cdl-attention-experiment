@@ -21,7 +21,7 @@ jobs:
           python-version: '3.11'
       - run: |
           pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
-          pip install numpy==2.2.6
+          pip install numpy==2.2.6 huggingface_hub==1.33.0
       - name: Run independent numerical and recovery checks
         env:
           OMP_NUM_THREADS: '1'
