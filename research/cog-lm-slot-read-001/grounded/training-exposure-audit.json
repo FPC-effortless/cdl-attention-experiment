@@ -1,0 +1,269 @@
+{
+  "corpus_hashes": {
+    "wiki": "3347bf23ce03e788044f237434fc41af369734532c64a8cc9186a2d62681c273",
+    "dwie": "76f072fd6bd533446fb5764bbadf8454964febbac26b1edfcfbbba6b06b64eb0"
+  },
+  "software": {
+    "numpy": "2.3.5",
+    "tokenizers": "0.21.4"
+  },
+  "admitted": {
+    "wiki_all_records": 28851,
+    "wiki_records": 28569,
+    "wiki_all_bytes": 533553822,
+    "wiki_bytes": 533514588,
+    "dwie_records": 591,
+    "dwie_bytes": 1916454,
+    "wiki_duplicate_exact_documents": 0,
+    "dwie_duplicate_exact_documents": 0
+  },
+  "coverage": {
+    "original_tri": {
+      "windows": 9600,
+      "documents": 7505,
+      "target_presentations": 4915200,
+      "unique_target_positions": 4896486,
+      "repeated_target_presentations": 18714,
+      "repeat_fraction": 0.003807373046875,
+      "corpus_fraction": 0.009177792154391849
+    },
+    "full_lineage": {
+      "windows": 43200,
+      "documents": 18864,
+      "target_presentations": 22118400,
+      "unique_target_positions": 21656958,
+      "repeated_target_presentations": 461442,
+      "repeat_fraction": 0.02086235894097222,
+      "corpus_fraction": 0.04059300061725772
+    },
+    "full_lineage_with_planned": {
+      "windows": 54720,
+      "documents": 21415,
+      "target_presentations": 30965760,
+      "unique_target_positions": 29816580,
+      "repeated_target_presentations": 1149180,
+      "repeat_fraction": 0.037111312624007936,
+      "corpus_fraction": 0.055687058950907815
+    },
+    "foundation_001": {
+      "windows": 14400,
+      "documents": 10079,
+      "target_presentations": 7372800,
+      "unique_target_positions": 7309303,
+      "repeated_target_presentations": 63497,
+      "repeat_fraction": 0.008612331814236112,
+      "corpus_fraction": 0.013700287048195953
+    },
+    "foundation_002": {
+      "windows": 19200,
+      "documents": 12245,
+      "target_presentations": 9830400,
+      "unique_target_positions": 9737573,
+      "repeated_target_presentations": 92827,
+      "repeat_fraction": 0.009442850748697917,
+      "corpus_fraction": 0.01825174647333167
+    },
+    "completed": {
+      "windows": 33600,
+      "documents": 16766,
+      "target_presentations": 17203200,
+      "unique_target_positions": 16916510,
+      "repeated_target_presentations": 286690,
+      "repeat_fraction": 0.016664922805059525,
+      "corpus_fraction": 0.031707680315575554
+    },
+    "planned_wiki": {
+      "windows": 10080,
+      "documents": 8228,
+      "target_presentations": 7741440,
+      "unique_target_positions": 7680935,
+      "repeated_target_presentations": 60505,
+      "repeat_fraction": 0.00781572937334656,
+      "corpus_fraction": 0.014396860316029447
+    },
+    "planned_dwie": {
+      "windows": 1440,
+      "documents": 473,
+      "target_presentations": 1105920,
+      "unique_target_positions": 801262,
+      "repeated_target_presentations": 304658,
+      "repeat_fraction": 0.2754792390046296,
+      "corpus_fraction": 0.4180961296227303
+    },
+    "planned_cumulative": {
+      "windows": 45120,
+      "documents": 19876,
+      "target_presentations": 26050560,
+      "unique_target_positions": 25147723,
+      "repeated_target_presentations": 902837,
+      "repeat_fraction": 0.03465710525992532,
+      "corpus_fraction": 0.046967248865634505
+    }
+  },
+  "starts": {
+    "completed_cross_stage_overlap": 0,
+    "planned_overlap_with_foundation": 0
+  },
+  "reference": {
+    "wiki": {
+      "documents": 2048,
+      "seed": 947288,
+      "bytes": 38542703,
+      "tokens": 8413583,
+      "bytes_per_token": 4.581009422501686,
+      "bootstrap_ci": [
+        4.567093647788341,
+        4.595401215806986
+      ],
+      "tokenizer_sha256": "8414cab924d8b9b33013f0d221c5862f365ee9be39c5c2bfae8a5a9e970478a6"
+    },
+    "dwie": {
+      "documents": 591,
+      "seed": 947288,
+      "bytes": 1916454,
+      "tokens": 392622,
+      "bytes_per_token": 4.881168146461482,
+      "bootstrap_ci": [
+        4.85179511839363,
+        4.9086415561708225
+      ],
+      "tokenizer_sha256": "8414cab924d8b9b33013f0d221c5862f365ee9be39c5c2bfae8a5a9e970478a6"
+    }
+  },
+  "gpu_receipts": [
+    {
+      "stage": "foundation_001",
+      "receipt_sha256": "59cd591471b7c534e847bd5cc6ca48e63d0abc0fba59f76ed95a6439274c60fa",
+      "arms": {
+        "cog": {
+          "segments": [
+            {
+              "end": 300,
+              "start": 0,
+              "seconds": 136.060730369,
+              "bits_per_byte": 1.9428471351201717,
+              "params": 16996100
+            },
+            {
+              "end": 900,
+              "start": 720,
+              "seconds": 80.823085692,
+              "bits_per_byte": 1.8481096147808742,
+              "params": 16996100
+            },
+            {
+              "end": 1800,
+              "start": 900,
+              "seconds": 394.51846019500005,
+              "bits_per_byte": 1.7549633366880983,
+              "params": 16996100
+            }
+          ],
+          "continuous_receipts": false,
+          "recorded_seconds": 611.402276256
+        },
+        "attention": {
+          "segments": [
+            {
+              "end": 300,
+              "start": 0,
+              "seconds": 7.274644766999927,
+              "bits_per_byte": 1.9643596881929366,
+              "params": 17004200
+            },
+            {
+              "end": 900,
+              "start": 300,
+              "seconds": 15.951200288999985,
+              "bits_per_byte": 1.8707395162052747,
+              "params": 17004200
+            },
+            {
+              "end": 1800,
+              "start": 900,
+              "seconds": 27.132618432000072,
+              "bits_per_byte": 1.7827038186711766,
+              "params": 17004200
+            }
+          ],
+          "continuous_receipts": true,
+          "recorded_seconds": 50.358463487999984
+        }
+      }
+    },
+    {
+      "stage": "foundation_002",
+      "receipt_sha256": "6bc5a89cb10473af0b633d898d9622b59a867bebec30f3d808e6376c14e5e92b",
+      "arms": {
+        "cog": {
+          "segments": [
+            {
+              "end": 300,
+              "start": 0,
+              "seconds": 143.55543095200002,
+              "bits_per_byte": 1.7488221830574666,
+              "params": 16996100
+            },
+            {
+              "end": 900,
+              "start": 840,
+              "seconds": 28.581982296999996,
+              "bits_per_byte": 1.7249171205678102,
+              "params": 16996100
+            },
+            {
+              "end": 1600,
+              "start": 900,
+              "seconds": 320.268038952,
+              "bits_per_byte": 1.7030498604435844,
+              "params": 16996100
+            },
+            {
+              "end": 2400,
+              "start": 1600,
+              "seconds": 365.034047774,
+              "bits_per_byte": 1.6854041222971563,
+              "params": 16996100
+            }
+          ],
+          "continuous_receipts": false,
+          "recorded_seconds": 857.439499975
+        },
+        "attention": {
+          "segments": [
+            {
+              "end": 300,
+              "start": 0,
+              "seconds": 8.629707484999983,
+              "bits_per_byte": 1.7739169842628844,
+              "params": 17004200
+            },
+            {
+              "end": 900,
+              "start": 300,
+              "seconds": 19.079567446999988,
+              "bits_per_byte": 1.7515464441414952,
+              "params": 17004200
+            },
+            {
+              "end": 1600,
+              "start": 900,
+              "seconds": 21.017584929999998,
+              "bits_per_byte": 1.7295808844667913,
+              "params": 17004200
+            },
+            {
+              "end": 2400,
+              "start": 1600,
+              "seconds": 20.965907381999955,
+              "bits_per_byte": 1.7118432703218947,
+              "params": 17004200
+            }
+          ],
+          "continuous_receipts": true,
+          "recorded_seconds": 69.69276724399992
+        }
+      }
+    }
+  ]
+}
