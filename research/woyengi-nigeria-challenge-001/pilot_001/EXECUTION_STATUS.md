@@ -1,6 +1,6 @@
 # Pilot 001 — execution checkpoint
 
-**6 December 2026, 12:44 WAT (Africa/Lagos). Status: SUBMITTED / QUEUED. No completed model inference or training result is available.**
+**6 December 2026, 13:11 WAT (Africa/Lagos). Status: SUBMITTED / QUEUED. No completed model inference or training result is available.**
 
 ## Observed provider state
 
@@ -8,7 +8,7 @@ Kaggle accepted the bounded private inference job at 12:25:56 WAT as kernel `150
 
 At **12:44:16 WAT**, the provider reported `QUEUED`. Its quota response showed 108,000 seconds allowed, **0 seconds used**, **0 seconds reserved**, and paid scaling disabled. These are provider observations at that time, not a forecast or a promise of immediate GPU availability. See [the status and quota receipt](kaggle_prepared/STATUS_AND_QUOTA_20261206T114416Z.json).
 
-An exact-version recovery read at 12:32 WAT found **zero output files**, no failure message and no provider-read errors. It retained the incomplete recovery receipt under `recoveries/version1_001/`. This is evidence of a pending run, not evidence of successful inference or an application failure.
+An exact-version recovery read at **13:11:39 WAT** found **zero output files**, no failure message and no provider-read errors. It retained the incomplete recovery receipt under [recoveries/version1_004/](recoveries/version1_004/RECOVERY.json). The earlier `version1_001`, `version1_002` and `version1_003` observations are preserved. This is evidence of a pending run, not evidence of successful inference or an application failure. This newer read did not refresh the quota response quoted above.
 
 The installed SDK exposes status and a failure message but no queue position or additional admission reason. [Kaggle's notebook documentation](https://www.kaggle.com/docs/notebooks) says free GPU availability is limited and jobs can queue. That general statement does not identify this job's specific delay.
 
@@ -33,7 +33,15 @@ The earlier starter scorer also passed ten engineering tests. Constructed launch
 
 The submitted job requests at most 1,800 provider runtime seconds, with a conservative allocation ceiling of 3,600 GPU-seconds for two T4s. It runs the two baselines sequentially on one GPU using NF4 weights and float16 compute. The second allocated GPU is unused. Queue time and actual inference/runtime accounting must remain separate.
 
-A dedicated hourly recovery check has been created for approximately 24 hours. It is restricted to this existing kernel/version and cannot launch, retry, cancel or train another job. It suppresses repetitive queued/running notifications, recovers and verifies terminal evidence when available, and stops after terminal reporting or a prolonged unresolved queue. Existing research schedules are unchanged.
+A dedicated hourly recovery check was created, but **its first scheduled execution could not reach Kaggle or PyPI and paused the watch**. It also lacked the pinned Kaggle SDK. The scheduled run did not establish a new live provider status and made no provider mutation. The [watch observation](RECOVERY_WATCH_STATUS.json) corrects the earlier statement that background recovery was active. The current live session has the SDK and can reach Kaggle; its newer exact-version receipts are the authority for the queued state. This access does not repair the scheduled environment. Existing research schedules are unchanged.
+
+## Interactive fallback and training preparation
+
+The [MoLab notebook](molab/interactive_pilot.py) is a separate interactive wrapper around the original pinned inference inputs and runner. The original Kaggle source remains unchanged. The fallback records actual MoLab hardware and cannot establish a T4 timing result. Its execution budget is 1,800 seconds; no training is included. MoLab sign-in is required in the current browser, and no notebook, GPU allocation or model inference has been created there.
+
+The fallback must not duplicate the existing job. First recover a terminal original and assess its evidence, or establish acknowledged cancellation before fallback inference. If the original completes with usable outputs, use them. The supplied admission template is deliberately non-admitting; a valid operator receipt can be produced only from actual provider observations and a verified free MoLab allocation.
+
+Preparation of [training experiment 001](../training_001/) is separate from baseline execution. Its first objective is a bounded language-adapter qualification on licensed original Aya training annotations. Dataset preparation and local code checks are not model training, native-language validation or a performance improvement. Actual GPU admission and the choice to train remain conditional on observed baseline/runtime evidence.
 
 When outputs become available, run the frozen analyzer on the recovered bytes and report full coverage, errors, invalid generation, strict generated-label accuracy and the separate A–D choice diagnostic. Preserve failed and partial evidence. Respect current disclosure restrictions and authorized custody before publishing any recovered artifacts.
 

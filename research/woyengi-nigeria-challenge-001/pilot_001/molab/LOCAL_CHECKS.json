@@ -1,0 +1,42 @@
+{
+  "schema": "nigeria-molab-local-checks-v1",
+  "checked_at_utc": "2026-12-06T12:11:10.181670+00:00",
+  "provider_access": false,
+  "provider_mutations": 0,
+  "gpu_probe_executed": false,
+  "model_downloads": false,
+  "model_inference": false,
+  "actual_provider_state_queried": false,
+  "admission_template_state": "NON_ADMITTING",
+  "constructed_tests": {
+    "command": "python -m unittest -q test_interactive.py",
+    "exit_code": 0,
+    "tests_passed": 8,
+    "summary": "Eight focused tests passed on the final notebook bytes; no provider or model execution."
+  },
+  "notebook_lint": {
+    "package": "marimo==0.26.0",
+    "command": "marimo check --strict interactive_pilot.py --format json",
+    "exit_code": 0,
+    "issues": []
+  },
+  "python_compile": "passed",
+  "root_runtime_review": "parent reported no material issue; actual GPU runtime remains unqualified",
+  "checked_file_sha256": {
+    "interactive_pilot.py": "cae09f8889cee7475b4184ec5c7bc0c638db1abde7c1ad3d7292626b08a6ab25",
+    "runtime.py": "d4f73b32ffbb8f01a786bfc60efd494edf48d1fafa92c1da5fa3a367bf773b2a",
+    "build_interactive.py": "ebf461854c376e76b48b398f024bddf1b1a50132578b7474d99405d3e60613e9",
+    "notebook_template.py": "8b29760642351ce0503cef3c13bdce8b9093b941ec9fe63e24f6cce2e2ece3b9",
+    "test_interactive.py": "3b0cb79745f60f570b652ac00ba9d690a9c2c2c59ef3e4adc77c10217cbfc312",
+    "ADMISSION_TEMPLATE.json": "7ad28c77603e259c7490bf08e3987d55d536436443cf4b63b937fd38fc2d6026",
+    "README.md": "e96cb1799e1ff6084c5f899cd4abb59c8990610e5e39c1c78d0e194e57517696",
+    "BUILD_RECEIPT.json": "040fd6708f0492629fabbaf0da1f047def7c0fbd824d1768f2cea4f936d81ce0"
+  },
+  "frozen_kaggle_driver_sha256": "6ced946d76e30b547a3fb078ee3c421e9e577182cbbd45f3d5ca756a35a83bf8",
+  "limitations": [
+    "Constructed admission receipts are test fixtures, not live provider evidence.",
+    "No MoLab sign-in, notebook allocation, GPU admission, model compatibility or accuracy was established.",
+    "Pinned --no-deps installs preserve image Torch; actual transitive dependencies and Blackwell/NF4 compatibility require runtime qualification.",
+    "Application timeouts do not shut down the provider session or guarantee a final checkpoint after provider hard kill."
+  ]
+}

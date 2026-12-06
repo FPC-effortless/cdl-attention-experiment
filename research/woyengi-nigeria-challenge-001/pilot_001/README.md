@@ -2,7 +2,7 @@
 
 Prepared 6 December 2026. **Frozen inference pilot; consult execution receipts and the results report for observed status. No training or Woyengi model win is implied.**
 
-The [execution checkpoint](EXECUTION_STATUS.md) records the latest reviewed operational state: submitted and still queued at 12:44 WAT on 6 December, with no completed baseline outputs. Subsequent timestamped receipts may be newer.
+The [execution checkpoint](EXECUTION_STATUS.md) records the latest reviewed operational state: submitted and still queued at 13:11 WAT on 6 December, with no completed baseline outputs. The scheduled recovery watch paused after its environment could not reach Kaggle; current live-session recovery reads succeed. Subsequent timestamped receipts may be newer.
 
 ## Submitted execution
 
@@ -44,6 +44,8 @@ The Qwen repository label and Hub parameter metadata differ. Use observed unique
 - `analyze_pilot.py` and `test_analyze_pilot.py`: fixed-panel counts, separately scored generation/choice outputs, model-identity checks and source-question-group uncertainty analysis. Five synthetic tests are engineering evidence only.
 
 Execution outputs, analysis and a results report will be added after recovery. A build receipt with `submitted: false` describes the build-time fact; later launch receipts are the authority for submission state.
+
+The separately prepared [interactive MoLab fallback](molab/) preserves the frozen inputs and runner. It requires sign-in, a qualified free GPU, and evidence that the original attempt is terminal and cannot supply usable outputs. It does not resubmit or modify Kaggle. The fallback has not run; its timing would belong to the observed MoLab GPU.
 
 ## Interpretation rules
 

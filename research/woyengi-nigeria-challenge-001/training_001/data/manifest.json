@@ -1,0 +1,1725 @@
+{
+  "schema_version": "1.0",
+  "created_at_utc": "2026-12-06T12:11:46.001452+00:00",
+  "purpose": "bounded original-human Nigerian-language SFT data qualification; no competitive confirmation",
+  "source": {
+    "repo_id": "CohereLabs/aya_dataset",
+    "revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+    "config": "default",
+    "split": "train",
+    "annotation_type": "original-annotations",
+    "source_parquet_path": "data/train-00000-of-00001.parquet",
+    "source_parquet_lfs_sha256": "51baa85043b569ba117f41516b32d1b0e4e2647fb203a08933f98a556fb1fb06",
+    "full_source_parquet_downloaded": false,
+    "api_revision_header_verified_every_page": true,
+    "source_original_rows_acquired": 16183
+  },
+  "files": {
+    "train": {
+      "path": "train.jsonl",
+      "sha256": "63394b364dcba2aaf3c1852915926a920547efdae114d54576219d48752eb05b",
+      "bytes": 1480271,
+      "rows": 1908,
+      "by_language": {
+        "eng": 477,
+        "ibo": 477,
+        "yor": 477,
+        "hau": 477
+      }
+    },
+    "dev": {
+      "path": "dev.jsonl",
+      "sha256": "5085166c9eeb09db9004609ddc6786e5eceaa36f5e709391089ad51fa96fdb03",
+      "bytes": 167436,
+      "rows": 212,
+      "by_language": {
+        "ibo": 53,
+        "eng": 53,
+        "yor": 53,
+        "hau": 53
+      }
+    }
+  },
+  "license": {
+    "spdx": "Apache-2.0",
+    "publisher_explicitly_permits_commercial_use": true,
+    "source_card_path": "AYA_SOURCE_README.md",
+    "source_card_sha256": "3ac54f63eec84100c155571945da01c7c18cd8ec97ea94639e2b94a6860e8573",
+    "license_text_path": "LICENSE-APACHE-2.0.txt",
+    "license_text_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "attribution": "Aya Open Science Initiative contributors; Cohere Labs; see source card citation and notices."
+  },
+  "selection": {
+    "seed": "woyengi-aya-originals-001:20261206",
+    "total_per_language_cap": 600,
+    "actual_train_per_language": 477,
+    "actual_dev_per_language": 53,
+    "oversampling": false,
+    "source_text_modified": false,
+    "group_basis": "punctuation-insensitive exact normalized prompt identity; conservative conflicting-target exclusion; shared normalized answer >=80 characters links surviving rows",
+    "split_rule": "SHA256(seed + ':split:' + group_id) modulo1000 <100 is dev; otherwise train; select balanced capped rows within each split by a separate ID hash",
+    "scope": "only observed text families are grouped; no translation IDs or semantic alignment are available"
+  },
+  "tokenizer_prefilter": {
+    "repo_id": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "file_sha256": {
+      "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101"
+    },
+    "tokenizers_version": "0.22.2",
+    "rule": "separate raw prompt+target token lengths <=480, add_special_tokens=False; no source truncation; trainer must independently enforce official templated <=512",
+    "model_weights_loaded": false
+  },
+  "api_page_receipts": [
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27eng%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=0&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "b4b4806887033a9494528957d21661b29369a64d464091530d718ce0a32ff33b",
+      "bytes": 64255,
+      "cache_file": "aya_original_eng_00000.json",
+      "language": "eng",
+      "offset": 0,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27eng%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=100&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "0459907a870184282b8075919858383c690a63980e132f2a6da79d52bd1e07de",
+      "bytes": 67639,
+      "cache_file": "aya_original_eng_00100.json",
+      "language": "eng",
+      "offset": 100,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27eng%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=200&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "d8b6e5fcb8c6fefb801e71493a6c03f826100ebbd40f86490a8417462b922381",
+      "bytes": 69511,
+      "cache_file": "aya_original_eng_00200.json",
+      "language": "eng",
+      "offset": 200,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27eng%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=300&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "d3f60edd96c75cca560176f348fc6c70e28d8694e225cae4d6439cb2e07a3ef8",
+      "bytes": 64395,
+      "cache_file": "aya_original_eng_00300.json",
+      "language": "eng",
+      "offset": 300,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27eng%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=400&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "6e7f24c5a938f412674d252f78e735b2d49f08e4a15cdbbdf5deaeab7b823105",
+      "bytes": 63808,
+      "cache_file": "aya_original_eng_00400.json",
+      "language": "eng",
+      "offset": 400,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27eng%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=500&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "4c1d9ff4cb73efbd7181a70c1c73671e20e6f8bc1001a3be4f8e358d7a2dd3f1",
+      "bytes": 63993,
+      "cache_file": "aya_original_eng_00500.json",
+      "language": "eng",
+      "offset": 500,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27eng%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=600&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "22b4b437e8087462f86cfd97368cd75c54dd41c60af222c79a8ff5b312ee74ee",
+      "bytes": 67771,
+      "cache_file": "aya_original_eng_00600.json",
+      "language": "eng",
+      "offset": 600,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27eng%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=700&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "ab5598797f9f28c4451c151f85f477053de73aac8ed2a03b152f87d0c54e986e",
+      "bytes": 72882,
+      "cache_file": "aya_original_eng_00700.json",
+      "language": "eng",
+      "offset": 700,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27eng%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=800&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "14fcde4898c65c04009d91712735c26f4f3f66e8e55dba70744127716a038fd9",
+      "bytes": 67458,
+      "cache_file": "aya_original_eng_00800.json",
+      "language": "eng",
+      "offset": 800,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27eng%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=900&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "d74118bc8ab84c1ec8581272ce4fee1d318c856b24eb4c5cf431838de76e94ce",
+      "bytes": 61566,
+      "cache_file": "aya_original_eng_00900.json",
+      "language": "eng",
+      "offset": 900,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27eng%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=1000&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "794b3ddfb6aad9d71ba86d26538e8e473b252af4cc85255a67e7475dbaea8121",
+      "bytes": 65936,
+      "cache_file": "aya_original_eng_01000.json",
+      "language": "eng",
+      "offset": 1000,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27eng%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=1100&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "cc265d737cb9e0851ebf74c7d0bb16dfb0469513b93f9226e25f86e6f19bdd8b",
+      "bytes": 66663,
+      "cache_file": "aya_original_eng_01100.json",
+      "language": "eng",
+      "offset": 1100,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27eng%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=1200&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "f05d2b2fa951ac9c974f5bb6b3c1456cf53ceadf76c2d2303ab16d17f5dc56ea",
+      "bytes": 58678,
+      "cache_file": "aya_original_eng_01200.json",
+      "language": "eng",
+      "offset": 1200,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27eng%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=1300&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "ed71ea766edc4c4866d4bbde51eac989aa4a7f1a0569784028a33f1896592a08",
+      "bytes": 64637,
+      "cache_file": "aya_original_eng_01300.json",
+      "language": "eng",
+      "offset": 1300,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27eng%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=1400&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "b22c2008815de9b1d6f657863a5b2c90e362e3cf953f2f7970fa709fcbea500d",
+      "bytes": 69346,
+      "cache_file": "aya_original_eng_01400.json",
+      "language": "eng",
+      "offset": 1400,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27eng%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=1500&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "bd675e8f3539344667ff076f94a551d1fba1818bc0da0ec6ffd179ca7a88745d",
+      "bytes": 65743,
+      "cache_file": "aya_original_eng_01500.json",
+      "language": "eng",
+      "offset": 1500,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27eng%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=1600&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "870150d468dab0790fc115341fd4e450a6c5d8c8562b2e865873de5bcc6d131f",
+      "bytes": 67367,
+      "cache_file": "aya_original_eng_01600.json",
+      "language": "eng",
+      "offset": 1600,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27eng%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=1700&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "3218ee5ab4639a0871e7955d882151eecf9a467fecc66bd8f5b710fc35c5d88e",
+      "bytes": 67505,
+      "cache_file": "aya_original_eng_01700.json",
+      "language": "eng",
+      "offset": 1700,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27eng%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=1800&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "8903e8d5f9b74abb05fa8e0eebe967a40fbe33a0e7282484c68c18a6facc9e65",
+      "bytes": 58774,
+      "cache_file": "aya_original_eng_01800.json",
+      "language": "eng",
+      "offset": 1800,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27eng%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=1900&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "c87cadb7018e77d06db99cb7a8aa7fbfae90275c0f785c61131042ff3406589b",
+      "bytes": 68890,
+      "cache_file": "aya_original_eng_01900.json",
+      "language": "eng",
+      "offset": 1900,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27eng%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=2000&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "5f3bec96c21d733b81ff125eb16c42cd396f7b21f22259f5d7f62dc9d189f9f4",
+      "bytes": 70540,
+      "cache_file": "aya_original_eng_02000.json",
+      "language": "eng",
+      "offset": 2000,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27eng%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=2100&length=64",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "b1003a21d27933ac2db7da4b30cd33c1f0bec86e6c0d19d4049653f573ac955e",
+      "bytes": 36655,
+      "cache_file": "aya_original_eng_02100.json",
+      "language": "eng",
+      "offset": 2100,
+      "rows": 64
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27hau%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=0&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "90beebc28224442faf049e10f49bc3cca15aa66d7bcda1cda469a74c86d19e1b",
+      "bytes": 53336,
+      "cache_file": "aya_original_hau_00000.json",
+      "language": "hau",
+      "offset": 0,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27hau%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=100&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "a9d5e2c5a870b4a626a96d0ddd3e450b54207dc4e61375ff037f93f510ca15f5",
+      "bytes": 42608,
+      "cache_file": "aya_original_hau_00100.json",
+      "language": "hau",
+      "offset": 100,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27hau%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=200&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "68b968d228da41f408e6a2f82bff8aababb1e10854021ca9a325f93e2245637c",
+      "bytes": 42920,
+      "cache_file": "aya_original_hau_00200.json",
+      "language": "hau",
+      "offset": 200,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27hau%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=300&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "a1da149f90cd87e513d283f6ed149a74fc64b9379de220a91c0d513c261f83f5",
+      "bytes": 46487,
+      "cache_file": "aya_original_hau_00300.json",
+      "language": "hau",
+      "offset": 300,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27hau%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=400&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "2ebe500a1757d223ff9fbb31eb66ff9cb1b12915ec636f04d2cc5b27be41c06f",
+      "bytes": 45383,
+      "cache_file": "aya_original_hau_00400.json",
+      "language": "hau",
+      "offset": 400,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27hau%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=500&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "ded02233d96e2d406d2c7c784eb29cfb87339238612bfe3c2c9b7368627117d3",
+      "bytes": 49139,
+      "cache_file": "aya_original_hau_00500.json",
+      "language": "hau",
+      "offset": 500,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27hau%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=600&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "bd026c9f615bd39983ca773b23796b327718234dc204b45494788804c09c8af4",
+      "bytes": 43946,
+      "cache_file": "aya_original_hau_00600.json",
+      "language": "hau",
+      "offset": 600,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27hau%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=700&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "a2d18d9ca4a1aa036a75e7aec3efb3a662d3e18cbd27046d85b4c92e01f35d0a",
+      "bytes": 44430,
+      "cache_file": "aya_original_hau_00700.json",
+      "language": "hau",
+      "offset": 700,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27hau%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=800&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "8e879ea2b3975033d8a30603143e5e293435a2e68c4ff3f63c411bca066f2033",
+      "bytes": 44822,
+      "cache_file": "aya_original_hau_00800.json",
+      "language": "hau",
+      "offset": 800,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27hau%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=900&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "5cf3072dfac60ecf082cb020d1e0990d94a7f01d5ccaa103462cc0840f24c8a4",
+      "bytes": 49301,
+      "cache_file": "aya_original_hau_00900.json",
+      "language": "hau",
+      "offset": 900,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27hau%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=1000&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "d701e16d95133c12f0e782ffbb1aef967b82c8bec6fd2c2cf343b01b46cd4f15",
+      "bytes": 39682,
+      "cache_file": "aya_original_hau_01000.json",
+      "language": "hau",
+      "offset": 1000,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27hau%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=1100&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "8c9356c927a8a8a0de93e6f939fce52e714b03f21597f9e7f56631f312c03497",
+      "bytes": 50081,
+      "cache_file": "aya_original_hau_01100.json",
+      "language": "hau",
+      "offset": 1100,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27hau%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=1200&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "fe5ddd336862ea7d7569a89641f777790807aad8bf282172399ffd20161af95a",
+      "bytes": 48863,
+      "cache_file": "aya_original_hau_01200.json",
+      "language": "hau",
+      "offset": 1200,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27hau%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=1300&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "d19b3288774b6ac4bbf45e695b2803f8995316f940432b051786687afec55a2f",
+      "bytes": 49733,
+      "cache_file": "aya_original_hau_01300.json",
+      "language": "hau",
+      "offset": 1300,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27hau%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=1400&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "8c54b16ed603ff8b1d9ea0bbb8fe29ad5f7359b92d0d3bf0d08e4744220e0338",
+      "bytes": 51829,
+      "cache_file": "aya_original_hau_01400.json",
+      "language": "hau",
+      "offset": 1400,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27hau%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=1500&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "d85b4c6e31ffa4ee8a5b5a4c99c3eda83aa07319b108d8d9eef33c0d38c2fff6",
+      "bytes": 49369,
+      "cache_file": "aya_original_hau_01500.json",
+      "language": "hau",
+      "offset": 1500,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27hau%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=1600&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "9a35901d1da86150348bb5161854b3e10b290f5aea5441e14a8fbfe9c2436303",
+      "bytes": 48289,
+      "cache_file": "aya_original_hau_01600.json",
+      "language": "hau",
+      "offset": 1600,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27hau%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=1700&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "0bbce4891093f8defad24ccb138a527cfa73e6e545d948183404909a0ca40eb1",
+      "bytes": 39610,
+      "cache_file": "aya_original_hau_01700.json",
+      "language": "hau",
+      "offset": 1700,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27hau%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=1800&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "6ee39594b3a8a8e7954478eaffcbb24c6c544960c9ff89ec250dafb77ebe799b",
+      "bytes": 44639,
+      "cache_file": "aya_original_hau_01800.json",
+      "language": "hau",
+      "offset": 1800,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27hau%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=1900&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "175389b47a841add060f2a0aee27e3dc94bd44f3664097b4f30badc33ff14409",
+      "bytes": 49933,
+      "cache_file": "aya_original_hau_01900.json",
+      "language": "hau",
+      "offset": 1900,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27hau%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=2000&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "3b6bb261fdb45a69df1ed9734735fee469f05bf03c469b50cc8d868de994250d",
+      "bytes": 49760,
+      "cache_file": "aya_original_hau_02000.json",
+      "language": "hau",
+      "offset": 2000,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27hau%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=2100&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "26aff9367ed5921c4cbe32d780f847dcc9d8aad7f417fac99bc063f52214efe4",
+      "bytes": 41857,
+      "cache_file": "aya_original_hau_02100.json",
+      "language": "hau",
+      "offset": 2100,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27hau%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=2200&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "db137768fc728d8293bef844ac003232d52571e14650c8374e128b8f2d2c053d",
+      "bytes": 49166,
+      "cache_file": "aya_original_hau_02200.json",
+      "language": "hau",
+      "offset": 2200,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27hau%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=2300&length=84",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "68e865eac0cbb180a16619e56c19c7b7ead48818f339e430573a2b4c8cc5cab6",
+      "bytes": 36554,
+      "cache_file": "aya_original_hau_02300.json",
+      "language": "hau",
+      "offset": 2300,
+      "rows": 84
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27ibo%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=0&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "974f5d0db59ea9a9bdae7ece60d416c33cee1e1d403bcd264f6b66a9662cc3d1",
+      "bytes": 63511,
+      "cache_file": "aya_original_ibo_00000.json",
+      "language": "ibo",
+      "offset": 0,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27ibo%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=100&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "c24cb70937491d1e75145cbebf77e45c661c3612307ae425551ea56eac905710",
+      "bytes": 55436,
+      "cache_file": "aya_original_ibo_00100.json",
+      "language": "ibo",
+      "offset": 100,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27ibo%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=200&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "e17cc8e62ef9c948988f28319185691932bd7c56cc0f9f2cec034155e5a748a1",
+      "bytes": 55430,
+      "cache_file": "aya_original_ibo_00200.json",
+      "language": "ibo",
+      "offset": 200,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27ibo%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=300&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "174ad7345c538501bc64f22524b125b9d3ef57872c85b70aa1d51f45f83084ed",
+      "bytes": 60429,
+      "cache_file": "aya_original_ibo_00300.json",
+      "language": "ibo",
+      "offset": 300,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27ibo%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=400&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "df638b3919cccc79387bd8c127b4546d63fe5c14ff3a639d301294e6f291687a",
+      "bytes": 57175,
+      "cache_file": "aya_original_ibo_00400.json",
+      "language": "ibo",
+      "offset": 400,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27ibo%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=500&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "8bad32ebc2662711d3304f2d6bfff219b2536ed830391b87cc423a75ef92b1b9",
+      "bytes": 51918,
+      "cache_file": "aya_original_ibo_00500.json",
+      "language": "ibo",
+      "offset": 500,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27ibo%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=600&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "355dd3ce2465ea36e63d67623137815c196d1b92809a2c50b8e0c353fecde35c",
+      "bytes": 48445,
+      "cache_file": "aya_original_ibo_00600.json",
+      "language": "ibo",
+      "offset": 600,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27ibo%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=700&length=7",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "98053b62bdac9842c3b9d6264287d0c23f35c6f5fe543698ab0c4b1de4a4e54d",
+      "bytes": 6260,
+      "cache_file": "aya_original_ibo_00700.json",
+      "language": "ibo",
+      "offset": 700,
+      "rows": 7
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=0&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "4e88e02240dc3d5492202ae171f25068e69e4dd14c549ce55608a42e12ade32d",
+      "bytes": 233932,
+      "cache_file": "aya_original_yor_00000.json",
+      "language": "yor",
+      "offset": 0,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=100&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "c05cb14b723e781ff96c67a786cd85f1ea19ace61e14039398a03695775d2620",
+      "bytes": 250723,
+      "cache_file": "aya_original_yor_00100.json",
+      "language": "yor",
+      "offset": 100,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=200&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "885a615c50a27e69aea7fd393ab1b91e1316a8ad922673a27d1d7f77c7f69202",
+      "bytes": 456468,
+      "cache_file": "aya_original_yor_00200.json",
+      "language": "yor",
+      "offset": 200,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=300&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "7bd3adaf86354cd6e46a65ef9f90f7216766177c8420068cb215fe0cb0b0d232",
+      "bytes": 262230,
+      "cache_file": "aya_original_yor_00300.json",
+      "language": "yor",
+      "offset": 300,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=400&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "8ffdc68b7cc4b465f1c55d29951d30cbaa72129ac681cf31964455f2758a2796",
+      "bytes": 255522,
+      "cache_file": "aya_original_yor_00400.json",
+      "language": "yor",
+      "offset": 400,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=500&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "4f4ba625dab7daa4841312eaee6ff2bec10d613222d0b8760daad9dccc813dbd",
+      "bytes": 235893,
+      "cache_file": "aya_original_yor_00500.json",
+      "language": "yor",
+      "offset": 500,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=600&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "4061b005b423b607309c08368ef71f592b7f4dff10f7af028911a5bb0f9b1c50",
+      "bytes": 255391,
+      "cache_file": "aya_original_yor_00600.json",
+      "language": "yor",
+      "offset": 600,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=700&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "1ce533ce84d1bddb2e2d62bdc9eaae00fa4399cd17e0280c8ff2fc3041fd0c91",
+      "bytes": 428925,
+      "cache_file": "aya_original_yor_00700.json",
+      "language": "yor",
+      "offset": 700,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=800&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "2938f4ddd804adc703792b965a9034ecda30fcb705335c461316c210d26fc3f6",
+      "bytes": 226973,
+      "cache_file": "aya_original_yor_00800.json",
+      "language": "yor",
+      "offset": 800,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=900&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "70059ec9d7abaa101b0543359717450241e33ac294f261a50ecc33e79329e1b4",
+      "bytes": 263755,
+      "cache_file": "aya_original_yor_00900.json",
+      "language": "yor",
+      "offset": 900,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=1000&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "47c7841f9ecc729ca77b181c06553fc97b949f6328416ecfcbba9a8a2673cced",
+      "bytes": 239649,
+      "cache_file": "aya_original_yor_01000.json",
+      "language": "yor",
+      "offset": 1000,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=1100&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "893e879758cf0b767dbc6b623c19b65f90a4f63ed9d91e2597865ac37ce98814",
+      "bytes": 261528,
+      "cache_file": "aya_original_yor_01100.json",
+      "language": "yor",
+      "offset": 1100,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=1200&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "c3d706193006c235dd2b2fd54d10b6720d50ae44396e2bebaed623a1824f0818",
+      "bytes": 276134,
+      "cache_file": "aya_original_yor_01200.json",
+      "language": "yor",
+      "offset": 1200,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=1300&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "dee7876d3596ce4afda371011db391611e4cd2799f66695e4006ac808326627d",
+      "bytes": 472204,
+      "cache_file": "aya_original_yor_01300.json",
+      "language": "yor",
+      "offset": 1300,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=1400&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "d63283e585bba3ee6b995a72294f4d98c40d9d1ccfcfb87ef3d316556e9bec48",
+      "bytes": 260352,
+      "cache_file": "aya_original_yor_01400.json",
+      "language": "yor",
+      "offset": 1400,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=1500&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "fc704d79e79480aeac471d79dc290809a5fa8041a9a4ad10e251ee3218ced20a",
+      "bytes": 224378,
+      "cache_file": "aya_original_yor_01500.json",
+      "language": "yor",
+      "offset": 1500,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=1600&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "1a08e0ce58471e75f37fdbc1af2460745a88189ec6480cfe7e12a23430bd3276",
+      "bytes": 250234,
+      "cache_file": "aya_original_yor_01600.json",
+      "language": "yor",
+      "offset": 1600,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=1700&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "32e1fbb3b09c258a285f2d2c65481d1726e8e87cbcd4161c42c223c751765bf0",
+      "bytes": 258802,
+      "cache_file": "aya_original_yor_01700.json",
+      "language": "yor",
+      "offset": 1700,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=1800&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "4768c6d2e903edd2ef6a56a3ddeef4a12b5c66440dedccd942c64e4572f96afe",
+      "bytes": 250856,
+      "cache_file": "aya_original_yor_01800.json",
+      "language": "yor",
+      "offset": 1800,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=1900&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "a737eb5bd371d26903f0491eca5965245a1bbfef5e5eae02a58901e71e5d19a5",
+      "bytes": 390385,
+      "cache_file": "aya_original_yor_01900.json",
+      "language": "yor",
+      "offset": 1900,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=2000&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "21f6beab7d42414170d1244015e6b4e5383b15654a75ceccfa685178d3611eda",
+      "bytes": 235271,
+      "cache_file": "aya_original_yor_02000.json",
+      "language": "yor",
+      "offset": 2000,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=2100&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "f3c053614df6a5bbf0c5eedd01530c42927ecd37463939179f563bd9c93e4536",
+      "bytes": 240231,
+      "cache_file": "aya_original_yor_02100.json",
+      "language": "yor",
+      "offset": 2100,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=2200&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "40774d9a95e57be98133d3373b0262a74cee753c012c0dcbb84f59f21a9587b1",
+      "bytes": 268691,
+      "cache_file": "aya_original_yor_02200.json",
+      "language": "yor",
+      "offset": 2200,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=2300&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "7446c15021576a8309013167b16d0f95279143c37c7164a8a2a41a54ec6a7704",
+      "bytes": 235252,
+      "cache_file": "aya_original_yor_02300.json",
+      "language": "yor",
+      "offset": 2300,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=2400&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "8aad9cf129b30d063a328fafaffe872cd5da259bc746b23cf1d941c3aaed4b40",
+      "bytes": 256706,
+      "cache_file": "aya_original_yor_02400.json",
+      "language": "yor",
+      "offset": 2400,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=2500&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "b483439e6a97264738d79aab1f444c8ff6e47dd4aede5b9251f59e0beff4d725",
+      "bytes": 413585,
+      "cache_file": "aya_original_yor_02500.json",
+      "language": "yor",
+      "offset": 2500,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=2600&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "fde8f8173351840af283f390f6f0e4aa35ef4653db425f1477a9659ba2a026f4",
+      "bytes": 281442,
+      "cache_file": "aya_original_yor_02600.json",
+      "language": "yor",
+      "offset": 2600,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=2700&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "4ccbbac34a02cbf5af710ada78c9a721c5bf207028e4a052cc1a0700dc1a8f0e",
+      "bytes": 303800,
+      "cache_file": "aya_original_yor_02700.json",
+      "language": "yor",
+      "offset": 2700,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=2800&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "fd4702b5b9e3419afd308ba01db23cec10dc031ef98bf23c40cbb13f219ebf0e",
+      "bytes": 226588,
+      "cache_file": "aya_original_yor_02800.json",
+      "language": "yor",
+      "offset": 2800,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=2900&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "6a89fd0df834db8c4d8cbbcf11cb5f1df5abedf35a7dc4fd27583d648f5d3af7",
+      "bytes": 288280,
+      "cache_file": "aya_original_yor_02900.json",
+      "language": "yor",
+      "offset": 2900,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=3000&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "3e680165a47f758d4475c1aee2d014197840440cc05c92f0b2ca09f4ead9a843",
+      "bytes": 271749,
+      "cache_file": "aya_original_yor_03000.json",
+      "language": "yor",
+      "offset": 3000,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=3100&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "8f8f9b1b85e59abd115ad8a174f1fcceb4e9b3c2376eef72ed1b7546a5742c6a",
+      "bytes": 462654,
+      "cache_file": "aya_original_yor_03100.json",
+      "language": "yor",
+      "offset": 3100,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=3200&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "b26063bfb963fd96789b234b29bb465b2de13abcf03eed343a333d166fe8fc6e",
+      "bytes": 221098,
+      "cache_file": "aya_original_yor_03200.json",
+      "language": "yor",
+      "offset": 3200,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=3300&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "8f3f84bc534029dbb857ea40352ac0726181d6082d72b1046fbcff72763a3f98",
+      "bytes": 229231,
+      "cache_file": "aya_original_yor_03300.json",
+      "language": "yor",
+      "offset": 3300,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=3400&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "0163142962f65e11512245fdcd0f6bb818ad1e4d6bca658eae5e638603055b96",
+      "bytes": 238400,
+      "cache_file": "aya_original_yor_03400.json",
+      "language": "yor",
+      "offset": 3400,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=3500&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "63bc45e118e805c9807449e70e0c0c2e94aa1ae6fbb4b901e520a538ee0f032a",
+      "bytes": 271631,
+      "cache_file": "aya_original_yor_03500.json",
+      "language": "yor",
+      "offset": 3500,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=3600&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "4c0a950afa48178f40933964d8e948d557be9fa8f41d406da792cc2d427d451e",
+      "bytes": 383778,
+      "cache_file": "aya_original_yor_03600.json",
+      "language": "yor",
+      "offset": 3600,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=3700&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "2235d29b1da14f871a1c07900cc883fc315dd7000b3651b6260ab872d81ea4aa",
+      "bytes": 291816,
+      "cache_file": "aya_original_yor_03700.json",
+      "language": "yor",
+      "offset": 3700,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=3800&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "2b15ea974f0eb6ea0904157534e3a17fa0b8c5ff2c6fa09a3e893042c71404db",
+      "bytes": 232231,
+      "cache_file": "aya_original_yor_03800.json",
+      "language": "yor",
+      "offset": 3800,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=3900&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "0fed74127a8e50de7b0607d2f13b9d14a6dc8ac5c429b824a74d070c7f5a887b",
+      "bytes": 266993,
+      "cache_file": "aya_original_yor_03900.json",
+      "language": "yor",
+      "offset": 3900,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=4000&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "c1a44afd146cc466861be2e0e36b3bcb28f2138b9f52ffe82f21f7580d99e70d",
+      "bytes": 243042,
+      "cache_file": "aya_original_yor_04000.json",
+      "language": "yor",
+      "offset": 4000,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=4100&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "4b4c9526c703b9e5a15a94415b28c12806f68b7db0414f9c6cd752f772199dfe",
+      "bytes": 272552,
+      "cache_file": "aya_original_yor_04100.json",
+      "language": "yor",
+      "offset": 4100,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=4200&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "b19c3610ce44fcf650059aa091e72ddf09b8f5f6e7975e1b92ca24ec58fbd66f",
+      "bytes": 230279,
+      "cache_file": "aya_original_yor_04200.json",
+      "language": "yor",
+      "offset": 4200,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=4300&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "a778e1208df8b74886628ef8809450336ee09c006895a2ee2d037e7486eaf195",
+      "bytes": 269227,
+      "cache_file": "aya_original_yor_04300.json",
+      "language": "yor",
+      "offset": 4300,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=4400&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "677fede31b61faba8dca4211b38b9c831196f8d4615f840d9aff1abcf9030f92",
+      "bytes": 273539,
+      "cache_file": "aya_original_yor_04400.json",
+      "language": "yor",
+      "offset": 4400,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=4500&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "bb0075b66c2f8b92e589d39822cb5e45e2f549440cec7c4c7b9d42238c12d4f2",
+      "bytes": 245830,
+      "cache_file": "aya_original_yor_04500.json",
+      "language": "yor",
+      "offset": 4500,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=4600&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "1eaa1102897d6c9c66b9e6fd74a3d0500617b26a2973c4c50c9bf1e6faf958da",
+      "bytes": 257898,
+      "cache_file": "aya_original_yor_04600.json",
+      "language": "yor",
+      "offset": 4600,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=4700&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "ceb2fc9805fe4da96e19995f70118c3d851d5f94edef5c9a0dc2d998b305314e",
+      "bytes": 399070,
+      "cache_file": "aya_original_yor_04700.json",
+      "language": "yor",
+      "offset": 4700,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=4800&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "0c74d10260cb97266bb8c26ddab1324f307698592696536d55de347c5d2c2470",
+      "bytes": 453206,
+      "cache_file": "aya_original_yor_04800.json",
+      "language": "yor",
+      "offset": 4800,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=4900&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "47646fc20d26515fb39a27b88416e11c5ab92b8736eb13b67497f8692a9d1478",
+      "bytes": 238240,
+      "cache_file": "aya_original_yor_04900.json",
+      "language": "yor",
+      "offset": 4900,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=5000&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "9d3c7e5fa239239cfdccc0565cccf94285c4010cf07ce902d3d2834a0239f344",
+      "bytes": 247818,
+      "cache_file": "aya_original_yor_05000.json",
+      "language": "yor",
+      "offset": 5000,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=5100&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "68ae2a22dc0eca01d562056caa6b7329197c2589f77884323071fb574019416c",
+      "bytes": 261925,
+      "cache_file": "aya_original_yor_05100.json",
+      "language": "yor",
+      "offset": 5100,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=5200&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "2d08f7934d5bc09a054b9119db60fc26414b0f3ac35b06d4a211f1b45bbb23fe",
+      "bytes": 275604,
+      "cache_file": "aya_original_yor_05200.json",
+      "language": "yor",
+      "offset": 5200,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=5300&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "2dd2b9902b4f40ed42703b9a8bec658bb26f4d63077f72dcf524d39e3d5ec44f",
+      "bytes": 264590,
+      "cache_file": "aya_original_yor_05300.json",
+      "language": "yor",
+      "offset": 5300,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=5400&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "e952f14fa7d4244fff2cf12b5616d058fb597a944d81d1f77bf06bfe17ab7789",
+      "bytes": 275102,
+      "cache_file": "aya_original_yor_05400.json",
+      "language": "yor",
+      "offset": 5400,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=5500&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "ffc857c8ec1192a7586ddf2ee523c55e734cb7b80838f7abd03c06baed197726",
+      "bytes": 296936,
+      "cache_file": "aya_original_yor_05500.json",
+      "language": "yor",
+      "offset": 5500,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=5600&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "627e9fb821d8880caec754d005c8bd268d55c1957a800772fb177a430e57014c",
+      "bytes": 250480,
+      "cache_file": "aya_original_yor_05600.json",
+      "language": "yor",
+      "offset": 5600,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=5700&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "78b655ab55cd68896b191703c0b5f4d850f153f452440cf33693fe4ce9794e3a",
+      "bytes": 299610,
+      "cache_file": "aya_original_yor_05700.json",
+      "language": "yor",
+      "offset": 5700,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=5800&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "5187f15e63d2b275bde7cc36a67ca3fa05607c8d41ae1b8c3f8eac4a48e9e50b",
+      "bytes": 292733,
+      "cache_file": "aya_original_yor_05800.json",
+      "language": "yor",
+      "offset": 5800,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=5900&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "ec902fc98f948811490377b040f448e6c5ea3bc7f455e7a4a321e6353ec6b857",
+      "bytes": 263339,
+      "cache_file": "aya_original_yor_05900.json",
+      "language": "yor",
+      "offset": 5900,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=6000&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "14d59a6f418558ce7a1f669b691404ed793b0703013f78e87937846660ce1a21",
+      "bytes": 235411,
+      "cache_file": "aya_original_yor_06000.json",
+      "language": "yor",
+      "offset": 6000,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=6100&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "3d971d8244f015e5aa5f42bf0dacad190f9c458d170996ba1cadc8ebe85353d0",
+      "bytes": 257931,
+      "cache_file": "aya_original_yor_06100.json",
+      "language": "yor",
+      "offset": 6100,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=6200&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "c5cd47555ad9cb5c5c9f5ff2cb18dfdafbd59a02c9196cee67789917e6c2ae7b",
+      "bytes": 410549,
+      "cache_file": "aya_original_yor_06200.json",
+      "language": "yor",
+      "offset": 6200,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=6300&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "604a4a359658acdef3e06c5701065b9af397ee0d8fd4d3766080785f55381110",
+      "bytes": 252365,
+      "cache_file": "aya_original_yor_06300.json",
+      "language": "yor",
+      "offset": 6300,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=6400&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "182d8d53de16527b170fbe903435f62b6319df949415f04b466615dac719958d",
+      "bytes": 250836,
+      "cache_file": "aya_original_yor_06400.json",
+      "language": "yor",
+      "offset": 6400,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=6500&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "6ccca526c9dcd673a0142dcf7184135f3eeee6f23276766aced50add57f87d2f",
+      "bytes": 251394,
+      "cache_file": "aya_original_yor_06500.json",
+      "language": "yor",
+      "offset": 6500,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=6600&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "d9b20ba9261fe056cdc7c8b26cfe3b786484b3eee3dc2c3cf171f06a9d57bfce",
+      "bytes": 265061,
+      "cache_file": "aya_original_yor_06600.json",
+      "language": "yor",
+      "offset": 6600,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=6700&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "990730f25d38162f1661616d9bc61b73843639ab4ace2767e08790fce8a454ef",
+      "bytes": 225473,
+      "cache_file": "aya_original_yor_06700.json",
+      "language": "yor",
+      "offset": 6700,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=6800&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "a4ac16b9b483be9b2fe55ae9f8e9db4ae59c9c2268b717f846ce22c4b3f06091",
+      "bytes": 270286,
+      "cache_file": "aya_original_yor_06800.json",
+      "language": "yor",
+      "offset": 6800,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=6900&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "7884392d7ea6771f53499fa24ad72bd1e106b9ff55da83b5bd8af4b14796582a",
+      "bytes": 269499,
+      "cache_file": "aya_original_yor_06900.json",
+      "language": "yor",
+      "offset": 6900,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=7000&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "d07a047d337746bf297b09897a1341d13fae859e105ecd4dacf72f4247cc737a",
+      "bytes": 245082,
+      "cache_file": "aya_original_yor_07000.json",
+      "language": "yor",
+      "offset": 7000,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=7100&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "1e3b2c74cca893217476626ae7b0afed9f32aa31431ab0f0f4674432d6fb03c7",
+      "bytes": 282613,
+      "cache_file": "aya_original_yor_07100.json",
+      "language": "yor",
+      "offset": 7100,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=7200&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "b80b23d055083ad58a240705380765ad2bdbcbf6e3e3431bdf8ba40b250ca91d",
+      "bytes": 250876,
+      "cache_file": "aya_original_yor_07200.json",
+      "language": "yor",
+      "offset": 7200,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=7300&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "fee9cea62bc6fcb3a418b6b317b3b6b7b8f11b74af42c8cd77fa67e0248a93b0",
+      "bytes": 288640,
+      "cache_file": "aya_original_yor_07300.json",
+      "language": "yor",
+      "offset": 7300,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=7400&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "7767beeaf3911bca7ae1ac37e87f6eecf2e1517a33bc7b65d897187cdf460534",
+      "bytes": 233753,
+      "cache_file": "aya_original_yor_07400.json",
+      "language": "yor",
+      "offset": 7400,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=7500&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "70a10a638be6572365eec31a33aa58e9dc551141298088c91880419815fa2c82",
+      "bytes": 325204,
+      "cache_file": "aya_original_yor_07500.json",
+      "language": "yor",
+      "offset": 7500,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=7600&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "ae5a5ebeb4a39cfe87eee79e0f083cdef8b719ff73f87d81d1add8b997f7b1f9",
+      "bytes": 267194,
+      "cache_file": "aya_original_yor_07600.json",
+      "language": "yor",
+      "offset": 7600,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=7700&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "4f34c25dd8acfe3003ac54e6591fab5655c0a6acd2b9d5471e8f61b7c9a4aaa7",
+      "bytes": 252701,
+      "cache_file": "aya_original_yor_07700.json",
+      "language": "yor",
+      "offset": 7700,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=7800&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "cea780ddf456fd31b53d73c4f26b631d8220d42e1dce083ce353636f3b0d5d95",
+      "bytes": 278929,
+      "cache_file": "aya_original_yor_07800.json",
+      "language": "yor",
+      "offset": 7800,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=7900&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "5a92b0b3fb33c6e3c5fe3e13f47b70e893174fef21307b87a02ef442f3bc67c9",
+      "bytes": 276790,
+      "cache_file": "aya_original_yor_07900.json",
+      "language": "yor",
+      "offset": 7900,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=8000&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "1d3a7ba151c387d09262ca606ebea551a0482c40683cd648bac1d40bb53f0732",
+      "bytes": 288158,
+      "cache_file": "aya_original_yor_08000.json",
+      "language": "yor",
+      "offset": 8000,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=8100&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "c081711f984e570969b9cec30a0e4044a5685054460a03dfa78bb6ef8107efd7",
+      "bytes": 272074,
+      "cache_file": "aya_original_yor_08100.json",
+      "language": "yor",
+      "offset": 8100,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=8200&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "943ff4e356cefad3696d4f5ea989b2bd2e5ff7dd4c5481013543ceecb9d84961",
+      "bytes": 280713,
+      "cache_file": "aya_original_yor_08200.json",
+      "language": "yor",
+      "offset": 8200,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=8300&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "f81f492c4b6cc80dd7610b6693662a9ebad49c9bd97ab5552db4c32320c6c9a9",
+      "bytes": 272284,
+      "cache_file": "aya_original_yor_08300.json",
+      "language": "yor",
+      "offset": 8300,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=8400&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "1f83e27c1b60e0661ec45e8ccbfe3767c80dd7af91fc1b387cda1829f0175315",
+      "bytes": 283281,
+      "cache_file": "aya_original_yor_08400.json",
+      "language": "yor",
+      "offset": 8400,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=8500&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "23ce22f83c6adc866fe0ce7965c58e02cd247f879a47d4d643c361b564fc09bd",
+      "bytes": 253182,
+      "cache_file": "aya_original_yor_08500.json",
+      "language": "yor",
+      "offset": 8500,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=8600&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "a9404ecccbe9fd3b5f5eaa9ed47e5ee7bf7fa2f2cce2ecd7944b9ddb2d23e94c",
+      "bytes": 265679,
+      "cache_file": "aya_original_yor_08600.json",
+      "language": "yor",
+      "offset": 8600,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=8700&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "bdc02d3562550babdafc6bc45378e3583ec6ab56026bba20ab6ab94f7dff6a68",
+      "bytes": 239815,
+      "cache_file": "aya_original_yor_08700.json",
+      "language": "yor",
+      "offset": 8700,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=8800&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "90739bdfca9687ce25ce2fb02929ba476b03fef139a1acf14482076f08168c1f",
+      "bytes": 258488,
+      "cache_file": "aya_original_yor_08800.json",
+      "language": "yor",
+      "offset": 8800,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=8900&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "fe9f5241f28247017755cd5bc5de16b14dabb860b0683d4ee633c1169cea6df5",
+      "bytes": 405314,
+      "cache_file": "aya_original_yor_08900.json",
+      "language": "yor",
+      "offset": 8900,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=9000&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "aa4e0a3046ffd35946799fe89f80b3b13f95f0bf8219b926211c91e453105e76",
+      "bytes": 267893,
+      "cache_file": "aya_original_yor_09000.json",
+      "language": "yor",
+      "offset": 9000,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=9100&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "b116841cc82a8035ec0484ebad3eb95ff0e27f1e068807a86f762e01a0c4db84",
+      "bytes": 269799,
+      "cache_file": "aya_original_yor_09100.json",
+      "language": "yor",
+      "offset": 9100,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=9200&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "6096504f01d248c7697e83d5bc65afa5fd0ed3e49f975dfac33dabd450d15ea1",
+      "bytes": 223571,
+      "cache_file": "aya_original_yor_09200.json",
+      "language": "yor",
+      "offset": 9200,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=9300&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "7f9e557dd60957947ced15b27c4191577fe97635fbb88d2893256572b3fe2faf",
+      "bytes": 285199,
+      "cache_file": "aya_original_yor_09300.json",
+      "language": "yor",
+      "offset": 9300,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=9400&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "3f93f8eaa96a3f770da535803d61197b7406d86cd2d4ee4a36eda20a936a06ba",
+      "bytes": 289020,
+      "cache_file": "aya_original_yor_09400.json",
+      "language": "yor",
+      "offset": 9400,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=9500&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "ee7a7232866253b3b756b7c035349e2e758092d11919d0a7bf99bfec925ce71d",
+      "bytes": 270402,
+      "cache_file": "aya_original_yor_09500.json",
+      "language": "yor",
+      "offset": 9500,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=9600&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "528f07bcf47dafba35167e391af8f74c51604327db2550d824207be1a69f2414",
+      "bytes": 370654,
+      "cache_file": "aya_original_yor_09600.json",
+      "language": "yor",
+      "offset": 9600,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=9700&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "17d23c6ec5c1362849cd947c23c092dfa21dc5e16da09ef7713030fff41fd3a2",
+      "bytes": 327021,
+      "cache_file": "aya_original_yor_09700.json",
+      "language": "yor",
+      "offset": 9700,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=9800&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "1a33ae9e6ad212ec30da59f5a4c3c4b5e2db1c03acec75d4f6718530148eadf8",
+      "bytes": 308548,
+      "cache_file": "aya_original_yor_09800.json",
+      "language": "yor",
+      "offset": 9800,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=9900&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "ef640212fc648b96703a1a7443ff4ccdd4225a5c08a13d145d62f3202c8a4082",
+      "bytes": 298489,
+      "cache_file": "aya_original_yor_09900.json",
+      "language": "yor",
+      "offset": 9900,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=10000&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "d00d00072002d6d5313c6c8e333f5c8e6f1dfb0d65b6344239a2350dd7917089",
+      "bytes": 258881,
+      "cache_file": "aya_original_yor_10000.json",
+      "language": "yor",
+      "offset": 10000,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=10100&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "377faa66b7a898bb373477ef2e14af1555de9167de92aeb59b527b6e7c188028",
+      "bytes": 289643,
+      "cache_file": "aya_original_yor_10100.json",
+      "language": "yor",
+      "offset": 10100,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=10200&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "ca9b7c9f2c8f43eb1c168dc046032afaf9da1fc75bafa08395cf2d88a5893cb0",
+      "bytes": 252735,
+      "cache_file": "aya_original_yor_10200.json",
+      "language": "yor",
+      "offset": 10200,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=10300&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "c58596657e72c132c88c383847a7dbd054bfc8fc2e6a38db1d18bcfd06220b44",
+      "bytes": 304341,
+      "cache_file": "aya_original_yor_10300.json",
+      "language": "yor",
+      "offset": 10300,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=10400&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "2169e3a5a560f4aa95cc91c33252c15402bad9536fc580248709884c4ecb230b",
+      "bytes": 275619,
+      "cache_file": "aya_original_yor_10400.json",
+      "language": "yor",
+      "offset": 10400,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=10500&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "fbf3763fd5a0093faeb9592b39102a1aa731e203fa648f8d82735d15a4d589ba",
+      "bytes": 278787,
+      "cache_file": "aya_original_yor_10500.json",
+      "language": "yor",
+      "offset": 10500,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=10600&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "07376daf30a88d83a9138395a399e2aaf6d24eab7509d3526d20397db3bc9c68",
+      "bytes": 299466,
+      "cache_file": "aya_original_yor_10600.json",
+      "language": "yor",
+      "offset": 10600,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=10700&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "3a43a1e1ae715c7a0856a0b1fad7653f624b7f1c30ea0206a022c48f37975262",
+      "bytes": 261655,
+      "cache_file": "aya_original_yor_10700.json",
+      "language": "yor",
+      "offset": 10700,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=10800&length=100",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "aedad674ef44789d305c0577daa3e3845444a5cba2f6bc73fb01f11bb6ecef00",
+      "bytes": 309601,
+      "cache_file": "aya_original_yor_10800.json",
+      "language": "yor",
+      "offset": 10800,
+      "rows": 100
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs%2Faya_dataset&config=default&split=train&where=%22language_code%22+%3D+%27yor%27+AND+%22annotation_type%22+%3D+%27original-annotations%27&offset=10900&length=28",
+      "x_revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "sha256": "9bba6e3c157c62af1d0da452680220accb2d0c265e43880b6832c65a114f36d4",
+      "bytes": 79912,
+      "cache_file": "aya_original_yor_10900.json",
+      "language": "yor",
+      "offset": 10900,
+      "rows": 28
+    }
+  ],
+  "qualification_audit": {
+    "path": "qualification_audit.json",
+    "sha256": "73d17fa2cd2b10f92adec47a67cffbf60f253ce73245da3bcf8c561f7939ac97"
+  },
+  "builder_sha256": "e5327b3c31a5d121c037f9f673537813a2a342eff2f9760198c7663974fdeace",
+  "protected_test_rows_accessed": false,
+  "demographics_rows_accessed": false,
+  "training_launched": false,
+  "teacher_generation_used": false
+}

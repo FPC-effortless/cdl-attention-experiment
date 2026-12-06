@@ -1,12 +1,22 @@
 # Woyengi Nigerian Model Challenge 001
 
-**Prepared 6 December 2026 (Africa/Lagos). Status: source review, evaluation starter, and a frozen GPU baseline pilot. See the pilot status below for actual execution evidence. No model training or capability win is recorded in this package.**
+**Prepared 6 December 2026 (Africa/Lagos). Status: source review, evaluation starter, frozen GPU baseline pilot, and preparation for a first language adapter. See the pilot status below for actual execution evidence. No model training or capability win is recorded in this package.**
 
 ## Execution pilot
 
 [Pilot 001](pilot_001/README.md) fixes 48 AfriMMLU validation examples, two immutable public model revisions, and a private Kaggle GPU execution bundle. It compares Qwen3 and Hypa-Llama3.1 using the same bounded inference contract. The panel consists of four language versions of 12 underlying questions; it is a runtime qualification and exploratory diagnostic, not a protected competitive evaluation.
 
 The pilot's [data plan](pilot_001/PILOT_DATA_PLAN.md), [acquisition manifest](pilot_001/acquisition_manifest.json), [model pins](pilot_001/model_pins.json), and [launch runbook](pilot_001/KAGGLE_RUNBOOK.md) preserve its inputs and limits. AfriXNLI was excluded before inference because its upstream licence conflicts with its dataset metadata. Training and COG comparisons remain separate, unperformed stages.
+
+The [latest execution checkpoint](pilot_001/EXECUTION_STATUS.md) records the queued original and its zero-output recovery reads. The scheduled watch paused because its execution environment could not reach Kaggle. A separate [interactive MoLab notebook](pilot_001/molab/) preserves the same pinned inputs and runner, but requires sign-in, qualified free hardware, and a terminal original without usable results before fallback inference.
+
+## First adapter preparation
+
+[Training experiment 001](training_001/) prepares a bounded Qwen3 LoRA qualification using original human annotations from the licensed [Aya Dataset](https://huggingface.co/datasets/CohereLabs/aya_dataset/tree/f9ea04583f02a8f86404ff6c58bf75fe637df8a2). Its English, Hausa, Igbo and Yoruba subsets come only from the released training split. The retained pack contains **1,908 training pairs and 212 development pairs: 477 + 53 per language**. The files, source and tokenizer hashes, filtering counts, observed-text grouping, contributor concentration and leakage limitations are documented in the [data manifest](training_001/data/manifest.json). English is general English, not verified Nigerian English; this first pack contains no Pidgin training data.
+
+The pack has important limits. A single contributor supplied 79.7% of retained Yoruba training examples and 81.1% of its development examples; contributors overlap across the two splits. The raw token cap excluded 8,699 Yoruba source rows and favors shorter examples. Observed exact prompt/group disjointness and zero detected overlap with the public 48-row pilot do not establish semantic independence or clean pretraining histories. This is a qualification pack, not sufficient evidence for a broad Nigerian-language claim.
+
+The proposed first recipe trains only adapters over the frozen quantized parent, with assistant-response-only loss, at most one committed pass over the retained training examples, and bounded optimizer steps and wall time. Recovery may replay work; attempted and committed exposure must be reported separately. Local fixture checks qualify code paths such as masking and checkpoint restore. They do not establish GPU compatibility, completed language-model training or improved language quality. The baseline results and measured runtime remain prerequisites to an actual training admission; this preparation does not change the existing submitted pilot.
 
 ## Decision
 
@@ -74,4 +84,4 @@ Read [PROTOCOL.md](PROTOCOL.md) for study design, controls, acceptance criteria 
 
 The next execution needs immutable model/dataset revisions and hashes, access to any gated artifacts or API targets, a fixed development corpus, a separately protected holdout, native-language evaluation, and a measured runtime budget. No null registry field may be silently filled with an assumption. Existing authorization to conduct research does not make an unavailable account, dataset or GPU available.
 
-The package contains no weights, customer conversations, protected test material, access tokens, or copied training corpora. Engineering checks of the scorer are documented in VALIDATION.md; they are not model evaluations.
+The package contains no model weights, customer conversations, protected test material or access tokens. Its public Aya training subset carries source attribution, licence and provenance records. Engineering checks of the starter scorer are documented in VALIDATION.md; later experiment directories record their own checks. None of these checks is a model-quality evaluation.

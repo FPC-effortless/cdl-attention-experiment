@@ -1,0 +1,79 @@
+{
+  "schema": "nigeria-preparation-review-v1",
+  "reviewed_at_utc": "2026-12-06T12:16:44.773553+00:00",
+  "status": "ready_for_provider_access_no_model_run",
+  "external_independent_validation": false,
+  "review_scope": "Root integrity checks and engineering reruns; separate agent source review within the same assistant team. No pretrained-weight execution.",
+  "engineering_test_components": {
+    "starter_scorer": 10,
+    "pilot_runner": 9,
+    "pilot_analysis": 5,
+    "molab_interactive_wrapper": 8,
+    "adapter_runner": 7
+  },
+  "new_root_test_reruns": [
+    {
+      "command": "python -m unittest -v test_interactive.py",
+      "working_directory": "pilot_001/molab",
+      "tests": 8,
+      "exit_code": 0,
+      "seconds": 1.222
+    },
+    {
+      "command": "python -m unittest -v test_train_lora.py",
+      "working_directory": "training_001",
+      "tests": 7,
+      "exit_code": 0,
+      "seconds": 2.467
+    }
+  ],
+  "data_integrity": "Exact train/dev SHA256, retained counts, per-row source revision/split/type, unique IDs and source-group disjointness checked by root. Source string matching/page revision verification recorded by data worker in INDEPENDENT_DATA_CHECK.json.",
+  "final_data_validation": {
+    "data_pack_valid": true,
+    "training_performed": false,
+    "recipe_sha256": "87fbb33f0177133d525ea41ce7f419b37bd90918a72ccfab5a991a89be6f6a77",
+    "rows": {
+      "train": 1908,
+      "dev": 212
+    }
+  },
+  "source_review_fixes": [
+    "Selected CUDA device included in resume identity",
+    "SIGTERM and unexpected supervisor exceptions clean up and reap worker in finally",
+    "Attempted and committed work counted separately; incomplete/replayed work disclosed as lower bounds"
+  ],
+  "checked_file_sha256": {
+    "pilot_001/molab/interactive_pilot.py": "cae09f8889cee7475b4184ec5c7bc0c638db1abde7c1ad3d7292626b08a6ab25",
+    "pilot_001/run_baseline.py": "2983f901ef8f02838ac54f77ea50ffeb1f11962d0fc7b3e71963d4f044d2a81d",
+    "training_001/train_lora.py": "902aae441a5f8158d64ed02fd1e5c092a16d4b506ddcc41275a24ce61fda74f7",
+    "training_001/test_train_lora.py": "377cbc81ddca3997f1cd401ef39cd3c81327ffd7c281c68fa94a6bceb40d0960",
+    "training_001/masking_qualification.json": "46aa3b779b7558090da141e85bdfab82ddc37fc2e74c77334a301fe07eb12904",
+    "training_001/data/manifest.json": "7ba0eeb48311da8c8025b26988ae2d53948808a57a1ab8ce9c9d31889df26b73",
+    "training_001/data/train.jsonl": "63394b364dcba2aaf3c1852915926a920547efdae114d54576219d48752eb05b",
+    "training_001/data/dev.jsonl": "5085166c9eeb09db9004609ddc6786e5eceaa36f5e709391089ad51fa96fdb03"
+  },
+  "baseline_state": {
+    "provider": "kaggle",
+    "kernel_id": 150011758,
+    "version": 1,
+    "status": "QUEUED",
+    "observed_at_utc": "2026-12-06T12:11:39.171442+00:00",
+    "downloaded_files": 0,
+    "receipt": "pilot_001/recoveries/version1_004/RECOVERY.json"
+  },
+  "scheduled_recovery_watch": "paused; scheduled environment lacks SDK and reported Kaggle/PyPI DNS failures",
+  "molab_state": "sign-in required; no notebook or GPU allocation created",
+  "scientific_results": {
+    "pretrained_model_inference_performed": false,
+    "real_model_training_performed": false,
+    "comparative_accuracy": "unmeasured",
+    "gpu_training_qualified": false,
+    "competitive_superiority_established": false
+  },
+  "limits": [
+    "Local tokenizer qualification used tokenizers0.22.2 and pinned tokenizer files; prospective GPU dependency is0.22.1 and repeats the audit.",
+    "Actual Transformers/PEFT quantized GPU loading, training, checkpoint restore and numerical replay remain unqualified.",
+    "Dataset is not annotator-independent, semantic decontamination is incomplete and native-language review is outstanding.",
+    "A tiny synthetic model is used only for optimizer/masking engineering checks."
+  ]
+}

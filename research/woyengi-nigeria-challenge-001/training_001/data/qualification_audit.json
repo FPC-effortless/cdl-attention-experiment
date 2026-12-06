@@ -1,0 +1,149 @@
+{
+  "source_counts": {
+    "hau": 2384,
+    "ibo": 707,
+    "yor": 10928,
+    "eng": 2164
+  },
+  "source_contributors": {
+    "eng": {
+      "rows": 2164,
+      "contributors": 49,
+      "largest_contributor_rows": 685,
+      "largest_contributor_fraction": 0.316543438077634
+    },
+    "hau": {
+      "rows": 2384,
+      "contributors": 17,
+      "largest_contributor_rows": 868,
+      "largest_contributor_fraction": 0.3640939597315436
+    },
+    "ibo": {
+      "rows": 707,
+      "contributors": 11,
+      "largest_contributor_rows": 346,
+      "largest_contributor_fraction": 0.4893917963224894
+    },
+    "yor": {
+      "rows": 10928,
+      "contributors": 17,
+      "largest_contributor_rows": 10492,
+      "largest_contributor_fraction": 0.9601024890190337
+    }
+  },
+  "rejections": {
+    "raw_prompt_target_over_480_tokens": 8825,
+    "target_leading_newline_template_risk": 16
+  },
+  "rejections_by_language": {
+    "yor": {
+      "raw_prompt_target_over_480_tokens": 8699,
+      "target_leading_newline_template_risk": 1
+    },
+    "hau": {
+      "raw_prompt_target_over_480_tokens": 70,
+      "target_leading_newline_template_risk": 1
+    },
+    "ibo": {
+      "raw_prompt_target_over_480_tokens": 38,
+      "target_leading_newline_template_risk": 1
+    },
+    "eng": {
+      "target_leading_newline_template_risk": 13,
+      "raw_prompt_target_over_480_tokens": 18
+    }
+  },
+  "qualified_before_dedup": {
+    "yor": 2228,
+    "eng": 2133,
+    "hau": 2313,
+    "ibo": 668
+  },
+  "conflicting_prompt_rows_excluded": 163,
+  "duplicate_rows_removed": 751,
+  "qualified_pool_by_split": {
+    "train": {
+      "eng": 1848,
+      "hau": 1967,
+      "ibo": 543,
+      "yor": 1438
+    },
+    "dev": {
+      "hau": 227,
+      "eng": 195,
+      "yor": 157,
+      "ibo": 53
+    }
+  },
+  "selected_contributors": {
+    "train": {
+      "eng": {
+        "rows": 477,
+        "contributors": 29,
+        "largest_contributor_rows": 158,
+        "largest_contributor_fraction": 0.3312368972746331
+      },
+      "hau": {
+        "rows": 477,
+        "contributors": 14,
+        "largest_contributor_rows": 152,
+        "largest_contributor_fraction": 0.31865828092243187
+      },
+      "ibo": {
+        "rows": 477,
+        "contributors": 10,
+        "largest_contributor_rows": 235,
+        "largest_contributor_fraction": 0.49266247379454925
+      },
+      "yor": {
+        "rows": 477,
+        "contributors": 12,
+        "largest_contributor_rows": 380,
+        "largest_contributor_fraction": 0.7966457023060797
+      }
+    },
+    "dev": {
+      "eng": {
+        "rows": 53,
+        "contributors": 17,
+        "largest_contributor_rows": 11,
+        "largest_contributor_fraction": 0.20754716981132076
+      },
+      "hau": {
+        "rows": 53,
+        "contributors": 7,
+        "largest_contributor_rows": 25,
+        "largest_contributor_fraction": 0.4716981132075472
+      },
+      "ibo": {
+        "rows": 53,
+        "contributors": 7,
+        "largest_contributor_rows": 32,
+        "largest_contributor_fraction": 0.6037735849056604
+      },
+      "yor": {
+        "rows": 53,
+        "contributors": 5,
+        "largest_contributor_rows": 43,
+        "largest_contributor_fraction": 0.8113207547169812
+      }
+    }
+  },
+  "contributor_groups_shared_across_train_dev": 34,
+  "public_development_overlap_source_indices": [],
+  "public_development_panel_sha256": "60c29ebc5a058d10e1c0aaf27cfdf648993392f73604c51a2cba7c0d10e739fd",
+  "checks": {
+    "id_disjoint": true,
+    "observed_text_group_disjoint": true,
+    "normalized_prompt_disjoint": true,
+    "public_development_exact_prompt_and_question_substring_overlap_in_prompt_or_target": false
+  },
+  "not_claimed": [
+    "semantic paraphrase disjointness",
+    "unobserved translation-family alignment",
+    "statistical independence of selected groups",
+    "annotator-disjoint development",
+    "native-speaker quality certification",
+    "absence of public pretraining contamination"
+  ]
+}

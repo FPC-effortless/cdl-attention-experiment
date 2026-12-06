@@ -1,0 +1,73 @@
+{
+  "schema": "nigeria-molab-build-v1",
+  "created_for_date": "2026-12-06",
+  "notebook_sha256": "cae09f8889cee7475b4184ec5c7bc0c638db1abde7c1ad3d7292626b08a6ab25",
+  "runtime_sha256": "d4f73b32ffbb8f01a786bfc60efd494edf48d1fafa92c1da5fa3a367bf773b2a",
+  "template_sha256": "8b29760642351ce0503cef3c13bdce8b9093b941ec9fe63e24f6cce2e2ece3b9",
+  "payload_sha256": "634695f50580fa13541c69b1162cc638149a0f118577d7b2091fece29b533979",
+  "sources": {
+    "run_baseline.py": "2983f901ef8f02838ac54f77ea50ffeb1f11962d0fc7b3e71963d4f044d2a81d",
+    "pilot_dev.jsonl": "60c29ebc5a058d10e1c0aaf27cfdf648993392f73604c51a2cba7c0d10e739fd",
+    "model_pins.json": "e3c6541995da588ba8b367a2a54d1bc15939dc407955c38838b95cd26589a39c"
+  },
+  "contract": {
+    "schema": "woyengi-nigeria-pilot-molab-v1",
+    "provider": "molab",
+    "execution": "interactive_foreground",
+    "training": false,
+    "models": [
+      {
+        "slug": "qwen3_1_7b",
+        "repo_id": "Qwen/Qwen3-1.7B",
+        "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
+      },
+      {
+        "slug": "hypa_llama3_1_8b",
+        "repo_id": "hypaai/Hypa-Llama3.1-8b-SFT",
+        "revision": "030c33bcd2f181750324395f419b6050f39a7cff"
+      }
+    ],
+    "sources": {
+      "run_baseline.py": "2983f901ef8f02838ac54f77ea50ffeb1f11962d0fc7b3e71963d4f044d2a81d",
+      "pilot_dev.jsonl": "60c29ebc5a058d10e1c0aaf27cfdf648993392f73604c51a2cba7c0d10e739fd",
+      "model_pins.json": "e3c6541995da588ba8b367a2a54d1bc15939dc407955c38838b95cd26589a39c"
+    },
+    "packages": [
+      "transformers==4.57.3",
+      "accelerate==1.12.0",
+      "bitsandbytes==0.48.2",
+      "safetensors==0.7.0",
+      "huggingface-hub==0.36.0",
+      "tokenizers==0.22.1"
+    ],
+    "quantization": "NF4",
+    "compute_dtype": "float16",
+    "used_device": "cuda:0",
+    "required_visible_gpu_count": 1,
+    "max_combined_experiment_seconds": 1800,
+    "max_model_worker_seconds": 650,
+    "dependency_install_seconds": 300,
+    "finalization_reserve_seconds": 60,
+    "max_examples_per_model": 48,
+    "max_input_tokens_per_example": 1024,
+    "max_new_tokens_per_example": 8,
+    "max_total_input_tokens_per_model": 49152,
+    "max_total_new_tokens_per_model": 384,
+    "seed": 20261206,
+    "private_data": false,
+    "credentials_embedded": false,
+    "paid_compute_allowed": false,
+    "single_attempt": true,
+    "kaggle_attempt": {
+      "ref": "eweewee2/woyengi-nigeria-pilot-001-20261206-38f6e325e715",
+      "kernel_id": 150011758,
+      "version": 1,
+      "driver_sha256": "6ced946d76e30b547a3fb078ee3c421e9e577182cbbd45f3d5ca756a35a83bf8"
+    },
+    "timing_comparison": "Observed MoLab hardware only; not a T4 timing result",
+    "allocation_scope": "Experiment wall limit; not a provider session-shutdown or billing guarantee"
+  },
+  "provider_execution_performed": false,
+  "admission_receipt_embedded": false,
+  "credentials_embedded": false
+}
