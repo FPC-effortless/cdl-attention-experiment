@@ -1,5 +1,10 @@
 """Materialize a research-only, staged common corpus. No GPU required."""
-import argparse, hashlib, json, pathlib, random, sqlite3, unicodedata, platform, importlib.metadata
+import argparse, hashlib, json, pathlib, random, sqlite3, unicodedata, platform, importlib.metadata, traceback, sys
+PHASE = {'phase': 'initialization'}
+
+def mark(phase, **details):
+    PHASE.clear(); PHASE.update(phase=phase, **details)
+
 ROOT = pathlib.Path(__file__).resolve().parent
 
 def canonical(x):
@@ -97,6 +102,7 @@ def train_tokenizer(cfg,pins,reserved):
     def sample():
         for s in cfg['sources']:
             if s['stage']!='pretrain': continue
+            mark('tokenizer_sample', source=s['id'])
             n=0
             for row in stream(s,pins,cfg['seed']):
                 try: p=normalize(row,'text')
@@ -116,10 +122,14 @@ def build(args):
     write_json(out/'revisions.json',pins)
     reserved=set()
     for s in cfg['reserved']:
+        mark('reserved_prompts', source=s['repo'], split=s['split'], rows_seen=0)
         for row in stream(s,pins,cfg['seed'],False):
+            PHASE['rows_seen']+=1
             p=normalize(row,s['kind']); reserved.update(keys(p))
     write_json(out/'reserved_hashes.json',sorted(reserved))
+    mark('tokenizer_train')
     tok=train_tokenizer(cfg,pins,reserved); tok.save(str(out/'tokenizer.json'))
+    mark('initialize_dedup')
     db=sqlite3.connect(out/'dedup.sqlite'); db.execute('CREATE TABLE seen (h TEXT PRIMARY KEY)'); db.execute('CREATE TABLE groups (h TEXT PRIMARY KEY, split TEXT NOT NULL)')
     stats={}; files={}; rng=random.Random(cfg['seed'])
     def rows(s):
@@ -153,6 +163,7 @@ def build(args):
             while active:
                 weights=[s.get('tokens',s.get('rows')) for s,_ in active]
                 i=rng.choices(range(len(active)),weights=weights,k=1)[0]
+                mark('materialize', stage=stage, source=active[i][0]['id'])
                 try: split,record=next(active[i][1])
                 except StopIteration: active.pop(i); continue
                 files[split].write(canonical(record)+'\n')
@@ -161,10 +172,20 @@ def build(args):
     finally:
         for f in files.values(): f.close()
         db.close()
+    mark('finalize')
     complete=all(s['target_met'] for s in stats.values()) and len(stats)==len(cfg['sources'])
     manifest={'status':'materialized_pending_audit' if complete else 'incomplete_targets','sources':stats,'revisions':pins,'python':platform.python_version(),'packages':{p:importlib.metadata.version(p) for p in ('datasets','tokenizers','huggingface_hub')},'files':{p.name:filehash(p) for p in sorted(out.iterdir()) if p.is_file()},'limitations':['exact/group hash checks only; web/near-duplicate contamination and PII audits pending','inventory token counts for structured rows are not assistant-loss token counts','RL records are prompts with unverified reward metadata, not executable rewards','whole text documents retained; token quota may overshoot by one record per source','not a commercial license clearance or a training-ready scientific freeze']}
     write_json(out/'manifest.json',manifest)
     if not complete: raise SystemExit('Some source quotas could not be met; see manifest.json. Do not train as a matched complete corpus.')
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__); p.add_argument('--config',type=pathlib.Path,default=ROOT/'sources.json'); p.add_argument('--out',type=pathlib.Path,required=True); p.add_argument('--pins',type=pathlib.Path); p.add_argument('--acknowledge-research-only',action='store_true'); build(p.parse_args())
+    p=argparse.ArgumentParser(description=__doc__); p.add_argument('--config',type=pathlib.Path,default=ROOT/'sources.json'); p.add_argument('--out',type=pathlib.Path,required=True); p.add_argument('--pins',type=pathlib.Path); p.add_argument('--acknowledge-research-only',action='store_true'); args=p.parse_args()
+    try: build(args)
+    except (Exception, SystemExit) as exc:
+        # Never include exception text, locals, URLs or raw input in a public receipt.
+        frames=[{'module':pathlib.Path(x.filename).name,'function':x.name,'line':x.lineno} for x in traceback.extract_tb(exc.__traceback__)]
+        receipt={'status':'build_failed','exception_type':type(exc).__name__,'phase':dict(PHASE),'frames':frames}
+        if isinstance(exc,OSError): receipt['errno']=exc.errno
+        if args.out.is_dir(): write_json(args.out/'failure.json',receipt)
+        print(json.dumps(receipt),file=sys.stderr)
+        sys.exit(1)
