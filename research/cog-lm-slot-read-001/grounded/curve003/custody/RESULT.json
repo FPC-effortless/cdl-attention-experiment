@@ -1,0 +1,38 @@
+{
+  "byte_targets": 128,
+  "device": "cpu",
+  "example": "one WikiText-103 development document, software check only",
+  "example_byte_offset": 0,
+  "models": {
+    "attention": {
+      "bytes": 204215165,
+      "checkpoint_step": 2400,
+      "gradient_norm_before_clipping": 4.488863468170166,
+      "optimizer_slots": 134,
+      "optimizer_step_after": 4201,
+      "optimizer_step_before": 4200,
+      "resume_smoke_bpb": 2.1432760002070625,
+      "sha256": "a7a0a3245698a1d79849c20087f3028c3bcbf59d712135b7a466249936e7fd49",
+      "unused_parameters": [
+        "local.keyhead.bias",
+        "local.keyhead.weight",
+        "local.valhead.bias",
+        "local.valhead.weight"
+      ]
+    },
+    "cog": {
+      "bytes": 204348693,
+      "checkpoint_step": 2400,
+      "gradient_norm_before_clipping": 4.4205851554870605,
+      "optimizer_slots": 330,
+      "optimizer_step_after": 4201,
+      "optimizer_step_before": 4200,
+      "resume_smoke_bpb": 2.0044884087178882,
+      "sha256": "758d943e6d680c5e40eba424c1308a6869c216c840d20a47c6e096d8e346e839",
+      "unused_parameters": []
+    }
+  },
+  "output_weights_written": false,
+  "result": "both_restored_and_advanced_in_memory",
+  "torch": "2.10.0+cpu"
+}
