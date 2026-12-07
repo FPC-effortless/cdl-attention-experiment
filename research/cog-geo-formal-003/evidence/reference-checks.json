@@ -1,0 +1,58 @@
+{
+  "checks": {
+    "binding_collision": {
+      "expected_J_difference_norm": 0.18899527986826245,
+      "joint_difference_matches_formula": true,
+      "marginals_P_C_Z_equal_for_nonzero_phase": true,
+      "theta_zero_degeneracy_checked": true
+    },
+    "causal_prefix_global_rotation": {
+      "all_prefixes_match_truncated_execution": true,
+      "future_does_not_mutate_prior_snapshot": true,
+      "zero_write_preserves_all_payload_occupancy": true,
+      "zero_write_rotates_temporal_channels_at_all_slots": true
+    },
+    "direct_route_and_gather": {
+      "decision_tree_queries": 4,
+      "empty_slot_zero_feature_checked": true,
+      "one_record_gather_checked": true
+    },
+    "fixed_block_rotations": {
+      "noncommuting_order_checked": true,
+      "norm_and_orthogonality_checked": true,
+      "ordered_associativity_checked": true
+    },
+    "overwrite_normalization_projection": {
+      "empty_normalization_zero_checked": true,
+      "full_payload_overwrite_checked": true,
+      "normalized_payload_checked": true,
+      "projection_kernel_write_checked": true,
+      "projection_rank": 2
+    },
+    "scans": {
+      "chunk_sizes_checked": [
+        1,
+        2,
+        4,
+        7
+      ],
+      "length_chunk_cases": 36,
+      "lengths_including_empty_one_odd": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        17,
+        33
+      ],
+      "scan_work_claim": "Blelloch O(n) combines, O(log n) tree depth",
+      "tree_prefix_states_compared": 87
+    }
+  },
+  "route_and_coefficients": "precomputed fixtures; no attention or slot scoring",
+  "spec": "COG GEO FORMAL 003; algebra demonstrator, not learned-model evaluation",
+  "throughput_claim": null
+}
