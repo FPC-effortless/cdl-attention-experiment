@@ -1,0 +1,39 @@
+name: COG GEO formal checks
+on:
+  push:
+    branches: [research/cog-geo-formal-003]
+    paths:
+      - 'research/cog-geo-formal-003/**'
+      - '.github/workflows/cog-geo-formal.yml'
+  pull_request:
+    paths:
+      - 'research/cog-geo-formal-003/**'
+      - '.github/workflows/cog-geo-formal.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mathematical-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned check dependencies
+        run: python -m pip install -r research/cog-geo-formal-003/requirements.txt
+      - name: Install pinned Lean release
+        run: |
+          curl --fail --location --retry 2 https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst -o /tmp/lean.tar.zst
+          echo '6fe3ce97a58f44e2b3567d455b994eacec5bfe9ae7774f2a573444480ba813fe  /tmp/lean.tar.zst' | sha256sum --check
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+      - name: Check Lean proof terms
+        run: |
+          /tmp/lean-4.19.0-linux/bin/lean --version
+          /tmp/lean-4.19.0-linux/bin/lean research/cog-geo-formal-003/formal/Core.lean
+          python research/cog-geo-formal-003/reference/audit_proof_source.py
+      - name: Check exact algebra and numerical reference
+        run: |
+          python research/cog-geo-formal-003/reference/check_exact.py
+          python research/cog-geo-formal-003/reference/check_reference.py
