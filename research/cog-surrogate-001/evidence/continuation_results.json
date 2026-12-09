@@ -1,0 +1,543 @@
+{
+  "schema": "cog-surrogate-reconstructed-continuation-v1",
+  "analysis_kind": "retrospective fixed-rule diagnostic; reconstructed implementation",
+  "rule": {
+    "selector": "lowest observed prefix BPB",
+    "prefixes_seconds": [
+      15.0,
+      30.0
+    ],
+    "primary_prefix_seconds": 15.0,
+    "shortlist_sizes": [
+      1,
+      2
+    ],
+    "endpoint_seconds": 60.0,
+    "tie_order": [
+      "native",
+      "walsh",
+      "band",
+      "dense_small",
+      "transformer"
+    ],
+    "learned_surrogate": false,
+    "hyperparameter_tuning": false
+  },
+  "cohort": {
+    "fits": 15,
+    "architectures": 5,
+    "paired_seeds": [
+      17,
+      29,
+      43
+    ],
+    "all_same_model_source_and_recipe": true,
+    "test_accessed": false,
+    "outcome": "full development-validation BPB at the completed 60-second pilot horizon",
+    "adequate_training_or_capability_claim": false
+  },
+  "per_seed": [
+    {
+      "seed": 17,
+      "prefix_seconds": 15.0,
+      "shortlist_size": 1,
+      "selected_by_prefix": [
+        "transformer"
+      ],
+      "selected_prefix_bpb": {
+        "transformer": 2.4989633362850316
+      },
+      "best_retained_at_60": "transformer",
+      "best_retained_endpoint_bpb": 2.0652530204664403,
+      "endpoint_winners": [
+        "transformer"
+      ],
+      "endpoint_oracle_bpb": 2.0652530204664403,
+      "shortlist_regret_bpb": 0.0,
+      "retained_an_endpoint_winner": true,
+      "uniform_random_shortlist": {
+        "distribution": "uniform over all unordered k-arm subsets without replacement",
+        "combinations": 5,
+        "expected_best_endpoint_bpb": 3.088907746949633,
+        "expected_regret_bpb": 1.0236547264831928,
+        "probability_retaining_an_endpoint_winner": 0.2
+      },
+      "endpoint_spread_bpb": 1.408427694906624
+    },
+    {
+      "seed": 17,
+      "prefix_seconds": 15.0,
+      "shortlist_size": 2,
+      "selected_by_prefix": [
+        "transformer",
+        "native"
+      ],
+      "selected_prefix_bpb": {
+        "transformer": 2.4989633362850316,
+        "native": 4.278147972260571
+      },
+      "best_retained_at_60": "transformer",
+      "best_retained_endpoint_bpb": 2.0652530204664403,
+      "endpoint_winners": [
+        "transformer"
+      ],
+      "endpoint_oracle_bpb": 2.0652530204664403,
+      "shortlist_regret_bpb": 0.0,
+      "retained_an_endpoint_winner": true,
+      "uniform_random_shortlist": {
+        "distribution": "uniform over all unordered k-arm subsets without replacement",
+        "combinations": 10,
+        "expected_best_endpoint_bpb": 2.7742639148615775,
+        "expected_regret_bpb": 0.709010894395137,
+        "probability_retaining_an_endpoint_winner": 0.4
+      },
+      "endpoint_spread_bpb": 1.408427694906624
+    },
+    {
+      "seed": 17,
+      "prefix_seconds": 30.0,
+      "shortlist_size": 1,
+      "selected_by_prefix": [
+        "transformer"
+      ],
+      "selected_prefix_bpb": {
+        "transformer": 2.194249881002294
+      },
+      "best_retained_at_60": "transformer",
+      "best_retained_endpoint_bpb": 2.0652530204664403,
+      "endpoint_winners": [
+        "transformer"
+      ],
+      "endpoint_oracle_bpb": 2.0652530204664403,
+      "shortlist_regret_bpb": 0.0,
+      "retained_an_endpoint_winner": true,
+      "uniform_random_shortlist": {
+        "distribution": "uniform over all unordered k-arm subsets without replacement",
+        "combinations": 5,
+        "expected_best_endpoint_bpb": 3.088907746949633,
+        "expected_regret_bpb": 1.0236547264831928,
+        "probability_retaining_an_endpoint_winner": 0.2
+      },
+      "endpoint_spread_bpb": 1.408427694906624
+    },
+    {
+      "seed": 17,
+      "prefix_seconds": 30.0,
+      "shortlist_size": 2,
+      "selected_by_prefix": [
+        "transformer",
+        "native"
+      ],
+      "selected_prefix_bpb": {
+        "transformer": 2.194249881002294,
+        "native": 3.4581578734491996
+      },
+      "best_retained_at_60": "transformer",
+      "best_retained_endpoint_bpb": 2.0652530204664403,
+      "endpoint_winners": [
+        "transformer"
+      ],
+      "endpoint_oracle_bpb": 2.0652530204664403,
+      "shortlist_regret_bpb": 0.0,
+      "retained_an_endpoint_winner": true,
+      "uniform_random_shortlist": {
+        "distribution": "uniform over all unordered k-arm subsets without replacement",
+        "combinations": 10,
+        "expected_best_endpoint_bpb": 2.7742639148615775,
+        "expected_regret_bpb": 0.709010894395137,
+        "probability_retaining_an_endpoint_winner": 0.4
+      },
+      "endpoint_spread_bpb": 1.408427694906624
+    },
+    {
+      "seed": 29,
+      "prefix_seconds": 15.0,
+      "shortlist_size": 1,
+      "selected_by_prefix": [
+        "transformer"
+      ],
+      "selected_prefix_bpb": {
+        "transformer": 2.470962252573266
+      },
+      "best_retained_at_60": "transformer",
+      "best_retained_endpoint_bpb": 2.0338639473510853,
+      "endpoint_winners": [
+        "transformer"
+      ],
+      "endpoint_oracle_bpb": 2.0338639473510853,
+      "shortlist_regret_bpb": 0.0,
+      "retained_an_endpoint_winner": true,
+      "uniform_random_shortlist": {
+        "distribution": "uniform over all unordered k-arm subsets without replacement",
+        "combinations": 5,
+        "expected_best_endpoint_bpb": 3.092103409893649,
+        "expected_regret_bpb": 1.0582394625425637,
+        "probability_retaining_an_endpoint_winner": 0.2
+      },
+      "endpoint_spread_bpb": 1.453672105995694
+    },
+    {
+      "seed": 29,
+      "prefix_seconds": 15.0,
+      "shortlist_size": 2,
+      "selected_by_prefix": [
+        "transformer",
+        "native"
+      ],
+      "selected_prefix_bpb": {
+        "transformer": 2.470962252573266,
+        "native": 4.252352219118031
+      },
+      "best_retained_at_60": "transformer",
+      "best_retained_endpoint_bpb": 2.0338639473510853,
+      "endpoint_winners": [
+        "transformer"
+      ],
+      "endpoint_oracle_bpb": 2.0338639473510853,
+      "shortlist_regret_bpb": 0.0,
+      "retained_an_endpoint_winner": true,
+      "uniform_random_shortlist": {
+        "distribution": "uniform over all unordered k-arm subsets without replacement",
+        "combinations": 10,
+        "expected_best_endpoint_bpb": 2.7571368402879397,
+        "expected_regret_bpb": 0.7232728929368544,
+        "probability_retaining_an_endpoint_winner": 0.4
+      },
+      "endpoint_spread_bpb": 1.453672105995694
+    },
+    {
+      "seed": 29,
+      "prefix_seconds": 30.0,
+      "shortlist_size": 1,
+      "selected_by_prefix": [
+        "transformer"
+      ],
+      "selected_prefix_bpb": {
+        "transformer": 2.1639189517920294
+      },
+      "best_retained_at_60": "transformer",
+      "best_retained_endpoint_bpb": 2.0338639473510853,
+      "endpoint_winners": [
+        "transformer"
+      ],
+      "endpoint_oracle_bpb": 2.0338639473510853,
+      "shortlist_regret_bpb": 0.0,
+      "retained_an_endpoint_winner": true,
+      "uniform_random_shortlist": {
+        "distribution": "uniform over all unordered k-arm subsets without replacement",
+        "combinations": 5,
+        "expected_best_endpoint_bpb": 3.092103409893649,
+        "expected_regret_bpb": 1.0582394625425637,
+        "probability_retaining_an_endpoint_winner": 0.2
+      },
+      "endpoint_spread_bpb": 1.453672105995694
+    },
+    {
+      "seed": 29,
+      "prefix_seconds": 30.0,
+      "shortlist_size": 2,
+      "selected_by_prefix": [
+        "transformer",
+        "native"
+      ],
+      "selected_prefix_bpb": {
+        "transformer": 2.1639189517920294,
+        "native": 3.3954212875230527
+      },
+      "best_retained_at_60": "transformer",
+      "best_retained_endpoint_bpb": 2.0338639473510853,
+      "endpoint_winners": [
+        "transformer"
+      ],
+      "endpoint_oracle_bpb": 2.0338639473510853,
+      "shortlist_regret_bpb": 0.0,
+      "retained_an_endpoint_winner": true,
+      "uniform_random_shortlist": {
+        "distribution": "uniform over all unordered k-arm subsets without replacement",
+        "combinations": 10,
+        "expected_best_endpoint_bpb": 2.7571368402879397,
+        "expected_regret_bpb": 0.7232728929368544,
+        "probability_retaining_an_endpoint_winner": 0.4
+      },
+      "endpoint_spread_bpb": 1.453672105995694
+    },
+    {
+      "seed": 43,
+      "prefix_seconds": 15.0,
+      "shortlist_size": 1,
+      "selected_by_prefix": [
+        "transformer"
+      ],
+      "selected_prefix_bpb": {
+        "transformer": 2.4561763211960868
+      },
+      "best_retained_at_60": "transformer",
+      "best_retained_endpoint_bpb": 2.0566152379621188,
+      "endpoint_winners": [
+        "transformer"
+      ],
+      "endpoint_oracle_bpb": 2.0566152379621188,
+      "shortlist_regret_bpb": 0.0,
+      "retained_an_endpoint_winner": true,
+      "uniform_random_shortlist": {
+        "distribution": "uniform over all unordered k-arm subsets without replacement",
+        "combinations": 5,
+        "expected_best_endpoint_bpb": 3.054163770757077,
+        "expected_regret_bpb": 0.997548532794958,
+        "probability_retaining_an_endpoint_winner": 0.2
+      },
+      "endpoint_spread_bpb": 1.3704458083617146
+    },
+    {
+      "seed": 43,
+      "prefix_seconds": 15.0,
+      "shortlist_size": 2,
+      "selected_by_prefix": [
+        "transformer",
+        "native"
+      ],
+      "selected_prefix_bpb": {
+        "transformer": 2.4561763211960868,
+        "native": 4.232778012511753
+      },
+      "best_retained_at_60": "transformer",
+      "best_retained_endpoint_bpb": 2.0566152379621188,
+      "endpoint_winners": [
+        "transformer"
+      ],
+      "endpoint_oracle_bpb": 2.0566152379621188,
+      "shortlist_regret_bpb": 0.0,
+      "retained_an_endpoint_winner": true,
+      "uniform_random_shortlist": {
+        "distribution": "uniform over all unordered k-arm subsets without replacement",
+        "combinations": 10,
+        "expected_best_endpoint_bpb": 2.739508656528265,
+        "expected_regret_bpb": 0.6828934185661459,
+        "probability_retaining_an_endpoint_winner": 0.4
+      },
+      "endpoint_spread_bpb": 1.3704458083617146
+    },
+    {
+      "seed": 43,
+      "prefix_seconds": 30.0,
+      "shortlist_size": 1,
+      "selected_by_prefix": [
+        "transformer"
+      ],
+      "selected_prefix_bpb": {
+        "transformer": 2.18597234422534
+      },
+      "best_retained_at_60": "transformer",
+      "best_retained_endpoint_bpb": 2.0566152379621188,
+      "endpoint_winners": [
+        "transformer"
+      ],
+      "endpoint_oracle_bpb": 2.0566152379621188,
+      "shortlist_regret_bpb": 0.0,
+      "retained_an_endpoint_winner": true,
+      "uniform_random_shortlist": {
+        "distribution": "uniform over all unordered k-arm subsets without replacement",
+        "combinations": 5,
+        "expected_best_endpoint_bpb": 3.054163770757077,
+        "expected_regret_bpb": 0.997548532794958,
+        "probability_retaining_an_endpoint_winner": 0.2
+      },
+      "endpoint_spread_bpb": 1.3704458083617146
+    },
+    {
+      "seed": 43,
+      "prefix_seconds": 30.0,
+      "shortlist_size": 2,
+      "selected_by_prefix": [
+        "transformer",
+        "native"
+      ],
+      "selected_prefix_bpb": {
+        "transformer": 2.18597234422534,
+        "native": 3.3692796444836124
+      },
+      "best_retained_at_60": "transformer",
+      "best_retained_endpoint_bpb": 2.0566152379621188,
+      "endpoint_winners": [
+        "transformer"
+      ],
+      "endpoint_oracle_bpb": 2.0566152379621188,
+      "shortlist_regret_bpb": 0.0,
+      "retained_an_endpoint_winner": true,
+      "uniform_random_shortlist": {
+        "distribution": "uniform over all unordered k-arm subsets without replacement",
+        "combinations": 10,
+        "expected_best_endpoint_bpb": 2.739508656528265,
+        "expected_regret_bpb": 0.6828934185661459,
+        "probability_retaining_an_endpoint_winner": 0.4
+      },
+      "endpoint_spread_bpb": 1.3704458083617146
+    }
+  ],
+  "descriptive_summaries": [
+    {
+      "prefix_seconds": 15.0,
+      "shortlist_size": 1,
+      "paired_seed_count": 3,
+      "mean_shortlist_regret_bpb": 0.0,
+      "seed_regrets_bpb": {
+        "17": 0.0,
+        "29": 0.0,
+        "43": 0.0
+      },
+      "seeds_retaining_an_endpoint_winner": 3,
+      "mean_exact_random_regret_bpb": 1.0264809072735714,
+      "nominal_schedule": {
+        "kind": "counterfactual nominal training-loop-only arithmetic",
+        "formula": "5 * prefix + k * (60 - prefix)",
+        "all_five_prefix_seconds": 75.0,
+        "retained_arm_continuation_seconds": 45.0,
+        "hypothetical_training_seconds": 120.0,
+        "all_five_to_60_training_seconds": 300.0,
+        "nominal_training_seconds_difference": 180.0,
+        "nominal_training_fraction_reduction": 0.6,
+        "prospectively_executed": false,
+        "total_runtime_savings": null,
+        "total_runtime_savings_status": "unknown; validation, setup, warmup, checkpointing, logging, export and scheduling overhead are not predicted",
+        "timing_limit": "uses nominal budgets; actual update-boundary overshoots are not modeled"
+      }
+    },
+    {
+      "prefix_seconds": 15.0,
+      "shortlist_size": 2,
+      "paired_seed_count": 3,
+      "mean_shortlist_regret_bpb": 0.0,
+      "seed_regrets_bpb": {
+        "17": 0.0,
+        "29": 0.0,
+        "43": 0.0
+      },
+      "seeds_retaining_an_endpoint_winner": 3,
+      "mean_exact_random_regret_bpb": 0.7050590686327124,
+      "nominal_schedule": {
+        "kind": "counterfactual nominal training-loop-only arithmetic",
+        "formula": "5 * prefix + k * (60 - prefix)",
+        "all_five_prefix_seconds": 75.0,
+        "retained_arm_continuation_seconds": 90.0,
+        "hypothetical_training_seconds": 165.0,
+        "all_five_to_60_training_seconds": 300.0,
+        "nominal_training_seconds_difference": 135.0,
+        "nominal_training_fraction_reduction": 0.44999999999999996,
+        "prospectively_executed": false,
+        "total_runtime_savings": null,
+        "total_runtime_savings_status": "unknown; validation, setup, warmup, checkpointing, logging, export and scheduling overhead are not predicted",
+        "timing_limit": "uses nominal budgets; actual update-boundary overshoots are not modeled"
+      }
+    },
+    {
+      "prefix_seconds": 30.0,
+      "shortlist_size": 1,
+      "paired_seed_count": 3,
+      "mean_shortlist_regret_bpb": 0.0,
+      "seed_regrets_bpb": {
+        "17": 0.0,
+        "29": 0.0,
+        "43": 0.0
+      },
+      "seeds_retaining_an_endpoint_winner": 3,
+      "mean_exact_random_regret_bpb": 1.0264809072735714,
+      "nominal_schedule": {
+        "kind": "counterfactual nominal training-loop-only arithmetic",
+        "formula": "5 * prefix + k * (60 - prefix)",
+        "all_five_prefix_seconds": 150.0,
+        "retained_arm_continuation_seconds": 30.0,
+        "hypothetical_training_seconds": 180.0,
+        "all_five_to_60_training_seconds": 300.0,
+        "nominal_training_seconds_difference": 120.0,
+        "nominal_training_fraction_reduction": 0.4,
+        "prospectively_executed": false,
+        "total_runtime_savings": null,
+        "total_runtime_savings_status": "unknown; validation, setup, warmup, checkpointing, logging, export and scheduling overhead are not predicted",
+        "timing_limit": "uses nominal budgets; actual update-boundary overshoots are not modeled"
+      }
+    },
+    {
+      "prefix_seconds": 30.0,
+      "shortlist_size": 2,
+      "paired_seed_count": 3,
+      "mean_shortlist_regret_bpb": 0.0,
+      "seed_regrets_bpb": {
+        "17": 0.0,
+        "29": 0.0,
+        "43": 0.0
+      },
+      "seeds_retaining_an_endpoint_winner": 3,
+      "mean_exact_random_regret_bpb": 0.7050590686327124,
+      "nominal_schedule": {
+        "kind": "counterfactual nominal training-loop-only arithmetic",
+        "formula": "5 * prefix + k * (60 - prefix)",
+        "all_five_prefix_seconds": 150.0,
+        "retained_arm_continuation_seconds": 60.0,
+        "hypothetical_training_seconds": 210.0,
+        "all_five_to_60_training_seconds": 300.0,
+        "nominal_training_seconds_difference": 90.0,
+        "nominal_training_fraction_reduction": 0.30000000000000004,
+        "prospectively_executed": false,
+        "total_runtime_savings": null,
+        "total_runtime_savings_status": "unknown; validation, setup, warmup, checkpointing, logging, export and scheduling overhead are not predicted",
+        "timing_limit": "uses nominal budgets; actual update-boundary overshoots are not modeled"
+      }
+    }
+  ],
+  "archived_full_panel_accounting": {
+    "kind": "measured archived complete-panel costs; not execution of the proposed selector",
+    "training_seconds": 901.1407239170157,
+    "phase_seconds": {
+      "setup_seconds": 6.119003010999904,
+      "warmup_seconds": 4.571616343000642,
+      "evaluation_seconds": 60.626818633000084,
+      "checkpoint_seconds": 1.5893461789987668,
+      "logging_seconds": 13.72220201098321
+    },
+    "local_fit_wall_seconds": 996.5417133259998,
+    "local_fit_wall_scopes": [
+      "local calls through checkpoint creation; excludes external persistence callback and idle pauses"
+    ],
+    "costs_are_not_selector_inputs": true,
+    "remaining_costs": "external persistence callbacks, idle pauses, bootstrap, independent replay and export are outside local fit wall totals"
+  },
+  "limitations": [
+    "Three paired seeds are descriptive; observations from a common fit are not independent fits.",
+    "Historical endpoints were known before this reconstructed calculation; not a prospective preregistration.",
+    "The 15s and 30s observations are prefixes of a common 60s schedule, not separately trained schedules.",
+    "Every historical arm already completed: this diagnostic saved no historical training compute.",
+    "No convergence, trained-capability, new-campaign generalization or prospective total-cost claim.",
+    "Original Walsh 001, paused 002 step-64 fits, protected TEST and initial losses are excluded from selection."
+  ],
+  "source": {
+    "repository": "FPC-effortless/cdl-attention-experiment",
+    "commit": "479c4f5a46399a7bbc02505a9806755326b63b4c",
+    "path": "research/cog-mirage-walsh-002/evidence/gpu_equal_time.json",
+    "raw_sha256": "aad46aa9a1c6fba06e74f7b4e560c9b9e496a0def4fa44bab1263fed7c920699",
+    "raw_bytes": 328080,
+    "digest_verified": true,
+    "url": "https://github.com/FPC-effortless/cdl-attention-experiment/blob/479c4f5a46399a7bbc02505a9806755326b63b4c/research/cog-mirage-walsh-002/evidence/gpu_equal_time.json",
+    "model_commit": "b5bd460557a90f577e7da2d42071e74a27303d14",
+    "runner_commit": "be6a4f10661b746c613df68a64f57fcf26e5eeee",
+    "protocol_sha256": "7e6d2e3f7e73c097a29c6d7d18f3470313c489c11e1692d4d0706518b1b1e676"
+  },
+  "source_verification": {
+    "exact_bytes_verified_before_parsing": true,
+    "source_snapshot_sha256": {
+      "PROTOCOL.md": "379e283d53a3df7855063f3e8f4fad4f6a09a36f181f2fe83670eca7de66e6d4",
+      "EQUAL_COMPUTE_PROTOCOL.md": "7e6d2e3f7e73c097a29c6d7d18f3470313c489c11e1692d4d0706518b1b1e676",
+      "SOURCE_MANIFEST.json": "7a1d6d3cd68106262997468f7ba7aa93f79f6731d60aaa8da5adc74b446b5a54",
+      "gpu_equal_time.json": "aad46aa9a1c6fba06e74f7b4e560c9b9e496a0def4fa44bab1263fed7c920699",
+      "gpu_stage64.json": "13abbd0ae2e703358a6c3d2e48ec9efc5e034e8193bbaf851b3fa8ebe9e6bea8"
+    },
+    "model_weights_loaded": false,
+    "new_training_executed": false
+  },
+  "excluded_incomplete_panel": {
+    "fits": 36,
+    "observed_step": 64,
+    "declared_updates": 3072,
+    "admitted_to_terminal_analysis": false
+  },
+  "implementation_sha256": "9dff47f989da9e1291f2e8785913de90789e885aab048325ff125d1f63f9fff8"
+}

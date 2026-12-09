@@ -1,0 +1,118 @@
+{
+  "study_id": "COG-SURROGATE-001",
+  "implementation_status": "reconstructed",
+  "analysis_date": "2026-12-09",
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "pytest": "9.2.0",
+    "matplotlib": "3.10.8"
+  },
+  "reproduction_steps": [
+    {
+      "command": [
+        "python",
+        "build_dataset.py",
+        "--out",
+        "reproduction"
+      ],
+      "return_code": 0,
+      "elapsed_seconds": 0.045725148999963494
+    },
+    {
+      "command": [
+        "python",
+        "selector.py",
+        "--input",
+        "reproduction/normalized.json",
+        "--output",
+        "reproduction/selector_results.json"
+      ],
+      "return_code": 0,
+      "elapsed_seconds": 0.23839004799992836
+    },
+    {
+      "command": [
+        "python",
+        "continuation.py",
+        "sources/walsh002/gpu_equal_time.json"
+      ],
+      "return_code": 0,
+      "elapsed_seconds": 0.039980693999950745
+    },
+    {
+      "command": [
+        "python",
+        "adjudicate.py",
+        "--data",
+        "reproduction/normalized.json",
+        "--selection",
+        "evidence/selector_results.json",
+        "--out",
+        "reproduction/adjudication.json"
+      ],
+      "return_code": 0,
+      "elapsed_seconds": 0.1055061710001155
+    },
+    {
+      "command": [
+        "python",
+        "plot_results.py",
+        "--selector",
+        "reproduction/selector_results.json",
+        "--continuation",
+        "reproduction/continuation_results.json",
+        "--output-dir",
+        "reproduction"
+      ],
+      "return_code": 0,
+      "elapsed_seconds": 0.6459878729999673
+    },
+    {
+      "command": [
+        "python",
+        "compare_reconstruction.py",
+        "--evidence",
+        "reproduction"
+      ],
+      "return_code": 0,
+      "elapsed_seconds": 0.062188212999899406
+    }
+  ],
+  "eight_outputs_reproduced_byte_identically": true,
+  "delivered_evidence_preserved": true,
+  "delivered_output_sha256": {
+    "normalized.json": "38772acb94cc853eb592e1ecd40d4bd0ecc8d8aef8691af93861a784028d747a",
+    "ingestion_verification.json": "e167693c3665a2c8ae8aa5a076eefaca1c83f57502140a2c8f867390a0277e41",
+    "selector_results.json": "fbbe4724df8e2a4eb24e2b5cdfde5fadadbe75f9e51de47fedf14c0865cb7582",
+    "continuation_results.json": "8eef3abf83f78dddcf6ff583ca97c1ddef37d4ee3022ba032f7b31571c03d7a7",
+    "adjudication.json": "e067c169a8abfbf9aad82dfddee0e5fd95dc2801f3394f47e98c3f027472799e",
+    "selection_summary.csv": "3c95995e822a43a7e6d1a6205d7cbe860ae8e7a412de1905b94dc90b5e103a6c",
+    "results_overview.png": "9687ac537dfa6a07e0e9029e5574e7ae78532c238cd1da615bfac90f89653fa0",
+    "reconstruction_comparison.json": "648c70e16244a113d4756d2d9ebf571aeb25c6a2a4e53bd172ca46d865951944"
+  },
+  "tests": {
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "-q",
+      "test_build_dataset.py",
+      "test_selector.py",
+      "test_continuation.py",
+      "test_adjudicate.py"
+    ],
+    "environment_overrides": {
+      "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1"
+    },
+    "return_code": 0,
+    "elapsed_seconds": 0.9660130099998696,
+    "stdout": "........................................................................ [ 82%]\n...............                                                          [100%]\n87 passed in 0.81s\n",
+    "stderr": ""
+  },
+  "prior_package_test_counts_reused": false,
+  "original_lost_commit_recovered": false,
+  "new_neural_training_executed": false,
+  "all_51_checkpoint_replay_performed": false,
+  "candidate_promotion_authorized": false
+}
