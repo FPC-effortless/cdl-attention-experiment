@@ -1,0 +1,122 @@
+{
+  "status": "TERMINAL_DEVELOPMENT_ONLY",
+  "terminal": true,
+  "reload_verified": true,
+  "config": {
+    "arm": "SS_native_native",
+    "seed": 9511,
+    "recipe": [
+      "SS",
+      "native",
+      "native",
+      "random_full"
+    ],
+    "source": {
+      "model.py": "eaf5ae7973957bc68330fe754a8aa6cdb1199189413fee6995aa749f809e75c8",
+      "variants.py": "b86a2cf2c62dfb9c00e2a96e49d955952085afdc761d54a6c757cb288c9aa54f",
+      "integrated.py": "6350cad96d017c702f197e9acd60e86b83a34d0297ca96b2d0e94da9443f0073",
+      "knowledge.py": "10fcdb696769097d604b8a7b057d4b6ed5ab9ee1705ac1199691964b7ec2ca5a",
+      "train.py": "54b08bc74e33929a0f29715a887eb322be6c29592bf762f5375a10dd79486f4e",
+      "aggregate.py": "61f0210ebb370e5854f535a77a75774e2c6732f35b955cc66e32c452e485f3c4",
+      "PROTOCOL.md": "c490e9a8fdfbf44c7df6476b69c45613c0dde1f59dc916e3def3daa06b55215c",
+      "SOURCE_LOCK.json": "52a8b1058e9e64779b12172691ae2f53caa9a2c354aac62d2685bb235d64d293",
+      "original014/hold_reset.py": "3943cdec9725ca053c6fcfdb2e361f8945df94d6f6c449241109d91ac103cd26",
+      "original014/hold_grad.py": "39613728534032071fe6d7fc551ce90183237d5c6f8b3b592e14e8260d5371b4",
+      "original014/hold_repair.py": "81f6ae7b8c198fe4cdfe953652c2a002a4a9203258c890942bc7ab4080ba6f5b",
+      "original014/hierarchical.py": "70266f901d45d385e7fa1fb2c484f5ee2fee5aaccce06e47d26a80bc33733d6b",
+      "original014/scan.py": "df55f16cdca5bd3c3137d93cbeddcb93e8ccf58535e640cbcedf8d3227aae1ef"
+    },
+    "corpus": "2955e5b6e772cf4539615b0585c1b522f7cf168c3c8e47c95b29dc97dda40c35",
+    "text_order_sha256": "7aca7b44625bb07e7460e1525204c051b3f84e6bb92f65b17b79fc4d116c8c54",
+    "knowledge_splits": {
+      "4": [
+        "42beade9c1d7117ad6852c02b4ffa0c9c706ec5e25d3969365837d0a07bb5c0e",
+        "b7ef4b5ae8cc9a2123dcc12b96158ff2e1c8339ac0710055f111da36da622434",
+        "89cbd2f2379442b160be1874cc52665cf92c59fa342c41d5c3fdc7e712a23c70"
+      ],
+      "8": [
+        "40aae601dc378a177ccebc3ff8a99626f249e926fc9f281debd42d8a1bacfd10",
+        "7ede8cfb0b776552e95462687a56cb0937d56dbdba45d0e8a8b024d69dbe54da",
+        "50e7ce1d387ff28294a441ae51c6c9edc11751f12009d4780f3edac9c76d7d22"
+      ]
+    },
+    "steps": 1024,
+    "targets": 12582912,
+    "examples4": 8192,
+    "examples8": 8192,
+    "parameters": 1077494,
+    "torch": "2.10.0+cpu",
+    "numpy": "2.3.5",
+    "python": "3.12.16",
+    "threads": 4,
+    "commit": "af6e57583971687a25866f2bf0b4bd600731731e",
+    "run_id": "46134170029"
+  },
+  "knowledge_draw_sha256": "7f9da4a2ba1d6da26bd8ad30c430997612048b749d7e77cd91e7df58a13fc7bc",
+  "checkpoint_sha256": "abf13f2006b771c845c930132a920f6c2fe2e77e07b4292ba6368092a97316f6",
+  "model_sha256": "156d8237160677ae5315f58ca9379d504f98ec44847791d1b43d8f5da321e819",
+  "metrics_sha256": "5abc04d82c14c92d3ce72e94ced3ea1e6ccafcdf22fc04909196474a1bc5207e",
+  "training_seconds": 1021.2372436969989,
+  "peak_rss_kib": 1316308,
+  "language_bpb": 2.0412316988773096,
+  "conditional_byte_bpb": 2.040890778665642,
+  "cognition4": {
+    "full": {
+      "n": 256,
+      "correct": 71,
+      "pairs": 84,
+      "both_correct": 0,
+      "valid": 256
+    },
+    "oracle": {
+      "n": 256,
+      "correct": 0,
+      "pairs": 84,
+      "both_correct": 0,
+      "valid": 0
+    },
+    "blank": {
+      "n": 256,
+      "correct": 0,
+      "pairs": 84,
+      "both_correct": 0,
+      "valid": 0
+    }
+  },
+  "cognition8": {
+    "held_full": {
+      "n": 256,
+      "correct": 57,
+      "pairs": 94,
+      "both_correct": 0
+    },
+    "held_oracle": {
+      "n": 256,
+      "correct": 0,
+      "pairs": 94,
+      "both_correct": 0
+    },
+    "held_blank": {
+      "n": 256,
+      "correct": 0,
+      "pairs": 94,
+      "both_correct": 0
+    },
+    "held_long": {
+      "n": 256,
+      "correct": 59,
+      "pairs": 94,
+      "both_correct": 0
+    },
+    "revision": {
+      "n": 256,
+      "pairs": 94,
+      "both_correct": 0,
+      "updated_correct": 27,
+      "fresh_replacement_agreement": 94,
+      "cached_full_agreement": 256,
+      "reset_correct": 245
+    }
+  },
+  "state_bytes_13": 3168
+}
