@@ -27,7 +27,7 @@ def digest(path):
 
 def batches(path, batch, length):
     # Two consecutive LM windows from each selected document; no cross-document targets.
-    rows, provenance = [], []
+    rows, provenance, seen = [], [], set()
     with path.open('rb') as f:
         for line_no, line in enumerate(f, 1):
             obj = json.loads(line)
@@ -36,8 +36,12 @@ def batches(path, batch, length):
             data = obj['text'].encode('utf-8')
             if len(data) < 2*length+1:
                 continue
+            doc_hash = hashlib.sha256(data).hexdigest()
+            if doc_hash in seen:
+                continue
+            seen.add(doc_hash)
             rows.append(list(data[:2*length+1]))
-            provenance.append({'line':line_no, 'doc_sha256':hashlib.sha256(data).hexdigest(),
+            provenance.append({'line':line_no, 'doc_sha256':doc_hash,
                                'offset':0, 'bytes':2*length+1})
             if len(rows) == batch:
                 break
@@ -84,6 +88,16 @@ def compare(a,b,path,report,atol,rtol):
     ok=a==b
     report[path]={'exact':ok,'pass':ok}
     return ok
+
+def parameter_delta(before, after):
+    return {k: after[k].double() - before[k].double()
+            for k in before if before[k].is_floating_point()}
+
+def predictions(a,b,path,report):
+    mismatch=int(a.argmax(-1).ne(b.argmax(-1)).sum())
+    report[path]={'mismatches':mismatch,'positions':a.numel()//a.shape[-1],
+                  'pass':mismatch==0}
+    return mismatch==0
 
 def optimizer(model,args):
     return torch.optim.AdamW(model.parameters(),lr=args.lr,betas=(.9,.95),eps=1e-8,weight_decay=.1,fused=False,foreach=False)
@@ -147,11 +161,14 @@ def run(args,first,second):
         carry=torch.load(sb,map_location='cuda',weights_only=True)
         right,rightstate=model(x[:,cut:],state=carry,carry=True)
         # The next real byte is the first target following the prefix.
-        dec,decstate=model(second[0][:,:1],state=fullstate,carry=True)
+        continuation=second[0][:,:1]
+        dec,decstate=model(continuation,state=fullstate,carry=True)
+        ref,refstate=model(torch.cat((x,continuation),dim=1),carry=True)
     return {'initial':initial,'first':one,'next':two,'next_restored':two_restored,
             'full':cpu_tree((full,fullstate)),
             'split':cpu_tree((torch.cat((left,right),dim=1),rightstate)),
-            'decode':cpu_tree((dec,decstate))}
+            'decode':cpu_tree((dec,decstate)),
+            'decode_reference':cpu_tree((ref[:,-1:],refstate))}
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -168,9 +185,13 @@ def main():
     # Provisional FP32 numerical tolerances; freeze before executing all arms.
     p.add_argument('--atol',type=float,default=1e-5)
     p.add_argument('--rtol',type=float,default=1e-3)
+    p.add_argument('--delta-atol',type=float,default=1e-7)
+    p.add_argument('--delta-rtol',type=float,default=5e-3)
     args=p.parse_args()
     if args.output.exists():p.error('Refusing to overwrite evidence')
-    if args.batch<1 or args.length<2 or args.atol<0 or args.rtol<0 or not math.isfinite(args.atol+args.rtol):
+    if (args.batch<1 or args.length<2 or not math.isfinite(args.lr) or args.lr<=0
+        or not all(math.isfinite(v) and v>=0 for v in
+                   (args.atol,args.rtol,args.delta_atol,args.delta_rtol))):
         p.error('Invalid batch, length or tolerances')
     if args.arm=='native' and args.gain!=0:p.error('Native has no angle gain')
     report={'status':'failed','scope':'FP32 real validation-document numerical preflight, not model quality',
@@ -197,9 +218,22 @@ def main():
         results=[]
         for k in ('initial','first','next','full','split','decode'):
             results.append(compare(eager[k],compiled[k],'eager_compiled/'+k,checks,args.atol,args.rtol))
+        for k in ('first','next'):
+            results.append(predictions(eager[k]['logits'],compiled[k]['logits'],
+                                       'predictions/eager_compiled/'+k,checks))
+        for step, prior in (('first','initial'),('next','first')):
+            def changes(r):
+                before=r[prior] if prior=='initial' else r[prior]['weights']
+                return parameter_delta(before,r[step]['weights'])
+            results.append(compare(changes(eager),changes(compiled),'adamw_delta/'+step,
+                                   checks,args.delta_atol,args.delta_rtol))
         for label,r in [('eager',eager),('compiled',compiled)]:
             results.append(compare(r['next'],r['next_restored'],label+'/checkpoint_next_update',checks,args.atol,args.rtol))
             results.append(compare(r['full'],r['split'],label+'/carry_restore',checks,args.atol,args.rtol))
+            results.append(compare(r['decode_reference'],r['decode'],
+                                   label+'/decode_vs_contiguous',checks,args.atol,args.rtol))
+            results.append(predictions(r['decode_reference'][0],r['decode'][0],
+                                       label+'/decode_predictions',checks))
         report['status']='pass' if all(results) else 'failed'
     except Exception:
         report['error']=traceback.format_exc()
