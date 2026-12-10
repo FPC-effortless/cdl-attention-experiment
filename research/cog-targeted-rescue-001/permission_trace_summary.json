@@ -1,0 +1,34 @@
+{
+  "scope": "Adaptive outcome-selected permission panel; U_ctx seed 9029 only; all cases use privileged final query routing. Guard blocks only unannotated protected writes by assigning background role, changing internal computation as well as preventing overwrite. Not learned capability.",
+  "checkpoint_sha": "64460ac685185acd8def0e13de5a384f0f93c7b1c800ea25ac042f3ea80838f1",
+  "wall_seconds": 27.54433669699938,
+  "summary": {
+    "native": {
+      "pairs": 24,
+      "both_correct": 0,
+      "correct_endpoints": 24,
+      "endpoints_with_later_history_overwrite": 4,
+      "endpoints_with_query_overwrite": 0,
+      "correct_code_rows_before_query": 6,
+      "correct_code_rows_after_query": 6
+    },
+    "oracle_writes": {
+      "pairs": 24,
+      "both_correct": 22,
+      "correct_endpoints": 46,
+      "endpoints_with_later_history_overwrite": 4,
+      "endpoints_with_query_overwrite": 0,
+      "correct_code_rows_before_query": 88,
+      "correct_code_rows_after_query": 88
+    },
+    "oracle_writes_guarded": {
+      "pairs": 24,
+      "both_correct": 24,
+      "correct_endpoints": 48,
+      "endpoints_with_later_history_overwrite": 0,
+      "endpoints_with_query_overwrite": 0,
+      "correct_code_rows_before_query": 96,
+      "correct_code_rows_after_query": 96
+    }
+  }
+}
