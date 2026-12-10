@@ -1,0 +1,166 @@
+"""Strict deterministic worker for the explicit forward-only compilation boundary."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import sys
+import traceback
+from types import SimpleNamespace
+
+
+POLICY = 'affine_forward_no_contraction_eager_backward'
+CORPUS = '002f9dcb30fb812c98673b1d2430ce22203f72239004359d4d8c40a9f4fc37ca'
+REVISION = 'b08601e04326c79dfdd32d625aee71d232d685c3'
+
+
+def sha(path):
+    with path.open('rb') as handle:
+        return hashlib.file_digest(handle, 'sha256').hexdigest()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--kind', choices=['hardware', 'native', 'replay', 'qualification'], required=True)
+    parser.add_argument('--validation-jsonl', type=Path)
+    parser.add_argument('--scan-capture', type=Path)
+    parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--arm', choices=['native', 'anisotropic', 'rotation'], default='native')
+    parser.add_argument('--gain', type=float, choices=[0., .2], default=0.)
+    args = parser.parse_args()
+    if args.output.exists():
+        parser.error('Refusing to overwrite evidence')
+    if args.kind in ('native', 'qualification') and args.validation_jsonl is None:
+        parser.error('Frozen validation JSONL required')
+    if args.kind == 'replay' and args.scan_capture is None:
+        parser.error('Fresh native real-input capture required')
+    if args.arm == 'native' and args.gain != 0:
+        parser.error('Native has no angle gain')
+    os.environ['CUBLAS_WORKSPACE_CONFIG'] = ':4096:8'
+    os.environ['OMP_NUM_THREADS'] = '2'
+    os.environ['MKL_NUM_THREADS'] = '2'
+    import torch
+    if torch.cuda.is_initialized():
+        raise RuntimeError('CUDA initialized before strict deterministic policy')
+    torch.use_deterministic_algorithms(True, warn_only=False)
+    torch.set_float32_matmul_precision('highest')
+    from torch._inductor import config as inductor_config
+    if (not torch.are_deterministic_algorithms_enabled()
+            or torch.is_deterministic_algorithms_warn_only_enabled()
+            or inductor_config.deterministic is not True):
+        raise RuntimeError('Strict deterministic policy was not applied')
+    root = Path(__file__).resolve().parent
+    execution = {
+        'schema_version': 1, 'kind': args.kind, 'policy': POLICY,
+        'deterministic_algorithms': True, 'deterministic_warn_only': False,
+        'inductor_deterministic': bool(inductor_config.deterministic),
+        'policy_applied_before_cuda_initialization': not torch.cuda.is_initialized(),
+        'torch': str(torch.__version__), 'worker_sha256': sha(Path(__file__)),
+        'policy_source_sha256': sha(root / 'forward_only_policy.py'),
+        'architecture_derivative_optimizer_data_tolerances_changed': False,
+    }
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    policy_path = args.output.with_suffix('.execution-policy.json')
+    with policy_path.open('x') as handle:
+        json.dump(execution, handle, indent=2)
+        handle.write('\n')
+    if args.kind == 'hardware':
+        available = torch.cuda.is_available()
+        info = dict(execution, status='hardware_probe_complete',
+                    gpu=torch.cuda.get_device_name(0) if available else None,
+                    multi_processor_count=torch.cuda.get_device_properties(0).multi_processor_count if available else None)
+        args.output.write_text(json.dumps(info, indent=2) + '\n')
+        return 0
+
+    import native_isolation as native
+    from forward_only_policy import make_policy, replay_capture, boundary_receipt
+    if not torch.cuda.is_available():
+        raise RuntimeError('CUDA required; no CPU fallback in the GPU candidate worker')
+    torch._dynamo.config.suppress_errors = False
+    policy = make_policy(native.rt, backend='inductor')
+    execution['boundary'] = boundary_receipt(policy)
+    policy_path.write_text(json.dumps(execution, indent=2) + '\n')
+    if args.kind == 'replay':
+        report = {'status': 'failed', 'scope': 'fresh real-input forward-only execution replay',
+                  'policy': POLICY, 'qualification_passed': False}
+        try:
+            report.update(replay_capture(args.scan_capture, native, policy, device='cuda'))
+        except Exception:
+            report['error'] = traceback.format_exc()
+        finally:
+            report['execution_policy'] = execution
+            args.output.write_text(json.dumps(report, indent=2, allow_nan=False) + '\n')
+        return 0 if report.get('status') == 'diagnostic_complete' and report.get('parity', {}).get('pass') is True else 1
+
+    if sha(args.validation_jsonl) != CORPUS:
+        raise ValueError('Pinned public fixture checksum mismatch')
+    if args.kind == 'native':
+        # Reuse run_native directly so the recorded policy label is truthful.
+        # The original frozen CLI has a fixed enum, and is not repurposed here.
+        run_args = SimpleNamespace(validation_jsonl=args.validation_jsonl, output=args.output,
+                                   capture_call=0, scan_capture=None, compiler_mode=POLICY)
+        report = {
+            'status': 'failed', 'scope': 'native FP32 two-update isolation; forward-only compilation boundary; not admission',
+            'qualification_passed': False, 'torch': str(torch.__version__),
+            'corpus_revision': REVISION, 'corpus_sha256': CORPUS,
+            'config': {'batch': 4, 'length': 2048, 'seed': 9301, 'scale': '17m', 'arm': 'native',
+                       'lr': 1e-4, 'capture_call': 0, 'updates': 2, 'compiler_mode': POLICY},
+            'tolerances': [native.ATOL, native.RTOL, native.DELTA_ATOL, native.DELTA_RTOL],
+            'execution_environment': native.execution_environment(),
+            'hardware': torch.cuda.get_device_name(0), 'execution_policy': execution,
+            'source_sha256': {str(path.relative_to(native.ROOT)): native.pf.digest(path) for path in (
+                Path(native.__file__).resolve(), root / 'scan_oracle.py', root / 'tensor_capture.py',
+                native.ROOT / 'cog-structure-003/preflight.py', native.ROOT / 'cog-structure-002/runtime.py',
+                native.ROOT / 'cog-structure-001/structure.py', native.ROOT / 'cog-lm-context-002-paired/tri_parent.py')},
+        }
+        original_selector = native.compile_scan
+
+        def select_policy(mode='default'):
+            if mode != POLICY:
+                raise ValueError('Unexpected native compiler-policy selector')
+            return policy['scalar_scan']
+
+        try:
+            native.compile_scan = select_policy
+            native.run_native(run_args, report)
+            report['execution_policy']['boundary'] = boundary_receipt(policy)
+        except Exception:
+            report['status'] = 'failed'
+            report['error'] = traceback.format_exc()
+        finally:
+            native.compile_scan = original_selector
+            args.output.write_text(json.dumps(report, indent=2, allow_nan=False) + '\n')
+        return 0 if report['status'] == 'diagnostic_complete' else 1
+
+    pf = native.pf
+    original_compile, previous_argv = torch.compile, sys.argv
+    original_scalar, original_paired = native.rt.scalar_scan, native.rt.paired_scan
+
+    def boundary_compile(fn=None, **kwargs):
+        if kwargs != {'fullgraph': True}:
+            raise ValueError('Unexpected options in the unchanged qualification compile call')
+        if fn is original_scalar:
+            return policy['scalar_scan']
+        if fn is original_paired:
+            return policy['paired_scan']
+        raise ValueError('Unexpected compile target outside the explicit scan boundary')
+
+    try:
+        torch.compile = boundary_compile
+        sys.argv = [str(pf.__file__), '--arm', args.arm, '--gain', str(args.gain),
+                    '--validation-jsonl', str(args.validation_jsonl), '--sha256', CORPUS,
+                    '--corpus-revision', REVISION, '--batch', '4', '--length', '2048',
+                    '--seed', '9301', '--lr', '0.0001', '--atol', '0.00001', '--rtol', '0.001',
+                    '--delta-atol', '0.0000001', '--delta-rtol', '0.005', '--output', str(args.output)]
+        result = pf.main()
+        execution['boundary_after_gate'] = boundary_receipt(policy)
+        policy_path.write_text(json.dumps(execution, indent=2) + '\n')
+        return result
+    finally:
+        torch.compile = original_compile
+        native.rt.scalar_scan, native.rt.paired_scan = original_scalar, original_paired
+        sys.argv = previous_argv
+
+
+if __name__ == '__main__':
+    sys.exit(main())
