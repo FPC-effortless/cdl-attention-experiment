@@ -1,0 +1,690 @@
+{
+  "campaign_id": "ARCHIVED-WALSH-EQUAL-TIME-001",
+  "candidates": [
+    {
+      "config_id": "band",
+      "device_count": 1,
+      "hardware": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "required_seeds": [
+        17,
+        29,
+        43
+      ],
+      "target_unit": "utf8_byte_targets"
+    },
+    {
+      "config_id": "dense_small",
+      "device_count": 1,
+      "hardware": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "required_seeds": [
+        17,
+        29,
+        43
+      ],
+      "target_unit": "utf8_byte_targets"
+    },
+    {
+      "config_id": "native",
+      "device_count": 1,
+      "hardware": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "required_seeds": [
+        17,
+        29,
+        43
+      ],
+      "target_unit": "utf8_byte_targets"
+    },
+    {
+      "config_id": "transformer",
+      "device_count": 1,
+      "hardware": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "required_seeds": [
+        17,
+        29,
+        43
+      ],
+      "target_unit": "utf8_byte_targets"
+    },
+    {
+      "config_id": "walsh",
+      "device_count": 1,
+      "hardware": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "required_seeds": [
+        17,
+        29,
+        43
+      ],
+      "target_unit": "utf8_byte_targets"
+    }
+  ],
+  "evidence_class": "archived_measured",
+  "rung_unit": "nominal_training_seconds",
+  "rungs": [
+    15.0,
+    30.0,
+    60.0
+  ],
+  "schema": "cog-shadow-trajectories-v1",
+  "scope": "Archived local fit calls through checkpoint creation; excludes external persistence callback and idle pauses. One active Blackwell device per fit; allocation/billing unknown.",
+  "shared_events": [
+    {
+      "evaluation_targets": null,
+      "event_id": "bootstrap",
+      "included_in_fit_totals": false,
+      "scope": "Archived separate bootstrap duration; evaluation-target count not reported",
+      "seconds": 21.52251655100008,
+      "target_unit": "utf8_byte_targets"
+    },
+    {
+      "evaluation_targets": 51660315,
+      "event_id": "same_session_replay",
+      "included_in_fit_totals": false,
+      "scope": "Archived separate replay duration; additional evaluation",
+      "seconds": 47.75193647800006,
+      "target_unit": "utf8_byte_targets"
+    }
+  ],
+  "source_sha256": "aad46aa9a1c6fba06e74f7b4e560c9b9e496a0def4fa44bab1263fed7c920699",
+  "trials": [
+    {
+      "config_id": "native",
+      "full_phase_seconds": {
+        "checkpoint_seconds": 0.1420100950001597,
+        "evaluation_seconds": 4.821056403999819,
+        "logging_seconds": 0.3968347819984501,
+        "setup_seconds": 0.4116069909998714,
+        "warmup_seconds": 0.4302969329999087
+      },
+      "local_fit_seconds": 66.78576712099994,
+      "observations": [
+        {
+          "checkpoint_seconds": null,
+          "evaluation_seconds": null,
+          "evaluation_targets": 2296014,
+          "rung": 15.0,
+          "training_seconds": 15.013588811000318,
+          "training_targets": 2752512
+        },
+        {
+          "checkpoint_seconds": null,
+          "evaluation_seconds": null,
+          "evaluation_targets": 3444021,
+          "rung": 30.0,
+          "training_seconds": 30.10954922300175,
+          "training_targets": 5472256
+        },
+        {
+          "checkpoint_seconds": 0.1420100950001597,
+          "evaluation_seconds": 4.821056403999819,
+          "evaluation_targets": 4592028,
+          "rung": 60.0,
+          "training_seconds": 60.163227885001106,
+          "training_targets": 10878976
+        }
+      ],
+      "seed": 17,
+      "status": "complete",
+      "warmup_targets": 65536
+    },
+    {
+      "config_id": "walsh",
+      "full_phase_seconds": {
+        "checkpoint_seconds": 0.08843256199975258,
+        "evaluation_seconds": 4.990714236000258,
+        "logging_seconds": 0.3520091450016025,
+        "setup_seconds": 0.407610891999866,
+        "warmup_seconds": 0.3642392149999978
+      },
+      "local_fit_seconds": 66.66399295099995,
+      "observations": [
+        {
+          "checkpoint_seconds": null,
+          "evaluation_seconds": null,
+          "evaluation_targets": 2296014,
+          "rung": 15.0,
+          "training_seconds": 15.018168453998669,
+          "training_targets": 2752512
+        },
+        {
+          "checkpoint_seconds": null,
+          "evaluation_seconds": null,
+          "evaluation_targets": 3444021,
+          "rung": 30.0,
+          "training_seconds": 30.102696083998126,
+          "training_targets": 5505024
+        },
+        {
+          "checkpoint_seconds": 0.08843256199975258,
+          "evaluation_seconds": 4.990714236000258,
+          "evaluation_targets": 4592028,
+          "rung": 60.0,
+          "training_seconds": 60.10704353799974,
+          "training_targets": 11075584
+        }
+      ],
+      "seed": 17,
+      "status": "complete",
+      "warmup_targets": 65536
+    },
+    {
+      "config_id": "band",
+      "full_phase_seconds": {
+        "checkpoint_seconds": 0.09243461100004424,
+        "evaluation_seconds": 4.873116431000199,
+        "logging_seconds": 0.3642073560024528,
+        "setup_seconds": 0.41049672199983434,
+        "warmup_seconds": 0.36801560300000347
+      },
+      "local_fit_seconds": 66.56405343799997,
+      "observations": [
+        {
+          "checkpoint_seconds": null,
+          "evaluation_seconds": null,
+          "evaluation_targets": 2296014,
+          "rung": 15.0,
+          "training_seconds": 15.089202720998628,
+          "training_targets": 2785280
+        },
+        {
+          "checkpoint_seconds": null,
+          "evaluation_seconds": null,
+          "evaluation_targets": 3444021,
+          "rung": 30.0,
+          "training_seconds": 30.059554065997872,
+          "training_targets": 5570560
+        },
+        {
+          "checkpoint_seconds": 0.09243461100004424,
+          "evaluation_seconds": 4.873116431000199,
+          "evaluation_targets": 4592028,
+          "rung": 60.0,
+          "training_seconds": 60.08935885599749,
+          "training_targets": 11075584
+        }
+      ],
+      "seed": 17,
+      "status": "complete",
+      "warmup_targets": 65536
+    },
+    {
+      "config_id": "dense_small",
+      "full_phase_seconds": {
+        "checkpoint_seconds": 0.09502738399964983,
+        "evaluation_seconds": 4.796856972999649,
+        "logging_seconds": 0.37605557700089776,
+        "setup_seconds": 0.4087127350001083,
+        "warmup_seconds": 0.3648547090001557
+      },
+      "local_fit_seconds": 66.54119350500014,
+      "observations": [
+        {
+          "checkpoint_seconds": null,
+          "evaluation_seconds": null,
+          "evaluation_targets": 2296014,
+          "rung": 15.0,
+          "training_seconds": 15.132021814000836,
+          "training_targets": 2785280
+        },
+        {
+          "checkpoint_seconds": null,
+          "evaluation_seconds": null,
+          "evaluation_targets": 3444021,
+          "rung": 30.0,
+          "training_seconds": 30.016071116001058,
+          "training_targets": 5570560
+        },
+        {
+          "checkpoint_seconds": 0.09502738399964983,
+          "evaluation_seconds": 4.796856972999649,
+          "evaluation_targets": 4592028,
+          "rung": 60.0,
+          "training_seconds": 60.115811254001756,
+          "training_targets": 11042816
+        }
+      ],
+      "seed": 17,
+      "status": "complete",
+      "warmup_targets": 65536
+    },
+    {
+      "config_id": "transformer",
+      "full_phase_seconds": {
+        "checkpoint_seconds": 0.11862300099960521,
+        "evaluation_seconds": 0.7036035629998878,
+        "logging_seconds": 3.193735388978439,
+        "setup_seconds": 0.40603621199988993,
+        "warmup_seconds": 0.041128526999955284
+      },
+      "local_fit_seconds": 65.882911745,
+      "observations": [
+        {
+          "checkpoint_seconds": null,
+          "evaluation_seconds": null,
+          "evaluation_targets": 2296014,
+          "rung": 15.0,
+          "training_seconds": 15.002004798998314,
+          "training_targets": 28966912
+        },
+        {
+          "checkpoint_seconds": null,
+          "evaluation_seconds": null,
+          "evaluation_targets": 3444021,
+          "rung": 30.0,
+          "training_seconds": 30.009457302999635,
+          "training_targets": 58458112
+        },
+        {
+          "checkpoint_seconds": 0.11862300099960521,
+          "evaluation_seconds": 0.7036035629998878,
+          "evaluation_targets": 4592028,
+          "rung": 60.0,
+          "training_seconds": 60.00371161600515,
+          "training_targets": 117637120
+        }
+      ],
+      "seed": 17,
+      "status": "complete",
+      "warmup_targets": 65536
+    },
+    {
+      "config_id": "transformer",
+      "full_phase_seconds": {
+        "checkpoint_seconds": 0.11318941799981985,
+        "evaluation_seconds": 0.702369822000037,
+        "logging_seconds": 3.154984951996539,
+        "setup_seconds": 0.40970615900005214,
+        "warmup_seconds": 0.04005702700010261
+      },
+      "local_fit_seconds": 65.7949211539999,
+      "observations": [
+        {
+          "checkpoint_seconds": null,
+          "evaluation_seconds": null,
+          "evaluation_targets": 2296014,
+          "rung": 15.0,
+          "training_seconds": 15.012379685005726,
+          "training_targets": 29556736
+        },
+        {
+          "checkpoint_seconds": null,
+          "evaluation_seconds": null,
+          "evaluation_targets": 3444021,
+          "rung": 30.0,
+          "training_seconds": 30.006326956005523,
+          "training_targets": 59277312
+        },
+        {
+          "checkpoint_seconds": 0.11318941799981985,
+          "evaluation_seconds": 0.702369822000037,
+          "evaluation_targets": 4592028,
+          "rung": 60.0,
+          "training_seconds": 60.00232367900344,
+          "training_targets": 118652928
+        }
+      ],
+      "seed": 29,
+      "status": "complete",
+      "warmup_targets": 65536
+    },
+    {
+      "config_id": "walsh",
+      "full_phase_seconds": {
+        "checkpoint_seconds": 0.09084580500007178,
+        "evaluation_seconds": 5.007736684999827,
+        "logging_seconds": 0.3753330509994157,
+        "setup_seconds": 0.409471713999892,
+        "warmup_seconds": 0.36855694000018957
+      },
+      "local_fit_seconds": 66.67942803899996,
+      "observations": [
+        {
+          "checkpoint_seconds": null,
+          "evaluation_seconds": null,
+          "evaluation_targets": 2296014,
+          "rung": 15.0,
+          "training_seconds": 15.138599752999653,
+          "training_targets": 2686976
+        },
+        {
+          "checkpoint_seconds": null,
+          "evaluation_seconds": null,
+          "evaluation_targets": 3444021,
+          "rung": 30.0,
+          "training_seconds": 30.1238041419997,
+          "training_targets": 5406720
+        },
+        {
+          "checkpoint_seconds": 0.09084580500007178,
+          "evaluation_seconds": 5.007736684999827,
+          "evaluation_targets": 4592028,
+          "rung": 60.0,
+          "training_seconds": 60.038634408999314,
+          "training_targets": 10911744
+        }
+      ],
+      "seed": 29,
+      "status": "complete",
+      "warmup_targets": 65536
+    },
+    {
+      "config_id": "dense_small",
+      "full_phase_seconds": {
+        "checkpoint_seconds": 0.09286065300011614,
+        "evaluation_seconds": 4.7105965939999805,
+        "logging_seconds": 0.3707607300041218,
+        "setup_seconds": 0.4099023759999909,
+        "warmup_seconds": 0.3513879790000374
+      },
+      "local_fit_seconds": 66.45675792099996,
+      "observations": [
+        {
+          "checkpoint_seconds": null,
+          "evaluation_seconds": null,
+          "evaluation_targets": 2296014,
+          "rung": 15.0,
+          "training_seconds": 15.097980176999727,
+          "training_targets": 2818048
+        },
+        {
+          "checkpoint_seconds": null,
+          "evaluation_seconds": null,
+          "evaluation_targets": 3444021,
+          "rung": 30.0,
+          "training_seconds": 30.129156079999575,
+          "training_targets": 5570560
+        },
+        {
+          "checkpoint_seconds": 0.09286065300011614,
+          "evaluation_seconds": 4.7105965939999805,
+          "evaluation_targets": 4592028,
+          "rung": 60.0,
+          "training_seconds": 60.135113393001575,
+          "training_targets": 11141120
+        }
+      ],
+      "seed": 29,
+      "status": "complete",
+      "warmup_targets": 65536
+    },
+    {
+      "config_id": "native",
+      "full_phase_seconds": {
+        "checkpoint_seconds": 0.1402630869999939,
+        "evaluation_seconds": 4.735546812999928,
+        "logging_seconds": 0.38073706899967874,
+        "setup_seconds": 0.40442907900001046,
+        "warmup_seconds": 0.3723959139999806
+      },
+      "local_fit_seconds": 66.47062075100007,
+      "observations": [
+        {
+          "checkpoint_seconds": null,
+          "evaluation_seconds": null,
+          "evaluation_targets": 2296014,
+          "rung": 15.0,
+          "training_seconds": 15.01601019900022,
+          "training_targets": 2719744
+        },
+        {
+          "checkpoint_seconds": null,
+          "evaluation_seconds": null,
+          "evaluation_targets": 3444021,
+          "rung": 30.0,
+          "training_seconds": 30.155576900998767,
+          "training_targets": 5505024
+        },
+        {
+          "checkpoint_seconds": 0.1402630869999939,
+          "evaluation_seconds": 4.735546812999928,
+          "evaluation_targets": 4592028,
+          "rung": 60.0,
+          "training_seconds": 60.043409934998635,
+          "training_targets": 10977280
+        }
+      ],
+      "seed": 29,
+      "status": "complete",
+      "warmup_targets": 65536
+    },
+    {
+      "config_id": "band",
+      "full_phase_seconds": {
+        "checkpoint_seconds": 0.09446363099982591,
+        "evaluation_seconds": 4.960140032000254,
+        "logging_seconds": 0.3757855129993004,
+        "setup_seconds": 0.408438556999954,
+        "warmup_seconds": 0.36615757499998836
+      },
+      "local_fit_seconds": 66.6867666149999,
+      "observations": [
+        {
+          "checkpoint_seconds": null,
+          "evaluation_seconds": null,
+          "evaluation_targets": 2296014,
+          "rung": 15.0,
+          "training_seconds": 15.103253301999757,
+          "training_targets": 2719744
+        },
+        {
+          "checkpoint_seconds": null,
+          "evaluation_seconds": null,
+          "evaluation_targets": 3444021,
+          "rung": 30.0,
+          "training_seconds": 30.010693731001084,
+          "training_targets": 5373952
+        },
+        {
+          "checkpoint_seconds": 0.09446363099982591,
+          "evaluation_seconds": 4.960140032000254,
+          "evaluation_targets": 4592028,
+          "rung": 60.0,
+          "training_seconds": 60.07788428600179,
+          "training_targets": 10747904
+        }
+      ],
+      "seed": 29,
+      "status": "complete",
+      "warmup_targets": 65536
+    },
+    {
+      "config_id": "band",
+      "full_phase_seconds": {
+        "checkpoint_seconds": 0.09355599400032588,
+        "evaluation_seconds": 4.96024734599996,
+        "logging_seconds": 0.37159581799960506,
+        "setup_seconds": 0.4040090840001085,
+        "warmup_seconds": 0.37221280099993237
+      },
+      "local_fit_seconds": 66.66903064999997,
+      "observations": [
+        {
+          "checkpoint_seconds": null,
+          "evaluation_seconds": null,
+          "evaluation_targets": 2296014,
+          "rung": 15.0,
+          "training_seconds": 15.054370890001337,
+          "training_targets": 2752512
+        },
+        {
+          "checkpoint_seconds": null,
+          "evaluation_seconds": null,
+          "evaluation_targets": 3444021,
+          "rung": 30.0,
+          "training_seconds": 30.0635556870011,
+          "training_targets": 5472256
+        },
+        {
+          "checkpoint_seconds": 0.09355599400032588,
+          "evaluation_seconds": 4.96024734599996,
+          "evaluation_targets": 4592028,
+          "rung": 60.0,
+          "training_seconds": 60.06327347400361,
+          "training_targets": 10977280
+        }
+      ],
+      "seed": 43,
+      "status": "complete",
+      "warmup_targets": 65536
+    },
+    {
+      "config_id": "dense_small",
+      "full_phase_seconds": {
+        "checkpoint_seconds": 0.09404701099947488,
+        "evaluation_seconds": 4.766450486000167,
+        "logging_seconds": 0.37439054599985866,
+        "setup_seconds": 0.4226966700000503,
+        "warmup_seconds": 0.3605000810000547
+      },
+      "local_fit_seconds": 66.47410049900009,
+      "observations": [
+        {
+          "checkpoint_seconds": null,
+          "evaluation_seconds": null,
+          "evaluation_targets": 2296014,
+          "rung": 15.0,
+          "training_seconds": 15.103935840999611,
+          "training_targets": 2752512
+        },
+        {
+          "checkpoint_seconds": null,
+          "evaluation_seconds": null,
+          "evaluation_targets": 3444021,
+          "rung": 30.0,
+          "training_seconds": 30.03037943000004,
+          "training_targets": 5439488
+        },
+        {
+          "checkpoint_seconds": 0.09404701099947488,
+          "evaluation_seconds": 4.766450486000167,
+          "evaluation_targets": 4592028,
+          "rung": 60.0,
+          "training_seconds": 60.05763776499953,
+          "training_targets": 10878976
+        }
+      ],
+      "seed": 43,
+      "status": "complete",
+      "warmup_targets": 65536
+    },
+    {
+      "config_id": "transformer",
+      "full_phase_seconds": {
+        "checkpoint_seconds": 0.10943095300012828,
+        "evaluation_seconds": 0.7001832599999034,
+        "logging_seconds": 2.939411139005415,
+        "setup_seconds": 0.398373089000188,
+        "warmup_seconds": 0.039653042000054484
+      },
+      "local_fit_seconds": 65.53642603000003,
+      "observations": [
+        {
+          "checkpoint_seconds": null,
+          "evaluation_seconds": null,
+          "evaluation_targets": 2296014,
+          "rung": 15.0,
+          "training_seconds": 15.011751177000406,
+          "training_targets": 29425664
+        },
+        {
+          "checkpoint_seconds": null,
+          "evaluation_seconds": null,
+          "evaluation_targets": 3444021,
+          "rung": 30.0,
+          "training_seconds": 30.003391008001017,
+          "training_targets": 59113472
+        },
+        {
+          "checkpoint_seconds": 0.10943095300012828,
+          "evaluation_seconds": 0.7001832599999034,
+          "evaluation_targets": 4592028,
+          "rung": 60.0,
+          "training_seconds": 60.01175701900229,
+          "training_targets": 118587392
+        }
+      ],
+      "seed": 43,
+      "status": "complete",
+      "warmup_targets": 65536
+    },
+    {
+      "config_id": "native",
+      "full_phase_seconds": {
+        "checkpoint_seconds": 0.13298711899983573,
+        "evaluation_seconds": 4.8171096300000045,
+        "logging_seconds": 0.3424148529998092,
+        "setup_seconds": 0.4066209489999437,
+        "warmup_seconds": 0.3689561550002054
+      },
+      "local_fit_seconds": 66.60470200100008,
+      "observations": [
+        {
+          "checkpoint_seconds": null,
+          "evaluation_seconds": null,
+          "evaluation_targets": 2296014,
+          "rung": 15.0,
+          "training_seconds": 15.016397276001499,
+          "training_targets": 2752512
+        },
+        {
+          "checkpoint_seconds": null,
+          "evaluation_seconds": null,
+          "evaluation_targets": 3444021,
+          "rung": 30.0,
+          "training_seconds": 30.126133501002414,
+          "training_targets": 5636096
+        },
+        {
+          "checkpoint_seconds": 0.13298711899983573,
+          "evaluation_seconds": 4.8171096300000045,
+          "evaluation_targets": 4592028,
+          "rung": 60.0,
+          "training_seconds": 60.15064583299932,
+          "training_targets": 11337728
+        }
+      ],
+      "seed": 43,
+      "status": "complete",
+      "warmup_targets": 65536
+    },
+    {
+      "config_id": "walsh",
+      "full_phase_seconds": {
+        "checkpoint_seconds": 0.09117485499996292,
+        "evaluation_seconds": 5.0810903580002105,
+        "logging_seconds": 0.3539460909976242,
+        "setup_seconds": 0.4008917820001443,
+        "warmup_seconds": 0.3632038420000754
+      },
+      "local_fit_seconds": 66.73104090599986,
+      "observations": [
+        {
+          "checkpoint_seconds": null,
+          "evaluation_seconds": null,
+          "evaluation_targets": 2296014,
+          "rung": 15.0,
+          "training_seconds": 15.100953263999827,
+          "training_targets": 2785280
+        },
+        {
+          "checkpoint_seconds": null,
+          "evaluation_seconds": null,
+          "evaluation_targets": 3444021,
+          "rung": 30.0,
+          "training_seconds": 30.15961874599907,
+          "training_targets": 5472256
+        },
+        {
+          "checkpoint_seconds": 0.09117485499996292,
+          "evaluation_seconds": 5.0810903580002105,
+          "evaluation_targets": 4592028,
+          "rung": 60.0,
+          "training_seconds": 60.08089097500101,
+          "training_targets": 10944512
+        }
+      ],
+      "seed": 43,
+      "status": "complete",
+      "warmup_targets": 65536
+    }
+  ]
+}

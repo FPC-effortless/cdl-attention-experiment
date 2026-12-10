@@ -1,0 +1,2181 @@
+{
+  "schema_version": 1,
+  "study_id": "COG-SURROGATE-001",
+  "cohort_id": "search002-random-full-1024steps-context768-development-vocab288",
+  "required_seeds": [
+    9501,
+    9511,
+    9529
+  ],
+  "feature_names": [
+    "parameter_count",
+    "slow_layers",
+    "reflection_layers",
+    "presence_bank",
+    "factor_address"
+  ],
+  "metric_specs": {
+    "language_bpb": {
+      "unit": "bits_per_byte",
+      "direction": "minimize",
+      "role": "development",
+      "protected": false,
+      "protocol_id": "SEARCH-002/development/full-vocab288/context768",
+      "source_field": "results[*].metrics.language_bpb.seedwise"
+    },
+    "four_paired": {
+      "unit": "fraction",
+      "direction": "maximize",
+      "role": "development",
+      "protected": false,
+      "protocol_id": "SEARCH-002/development/full-vocab288/context768",
+      "source_field": "results[*].metrics.four_paired.seedwise"
+    },
+    "eight_paired": {
+      "unit": "fraction",
+      "direction": "maximize",
+      "role": "development",
+      "protected": false,
+      "protocol_id": "SEARCH-002/development/full-vocab288/context768",
+      "source_field": "results[*].metrics.eight_paired.seedwise"
+    },
+    "revision": {
+      "unit": "fraction",
+      "direction": "maximize",
+      "role": "development",
+      "protected": false,
+      "protocol_id": "SEARCH-002/development/full-vocab288/context768",
+      "source_field": "results[*].metrics.revision.seedwise"
+    },
+    "eight_long": {
+      "unit": "fraction",
+      "direction": "maximize",
+      "role": "development",
+      "protected": false,
+      "protocol_id": "SEARCH-002/development/full-vocab288/context768",
+      "source_field": "results[*].metrics.eight_long.seedwise"
+    },
+    "reset": {
+      "unit": "fraction",
+      "direction": "maximize",
+      "role": "development",
+      "protected": false,
+      "protocol_id": "SEARCH-002/development/full-vocab288/context768",
+      "source_field": "results[*].metrics.reset.seedwise"
+    }
+  },
+  "data_contract": {
+    "corpus_manifest_sha256": "2955e5b6e772cf4539615b0585c1b522f7cf168c3c8e47c95b29dc97dda40c35",
+    "representation": "UTF-8 bytes plus 32 cognitive symbols",
+    "vocabulary": 288,
+    "language_dev_targets": 5029184,
+    "language_dev_documents": 282,
+    "language_split": "internal document partition of official WikiText-103 train",
+    "context": 768,
+    "state_reset": "each document-contained evaluation window",
+    "cognitive_split": "development worlds; held syntax is not reserved TEST",
+    "official_test_accessed": false
+  },
+  "interpretation": {
+    "convergence_established": false,
+    "adequate_pretraining_established": false,
+    "cost_comparison_qualified": false,
+    "prospective_compute_savings_measured": false,
+    "candidate_promotion_authorized": false
+  },
+  "execution_provenance": "Completion workflow reused some legacy fits. Execution run IDs are unknown except the three directly recovered SS_native_native receipts; run_id is an analysis identity.",
+  "rows": [
+    {
+      "run_id": "SEARCH-002/NN_native_native/seed=9501",
+      "config_id": "NN_native_native",
+      "run_id_kind": "analysis_record_id_not_execution_run_id",
+      "completion_workflow_run_id": "46134170029",
+      "actual_execution_run_id": null,
+      "family": "cog",
+      "seed": 9501,
+      "status": "completed",
+      "cohort_id": "search002-random-full-1024steps-context768-development-vocab288",
+      "training_regime": "random_full",
+      "prediction_stage": "pre_run",
+      "features": {
+        "parameter_count": 1077488,
+        "slow_layers": 0,
+        "reflection_layers": 0,
+        "presence_bank": 0,
+        "factor_address": 0
+      },
+      "labels": {
+        "language_bpb": 2.059268569287036,
+        "four_paired": 0.0,
+        "eight_paired": 0.0,
+        "revision": 0.0,
+        "eight_long": 0.29296875,
+        "reset": 0.0
+      },
+      "excluded_reason": null,
+      "source": {
+        "path": "sources/search002/search-comparison.json#/results/0/metrics",
+        "sha256": "0e4a9d699522e66b19d2773c367b0e1bab7896a9dbd802ac0fafefd015b30a1a",
+        "commit": "5b164bc639fba66aeb450f45ab51dbd712ed88e5"
+      },
+      "evidence_level": "archived_development_measurement_from_verified_aggregate",
+      "training_budget": {
+        "updates": 1024,
+        "real_byte_targets": 12582912,
+        "four_key_examples": 8192,
+        "eight_key_examples": 8192
+      }
+    },
+    {
+      "run_id": "SEARCH-002/NN_native_native/seed=9511",
+      "config_id": "NN_native_native",
+      "run_id_kind": "analysis_record_id_not_execution_run_id",
+      "completion_workflow_run_id": "46134170029",
+      "actual_execution_run_id": null,
+      "family": "cog",
+      "seed": 9511,
+      "status": "completed",
+      "cohort_id": "search002-random-full-1024steps-context768-development-vocab288",
+      "training_regime": "random_full",
+      "prediction_stage": "pre_run",
+      "features": {
+        "parameter_count": 1077488,
+        "slow_layers": 0,
+        "reflection_layers": 0,
+        "presence_bank": 0,
+        "factor_address": 0
+      },
+      "labels": {
+        "language_bpb": 2.045141790271876,
+        "four_paired": 0.0,
+        "eight_paired": 0.0,
+        "revision": 0.0,
+        "eight_long": 0.0,
+        "reset": 0.0
+      },
+      "excluded_reason": null,
+      "source": {
+        "path": "sources/search002/search-comparison.json#/results/0/metrics",
+        "sha256": "0e4a9d699522e66b19d2773c367b0e1bab7896a9dbd802ac0fafefd015b30a1a",
+        "commit": "5b164bc639fba66aeb450f45ab51dbd712ed88e5"
+      },
+      "evidence_level": "archived_development_measurement_from_verified_aggregate",
+      "training_budget": {
+        "updates": 1024,
+        "real_byte_targets": 12582912,
+        "four_key_examples": 8192,
+        "eight_key_examples": 8192
+      }
+    },
+    {
+      "run_id": "SEARCH-002/NN_native_native/seed=9529",
+      "config_id": "NN_native_native",
+      "run_id_kind": "analysis_record_id_not_execution_run_id",
+      "completion_workflow_run_id": "46134170029",
+      "actual_execution_run_id": null,
+      "family": "cog",
+      "seed": 9529,
+      "status": "completed",
+      "cohort_id": "search002-random-full-1024steps-context768-development-vocab288",
+      "training_regime": "random_full",
+      "prediction_stage": "pre_run",
+      "features": {
+        "parameter_count": 1077488,
+        "slow_layers": 0,
+        "reflection_layers": 0,
+        "presence_bank": 0,
+        "factor_address": 0
+      },
+      "labels": {
+        "language_bpb": 2.06160943098406,
+        "four_paired": 0.0,
+        "eight_paired": 0.0,
+        "revision": 0.0,
+        "eight_long": 0.23828125,
+        "reset": 0.0
+      },
+      "excluded_reason": null,
+      "source": {
+        "path": "sources/search002/search-comparison.json#/results/0/metrics",
+        "sha256": "0e4a9d699522e66b19d2773c367b0e1bab7896a9dbd802ac0fafefd015b30a1a",
+        "commit": "5b164bc639fba66aeb450f45ab51dbd712ed88e5"
+      },
+      "evidence_level": "archived_development_measurement_from_verified_aggregate",
+      "training_budget": {
+        "updates": 1024,
+        "real_byte_targets": 12582912,
+        "four_key_examples": 8192,
+        "eight_key_examples": 8192
+      }
+    },
+    {
+      "run_id": "SEARCH-002/NN_native_factor/seed=9501",
+      "config_id": "NN_native_factor",
+      "run_id_kind": "analysis_record_id_not_execution_run_id",
+      "completion_workflow_run_id": "46134170029",
+      "actual_execution_run_id": null,
+      "family": "cog",
+      "seed": 9501,
+      "status": "completed",
+      "cohort_id": "search002-random-full-1024steps-context768-development-vocab288",
+      "training_regime": "random_full",
+      "prediction_stage": "pre_run",
+      "features": {
+        "parameter_count": 1077218,
+        "slow_layers": 0,
+        "reflection_layers": 0,
+        "presence_bank": 0,
+        "factor_address": 1
+      },
+      "labels": {
+        "language_bpb": 2.0587401743543383,
+        "four_paired": 0.0,
+        "eight_paired": 0.0,
+        "revision": 0.0,
+        "eight_long": 0.0,
+        "reset": 0.0
+      },
+      "excluded_reason": null,
+      "source": {
+        "path": "sources/search002/search-comparison.json#/results/1/metrics",
+        "sha256": "0e4a9d699522e66b19d2773c367b0e1bab7896a9dbd802ac0fafefd015b30a1a",
+        "commit": "5b164bc639fba66aeb450f45ab51dbd712ed88e5"
+      },
+      "evidence_level": "archived_development_measurement_from_verified_aggregate",
+      "training_budget": {
+        "updates": 1024,
+        "real_byte_targets": 12582912,
+        "four_key_examples": 8192,
+        "eight_key_examples": 8192
+      }
+    },
+    {
+      "run_id": "SEARCH-002/NN_native_factor/seed=9511",
+      "config_id": "NN_native_factor",
+      "run_id_kind": "analysis_record_id_not_execution_run_id",
+      "completion_workflow_run_id": "46134170029",
+      "actual_execution_run_id": null,
+      "family": "cog",
+      "seed": 9511,
+      "status": "completed",
+      "cohort_id": "search002-random-full-1024steps-context768-development-vocab288",
+      "training_regime": "random_full",
+      "prediction_stage": "pre_run",
+      "features": {
+        "parameter_count": 1077218,
+        "slow_layers": 0,
+        "reflection_layers": 0,
+        "presence_bank": 0,
+        "factor_address": 1
+      },
+      "labels": {
+        "language_bpb": 2.0526720505876868,
+        "four_paired": 0.0,
+        "eight_paired": 0.0,
+        "revision": 0.0,
+        "eight_long": 0.0,
+        "reset": 0.0
+      },
+      "excluded_reason": null,
+      "source": {
+        "path": "sources/search002/search-comparison.json#/results/1/metrics",
+        "sha256": "0e4a9d699522e66b19d2773c367b0e1bab7896a9dbd802ac0fafefd015b30a1a",
+        "commit": "5b164bc639fba66aeb450f45ab51dbd712ed88e5"
+      },
+      "evidence_level": "archived_development_measurement_from_verified_aggregate",
+      "training_budget": {
+        "updates": 1024,
+        "real_byte_targets": 12582912,
+        "four_key_examples": 8192,
+        "eight_key_examples": 8192
+      }
+    },
+    {
+      "run_id": "SEARCH-002/NN_native_factor/seed=9529",
+      "config_id": "NN_native_factor",
+      "run_id_kind": "analysis_record_id_not_execution_run_id",
+      "completion_workflow_run_id": "46134170029",
+      "actual_execution_run_id": null,
+      "family": "cog",
+      "seed": 9529,
+      "status": "completed",
+      "cohort_id": "search002-random-full-1024steps-context768-development-vocab288",
+      "training_regime": "random_full",
+      "prediction_stage": "pre_run",
+      "features": {
+        "parameter_count": 1077218,
+        "slow_layers": 0,
+        "reflection_layers": 0,
+        "presence_bank": 0,
+        "factor_address": 1
+      },
+      "labels": {
+        "language_bpb": 2.074611807683586,
+        "four_paired": 0.0,
+        "eight_paired": 0.0,
+        "revision": 0.0,
+        "eight_long": 0.23828125,
+        "reset": 0.0
+      },
+      "excluded_reason": null,
+      "source": {
+        "path": "sources/search002/search-comparison.json#/results/1/metrics",
+        "sha256": "0e4a9d699522e66b19d2773c367b0e1bab7896a9dbd802ac0fafefd015b30a1a",
+        "commit": "5b164bc639fba66aeb450f45ab51dbd712ed88e5"
+      },
+      "evidence_level": "archived_development_measurement_from_verified_aggregate",
+      "training_budget": {
+        "updates": 1024,
+        "real_byte_targets": 12582912,
+        "four_key_examples": 8192,
+        "eight_key_examples": 8192
+      }
+    },
+    {
+      "run_id": "SEARCH-002/NN_presence_native/seed=9501",
+      "config_id": "NN_presence_native",
+      "run_id_kind": "analysis_record_id_not_execution_run_id",
+      "completion_workflow_run_id": "46134170029",
+      "actual_execution_run_id": null,
+      "family": "cog",
+      "seed": 9501,
+      "status": "completed",
+      "cohort_id": "search002-random-full-1024steps-context768-development-vocab288",
+      "training_regime": "random_full",
+      "prediction_stage": "pre_run",
+      "features": {
+        "parameter_count": 1077488,
+        "slow_layers": 0,
+        "reflection_layers": 0,
+        "presence_bank": 1,
+        "factor_address": 0
+      },
+      "labels": {
+        "language_bpb": 2.0602842745918712,
+        "four_paired": 0.0,
+        "eight_paired": 0.0,
+        "revision": 0.0,
+        "eight_long": 0.0,
+        "reset": 0.99609375
+      },
+      "excluded_reason": null,
+      "source": {
+        "path": "sources/search002/search-comparison.json#/results/2/metrics",
+        "sha256": "0e4a9d699522e66b19d2773c367b0e1bab7896a9dbd802ac0fafefd015b30a1a",
+        "commit": "5b164bc639fba66aeb450f45ab51dbd712ed88e5"
+      },
+      "evidence_level": "archived_development_measurement_from_verified_aggregate",
+      "training_budget": {
+        "updates": 1024,
+        "real_byte_targets": 12582912,
+        "four_key_examples": 8192,
+        "eight_key_examples": 8192
+      }
+    },
+    {
+      "run_id": "SEARCH-002/NN_presence_native/seed=9511",
+      "config_id": "NN_presence_native",
+      "run_id_kind": "analysis_record_id_not_execution_run_id",
+      "completion_workflow_run_id": "46134170029",
+      "actual_execution_run_id": null,
+      "family": "cog",
+      "seed": 9511,
+      "status": "completed",
+      "cohort_id": "search002-random-full-1024steps-context768-development-vocab288",
+      "training_regime": "random_full",
+      "prediction_stage": "pre_run",
+      "features": {
+        "parameter_count": 1077488,
+        "slow_layers": 0,
+        "reflection_layers": 0,
+        "presence_bank": 1,
+        "factor_address": 0
+      },
+      "labels": {
+        "language_bpb": 2.0476146390682644,
+        "four_paired": 0.0,
+        "eight_paired": 0.0,
+        "revision": 0.0,
+        "eight_long": 0.22265625,
+        "reset": 0.0
+      },
+      "excluded_reason": null,
+      "source": {
+        "path": "sources/search002/search-comparison.json#/results/2/metrics",
+        "sha256": "0e4a9d699522e66b19d2773c367b0e1bab7896a9dbd802ac0fafefd015b30a1a",
+        "commit": "5b164bc639fba66aeb450f45ab51dbd712ed88e5"
+      },
+      "evidence_level": "archived_development_measurement_from_verified_aggregate",
+      "training_budget": {
+        "updates": 1024,
+        "real_byte_targets": 12582912,
+        "four_key_examples": 8192,
+        "eight_key_examples": 8192
+      }
+    },
+    {
+      "run_id": "SEARCH-002/NN_presence_native/seed=9529",
+      "config_id": "NN_presence_native",
+      "run_id_kind": "analysis_record_id_not_execution_run_id",
+      "completion_workflow_run_id": "46134170029",
+      "actual_execution_run_id": null,
+      "family": "cog",
+      "seed": 9529,
+      "status": "completed",
+      "cohort_id": "search002-random-full-1024steps-context768-development-vocab288",
+      "training_regime": "random_full",
+      "prediction_stage": "pre_run",
+      "features": {
+        "parameter_count": 1077488,
+        "slow_layers": 0,
+        "reflection_layers": 0,
+        "presence_bank": 1,
+        "factor_address": 0
+      },
+      "labels": {
+        "language_bpb": 2.0692213498113983,
+        "four_paired": 0.0,
+        "eight_paired": 0.0,
+        "revision": 0.0,
+        "eight_long": 0.23828125,
+        "reset": 0.515625
+      },
+      "excluded_reason": null,
+      "source": {
+        "path": "sources/search002/search-comparison.json#/results/2/metrics",
+        "sha256": "0e4a9d699522e66b19d2773c367b0e1bab7896a9dbd802ac0fafefd015b30a1a",
+        "commit": "5b164bc639fba66aeb450f45ab51dbd712ed88e5"
+      },
+      "evidence_level": "archived_development_measurement_from_verified_aggregate",
+      "training_budget": {
+        "updates": 1024,
+        "real_byte_targets": 12582912,
+        "four_key_examples": 8192,
+        "eight_key_examples": 8192
+      }
+    },
+    {
+      "run_id": "SEARCH-002/NN_presence_factor/seed=9501",
+      "config_id": "NN_presence_factor",
+      "run_id_kind": "analysis_record_id_not_execution_run_id",
+      "completion_workflow_run_id": "46134170029",
+      "actual_execution_run_id": null,
+      "family": "cog",
+      "seed": 9501,
+      "status": "completed",
+      "cohort_id": "search002-random-full-1024steps-context768-development-vocab288",
+      "training_regime": "random_full",
+      "prediction_stage": "pre_run",
+      "features": {
+        "parameter_count": 1077218,
+        "slow_layers": 0,
+        "reflection_layers": 0,
+        "presence_bank": 1,
+        "factor_address": 1
+      },
+      "labels": {
+        "language_bpb": 2.067693291437263,
+        "four_paired": 0.0,
+        "eight_paired": 0.0,
+        "revision": 0.0,
+        "eight_long": 0.0,
+        "reset": 0.0
+      },
+      "excluded_reason": null,
+      "source": {
+        "path": "sources/search002/search-comparison.json#/results/3/metrics",
+        "sha256": "0e4a9d699522e66b19d2773c367b0e1bab7896a9dbd802ac0fafefd015b30a1a",
+        "commit": "5b164bc639fba66aeb450f45ab51dbd712ed88e5"
+      },
+      "evidence_level": "archived_development_measurement_from_verified_aggregate",
+      "training_budget": {
+        "updates": 1024,
+        "real_byte_targets": 12582912,
+        "four_key_examples": 8192,
+        "eight_key_examples": 8192
+      }
+    },
+    {
+      "run_id": "SEARCH-002/NN_presence_factor/seed=9511",
+      "config_id": "NN_presence_factor",
+      "run_id_kind": "analysis_record_id_not_execution_run_id",
+      "completion_workflow_run_id": "46134170029",
+      "actual_execution_run_id": null,
+      "family": "cog",
+      "seed": 9511,
+      "status": "completed",
+      "cohort_id": "search002-random-full-1024steps-context768-development-vocab288",
+      "training_regime": "random_full",
+      "prediction_stage": "pre_run",
+      "features": {
+        "parameter_count": 1077218,
+        "slow_layers": 0,
+        "reflection_layers": 0,
+        "presence_bank": 1,
+        "factor_address": 1
+      },
+      "labels": {
+        "language_bpb": 2.053385671571131,
+        "four_paired": 0.0,
+        "eight_paired": 0.0,
+        "revision": 0.0,
+        "eight_long": 0.22265625,
+        "reset": 0.0
+      },
+      "excluded_reason": null,
+      "source": {
+        "path": "sources/search002/search-comparison.json#/results/3/metrics",
+        "sha256": "0e4a9d699522e66b19d2773c367b0e1bab7896a9dbd802ac0fafefd015b30a1a",
+        "commit": "5b164bc639fba66aeb450f45ab51dbd712ed88e5"
+      },
+      "evidence_level": "archived_development_measurement_from_verified_aggregate",
+      "training_budget": {
+        "updates": 1024,
+        "real_byte_targets": 12582912,
+        "four_key_examples": 8192,
+        "eight_key_examples": 8192
+      }
+    },
+    {
+      "run_id": "SEARCH-002/NN_presence_factor/seed=9529",
+      "config_id": "NN_presence_factor",
+      "run_id_kind": "analysis_record_id_not_execution_run_id",
+      "completion_workflow_run_id": "46134170029",
+      "actual_execution_run_id": null,
+      "family": "cog",
+      "seed": 9529,
+      "status": "completed",
+      "cohort_id": "search002-random-full-1024steps-context768-development-vocab288",
+      "training_regime": "random_full",
+      "prediction_stage": "pre_run",
+      "features": {
+        "parameter_count": 1077218,
+        "slow_layers": 0,
+        "reflection_layers": 0,
+        "presence_bank": 1,
+        "factor_address": 1
+      },
+      "labels": {
+        "language_bpb": 2.074606654285387,
+        "four_paired": 0.0,
+        "eight_paired": 0.0,
+        "revision": 0.0,
+        "eight_long": 0.0,
+        "reset": 0.0
+      },
+      "excluded_reason": null,
+      "source": {
+        "path": "sources/search002/search-comparison.json#/results/3/metrics",
+        "sha256": "0e4a9d699522e66b19d2773c367b0e1bab7896a9dbd802ac0fafefd015b30a1a",
+        "commit": "5b164bc639fba66aeb450f45ab51dbd712ed88e5"
+      },
+      "evidence_level": "archived_development_measurement_from_verified_aggregate",
+      "training_budget": {
+        "updates": 1024,
+        "real_byte_targets": 12582912,
+        "four_key_examples": 8192,
+        "eight_key_examples": 8192
+      }
+    },
+    {
+      "run_id": "SEARCH-002/SS_native_native/seed=9501",
+      "config_id": "SS_native_native",
+      "run_id_kind": "analysis_record_id_not_execution_run_id",
+      "completion_workflow_run_id": "46134170029",
+      "actual_execution_run_id": "46134170029",
+      "family": "cog",
+      "seed": 9501,
+      "status": "completed",
+      "cohort_id": "search002-random-full-1024steps-context768-development-vocab288",
+      "training_regime": "random_full",
+      "prediction_stage": "pre_run",
+      "features": {
+        "parameter_count": 1077494,
+        "slow_layers": 2,
+        "reflection_layers": 0,
+        "presence_bank": 0,
+        "factor_address": 0
+      },
+      "labels": {
+        "language_bpb": 2.045612388262713,
+        "four_paired": 0.0,
+        "eight_paired": 0.0,
+        "revision": 0.0,
+        "eight_long": 0.0,
+        "reset": 0.0
+      },
+      "excluded_reason": null,
+      "source": {
+        "path": "sources/search002/search-comparison.json#/results/4/metrics",
+        "sha256": "0e4a9d699522e66b19d2773c367b0e1bab7896a9dbd802ac0fafefd015b30a1a",
+        "commit": "5b164bc639fba66aeb450f45ab51dbd712ed88e5"
+      },
+      "evidence_level": "archived_development_measurement_from_verified_aggregate",
+      "training_budget": {
+        "updates": 1024,
+        "real_byte_targets": 12582912,
+        "four_key_examples": 8192,
+        "eight_key_examples": 8192
+      }
+    },
+    {
+      "run_id": "SEARCH-002/SS_native_native/seed=9511",
+      "config_id": "SS_native_native",
+      "run_id_kind": "analysis_record_id_not_execution_run_id",
+      "completion_workflow_run_id": "46134170029",
+      "actual_execution_run_id": "46134170029",
+      "family": "cog",
+      "seed": 9511,
+      "status": "completed",
+      "cohort_id": "search002-random-full-1024steps-context768-development-vocab288",
+      "training_regime": "random_full",
+      "prediction_stage": "pre_run",
+      "features": {
+        "parameter_count": 1077494,
+        "slow_layers": 2,
+        "reflection_layers": 0,
+        "presence_bank": 0,
+        "factor_address": 0
+      },
+      "labels": {
+        "language_bpb": 2.0412316988773096,
+        "four_paired": 0.0,
+        "eight_paired": 0.0,
+        "revision": 0.0,
+        "eight_long": 0.23046875,
+        "reset": 0.95703125
+      },
+      "excluded_reason": null,
+      "source": {
+        "path": "sources/search002/search-comparison.json#/results/4/metrics",
+        "sha256": "0e4a9d699522e66b19d2773c367b0e1bab7896a9dbd802ac0fafefd015b30a1a",
+        "commit": "5b164bc639fba66aeb450f45ab51dbd712ed88e5"
+      },
+      "evidence_level": "archived_development_measurement_from_verified_aggregate",
+      "training_budget": {
+        "updates": 1024,
+        "real_byte_targets": 12582912,
+        "four_key_examples": 8192,
+        "eight_key_examples": 8192
+      }
+    },
+    {
+      "run_id": "SEARCH-002/SS_native_native/seed=9529",
+      "config_id": "SS_native_native",
+      "run_id_kind": "analysis_record_id_not_execution_run_id",
+      "completion_workflow_run_id": "46134170029",
+      "actual_execution_run_id": "46134170029",
+      "family": "cog",
+      "seed": 9529,
+      "status": "completed",
+      "cohort_id": "search002-random-full-1024steps-context768-development-vocab288",
+      "training_regime": "random_full",
+      "prediction_stage": "pre_run",
+      "features": {
+        "parameter_count": 1077494,
+        "slow_layers": 2,
+        "reflection_layers": 0,
+        "presence_bank": 0,
+        "factor_address": 0
+      },
+      "labels": {
+        "language_bpb": 2.0615539481818757,
+        "four_paired": 0.0,
+        "eight_paired": 0.0,
+        "revision": 0.0,
+        "eight_long": 0.0,
+        "reset": 0.1796875
+      },
+      "excluded_reason": null,
+      "source": {
+        "path": "sources/search002/search-comparison.json#/results/4/metrics",
+        "sha256": "0e4a9d699522e66b19d2773c367b0e1bab7896a9dbd802ac0fafefd015b30a1a",
+        "commit": "5b164bc639fba66aeb450f45ab51dbd712ed88e5"
+      },
+      "evidence_level": "archived_development_measurement_from_verified_aggregate",
+      "training_budget": {
+        "updates": 1024,
+        "real_byte_targets": 12582912,
+        "four_key_examples": 8192,
+        "eight_key_examples": 8192
+      }
+    },
+    {
+      "run_id": "SEARCH-002/SS_native_factor/seed=9501",
+      "config_id": "SS_native_factor",
+      "run_id_kind": "analysis_record_id_not_execution_run_id",
+      "completion_workflow_run_id": "46134170029",
+      "actual_execution_run_id": null,
+      "family": "cog",
+      "seed": 9501,
+      "status": "completed",
+      "cohort_id": "search002-random-full-1024steps-context768-development-vocab288",
+      "training_regime": "random_full",
+      "prediction_stage": "pre_run",
+      "features": {
+        "parameter_count": 1077224,
+        "slow_layers": 2,
+        "reflection_layers": 0,
+        "presence_bank": 0,
+        "factor_address": 1
+      },
+      "labels": {
+        "language_bpb": 2.048305428261016,
+        "four_paired": 0.0,
+        "eight_paired": 0.0,
+        "revision": 0.0,
+        "eight_long": 0.00390625,
+        "reset": 0.0
+      },
+      "excluded_reason": null,
+      "source": {
+        "path": "sources/search002/search-comparison.json#/results/5/metrics",
+        "sha256": "0e4a9d699522e66b19d2773c367b0e1bab7896a9dbd802ac0fafefd015b30a1a",
+        "commit": "5b164bc639fba66aeb450f45ab51dbd712ed88e5"
+      },
+      "evidence_level": "archived_development_measurement_from_verified_aggregate",
+      "training_budget": {
+        "updates": 1024,
+        "real_byte_targets": 12582912,
+        "four_key_examples": 8192,
+        "eight_key_examples": 8192
+      }
+    },
+    {
+      "run_id": "SEARCH-002/SS_native_factor/seed=9511",
+      "config_id": "SS_native_factor",
+      "run_id_kind": "analysis_record_id_not_execution_run_id",
+      "completion_workflow_run_id": "46134170029",
+      "actual_execution_run_id": null,
+      "family": "cog",
+      "seed": 9511,
+      "status": "completed",
+      "cohort_id": "search002-random-full-1024steps-context768-development-vocab288",
+      "training_regime": "random_full",
+      "prediction_stage": "pre_run",
+      "features": {
+        "parameter_count": 1077224,
+        "slow_layers": 2,
+        "reflection_layers": 0,
+        "presence_bank": 0,
+        "factor_address": 1
+      },
+      "labels": {
+        "language_bpb": 2.039220455065242,
+        "four_paired": 0.0,
+        "eight_paired": 0.0,
+        "revision": 0.0,
+        "eight_long": 0.0,
+        "reset": 0.0
+      },
+      "excluded_reason": null,
+      "source": {
+        "path": "sources/search002/search-comparison.json#/results/5/metrics",
+        "sha256": "0e4a9d699522e66b19d2773c367b0e1bab7896a9dbd802ac0fafefd015b30a1a",
+        "commit": "5b164bc639fba66aeb450f45ab51dbd712ed88e5"
+      },
+      "evidence_level": "archived_development_measurement_from_verified_aggregate",
+      "training_budget": {
+        "updates": 1024,
+        "real_byte_targets": 12582912,
+        "four_key_examples": 8192,
+        "eight_key_examples": 8192
+      }
+    },
+    {
+      "run_id": "SEARCH-002/SS_native_factor/seed=9529",
+      "config_id": "SS_native_factor",
+      "run_id_kind": "analysis_record_id_not_execution_run_id",
+      "completion_workflow_run_id": "46134170029",
+      "actual_execution_run_id": null,
+      "family": "cog",
+      "seed": 9529,
+      "status": "completed",
+      "cohort_id": "search002-random-full-1024steps-context768-development-vocab288",
+      "training_regime": "random_full",
+      "prediction_stage": "pre_run",
+      "features": {
+        "parameter_count": 1077224,
+        "slow_layers": 2,
+        "reflection_layers": 0,
+        "presence_bank": 0,
+        "factor_address": 1
+      },
+      "labels": {
+        "language_bpb": 2.1339415560397734,
+        "four_paired": 0.0,
+        "eight_paired": 0.0,
+        "revision": 0.0,
+        "eight_long": 0.00390625,
+        "reset": 0.0
+      },
+      "excluded_reason": null,
+      "source": {
+        "path": "sources/search002/search-comparison.json#/results/5/metrics",
+        "sha256": "0e4a9d699522e66b19d2773c367b0e1bab7896a9dbd802ac0fafefd015b30a1a",
+        "commit": "5b164bc639fba66aeb450f45ab51dbd712ed88e5"
+      },
+      "evidence_level": "archived_development_measurement_from_verified_aggregate",
+      "training_budget": {
+        "updates": 1024,
+        "real_byte_targets": 12582912,
+        "four_key_examples": 8192,
+        "eight_key_examples": 8192
+      }
+    },
+    {
+      "run_id": "SEARCH-002/SS_presence_native/seed=9501",
+      "config_id": "SS_presence_native",
+      "run_id_kind": "analysis_record_id_not_execution_run_id",
+      "completion_workflow_run_id": "46134170029",
+      "actual_execution_run_id": null,
+      "family": "cog",
+      "seed": 9501,
+      "status": "completed",
+      "cohort_id": "search002-random-full-1024steps-context768-development-vocab288",
+      "training_regime": "random_full",
+      "prediction_stage": "pre_run",
+      "features": {
+        "parameter_count": 1077494,
+        "slow_layers": 2,
+        "reflection_layers": 0,
+        "presence_bank": 1,
+        "factor_address": 0
+      },
+      "labels": {
+        "language_bpb": 2.069102332428673,
+        "four_paired": 0.0,
+        "eight_paired": 0.0,
+        "revision": 0.0,
+        "eight_long": 0.0,
+        "reset": 0.0
+      },
+      "excluded_reason": null,
+      "source": {
+        "path": "sources/search002/search-comparison.json#/results/6/metrics",
+        "sha256": "0e4a9d699522e66b19d2773c367b0e1bab7896a9dbd802ac0fafefd015b30a1a",
+        "commit": "5b164bc639fba66aeb450f45ab51dbd712ed88e5"
+      },
+      "evidence_level": "archived_development_measurement_from_verified_aggregate",
+      "training_budget": {
+        "updates": 1024,
+        "real_byte_targets": 12582912,
+        "four_key_examples": 8192,
+        "eight_key_examples": 8192
+      }
+    },
+    {
+      "run_id": "SEARCH-002/SS_presence_native/seed=9511",
+      "config_id": "SS_presence_native",
+      "run_id_kind": "analysis_record_id_not_execution_run_id",
+      "completion_workflow_run_id": "46134170029",
+      "actual_execution_run_id": null,
+      "family": "cog",
+      "seed": 9511,
+      "status": "completed",
+      "cohort_id": "search002-random-full-1024steps-context768-development-vocab288",
+      "training_regime": "random_full",
+      "prediction_stage": "pre_run",
+      "features": {
+        "parameter_count": 1077494,
+        "slow_layers": 2,
+        "reflection_layers": 0,
+        "presence_bank": 1,
+        "factor_address": 0
+      },
+      "labels": {
+        "language_bpb": 2.044802286205539,
+        "four_paired": 0.0,
+        "eight_paired": 0.0,
+        "revision": 0.0,
+        "eight_long": 0.20703125,
+        "reset": 0.0
+      },
+      "excluded_reason": null,
+      "source": {
+        "path": "sources/search002/search-comparison.json#/results/6/metrics",
+        "sha256": "0e4a9d699522e66b19d2773c367b0e1bab7896a9dbd802ac0fafefd015b30a1a",
+        "commit": "5b164bc639fba66aeb450f45ab51dbd712ed88e5"
+      },
+      "evidence_level": "archived_development_measurement_from_verified_aggregate",
+      "training_budget": {
+        "updates": 1024,
+        "real_byte_targets": 12582912,
+        "four_key_examples": 8192,
+        "eight_key_examples": 8192
+      }
+    },
+    {
+      "run_id": "SEARCH-002/SS_presence_native/seed=9529",
+      "config_id": "SS_presence_native",
+      "run_id_kind": "analysis_record_id_not_execution_run_id",
+      "completion_workflow_run_id": "46134170029",
+      "actual_execution_run_id": null,
+      "family": "cog",
+      "seed": 9529,
+      "status": "completed",
+      "cohort_id": "search002-random-full-1024steps-context768-development-vocab288",
+      "training_regime": "random_full",
+      "prediction_stage": "pre_run",
+      "features": {
+        "parameter_count": 1077494,
+        "slow_layers": 2,
+        "reflection_layers": 0,
+        "presence_bank": 1,
+        "factor_address": 0
+      },
+      "labels": {
+        "language_bpb": 2.119945301955644,
+        "four_paired": 0.0,
+        "eight_paired": 0.0,
+        "revision": 0.0,
+        "eight_long": 0.23828125,
+        "reset": 0.0
+      },
+      "excluded_reason": null,
+      "source": {
+        "path": "sources/search002/search-comparison.json#/results/6/metrics",
+        "sha256": "0e4a9d699522e66b19d2773c367b0e1bab7896a9dbd802ac0fafefd015b30a1a",
+        "commit": "5b164bc639fba66aeb450f45ab51dbd712ed88e5"
+      },
+      "evidence_level": "archived_development_measurement_from_verified_aggregate",
+      "training_budget": {
+        "updates": 1024,
+        "real_byte_targets": 12582912,
+        "four_key_examples": 8192,
+        "eight_key_examples": 8192
+      }
+    },
+    {
+      "run_id": "SEARCH-002/SS_presence_factor/seed=9501",
+      "config_id": "SS_presence_factor",
+      "run_id_kind": "analysis_record_id_not_execution_run_id",
+      "completion_workflow_run_id": "46134170029",
+      "actual_execution_run_id": null,
+      "family": "cog",
+      "seed": 9501,
+      "status": "completed",
+      "cohort_id": "search002-random-full-1024steps-context768-development-vocab288",
+      "training_regime": "random_full",
+      "prediction_stage": "pre_run",
+      "features": {
+        "parameter_count": 1077224,
+        "slow_layers": 2,
+        "reflection_layers": 0,
+        "presence_bank": 1,
+        "factor_address": 1
+      },
+      "labels": {
+        "language_bpb": 2.067482390316835,
+        "four_paired": 0.0,
+        "eight_paired": 0.0,
+        "revision": 0.0,
+        "eight_long": 0.29296875,
+        "reset": 1.0
+      },
+      "excluded_reason": null,
+      "source": {
+        "path": "sources/search002/search-comparison.json#/results/7/metrics",
+        "sha256": "0e4a9d699522e66b19d2773c367b0e1bab7896a9dbd802ac0fafefd015b30a1a",
+        "commit": "5b164bc639fba66aeb450f45ab51dbd712ed88e5"
+      },
+      "evidence_level": "archived_development_measurement_from_verified_aggregate",
+      "training_budget": {
+        "updates": 1024,
+        "real_byte_targets": 12582912,
+        "four_key_examples": 8192,
+        "eight_key_examples": 8192
+      }
+    },
+    {
+      "run_id": "SEARCH-002/SS_presence_factor/seed=9511",
+      "config_id": "SS_presence_factor",
+      "run_id_kind": "analysis_record_id_not_execution_run_id",
+      "completion_workflow_run_id": "46134170029",
+      "actual_execution_run_id": null,
+      "family": "cog",
+      "seed": 9511,
+      "status": "completed",
+      "cohort_id": "search002-random-full-1024steps-context768-development-vocab288",
+      "training_regime": "random_full",
+      "prediction_stage": "pre_run",
+      "features": {
+        "parameter_count": 1077224,
+        "slow_layers": 2,
+        "reflection_layers": 0,
+        "presence_bank": 1,
+        "factor_address": 1
+      },
+      "labels": {
+        "language_bpb": 2.037609922287526,
+        "four_paired": 0.0,
+        "eight_paired": 0.0,
+        "revision": 0.0,
+        "eight_long": 0.22265625,
+        "reset": 0.0
+      },
+      "excluded_reason": null,
+      "source": {
+        "path": "sources/search002/search-comparison.json#/results/7/metrics",
+        "sha256": "0e4a9d699522e66b19d2773c367b0e1bab7896a9dbd802ac0fafefd015b30a1a",
+        "commit": "5b164bc639fba66aeb450f45ab51dbd712ed88e5"
+      },
+      "evidence_level": "archived_development_measurement_from_verified_aggregate",
+      "training_budget": {
+        "updates": 1024,
+        "real_byte_targets": 12582912,
+        "four_key_examples": 8192,
+        "eight_key_examples": 8192
+      }
+    },
+    {
+      "run_id": "SEARCH-002/SS_presence_factor/seed=9529",
+      "config_id": "SS_presence_factor",
+      "run_id_kind": "analysis_record_id_not_execution_run_id",
+      "completion_workflow_run_id": "46134170029",
+      "actual_execution_run_id": null,
+      "family": "cog",
+      "seed": 9529,
+      "status": "completed",
+      "cohort_id": "search002-random-full-1024steps-context768-development-vocab288",
+      "training_regime": "random_full",
+      "prediction_stage": "pre_run",
+      "features": {
+        "parameter_count": 1077224,
+        "slow_layers": 2,
+        "reflection_layers": 0,
+        "presence_bank": 1,
+        "factor_address": 1
+      },
+      "labels": {
+        "language_bpb": 2.088220180408729,
+        "four_paired": 0.0,
+        "eight_paired": 0.0,
+        "revision": 0.0,
+        "eight_long": 0.23828125,
+        "reset": 0.0
+      },
+      "excluded_reason": null,
+      "source": {
+        "path": "sources/search002/search-comparison.json#/results/7/metrics",
+        "sha256": "0e4a9d699522e66b19d2773c367b0e1bab7896a9dbd802ac0fafefd015b30a1a",
+        "commit": "5b164bc639fba66aeb450f45ab51dbd712ed88e5"
+      },
+      "evidence_level": "archived_development_measurement_from_verified_aggregate",
+      "training_budget": {
+        "updates": 1024,
+        "real_byte_targets": 12582912,
+        "four_key_examples": 8192,
+        "eight_key_examples": 8192
+      }
+    },
+    {
+      "run_id": "SEARCH-002/BB_native_native/seed=9501",
+      "config_id": "BB_native_native",
+      "run_id_kind": "analysis_record_id_not_execution_run_id",
+      "completion_workflow_run_id": "46134170029",
+      "actual_execution_run_id": null,
+      "family": "cog",
+      "seed": 9501,
+      "status": "completed",
+      "cohort_id": "search002-random-full-1024steps-context768-development-vocab288",
+      "training_regime": "random_full",
+      "prediction_stage": "pre_run",
+      "features": {
+        "parameter_count": 1076252,
+        "slow_layers": 2,
+        "reflection_layers": 2,
+        "presence_bank": 0,
+        "factor_address": 0
+      },
+      "labels": {
+        "language_bpb": 2.0634811589621536,
+        "four_paired": 0.0,
+        "eight_paired": 0.0,
+        "revision": 0.0,
+        "eight_long": 0.078125,
+        "reset": 0.0
+      },
+      "excluded_reason": null,
+      "source": {
+        "path": "sources/search002/search-comparison.json#/results/8/metrics",
+        "sha256": "0e4a9d699522e66b19d2773c367b0e1bab7896a9dbd802ac0fafefd015b30a1a",
+        "commit": "5b164bc639fba66aeb450f45ab51dbd712ed88e5"
+      },
+      "evidence_level": "archived_development_measurement_from_verified_aggregate",
+      "training_budget": {
+        "updates": 1024,
+        "real_byte_targets": 12582912,
+        "four_key_examples": 8192,
+        "eight_key_examples": 8192
+      }
+    },
+    {
+      "run_id": "SEARCH-002/BB_native_native/seed=9511",
+      "config_id": "BB_native_native",
+      "run_id_kind": "analysis_record_id_not_execution_run_id",
+      "completion_workflow_run_id": "46134170029",
+      "actual_execution_run_id": null,
+      "family": "cog",
+      "seed": 9511,
+      "status": "completed",
+      "cohort_id": "search002-random-full-1024steps-context768-development-vocab288",
+      "training_regime": "random_full",
+      "prediction_stage": "pre_run",
+      "features": {
+        "parameter_count": 1076252,
+        "slow_layers": 2,
+        "reflection_layers": 2,
+        "presence_bank": 0,
+        "factor_address": 0
+      },
+      "labels": {
+        "language_bpb": 2.042156827887822,
+        "four_paired": 0.0,
+        "eight_paired": 0.0,
+        "revision": 0.0,
+        "eight_long": 0.22265625,
+        "reset": 0.0
+      },
+      "excluded_reason": null,
+      "source": {
+        "path": "sources/search002/search-comparison.json#/results/8/metrics",
+        "sha256": "0e4a9d699522e66b19d2773c367b0e1bab7896a9dbd802ac0fafefd015b30a1a",
+        "commit": "5b164bc639fba66aeb450f45ab51dbd712ed88e5"
+      },
+      "evidence_level": "archived_development_measurement_from_verified_aggregate",
+      "training_budget": {
+        "updates": 1024,
+        "real_byte_targets": 12582912,
+        "four_key_examples": 8192,
+        "eight_key_examples": 8192
+      }
+    },
+    {
+      "run_id": "SEARCH-002/BB_native_native/seed=9529",
+      "config_id": "BB_native_native",
+      "run_id_kind": "analysis_record_id_not_execution_run_id",
+      "completion_workflow_run_id": "46134170029",
+      "actual_execution_run_id": null,
+      "family": "cog",
+      "seed": 9529,
+      "status": "completed",
+      "cohort_id": "search002-random-full-1024steps-context768-development-vocab288",
+      "training_regime": "random_full",
+      "prediction_stage": "pre_run",
+      "features": {
+        "parameter_count": 1076252,
+        "slow_layers": 2,
+        "reflection_layers": 2,
+        "presence_bank": 0,
+        "factor_address": 0
+      },
+      "labels": {
+        "language_bpb": 2.140583408753055,
+        "four_paired": 0.0,
+        "eight_paired": 0.0,
+        "revision": 0.0,
+        "eight_long": 0.23828125,
+        "reset": 0.0
+      },
+      "excluded_reason": null,
+      "source": {
+        "path": "sources/search002/search-comparison.json#/results/8/metrics",
+        "sha256": "0e4a9d699522e66b19d2773c367b0e1bab7896a9dbd802ac0fafefd015b30a1a",
+        "commit": "5b164bc639fba66aeb450f45ab51dbd712ed88e5"
+      },
+      "evidence_level": "archived_development_measurement_from_verified_aggregate",
+      "training_budget": {
+        "updates": 1024,
+        "real_byte_targets": 12582912,
+        "four_key_examples": 8192,
+        "eight_key_examples": 8192
+      }
+    },
+    {
+      "run_id": "SEARCH-002/BB_native_factor/seed=9501",
+      "config_id": "BB_native_factor",
+      "run_id_kind": "analysis_record_id_not_execution_run_id",
+      "completion_workflow_run_id": "46134170029",
+      "actual_execution_run_id": null,
+      "family": "cog",
+      "seed": 9501,
+      "status": "completed",
+      "cohort_id": "search002-random-full-1024steps-context768-development-vocab288",
+      "training_regime": "random_full",
+      "prediction_stage": "pre_run",
+      "features": {
+        "parameter_count": 1075982,
+        "slow_layers": 2,
+        "reflection_layers": 2,
+        "presence_bank": 0,
+        "factor_address": 1
+      },
+      "labels": {
+        "language_bpb": 2.0811901776354045,
+        "four_paired": 0.0,
+        "eight_paired": 0.0,
+        "revision": 0.0,
+        "eight_long": 0.29296875,
+        "reset": 1.0
+      },
+      "excluded_reason": null,
+      "source": {
+        "path": "sources/search002/search-comparison.json#/results/9/metrics",
+        "sha256": "0e4a9d699522e66b19d2773c367b0e1bab7896a9dbd802ac0fafefd015b30a1a",
+        "commit": "5b164bc639fba66aeb450f45ab51dbd712ed88e5"
+      },
+      "evidence_level": "archived_development_measurement_from_verified_aggregate",
+      "training_budget": {
+        "updates": 1024,
+        "real_byte_targets": 12582912,
+        "four_key_examples": 8192,
+        "eight_key_examples": 8192
+      }
+    },
+    {
+      "run_id": "SEARCH-002/BB_native_factor/seed=9511",
+      "config_id": "BB_native_factor",
+      "run_id_kind": "analysis_record_id_not_execution_run_id",
+      "completion_workflow_run_id": "46134170029",
+      "actual_execution_run_id": null,
+      "family": "cog",
+      "seed": 9511,
+      "status": "completed",
+      "cohort_id": "search002-random-full-1024steps-context768-development-vocab288",
+      "training_regime": "random_full",
+      "prediction_stage": "pre_run",
+      "features": {
+        "parameter_count": 1075982,
+        "slow_layers": 2,
+        "reflection_layers": 2,
+        "presence_bank": 0,
+        "factor_address": 1
+      },
+      "labels": {
+        "language_bpb": 2.0461775900332095,
+        "four_paired": 0.0,
+        "eight_paired": 0.0,
+        "revision": 0.0,
+        "eight_long": 0.22265625,
+        "reset": 0.0
+      },
+      "excluded_reason": null,
+      "source": {
+        "path": "sources/search002/search-comparison.json#/results/9/metrics",
+        "sha256": "0e4a9d699522e66b19d2773c367b0e1bab7896a9dbd802ac0fafefd015b30a1a",
+        "commit": "5b164bc639fba66aeb450f45ab51dbd712ed88e5"
+      },
+      "evidence_level": "archived_development_measurement_from_verified_aggregate",
+      "training_budget": {
+        "updates": 1024,
+        "real_byte_targets": 12582912,
+        "four_key_examples": 8192,
+        "eight_key_examples": 8192
+      }
+    },
+    {
+      "run_id": "SEARCH-002/BB_native_factor/seed=9529",
+      "config_id": "BB_native_factor",
+      "run_id_kind": "analysis_record_id_not_execution_run_id",
+      "completion_workflow_run_id": "46134170029",
+      "actual_execution_run_id": null,
+      "family": "cog",
+      "seed": 9529,
+      "status": "completed",
+      "cohort_id": "search002-random-full-1024steps-context768-development-vocab288",
+      "training_regime": "random_full",
+      "prediction_stage": "pre_run",
+      "features": {
+        "parameter_count": 1075982,
+        "slow_layers": 2,
+        "reflection_layers": 2,
+        "presence_bank": 0,
+        "factor_address": 1
+      },
+      "labels": {
+        "language_bpb": 2.06917458359715,
+        "four_paired": 0.0,
+        "eight_paired": 0.0,
+        "revision": 0.0,
+        "eight_long": 0.23828125,
+        "reset": 0.0
+      },
+      "excluded_reason": null,
+      "source": {
+        "path": "sources/search002/search-comparison.json#/results/9/metrics",
+        "sha256": "0e4a9d699522e66b19d2773c367b0e1bab7896a9dbd802ac0fafefd015b30a1a",
+        "commit": "5b164bc639fba66aeb450f45ab51dbd712ed88e5"
+      },
+      "evidence_level": "archived_development_measurement_from_verified_aggregate",
+      "training_budget": {
+        "updates": 1024,
+        "real_byte_targets": 12582912,
+        "four_key_examples": 8192,
+        "eight_key_examples": 8192
+      }
+    },
+    {
+      "run_id": "SEARCH-002/BB_presence_native/seed=9501",
+      "config_id": "BB_presence_native",
+      "run_id_kind": "analysis_record_id_not_execution_run_id",
+      "completion_workflow_run_id": "46134170029",
+      "actual_execution_run_id": null,
+      "family": "cog",
+      "seed": 9501,
+      "status": "completed",
+      "cohort_id": "search002-random-full-1024steps-context768-development-vocab288",
+      "training_regime": "random_full",
+      "prediction_stage": "pre_run",
+      "features": {
+        "parameter_count": 1076252,
+        "slow_layers": 2,
+        "reflection_layers": 2,
+        "presence_bank": 1,
+        "factor_address": 0
+      },
+      "labels": {
+        "language_bpb": 2.1596670415661205,
+        "four_paired": 0.0,
+        "eight_paired": 0.0,
+        "revision": 0.0,
+        "eight_long": 0.29296875,
+        "reset": 1.0
+      },
+      "excluded_reason": null,
+      "source": {
+        "path": "sources/search002/search-comparison.json#/results/10/metrics",
+        "sha256": "0e4a9d699522e66b19d2773c367b0e1bab7896a9dbd802ac0fafefd015b30a1a",
+        "commit": "5b164bc639fba66aeb450f45ab51dbd712ed88e5"
+      },
+      "evidence_level": "archived_development_measurement_from_verified_aggregate",
+      "training_budget": {
+        "updates": 1024,
+        "real_byte_targets": 12582912,
+        "four_key_examples": 8192,
+        "eight_key_examples": 8192
+      }
+    },
+    {
+      "run_id": "SEARCH-002/BB_presence_native/seed=9511",
+      "config_id": "BB_presence_native",
+      "run_id_kind": "analysis_record_id_not_execution_run_id",
+      "completion_workflow_run_id": "46134170029",
+      "actual_execution_run_id": null,
+      "family": "cog",
+      "seed": 9511,
+      "status": "completed",
+      "cohort_id": "search002-random-full-1024steps-context768-development-vocab288",
+      "training_regime": "random_full",
+      "prediction_stage": "pre_run",
+      "features": {
+        "parameter_count": 1076252,
+        "slow_layers": 2,
+        "reflection_layers": 2,
+        "presence_bank": 1,
+        "factor_address": 0
+      },
+      "labels": {
+        "language_bpb": 2.041301539833525,
+        "four_paired": 0.0,
+        "eight_paired": 0.0,
+        "revision": 0.0,
+        "eight_long": 0.0,
+        "reset": 0.0
+      },
+      "excluded_reason": null,
+      "source": {
+        "path": "sources/search002/search-comparison.json#/results/10/metrics",
+        "sha256": "0e4a9d699522e66b19d2773c367b0e1bab7896a9dbd802ac0fafefd015b30a1a",
+        "commit": "5b164bc639fba66aeb450f45ab51dbd712ed88e5"
+      },
+      "evidence_level": "archived_development_measurement_from_verified_aggregate",
+      "training_budget": {
+        "updates": 1024,
+        "real_byte_targets": 12582912,
+        "four_key_examples": 8192,
+        "eight_key_examples": 8192
+      }
+    },
+    {
+      "run_id": "SEARCH-002/BB_presence_native/seed=9529",
+      "config_id": "BB_presence_native",
+      "run_id_kind": "analysis_record_id_not_execution_run_id",
+      "completion_workflow_run_id": "46134170029",
+      "actual_execution_run_id": null,
+      "family": "cog",
+      "seed": 9529,
+      "status": "completed",
+      "cohort_id": "search002-random-full-1024steps-context768-development-vocab288",
+      "training_regime": "random_full",
+      "prediction_stage": "pre_run",
+      "features": {
+        "parameter_count": 1076252,
+        "slow_layers": 2,
+        "reflection_layers": 2,
+        "presence_bank": 1,
+        "factor_address": 0
+      },
+      "labels": {
+        "language_bpb": 2.0777788561431905,
+        "four_paired": 0.0,
+        "eight_paired": 0.0,
+        "revision": 0.0,
+        "eight_long": 0.23828125,
+        "reset": 0.63671875
+      },
+      "excluded_reason": null,
+      "source": {
+        "path": "sources/search002/search-comparison.json#/results/10/metrics",
+        "sha256": "0e4a9d699522e66b19d2773c367b0e1bab7896a9dbd802ac0fafefd015b30a1a",
+        "commit": "5b164bc639fba66aeb450f45ab51dbd712ed88e5"
+      },
+      "evidence_level": "archived_development_measurement_from_verified_aggregate",
+      "training_budget": {
+        "updates": 1024,
+        "real_byte_targets": 12582912,
+        "four_key_examples": 8192,
+        "eight_key_examples": 8192
+      }
+    },
+    {
+      "run_id": "SEARCH-002/BB_presence_factor/seed=9501",
+      "config_id": "BB_presence_factor",
+      "run_id_kind": "analysis_record_id_not_execution_run_id",
+      "completion_workflow_run_id": "46134170029",
+      "actual_execution_run_id": null,
+      "family": "cog",
+      "seed": 9501,
+      "status": "completed",
+      "cohort_id": "search002-random-full-1024steps-context768-development-vocab288",
+      "training_regime": "random_full",
+      "prediction_stage": "pre_run",
+      "features": {
+        "parameter_count": 1075982,
+        "slow_layers": 2,
+        "reflection_layers": 2,
+        "presence_bank": 1,
+        "factor_address": 1
+      },
+      "labels": {
+        "language_bpb": 2.158032389855887,
+        "four_paired": 0.0,
+        "eight_paired": 0.0,
+        "revision": 0.0,
+        "eight_long": 0.29296875,
+        "reset": 1.0
+      },
+      "excluded_reason": null,
+      "source": {
+        "path": "sources/search002/search-comparison.json#/results/11/metrics",
+        "sha256": "0e4a9d699522e66b19d2773c367b0e1bab7896a9dbd802ac0fafefd015b30a1a",
+        "commit": "5b164bc639fba66aeb450f45ab51dbd712ed88e5"
+      },
+      "evidence_level": "archived_development_measurement_from_verified_aggregate",
+      "training_budget": {
+        "updates": 1024,
+        "real_byte_targets": 12582912,
+        "four_key_examples": 8192,
+        "eight_key_examples": 8192
+      }
+    },
+    {
+      "run_id": "SEARCH-002/BB_presence_factor/seed=9511",
+      "config_id": "BB_presence_factor",
+      "run_id_kind": "analysis_record_id_not_execution_run_id",
+      "completion_workflow_run_id": "46134170029",
+      "actual_execution_run_id": null,
+      "family": "cog",
+      "seed": 9511,
+      "status": "completed",
+      "cohort_id": "search002-random-full-1024steps-context768-development-vocab288",
+      "training_regime": "random_full",
+      "prediction_stage": "pre_run",
+      "features": {
+        "parameter_count": 1075982,
+        "slow_layers": 2,
+        "reflection_layers": 2,
+        "presence_bank": 1,
+        "factor_address": 1
+      },
+      "labels": {
+        "language_bpb": 2.0415749858399095,
+        "four_paired": 0.0,
+        "eight_paired": 0.0,
+        "revision": 0.0,
+        "eight_long": 0.0,
+        "reset": 0.0
+      },
+      "excluded_reason": null,
+      "source": {
+        "path": "sources/search002/search-comparison.json#/results/11/metrics",
+        "sha256": "0e4a9d699522e66b19d2773c367b0e1bab7896a9dbd802ac0fafefd015b30a1a",
+        "commit": "5b164bc639fba66aeb450f45ab51dbd712ed88e5"
+      },
+      "evidence_level": "archived_development_measurement_from_verified_aggregate",
+      "training_budget": {
+        "updates": 1024,
+        "real_byte_targets": 12582912,
+        "four_key_examples": 8192,
+        "eight_key_examples": 8192
+      }
+    },
+    {
+      "run_id": "SEARCH-002/BB_presence_factor/seed=9529",
+      "config_id": "BB_presence_factor",
+      "run_id_kind": "analysis_record_id_not_execution_run_id",
+      "completion_workflow_run_id": "46134170029",
+      "actual_execution_run_id": null,
+      "family": "cog",
+      "seed": 9529,
+      "status": "completed",
+      "cohort_id": "search002-random-full-1024steps-context768-development-vocab288",
+      "training_regime": "random_full",
+      "prediction_stage": "pre_run",
+      "features": {
+        "parameter_count": 1075982,
+        "slow_layers": 2,
+        "reflection_layers": 2,
+        "presence_bank": 1,
+        "factor_address": 1
+      },
+      "labels": {
+        "language_bpb": 2.0927934686628897,
+        "four_paired": 0.0,
+        "eight_paired": 0.0,
+        "revision": 0.0,
+        "eight_long": 0.23828125,
+        "reset": 0.0
+      },
+      "excluded_reason": null,
+      "source": {
+        "path": "sources/search002/search-comparison.json#/results/11/metrics",
+        "sha256": "0e4a9d699522e66b19d2773c367b0e1bab7896a9dbd802ac0fafefd015b30a1a",
+        "commit": "5b164bc639fba66aeb450f45ab51dbd712ed88e5"
+      },
+      "evidence_level": "archived_development_measurement_from_verified_aggregate",
+      "training_budget": {
+        "updates": 1024,
+        "real_byte_targets": 12582912,
+        "four_key_examples": 8192,
+        "eight_key_examples": 8192
+      }
+    },
+    {
+      "run_id": "SEARCH-002/GQA/seed=9501",
+      "config_id": "GQA",
+      "run_id_kind": "analysis_record_id_not_execution_run_id",
+      "completion_workflow_run_id": "46134170029",
+      "actual_execution_run_id": null,
+      "family": "gqa",
+      "seed": 9501,
+      "status": "completed",
+      "cohort_id": "search002-random-full-1024steps-context768-development-vocab288",
+      "training_regime": "random_full",
+      "prediction_stage": "pre_run",
+      "features": {
+        "parameter_count": 1077008,
+        "slow_layers": 0,
+        "reflection_layers": 0,
+        "presence_bank": 0,
+        "factor_address": 0
+      },
+      "labels": {
+        "language_bpb": 2.20150813789892,
+        "four_paired": 0.0,
+        "eight_paired": 0.0,
+        "revision": 0.0,
+        "eight_long": 0.29296875,
+        "reset": 0.34375
+      },
+      "excluded_reason": "gqa_reference_only",
+      "source": {
+        "path": "sources/search002/search-comparison.json#/results/12/metrics",
+        "sha256": "0e4a9d699522e66b19d2773c367b0e1bab7896a9dbd802ac0fafefd015b30a1a",
+        "commit": "5b164bc639fba66aeb450f45ab51dbd712ed88e5"
+      },
+      "evidence_level": "archived_development_measurement_from_verified_aggregate",
+      "training_budget": {
+        "updates": 1024,
+        "real_byte_targets": 12582912,
+        "four_key_examples": 8192,
+        "eight_key_examples": 8192
+      }
+    },
+    {
+      "run_id": "SEARCH-002/GQA/seed=9511",
+      "config_id": "GQA",
+      "run_id_kind": "analysis_record_id_not_execution_run_id",
+      "completion_workflow_run_id": "46134170029",
+      "actual_execution_run_id": null,
+      "family": "gqa",
+      "seed": 9511,
+      "status": "completed",
+      "cohort_id": "search002-random-full-1024steps-context768-development-vocab288",
+      "training_regime": "random_full",
+      "prediction_stage": "pre_run",
+      "features": {
+        "parameter_count": 1077008,
+        "slow_layers": 0,
+        "reflection_layers": 0,
+        "presence_bank": 0,
+        "factor_address": 0
+      },
+      "labels": {
+        "language_bpb": 2.3866171214550005,
+        "four_paired": 0.0,
+        "eight_paired": 0.0,
+        "revision": 0.0,
+        "eight_long": 0.22265625,
+        "reset": 1.0
+      },
+      "excluded_reason": "gqa_reference_only",
+      "source": {
+        "path": "sources/search002/search-comparison.json#/results/12/metrics",
+        "sha256": "0e4a9d699522e66b19d2773c367b0e1bab7896a9dbd802ac0fafefd015b30a1a",
+        "commit": "5b164bc639fba66aeb450f45ab51dbd712ed88e5"
+      },
+      "evidence_level": "archived_development_measurement_from_verified_aggregate",
+      "training_budget": {
+        "updates": 1024,
+        "real_byte_targets": 12582912,
+        "four_key_examples": 8192,
+        "eight_key_examples": 8192
+      }
+    },
+    {
+      "run_id": "SEARCH-002/GQA/seed=9529",
+      "config_id": "GQA",
+      "run_id_kind": "analysis_record_id_not_execution_run_id",
+      "completion_workflow_run_id": "46134170029",
+      "actual_execution_run_id": null,
+      "family": "gqa",
+      "seed": 9529,
+      "status": "completed",
+      "cohort_id": "search002-random-full-1024steps-context768-development-vocab288",
+      "training_regime": "random_full",
+      "prediction_stage": "pre_run",
+      "features": {
+        "parameter_count": 1077008,
+        "slow_layers": 0,
+        "reflection_layers": 0,
+        "presence_bank": 0,
+        "factor_address": 0
+      },
+      "labels": {
+        "language_bpb": 2.5786533884476954,
+        "four_paired": 0.0,
+        "eight_paired": 0.0,
+        "revision": 0.0,
+        "eight_long": 0.23828125,
+        "reset": 0.91796875
+      },
+      "excluded_reason": "gqa_reference_only",
+      "source": {
+        "path": "sources/search002/search-comparison.json#/results/12/metrics",
+        "sha256": "0e4a9d699522e66b19d2773c367b0e1bab7896a9dbd802ac0fafefd015b30a1a",
+        "commit": "5b164bc639fba66aeb450f45ab51dbd712ed88e5"
+      },
+      "evidence_level": "archived_development_measurement_from_verified_aggregate",
+      "training_budget": {
+        "updates": 1024,
+        "real_byte_targets": 12582912,
+        "four_key_examples": 8192,
+        "eight_key_examples": 8192
+      }
+    },
+    {
+      "run_id": "SEARCH-002/SS_native_native_mixed/seed=9501",
+      "config_id": "SS_native_native_mixed",
+      "run_id_kind": "analysis_record_id_not_execution_run_id",
+      "completion_workflow_run_id": "46134170029",
+      "actual_execution_run_id": null,
+      "family": "cog",
+      "seed": 9501,
+      "status": "completed",
+      "cohort_id": "search002-random-full-1024steps-context768-development-vocab288",
+      "training_regime": "random_mixed",
+      "prediction_stage": "pre_run",
+      "features": {
+        "parameter_count": 1077494,
+        "slow_layers": 2,
+        "reflection_layers": 0,
+        "presence_bank": 0,
+        "factor_address": 0
+      },
+      "labels": {
+        "language_bpb": 2.0849494055031212,
+        "four_paired": 0.2619047619047619,
+        "eight_paired": 0.09523809523809523,
+        "revision": 0.2619047619047619,
+        "eight_long": 0.2265625,
+        "reset": 0.8359375
+      },
+      "excluded_reason": "different_training_regime",
+      "source": {
+        "path": "sources/search002/search-comparison.json#/results/13/metrics",
+        "sha256": "0e4a9d699522e66b19d2773c367b0e1bab7896a9dbd802ac0fafefd015b30a1a",
+        "commit": "5b164bc639fba66aeb450f45ab51dbd712ed88e5"
+      },
+      "evidence_level": "archived_development_measurement_from_verified_aggregate",
+      "training_budget": {
+        "updates": 1024,
+        "real_byte_targets": 12582912,
+        "four_key_examples": 8192,
+        "eight_key_examples": 8192
+      }
+    },
+    {
+      "run_id": "SEARCH-002/SS_native_native_mixed/seed=9511",
+      "config_id": "SS_native_native_mixed",
+      "run_id_kind": "analysis_record_id_not_execution_run_id",
+      "completion_workflow_run_id": "46134170029",
+      "actual_execution_run_id": null,
+      "family": "cog",
+      "seed": 9511,
+      "status": "completed",
+      "cohort_id": "search002-random-full-1024steps-context768-development-vocab288",
+      "training_regime": "random_mixed",
+      "prediction_stage": "pre_run",
+      "features": {
+        "parameter_count": 1077494,
+        "slow_layers": 2,
+        "reflection_layers": 0,
+        "presence_bank": 0,
+        "factor_address": 0
+      },
+      "labels": {
+        "language_bpb": 2.059305163626454,
+        "four_paired": 0.0,
+        "eight_paired": 0.0,
+        "revision": 0.010638297872340425,
+        "eight_long": 0.2265625,
+        "reset": 1.0
+      },
+      "excluded_reason": "different_training_regime",
+      "source": {
+        "path": "sources/search002/search-comparison.json#/results/13/metrics",
+        "sha256": "0e4a9d699522e66b19d2773c367b0e1bab7896a9dbd802ac0fafefd015b30a1a",
+        "commit": "5b164bc639fba66aeb450f45ab51dbd712ed88e5"
+      },
+      "evidence_level": "archived_development_measurement_from_verified_aggregate",
+      "training_budget": {
+        "updates": 1024,
+        "real_byte_targets": 12582912,
+        "four_key_examples": 8192,
+        "eight_key_examples": 8192
+      }
+    },
+    {
+      "run_id": "SEARCH-002/SS_native_native_mixed/seed=9529",
+      "config_id": "SS_native_native_mixed",
+      "run_id_kind": "analysis_record_id_not_execution_run_id",
+      "completion_workflow_run_id": "46134170029",
+      "actual_execution_run_id": null,
+      "family": "cog",
+      "seed": 9529,
+      "status": "completed",
+      "cohort_id": "search002-random-full-1024steps-context768-development-vocab288",
+      "training_regime": "random_mixed",
+      "prediction_stage": "pre_run",
+      "features": {
+        "parameter_count": 1077494,
+        "slow_layers": 2,
+        "reflection_layers": 0,
+        "presence_bank": 0,
+        "factor_address": 0
+      },
+      "labels": {
+        "language_bpb": 2.060277122352383,
+        "four_paired": 0.0,
+        "eight_paired": 0.0,
+        "revision": 0.0,
+        "eight_long": 0.23828125,
+        "reset": 0.0
+      },
+      "excluded_reason": "different_training_regime",
+      "source": {
+        "path": "sources/search002/search-comparison.json#/results/13/metrics",
+        "sha256": "0e4a9d699522e66b19d2773c367b0e1bab7896a9dbd802ac0fafefd015b30a1a",
+        "commit": "5b164bc639fba66aeb450f45ab51dbd712ed88e5"
+      },
+      "evidence_level": "archived_development_measurement_from_verified_aggregate",
+      "training_budget": {
+        "updates": 1024,
+        "real_byte_targets": 12582912,
+        "four_key_examples": 8192,
+        "eight_key_examples": 8192
+      }
+    },
+    {
+      "run_id": "SEARCH-002/SS_presence_factor_mixed/seed=9501",
+      "config_id": "SS_presence_factor_mixed",
+      "run_id_kind": "analysis_record_id_not_execution_run_id",
+      "completion_workflow_run_id": "46134170029",
+      "actual_execution_run_id": null,
+      "family": "cog",
+      "seed": 9501,
+      "status": "completed",
+      "cohort_id": "search002-random-full-1024steps-context768-development-vocab288",
+      "training_regime": "random_mixed",
+      "prediction_stage": "pre_run",
+      "features": {
+        "parameter_count": 1077224,
+        "slow_layers": 2,
+        "reflection_layers": 0,
+        "presence_bank": 1,
+        "factor_address": 1
+      },
+      "labels": {
+        "language_bpb": 2.1034632388215755,
+        "four_paired": 0.30952380952380953,
+        "eight_paired": 0.07142857142857142,
+        "revision": 0.25,
+        "eight_long": 0.20703125,
+        "reset": 0.96484375
+      },
+      "excluded_reason": "different_training_regime",
+      "source": {
+        "path": "sources/search002/search-comparison.json#/results/14/metrics",
+        "sha256": "0e4a9d699522e66b19d2773c367b0e1bab7896a9dbd802ac0fafefd015b30a1a",
+        "commit": "5b164bc639fba66aeb450f45ab51dbd712ed88e5"
+      },
+      "evidence_level": "archived_development_measurement_from_verified_aggregate",
+      "training_budget": {
+        "updates": 1024,
+        "real_byte_targets": 12582912,
+        "four_key_examples": 8192,
+        "eight_key_examples": 8192
+      }
+    },
+    {
+      "run_id": "SEARCH-002/SS_presence_factor_mixed/seed=9511",
+      "config_id": "SS_presence_factor_mixed",
+      "run_id_kind": "analysis_record_id_not_execution_run_id",
+      "completion_workflow_run_id": "46134170029",
+      "actual_execution_run_id": null,
+      "family": "cog",
+      "seed": 9511,
+      "status": "completed",
+      "cohort_id": "search002-random-full-1024steps-context768-development-vocab288",
+      "training_regime": "random_mixed",
+      "prediction_stage": "pre_run",
+      "features": {
+        "parameter_count": 1077224,
+        "slow_layers": 2,
+        "reflection_layers": 0,
+        "presence_bank": 1,
+        "factor_address": 1
+      },
+      "labels": {
+        "language_bpb": 2.0420179573750916,
+        "four_paired": 0.0,
+        "eight_paired": 0.0,
+        "revision": 0.0,
+        "eight_long": 0.22265625,
+        "reset": 0.0
+      },
+      "excluded_reason": "different_training_regime",
+      "source": {
+        "path": "sources/search002/search-comparison.json#/results/14/metrics",
+        "sha256": "0e4a9d699522e66b19d2773c367b0e1bab7896a9dbd802ac0fafefd015b30a1a",
+        "commit": "5b164bc639fba66aeb450f45ab51dbd712ed88e5"
+      },
+      "evidence_level": "archived_development_measurement_from_verified_aggregate",
+      "training_budget": {
+        "updates": 1024,
+        "real_byte_targets": 12582912,
+        "four_key_examples": 8192,
+        "eight_key_examples": 8192
+      }
+    },
+    {
+      "run_id": "SEARCH-002/SS_presence_factor_mixed/seed=9529",
+      "config_id": "SS_presence_factor_mixed",
+      "run_id_kind": "analysis_record_id_not_execution_run_id",
+      "completion_workflow_run_id": "46134170029",
+      "actual_execution_run_id": null,
+      "family": "cog",
+      "seed": 9529,
+      "status": "completed",
+      "cohort_id": "search002-random-full-1024steps-context768-development-vocab288",
+      "training_regime": "random_mixed",
+      "prediction_stage": "pre_run",
+      "features": {
+        "parameter_count": 1077224,
+        "slow_layers": 2,
+        "reflection_layers": 0,
+        "presence_bank": 1,
+        "factor_address": 1
+      },
+      "labels": {
+        "language_bpb": 2.0670797547573554,
+        "four_paired": 0.0,
+        "eight_paired": 0.0,
+        "revision": 0.0,
+        "eight_long": 0.23828125,
+        "reset": 1.0
+      },
+      "excluded_reason": "different_training_regime",
+      "source": {
+        "path": "sources/search002/search-comparison.json#/results/14/metrics",
+        "sha256": "0e4a9d699522e66b19d2773c367b0e1bab7896a9dbd802ac0fafefd015b30a1a",
+        "commit": "5b164bc639fba66aeb450f45ab51dbd712ed88e5"
+      },
+      "evidence_level": "archived_development_measurement_from_verified_aggregate",
+      "training_budget": {
+        "updates": 1024,
+        "real_byte_targets": 12582912,
+        "four_key_examples": 8192,
+        "eight_key_examples": 8192
+      }
+    },
+    {
+      "run_id": "SEARCH-002/SS_native_native_fixed/seed=9501",
+      "config_id": "SS_native_native_fixed",
+      "run_id_kind": "analysis_record_id_not_execution_run_id",
+      "completion_workflow_run_id": "46134170029",
+      "actual_execution_run_id": null,
+      "family": "cog",
+      "seed": 9501,
+      "status": "completed",
+      "cohort_id": "search002-random-full-1024steps-context768-development-vocab288",
+      "training_regime": "fixed_full",
+      "prediction_stage": "pre_run",
+      "features": {
+        "parameter_count": 1077494,
+        "slow_layers": 2,
+        "reflection_layers": 0,
+        "presence_bank": 0,
+        "factor_address": 0
+      },
+      "labels": {
+        "language_bpb": 2.1194774753273475,
+        "four_paired": 0.0,
+        "eight_paired": 0.0,
+        "revision": 0.011904761904761904,
+        "eight_long": 0.22265625,
+        "reset": 1.0
+      },
+      "excluded_reason": "different_training_regime",
+      "source": {
+        "path": "sources/search002/search-comparison.json#/results/15/metrics",
+        "sha256": "0e4a9d699522e66b19d2773c367b0e1bab7896a9dbd802ac0fafefd015b30a1a",
+        "commit": "5b164bc639fba66aeb450f45ab51dbd712ed88e5"
+      },
+      "evidence_level": "archived_development_measurement_from_verified_aggregate",
+      "training_budget": {
+        "updates": 1024,
+        "real_byte_targets": 12582912,
+        "four_key_examples": 8192,
+        "eight_key_examples": 8192
+      }
+    },
+    {
+      "run_id": "SEARCH-002/SS_native_native_fixed/seed=9511",
+      "config_id": "SS_native_native_fixed",
+      "run_id_kind": "analysis_record_id_not_execution_run_id",
+      "completion_workflow_run_id": "46134170029",
+      "actual_execution_run_id": null,
+      "family": "cog",
+      "seed": 9511,
+      "status": "completed",
+      "cohort_id": "search002-random-full-1024steps-context768-development-vocab288",
+      "training_regime": "fixed_full",
+      "prediction_stage": "pre_run",
+      "features": {
+        "parameter_count": 1077494,
+        "slow_layers": 2,
+        "reflection_layers": 0,
+        "presence_bank": 0,
+        "factor_address": 0
+      },
+      "labels": {
+        "language_bpb": 2.0938385567144087,
+        "four_paired": 0.0,
+        "eight_paired": 0.0,
+        "revision": 0.010638297872340425,
+        "eight_long": 0.26171875,
+        "reset": 1.0
+      },
+      "excluded_reason": "different_training_regime",
+      "source": {
+        "path": "sources/search002/search-comparison.json#/results/15/metrics",
+        "sha256": "0e4a9d699522e66b19d2773c367b0e1bab7896a9dbd802ac0fafefd015b30a1a",
+        "commit": "5b164bc639fba66aeb450f45ab51dbd712ed88e5"
+      },
+      "evidence_level": "archived_development_measurement_from_verified_aggregate",
+      "training_budget": {
+        "updates": 1024,
+        "real_byte_targets": 12582912,
+        "four_key_examples": 8192,
+        "eight_key_examples": 8192
+      }
+    },
+    {
+      "run_id": "SEARCH-002/SS_native_native_fixed/seed=9529",
+      "config_id": "SS_native_native_fixed",
+      "run_id_kind": "analysis_record_id_not_execution_run_id",
+      "completion_workflow_run_id": "46134170029",
+      "actual_execution_run_id": null,
+      "family": "cog",
+      "seed": 9529,
+      "status": "completed",
+      "cohort_id": "search002-random-full-1024steps-context768-development-vocab288",
+      "training_regime": "fixed_full",
+      "prediction_stage": "pre_run",
+      "features": {
+        "parameter_count": 1077494,
+        "slow_layers": 2,
+        "reflection_layers": 0,
+        "presence_bank": 0,
+        "factor_address": 0
+      },
+      "labels": {
+        "language_bpb": 2.1157662870120335,
+        "four_paired": 0.0,
+        "eight_paired": 0.0,
+        "revision": 0.033707865168539325,
+        "eight_long": 0.16796875,
+        "reset": 0.99609375
+      },
+      "excluded_reason": "different_training_regime",
+      "source": {
+        "path": "sources/search002/search-comparison.json#/results/15/metrics",
+        "sha256": "0e4a9d699522e66b19d2773c367b0e1bab7896a9dbd802ac0fafefd015b30a1a",
+        "commit": "5b164bc639fba66aeb450f45ab51dbd712ed88e5"
+      },
+      "evidence_level": "archived_development_measurement_from_verified_aggregate",
+      "training_budget": {
+        "updates": 1024,
+        "real_byte_targets": 12582912,
+        "four_key_examples": 8192,
+        "eight_key_examples": 8192
+      }
+    },
+    {
+      "run_id": "SEARCH-002/SS_presence_factor_fixed/seed=9501",
+      "config_id": "SS_presence_factor_fixed",
+      "run_id_kind": "analysis_record_id_not_execution_run_id",
+      "completion_workflow_run_id": "46134170029",
+      "actual_execution_run_id": null,
+      "family": "cog",
+      "seed": 9501,
+      "status": "completed",
+      "cohort_id": "search002-random-full-1024steps-context768-development-vocab288",
+      "training_regime": "fixed_full",
+      "prediction_stage": "pre_run",
+      "features": {
+        "parameter_count": 1077224,
+        "slow_layers": 2,
+        "reflection_layers": 0,
+        "presence_bank": 1,
+        "factor_address": 1
+      },
+      "labels": {
+        "language_bpb": 2.109169986130455,
+        "four_paired": 0.0,
+        "eight_paired": 0.0,
+        "revision": 0.011904761904761904,
+        "eight_long": 0.18359375,
+        "reset": 1.0
+      },
+      "excluded_reason": "different_training_regime",
+      "source": {
+        "path": "sources/search002/search-comparison.json#/results/16/metrics",
+        "sha256": "0e4a9d699522e66b19d2773c367b0e1bab7896a9dbd802ac0fafefd015b30a1a",
+        "commit": "5b164bc639fba66aeb450f45ab51dbd712ed88e5"
+      },
+      "evidence_level": "archived_development_measurement_from_verified_aggregate",
+      "training_budget": {
+        "updates": 1024,
+        "real_byte_targets": 12582912,
+        "four_key_examples": 8192,
+        "eight_key_examples": 8192
+      }
+    },
+    {
+      "run_id": "SEARCH-002/SS_presence_factor_fixed/seed=9511",
+      "config_id": "SS_presence_factor_fixed",
+      "run_id_kind": "analysis_record_id_not_execution_run_id",
+      "completion_workflow_run_id": "46134170029",
+      "actual_execution_run_id": null,
+      "family": "cog",
+      "seed": 9511,
+      "status": "completed",
+      "cohort_id": "search002-random-full-1024steps-context768-development-vocab288",
+      "training_regime": "fixed_full",
+      "prediction_stage": "pre_run",
+      "features": {
+        "parameter_count": 1077224,
+        "slow_layers": 2,
+        "reflection_layers": 0,
+        "presence_bank": 1,
+        "factor_address": 1
+      },
+      "labels": {
+        "language_bpb": 2.097260798176479,
+        "four_paired": 0.011904761904761904,
+        "eight_paired": 0.0,
+        "revision": 0.0425531914893617,
+        "eight_long": 0.25390625,
+        "reset": 1.0
+      },
+      "excluded_reason": "different_training_regime",
+      "source": {
+        "path": "sources/search002/search-comparison.json#/results/16/metrics",
+        "sha256": "0e4a9d699522e66b19d2773c367b0e1bab7896a9dbd802ac0fafefd015b30a1a",
+        "commit": "5b164bc639fba66aeb450f45ab51dbd712ed88e5"
+      },
+      "evidence_level": "archived_development_measurement_from_verified_aggregate",
+      "training_budget": {
+        "updates": 1024,
+        "real_byte_targets": 12582912,
+        "four_key_examples": 8192,
+        "eight_key_examples": 8192
+      }
+    },
+    {
+      "run_id": "SEARCH-002/SS_presence_factor_fixed/seed=9529",
+      "config_id": "SS_presence_factor_fixed",
+      "run_id_kind": "analysis_record_id_not_execution_run_id",
+      "completion_workflow_run_id": "46134170029",
+      "actual_execution_run_id": null,
+      "family": "cog",
+      "seed": 9529,
+      "status": "completed",
+      "cohort_id": "search002-random-full-1024steps-context768-development-vocab288",
+      "training_regime": "fixed_full",
+      "prediction_stage": "pre_run",
+      "features": {
+        "parameter_count": 1077224,
+        "slow_layers": 2,
+        "reflection_layers": 0,
+        "presence_bank": 1,
+        "factor_address": 1
+      },
+      "labels": {
+        "language_bpb": 2.124741666309954,
+        "four_paired": 0.0,
+        "eight_paired": 0.0,
+        "revision": 0.011235955056179775,
+        "eight_long": 0.20703125,
+        "reset": 0.9921875
+      },
+      "excluded_reason": "different_training_regime",
+      "source": {
+        "path": "sources/search002/search-comparison.json#/results/16/metrics",
+        "sha256": "0e4a9d699522e66b19d2773c367b0e1bab7896a9dbd802ac0fafefd015b30a1a",
+        "commit": "5b164bc639fba66aeb450f45ab51dbd712ed88e5"
+      },
+      "evidence_level": "archived_development_measurement_from_verified_aggregate",
+      "training_budget": {
+        "updates": 1024,
+        "real_byte_targets": 12582912,
+        "four_key_examples": 8192,
+        "eight_key_examples": 8192
+      }
+    }
+  ],
+  "analysis_protocol_sha256": "c82ef99f54386dfbbc587a6bae494dd29186bb5db78d5db10ce1f0601202020e"
+}

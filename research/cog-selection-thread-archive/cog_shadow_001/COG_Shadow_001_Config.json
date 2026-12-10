@@ -1,0 +1,91 @@
+{
+  "schema": "cog-shadow-decision-v1",
+  "decision_id": "COG-SHADOW-001",
+  "adopted_date": "2026-12-10",
+  "timezone": "Africa/Lagos",
+  "status": "adopted_policy_pending_campaign_binding",
+  "execution_mode": "shadow",
+  "configuration_kind": "nonexecuting_template",
+  "ready_for_campaign_execution": false,
+  "training_launch_authorized_by_this_file": false,
+  "active_campaign_modified": false,
+  "selector_authority": {
+    "ridge_effect": "priority_only",
+    "early_stop_enabled": false,
+    "cancel_candidate_enabled": false,
+    "reduce_training_allocation_enabled": false,
+    "automatic_live_pruning_enable": false,
+    "all_declared_arms_and_seeds_keep_full_endpoint_budget": true
+  },
+  "primary_shadow_policy": {
+    "name": "static_ridge_top2",
+    "alpha": 10.0,
+    "shortlist_size": 2,
+    "decision_time": "before_any_prospective_candidate_training",
+    "inputs": "frozen_static_features_and_previously_admitted_training_labels_only",
+    "candidate_endpoint_labels_allowed": false,
+    "fitting_data_manifest_sha256": null,
+    "coefficients_sha256": null,
+    "feature_schema_sha256": null,
+    "scaler_sha256": null,
+    "scope_assessment_sha256": null,
+    "committed_picks_sha256": null
+  },
+  "random_control": {
+    "distribution": "uniform_without_replacement",
+    "candidate_pool": "same_eligible_pool_as_ridge",
+    "shortlist_size": 2,
+    "decision_time": "before_any_prospective_candidate_training",
+    "seed": null,
+    "seed_and_picks_commitment_sha256": null,
+    "exact_enumeration_after_lock_allowed": true
+  },
+  "secondary_prefix_policies": {
+    "enabled_by_default": false,
+    "must_have_separate_names_decision_times_and_information_masks": true
+  },
+  "endpoint_adjudication": {
+    "primary_question": "would_the_locked_shortlist_exclude_any_configuration_meeting_both_language_and_memory_bars",
+    "require_all_declared_full_endpoints": true,
+    "joint_gate_operator": "AND",
+    "gate_specification_sha256": null,
+    "language_thresholds": null,
+    "memory_thresholds": null,
+    "seed_aggregation_rule": null,
+    "no_qualified_candidates_status": "uninformative_for_competent_model_elimination",
+    "no_qualified_candidates_miss_rate": null,
+    "missing_or_failed_endpoint_status": "incomplete",
+    "incomplete_campaign_miss_rate": null
+  },
+  "evaluation_boundaries": {
+    "selector_role": "development_only",
+    "adjudicator_role": "qualification_development_only",
+    "protected_test_allowed": false,
+    "reserved_worlds_allowed": false,
+    "threshold_tuning_after_endpoint_reveal_allowed": false
+  },
+  "budget_policy": {
+    "full_endpoint_training_budget_fraction": 1.0,
+    "complete_overhead_budget_required": true,
+    "budget_credit_fraction_from_simulated_savings": 0.0,
+    "historical_nominal_training_reduction_fraction": 0.45,
+    "historical_estimate_status": "separate_short_pilot_counterfactual_not_realized_savings",
+    "realized_training_savings_fraction": null,
+    "savings_evidence_status": "not_measured",
+    "shadow_completion_automatically_enables_budget_credit": false,
+    "shadow_completion_automatically_enables_pruning": false
+  },
+  "campaign_bindings": {
+    "campaign_id": null,
+    "candidate_manifest_sha256": null,
+    "source_manifest_sha256": null,
+    "recipe_manifest_sha256": null,
+    "data_role_manifest_sha256": null,
+    "full_budget_manifest_sha256": null,
+    "adequate_training_rationale_sha256": null,
+    "decision_commitment_procedure_sha256": null,
+    "endpoint_reveal_procedure_sha256": null,
+    "cost_ledger_sha256": null,
+    "failure_recovery_policy_sha256": null
+  }
+}

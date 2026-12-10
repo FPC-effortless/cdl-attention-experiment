@@ -1,0 +1,101 @@
+{
+  "output_dir": "/workspace/scratch/5d6b96f55e43/publication_work/reproduction_outputs/shadow003_selector",
+  "summary": {
+    "neural_training_runs": 0,
+    "protected_data_accessed": false,
+    "real_campaign_bound": false,
+    "actual_candidate_outcomes_used": false,
+    "historical_configurations": 12,
+    "historical_language_seed_rows": 36,
+    "budget_credit_fraction": 0.0,
+    "realized_savings_fraction": null,
+    "cases": {
+      "hypothetical_compatible_repeat": {
+        "status": "ranked_structural_support_only",
+        "ranking": [
+          "HYPOTHETICAL_REPEAT__NN_native_native",
+          "HYPOTHETICAL_REPEAT__NN_native_factor",
+          "HYPOTHETICAL_REPEAT__SS_native_native",
+          "HYPOTHETICAL_REPEAT__NN_presence_native",
+          "HYPOTHETICAL_REPEAT__SS_native_factor",
+          "HYPOTHETICAL_REPEAT__NN_presence_factor",
+          "HYPOTHETICAL_REPEAT__SS_presence_native",
+          "HYPOTHETICAL_REPEAT__SS_presence_factor",
+          "HYPOTHETICAL_REPEAT__BB_native_native",
+          "HYPOTHETICAL_REPEAT__BB_native_factor",
+          "HYPOTHETICAL_REPEAT__BB_presence_native",
+          "HYPOTHETICAL_REPEAT__BB_presence_factor"
+        ],
+        "tie_groups": [],
+        "unsupported_count": 0
+      },
+      "structure003_declared_architectures": {
+        "status": "abstain_out_of_domain",
+        "ranking": null,
+        "tie_groups": [],
+        "unsupported_count": 4
+      },
+      "synthetic_100m_to_2b_domain_probes": {
+        "status": "abstain_out_of_domain",
+        "ranking": null,
+        "tie_groups": [],
+        "unsupported_count": 5
+      },
+      "synthetic_duplicate_feature_tie": {
+        "status": "ranked_structural_support_only",
+        "ranking": [
+          "HYPOTHETICAL_REPEAT__SS_presence_native",
+          "SYNTHETIC_DUPLICATE_A",
+          "SYNTHETIC_DUPLICATE_B"
+        ],
+        "tie_groups": [
+          [
+            "SYNTHETIC_DUPLICATE_A",
+            "SYNTHETIC_DUPLICATE_B"
+          ]
+        ],
+        "unsupported_count": 0
+      }
+    }
+  },
+  "resources": {
+    "scope": "This process's offline historical ridge fitting, authentication and domain checks only",
+    "phases": [
+      {
+        "phase": "authenticated_full12_ridge_fit",
+        "wall_seconds": 0.0007946959995024372,
+        "cpu_process_seconds": 0.0007897539999999967
+      },
+      {
+        "phase": "hypothetical_compatible_repeat",
+        "wall_seconds": 0.001574952999362722,
+        "cpu_process_seconds": 0.0015760569999999988
+      },
+      {
+        "phase": "structure003_declared_architectures",
+        "wall_seconds": 0.0012326959986239672,
+        "cpu_process_seconds": 0.001233047000000001
+      },
+      {
+        "phase": "synthetic_100m_to_2b_domain_probes",
+        "wall_seconds": 0.0010773310023068916,
+        "cpu_process_seconds": 0.0010776720000000017
+      },
+      {
+        "phase": "synthetic_duplicate_feature_tie",
+        "wall_seconds": 0.0011555410019354895,
+        "cpu_process_seconds": 0.0011558639999999995
+      }
+    ],
+    "phase_sum_wall_seconds": 0.0058352170017315075,
+    "phase_sum_cpu_process_seconds": 0.005832393999999998,
+    "process_peak_rss_kib_linux": 16296,
+    "peak_rss_is_whole_process_not_incremental": true,
+    "phase_times_exclude_output_serialization_and_interpreter_startup": true,
+    "neural_training_runs": 0,
+    "gpu_training_seconds": 0,
+    "energy_joules": null,
+    "currency_cost": null,
+    "realized_savings_fraction": null
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "adequate_training_rationale": "Synthetic contract fixture. The small counters below are not an adequate real training prescription.",
+  "automatic_live_pruning_enable": false,
+  "budget_credit_fraction": 0.0,
+  "campaign_id": "SYNTHETIC-CONTRACT-FIXTURE-NOT-A-MODEL-RUN--missed_joint_candidate",
+  "cancel_candidate_enabled": false,
+  "candidates": [
+    {
+      "config_id": "fast_language",
+      "recipe_sha256": "00b29cc3d587287190b1dab938d9705d711470a935df07d5f083ae82418cec95",
+      "required_exposure": {
+        "memory_examples": 100,
+        "training_targets": 1000
+      },
+      "seeds": [
+        11,
+        23,
+        41
+      ],
+      "source_sha256": "52d41ab7a4c28566c3c2544ee18d7748d7b4c4b1c502b85468f1c09cfea4e3c4"
+    },
+    {
+      "config_id": "weak_memory",
+      "recipe_sha256": "91309c4aaa5e7a8b1629b22e6d73c1155bcd57ba1c2847be88667c3f9b16491d",
+      "required_exposure": {
+        "memory_examples": 100,
+        "training_targets": 1000
+      },
+      "seeds": [
+        11,
+        23,
+        41
+      ],
+      "source_sha256": "99fb7bc50cef51043843187d36565ee1fef8e44ee09b5deca7da03fe51fb6145"
+    },
+    {
+      "config_id": "joint_candidate",
+      "recipe_sha256": "9db0f7bd65e48b74e0e890749a6c6013ad3d8e7390c7cad6f326c446cfdc4cc9",
+      "required_exposure": {
+        "memory_examples": 100,
+        "training_targets": 1000
+      },
+      "seeds": [
+        11,
+        23,
+        41
+      ],
+      "source_sha256": "2f151354d613ab3b0fcc8d996cd73fa40e278bd5824de1f50122f8cc670a04fd"
+    }
+  ],
+  "early_stop_enabled": false,
+  "execution_mode": "shadow",
+  "gates": [
+    {
+      "direction": "minimize",
+      "kind": "language",
+      "metric": "language_bpb",
+      "threshold": 3.0,
+      "unit": "bits_per_byte"
+    },
+    {
+      "direction": "maximize",
+      "kind": "memory",
+      "metric": "four_paired",
+      "threshold": 0.9,
+      "unit": "fraction"
+    },
+    {
+      "direction": "maximize",
+      "kind": "memory",
+      "metric": "eight_paired",
+      "threshold": 0.9,
+      "unit": "fraction"
+    },
+    {
+      "direction": "maximize",
+      "kind": "memory",
+      "metric": "revision",
+      "threshold": 0.9,
+      "unit": "fraction"
+    }
+  ],
+  "protected_test_accessed": false,
+  "provenance": {
+    "coefficient_sha256": "b92cbd750d0de88b42ac2307e8f0df5a6593b0cf84562d73a84b39c4e0b2d33f",
+    "data_manifest_sha256": "85e64ead2d2ba77fb8a313980d909d488429c60e4da4de92298c1a0dd0466eee",
+    "gate_manifest_sha256": "476a06605d966d44f504a7e609beed91713c2130355e930566b50bfba45841ce",
+    "scaler_sha256": "bdccc26fccf43fc91a179aa8c34c29ac2634e373c15715e0b9f0e498c931bcf5",
+    "selector_manifest_sha256": "df3aad0ce4675d68e531b0c5a11867993d40316dc3e2f8b4fcd35cc229b8a499",
+    "source_manifest_sha256": "d937ae2ae45cc915c1bf0b03d141a3f9992a2670bca5a66326ed467df9f1aa4d"
+  },
+  "random_seed": 20261210,
+  "reduce_training_allocation_enabled": false,
+  "ridge_effect": "priority_only",
+  "schema": "cog-shadow-plan-v1",
+  "shortlist_size": 2,
+  "split_role": "qualification_development",
+  "training_started": false
+}

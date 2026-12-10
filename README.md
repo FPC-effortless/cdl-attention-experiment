@@ -85,3 +85,7 @@ The hypothesis earns a Stage-B distillation experiment only if CDL:
 2. is competitive with or better than native attention retrieval;
 3. selects memories that reduce answer NLL;
 4. does not collapse when candidate count increases.
+
+## COG experiment-selection research
+
+The [five-round research archive](research/cog-selection-thread-archive/README.md) contains the reusable selector implementations, tests, permitted historical evidence, original public deliveries, reproduction instructions and prospective qualification protocol. The index labels private contextual originals and their controlled evidence location. See [continuing publication requirements](research/cog-selection-thread-archive/FUTURE_PUBLICATION.md) when adding research milestones.

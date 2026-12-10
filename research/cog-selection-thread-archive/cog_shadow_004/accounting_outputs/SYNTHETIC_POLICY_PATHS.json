@@ -1,0 +1,104 @@
+[
+  {
+    "policy_id": "synthetic_before_run",
+    "stages": [
+      {
+        "active_ids": [
+          "a",
+          "b"
+        ],
+        "rung": 60
+      }
+    ],
+    "status": "selected"
+  },
+  {
+    "policy_id": "synthetic_after_prefix",
+    "stages": [
+      {
+        "active_ids": [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e"
+        ],
+        "rung": 15
+      },
+      {
+        "active_ids": [
+          "a",
+          "b"
+        ],
+        "rung": 60
+      }
+    ],
+    "status": "selected"
+  },
+  {
+    "policy_id": "synthetic_halving",
+    "stages": [
+      {
+        "active_ids": [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e"
+        ],
+        "rung": 15
+      },
+      {
+        "active_ids": [
+          "a",
+          "b",
+          "c"
+        ],
+        "rung": 30
+      },
+      {
+        "active_ids": [
+          "a",
+          "b"
+        ],
+        "rung": 60
+      }
+    ],
+    "status": "selected"
+  },
+  {
+    "final_horizon_reached": false,
+    "policy_id": "synthetic_failed_curve_after_paid_prefixes",
+    "reason": "Synthetic numeric-fit failure after paid prefixes",
+    "stages": [
+      {
+        "active_ids": [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e"
+        ],
+        "rung": 15
+      },
+      {
+        "active_ids": [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e"
+        ],
+        "rung": 30
+      }
+    ],
+    "status": "abstained"
+  },
+  {
+    "final_horizon_reached": false,
+    "policy_id": "synthetic_ineligible_before_run",
+    "reason": "Synthetic unavailable comparison",
+    "stages": null,
+    "status": "ineligible"
+  }
+]

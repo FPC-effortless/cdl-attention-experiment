@@ -1,0 +1,927 @@
+{
+  "candidate_promotion_authorized": false,
+  "implementation_status": "reconstructed_and_frozen_after_source_recovery",
+  "production_verification": {
+    "canonical_input_verified": true,
+    "analysis_protocol_sha256": "c82ef99f54386dfbbc587a6bae494dd29186bb5db78d5db10ce1f0601202020e",
+    "aggregate_sha256": "0e4a9d699522e66b19d2773c367b0e1bab7896a9dbd802ac0fafefd015b30a1a",
+    "snapshot": {
+      "checked_source_files": {
+        "PROTOCOL.md": "c490e9a8fdfbf44c7df6476b69c45613c0dde1f59dc916e3def3daa06b55215c",
+        "SOURCE_LOCK.json": "52a8b1058e9e64779b12172691ae2f53caa9a2c354aac62d2685bb235d64d293",
+        "knowledge.py": "10fcdb696769097d604b8a7b057d4b6ed5ab9ee1705ac1199691964b7ec2ca5a",
+        "variants.py": "b86a2cf2c62dfb9c00e2a96e49d955952085afdc761d54a6c757cb288c9aa54f",
+        "model.py": "eaf5ae7973957bc68330fe754a8aa6cdb1199189413fee6995aa749f809e75c8",
+        "train.py": "54b08bc74e33929a0f29715a887eb322be6c29592bf762f5375a10dd79486f4e",
+        "integrated.py": "6350cad96d017c702f197e9acd60e86b83a34d0297ca96b2d0e94da9443f0073",
+        "aggregate.py": "61f0210ebb370e5854f535a77a75774e2c6732f35b955cc66e32c452e485f3c4"
+      },
+      "aggregate_sha256": "0e4a9d699522e66b19d2773c367b0e1bab7896a9dbd802ac0fafefd015b30a1a",
+      "raw_member_sha256": {
+        "SS_native_native_9501_config.json": "cca60f31454407dd5f0e4f63d37c152cf5333329c79ccefd355c8f0fe8c4009b",
+        "SS_native_native_9501_receipt.json": "a71882d070158074f2d0d26e6e63cf6a06224bbb9bc9c1f7317cca82f99f603f",
+        "SS_native_native_9501_result.json": "03018baf69205ea7057a89cf30c7513cb6921b30275e2bfab1ef738bfc613c74",
+        "SS_native_native_9501_metrics.json": "9ecd97dda88b647cf2cf0e69ce8b0bbef35ea9eb97a97c7120da54587b0c0199",
+        "SS_native_native_9511_config.json": "a6e4c5b310cdc1c5f36f00dbbb0b307f47f2573078632f7099c02168b09db6ad",
+        "SS_native_native_9511_receipt.json": "5657ee24a99d3bc5f6ad759f88599608e2591961f9c1a7edd61a742db4d6a0c6",
+        "SS_native_native_9511_result.json": "c18ff9142777b62f07fe8dc75514a0ce4efb2f63aec6de2185a233751ceb0a98",
+        "SS_native_native_9511_metrics.json": "5abc04d82c14c92d3ce72e94ced3ea1e6ccafcdf22fc04909196474a1bc5207e",
+        "SS_native_native_9529_config.json": "242189558bfe3f64bb64be649ab8c4dc686ead1eef372dee956e63bf1ab68554",
+        "SS_native_native_9529_receipt.json": "19dfb6a785ac11f0154f06679dd524f540ffa37fe87d25ec37ef62dd8483e8ee",
+        "SS_native_native_9529_result.json": "292969822883a2e57fbcd4d03bb336ffea137a07cdc9cb757f047acce0fc6c1e",
+        "SS_native_native_9529_metrics.json": "b1f631403b6410fcb1d3d45ed821b508c113ddca482a5255bb87eb198a51592f"
+      },
+      "recovery_index_sha256": "ef71d899d1f6a1f87d699703823d587284ba60cee2abacb6be6a39012777da13",
+      "raw_spot_checks": [
+        {
+          "config_id": "SS_native_native",
+          "seed": 9501,
+          "artifact_id": 15260701133,
+          "archive_sha256": "42a0ddd0bbbe0235f7c647229b66b36ea4f82f06dd891a52009b2b789a646f46",
+          "metrics_sha256": "9ecd97dda88b647cf2cf0e69ce8b0bbef35ea9eb97a97c7120da54587b0c0199",
+          "recorded_checkpoint_sha256": "de607803c7c20ad4870c1dda38440b3d0ccf35ebf298cad724491dd5b25bb3f0",
+          "recorded_model_sha256": "1160ac2ef7d94153f6f5e7e3ac97801b2c98731d2193f76bf23c517bd401ce3d",
+          "metric_and_receipt_crosscheck": "pass",
+          "weights_loaded": false,
+          "weights_rehashed_by_this_command": false
+        },
+        {
+          "config_id": "SS_native_native",
+          "seed": 9511,
+          "artifact_id": 15259743105,
+          "archive_sha256": "7e5e0d5e3a2a64a3ef7a0801363c3da0a849efb6c291893df32f89633ca9deb8",
+          "metrics_sha256": "5abc04d82c14c92d3ce72e94ced3ea1e6ccafcdf22fc04909196474a1bc5207e",
+          "recorded_checkpoint_sha256": "abf13f2006b771c845c930132a920f6c2fe2e77e07b4292ba6368092a97316f6",
+          "recorded_model_sha256": "156d8237160677ae5315f58ca9379d504f98ec44847791d1b43d8f5da321e819",
+          "metric_and_receipt_crosscheck": "pass",
+          "weights_loaded": false,
+          "weights_rehashed_by_this_command": false
+        },
+        {
+          "config_id": "SS_native_native",
+          "seed": 9529,
+          "artifact_id": 15260175121,
+          "archive_sha256": "7942c9021e3b9da30b4d7e9ceb8a5335d3afc98e7a16caf4c57ac1a479f4c452",
+          "metrics_sha256": "b1f631403b6410fcb1d3d45ed821b508c113ddca482a5255bb87eb198a51592f",
+          "recorded_checkpoint_sha256": "2c43cf02ef826b4df7d3c751b1c9f63ac19d7b034eeafbc4b1c46747d7391c79",
+          "recorded_model_sha256": "ae9196b784c4b9af37a2f853b1b228d04f9232c85bb8c6026da7a8c104579098",
+          "metric_and_receipt_crosscheck": "pass",
+          "weights_loaded": false,
+          "weights_rehashed_by_this_command": false
+        }
+      ],
+      "all_51_checkpoint_replay_performed": false,
+      "scope": "Byte-pinned aggregate and scientific sources; 12 authenticated JSON members from three raw fits. Recovery separately hashed those three weight artifacts without loading them. No checkpoint replay."
+    }
+  },
+  "input_manifest_sha256": "38772acb94cc853eb592e1ecd40d4bd0ecc8d8aef8691af93861a784028d747a",
+  "selector_results_sha256": "fbbe4724df8e2a4eb24e2b5cdfde5fadadbe75f9e51de47fedf14c0865cb7582",
+  "adjudicator_sha256": "2dc89c03ca61696ef8d272bd7caeed8f8f7da7e88f91b2e518ed3a718e315093",
+  "joint_gate": {
+    "candidate_promotion_authorized": false,
+    "thresholds": {
+      "each_paired_metric_each_seed": 0.9,
+      "max_language_bpb_regression_each_seed": 0.05
+    },
+    "language_reference_operationalization": "NN_native_native, matched by seed",
+    "comparison": "paired >= 0.9 and language_bpb <= native_bpb + 0.05; inclusive without epsilon",
+    "primary_configurations": 12,
+    "primary_passing": 0,
+    "all_random_full_configurations": 13,
+    "all_random_full_passing": 0,
+    "outcomes": [
+      {
+        "config_id": "BB_native_factor",
+        "family": "cog",
+        "seed_checks": [
+          {
+            "seed": 9501,
+            "paired_metrics": {
+              "four_paired": 0.0,
+              "eight_paired": 0.0,
+              "revision": 0.0
+            },
+            "language_delta_from_native_bpb": 0.021921608348368427,
+            "language_limit_from_native_bpb": 2.109268569287036,
+            "conditions": {
+              "four_paired": false,
+              "eight_paired": false,
+              "revision": false,
+              "language_regression_at_most_0.05_bpb": true
+            },
+            "all_conditions_pass": false
+          },
+          {
+            "seed": 9511,
+            "paired_metrics": {
+              "four_paired": 0.0,
+              "eight_paired": 0.0,
+              "revision": 0.0
+            },
+            "language_delta_from_native_bpb": 0.0010357997613335002,
+            "language_limit_from_native_bpb": 2.095141790271876,
+            "conditions": {
+              "four_paired": false,
+              "eight_paired": false,
+              "revision": false,
+              "language_regression_at_most_0.05_bpb": true
+            },
+            "all_conditions_pass": false
+          },
+          {
+            "seed": 9529,
+            "paired_metrics": {
+              "four_paired": 0.0,
+              "eight_paired": 0.0,
+              "revision": 0.0
+            },
+            "language_delta_from_native_bpb": 0.007565152613090209,
+            "language_limit_from_native_bpb": 2.1116094309840596,
+            "conditions": {
+              "four_paired": false,
+              "eight_paired": false,
+              "revision": false,
+              "language_regression_at_most_0.05_bpb": true
+            },
+            "all_conditions_pass": false
+          }
+        ],
+        "passes_original_screening_conditions": false
+      },
+      {
+        "config_id": "BB_native_native",
+        "family": "cog",
+        "seed_checks": [
+          {
+            "seed": 9501,
+            "paired_metrics": {
+              "four_paired": 0.0,
+              "eight_paired": 0.0,
+              "revision": 0.0
+            },
+            "language_delta_from_native_bpb": 0.004212589675117506,
+            "language_limit_from_native_bpb": 2.109268569287036,
+            "conditions": {
+              "four_paired": false,
+              "eight_paired": false,
+              "revision": false,
+              "language_regression_at_most_0.05_bpb": true
+            },
+            "all_conditions_pass": false
+          },
+          {
+            "seed": 9511,
+            "paired_metrics": {
+              "four_paired": 0.0,
+              "eight_paired": 0.0,
+              "revision": 0.0
+            },
+            "language_delta_from_native_bpb": -0.0029849623840538797,
+            "language_limit_from_native_bpb": 2.095141790271876,
+            "conditions": {
+              "four_paired": false,
+              "eight_paired": false,
+              "revision": false,
+              "language_regression_at_most_0.05_bpb": true
+            },
+            "all_conditions_pass": false
+          },
+          {
+            "seed": 9529,
+            "paired_metrics": {
+              "four_paired": 0.0,
+              "eight_paired": 0.0,
+              "revision": 0.0
+            },
+            "language_delta_from_native_bpb": 0.07897397776899506,
+            "language_limit_from_native_bpb": 2.1116094309840596,
+            "conditions": {
+              "four_paired": false,
+              "eight_paired": false,
+              "revision": false,
+              "language_regression_at_most_0.05_bpb": false
+            },
+            "all_conditions_pass": false
+          }
+        ],
+        "passes_original_screening_conditions": false
+      },
+      {
+        "config_id": "BB_presence_factor",
+        "family": "cog",
+        "seed_checks": [
+          {
+            "seed": 9501,
+            "paired_metrics": {
+              "four_paired": 0.0,
+              "eight_paired": 0.0,
+              "revision": 0.0
+            },
+            "language_delta_from_native_bpb": 0.09876382056885102,
+            "language_limit_from_native_bpb": 2.109268569287036,
+            "conditions": {
+              "four_paired": false,
+              "eight_paired": false,
+              "revision": false,
+              "language_regression_at_most_0.05_bpb": false
+            },
+            "all_conditions_pass": false
+          },
+          {
+            "seed": 9511,
+            "paired_metrics": {
+              "four_paired": 0.0,
+              "eight_paired": 0.0,
+              "revision": 0.0
+            },
+            "language_delta_from_native_bpb": -0.0035668044319665526,
+            "language_limit_from_native_bpb": 2.095141790271876,
+            "conditions": {
+              "four_paired": false,
+              "eight_paired": false,
+              "revision": false,
+              "language_regression_at_most_0.05_bpb": true
+            },
+            "all_conditions_pass": false
+          },
+          {
+            "seed": 9529,
+            "paired_metrics": {
+              "four_paired": 0.0,
+              "eight_paired": 0.0,
+              "revision": 0.0
+            },
+            "language_delta_from_native_bpb": 0.031184037678829934,
+            "language_limit_from_native_bpb": 2.1116094309840596,
+            "conditions": {
+              "four_paired": false,
+              "eight_paired": false,
+              "revision": false,
+              "language_regression_at_most_0.05_bpb": true
+            },
+            "all_conditions_pass": false
+          }
+        ],
+        "passes_original_screening_conditions": false
+      },
+      {
+        "config_id": "BB_presence_native",
+        "family": "cog",
+        "seed_checks": [
+          {
+            "seed": 9501,
+            "paired_metrics": {
+              "four_paired": 0.0,
+              "eight_paired": 0.0,
+              "revision": 0.0
+            },
+            "language_delta_from_native_bpb": 0.1003984722790845,
+            "language_limit_from_native_bpb": 2.109268569287036,
+            "conditions": {
+              "four_paired": false,
+              "eight_paired": false,
+              "revision": false,
+              "language_regression_at_most_0.05_bpb": false
+            },
+            "all_conditions_pass": false
+          },
+          {
+            "seed": 9511,
+            "paired_metrics": {
+              "four_paired": 0.0,
+              "eight_paired": 0.0,
+              "revision": 0.0
+            },
+            "language_delta_from_native_bpb": -0.0038402504383512337,
+            "language_limit_from_native_bpb": 2.095141790271876,
+            "conditions": {
+              "four_paired": false,
+              "eight_paired": false,
+              "revision": false,
+              "language_regression_at_most_0.05_bpb": true
+            },
+            "all_conditions_pass": false
+          },
+          {
+            "seed": 9529,
+            "paired_metrics": {
+              "four_paired": 0.0,
+              "eight_paired": 0.0,
+              "revision": 0.0
+            },
+            "language_delta_from_native_bpb": 0.016169425159130668,
+            "language_limit_from_native_bpb": 2.1116094309840596,
+            "conditions": {
+              "four_paired": false,
+              "eight_paired": false,
+              "revision": false,
+              "language_regression_at_most_0.05_bpb": true
+            },
+            "all_conditions_pass": false
+          }
+        ],
+        "passes_original_screening_conditions": false
+      },
+      {
+        "config_id": "GQA",
+        "family": "gqa",
+        "seed_checks": [
+          {
+            "seed": 9501,
+            "paired_metrics": {
+              "four_paired": 0.0,
+              "eight_paired": 0.0,
+              "revision": 0.0
+            },
+            "language_delta_from_native_bpb": 0.1422395686118838,
+            "language_limit_from_native_bpb": 2.109268569287036,
+            "conditions": {
+              "four_paired": false,
+              "eight_paired": false,
+              "revision": false,
+              "language_regression_at_most_0.05_bpb": false
+            },
+            "all_conditions_pass": false
+          },
+          {
+            "seed": 9511,
+            "paired_metrics": {
+              "four_paired": 0.0,
+              "eight_paired": 0.0,
+              "revision": 0.0
+            },
+            "language_delta_from_native_bpb": 0.34147533118312445,
+            "language_limit_from_native_bpb": 2.095141790271876,
+            "conditions": {
+              "four_paired": false,
+              "eight_paired": false,
+              "revision": false,
+              "language_regression_at_most_0.05_bpb": false
+            },
+            "all_conditions_pass": false
+          },
+          {
+            "seed": 9529,
+            "paired_metrics": {
+              "four_paired": 0.0,
+              "eight_paired": 0.0,
+              "revision": 0.0
+            },
+            "language_delta_from_native_bpb": 0.5170439574636356,
+            "language_limit_from_native_bpb": 2.1116094309840596,
+            "conditions": {
+              "four_paired": false,
+              "eight_paired": false,
+              "revision": false,
+              "language_regression_at_most_0.05_bpb": false
+            },
+            "all_conditions_pass": false
+          }
+        ],
+        "passes_original_screening_conditions": false
+      },
+      {
+        "config_id": "NN_native_factor",
+        "family": "cog",
+        "seed_checks": [
+          {
+            "seed": 9501,
+            "paired_metrics": {
+              "four_paired": 0.0,
+              "eight_paired": 0.0,
+              "revision": 0.0
+            },
+            "language_delta_from_native_bpb": -0.00052839493269774,
+            "language_limit_from_native_bpb": 2.109268569287036,
+            "conditions": {
+              "four_paired": false,
+              "eight_paired": false,
+              "revision": false,
+              "language_regression_at_most_0.05_bpb": true
+            },
+            "all_conditions_pass": false
+          },
+          {
+            "seed": 9511,
+            "paired_metrics": {
+              "four_paired": 0.0,
+              "eight_paired": 0.0,
+              "revision": 0.0
+            },
+            "language_delta_from_native_bpb": 0.007530260315810722,
+            "language_limit_from_native_bpb": 2.095141790271876,
+            "conditions": {
+              "four_paired": false,
+              "eight_paired": false,
+              "revision": false,
+              "language_regression_at_most_0.05_bpb": true
+            },
+            "all_conditions_pass": false
+          },
+          {
+            "seed": 9529,
+            "paired_metrics": {
+              "four_paired": 0.0,
+              "eight_paired": 0.0,
+              "revision": 0.0
+            },
+            "language_delta_from_native_bpb": 0.013002376699526419,
+            "language_limit_from_native_bpb": 2.1116094309840596,
+            "conditions": {
+              "four_paired": false,
+              "eight_paired": false,
+              "revision": false,
+              "language_regression_at_most_0.05_bpb": true
+            },
+            "all_conditions_pass": false
+          }
+        ],
+        "passes_original_screening_conditions": false
+      },
+      {
+        "config_id": "NN_native_native",
+        "family": "cog",
+        "seed_checks": [
+          {
+            "seed": 9501,
+            "paired_metrics": {
+              "four_paired": 0.0,
+              "eight_paired": 0.0,
+              "revision": 0.0
+            },
+            "language_delta_from_native_bpb": 0.0,
+            "language_limit_from_native_bpb": 2.109268569287036,
+            "conditions": {
+              "four_paired": false,
+              "eight_paired": false,
+              "revision": false,
+              "language_regression_at_most_0.05_bpb": true
+            },
+            "all_conditions_pass": false
+          },
+          {
+            "seed": 9511,
+            "paired_metrics": {
+              "four_paired": 0.0,
+              "eight_paired": 0.0,
+              "revision": 0.0
+            },
+            "language_delta_from_native_bpb": 0.0,
+            "language_limit_from_native_bpb": 2.095141790271876,
+            "conditions": {
+              "four_paired": false,
+              "eight_paired": false,
+              "revision": false,
+              "language_regression_at_most_0.05_bpb": true
+            },
+            "all_conditions_pass": false
+          },
+          {
+            "seed": 9529,
+            "paired_metrics": {
+              "four_paired": 0.0,
+              "eight_paired": 0.0,
+              "revision": 0.0
+            },
+            "language_delta_from_native_bpb": 0.0,
+            "language_limit_from_native_bpb": 2.1116094309840596,
+            "conditions": {
+              "four_paired": false,
+              "eight_paired": false,
+              "revision": false,
+              "language_regression_at_most_0.05_bpb": true
+            },
+            "all_conditions_pass": false
+          }
+        ],
+        "passes_original_screening_conditions": false
+      },
+      {
+        "config_id": "NN_presence_factor",
+        "family": "cog",
+        "seed_checks": [
+          {
+            "seed": 9501,
+            "paired_metrics": {
+              "four_paired": 0.0,
+              "eight_paired": 0.0,
+              "revision": 0.0
+            },
+            "language_delta_from_native_bpb": 0.008424722150226938,
+            "language_limit_from_native_bpb": 2.109268569287036,
+            "conditions": {
+              "four_paired": false,
+              "eight_paired": false,
+              "revision": false,
+              "language_regression_at_most_0.05_bpb": true
+            },
+            "all_conditions_pass": false
+          },
+          {
+            "seed": 9511,
+            "paired_metrics": {
+              "four_paired": 0.0,
+              "eight_paired": 0.0,
+              "revision": 0.0
+            },
+            "language_delta_from_native_bpb": 0.00824388129925513,
+            "language_limit_from_native_bpb": 2.095141790271876,
+            "conditions": {
+              "four_paired": false,
+              "eight_paired": false,
+              "revision": false,
+              "language_regression_at_most_0.05_bpb": true
+            },
+            "all_conditions_pass": false
+          },
+          {
+            "seed": 9529,
+            "paired_metrics": {
+              "four_paired": 0.0,
+              "eight_paired": 0.0,
+              "revision": 0.0
+            },
+            "language_delta_from_native_bpb": 0.012997223301327132,
+            "language_limit_from_native_bpb": 2.1116094309840596,
+            "conditions": {
+              "four_paired": false,
+              "eight_paired": false,
+              "revision": false,
+              "language_regression_at_most_0.05_bpb": true
+            },
+            "all_conditions_pass": false
+          }
+        ],
+        "passes_original_screening_conditions": false
+      },
+      {
+        "config_id": "NN_presence_native",
+        "family": "cog",
+        "seed_checks": [
+          {
+            "seed": 9501,
+            "paired_metrics": {
+              "four_paired": 0.0,
+              "eight_paired": 0.0,
+              "revision": 0.0
+            },
+            "language_delta_from_native_bpb": 0.0010157053048351905,
+            "language_limit_from_native_bpb": 2.109268569287036,
+            "conditions": {
+              "four_paired": false,
+              "eight_paired": false,
+              "revision": false,
+              "language_regression_at_most_0.05_bpb": true
+            },
+            "all_conditions_pass": false
+          },
+          {
+            "seed": 9511,
+            "paired_metrics": {
+              "four_paired": 0.0,
+              "eight_paired": 0.0,
+              "revision": 0.0
+            },
+            "language_delta_from_native_bpb": 0.002472848796388316,
+            "language_limit_from_native_bpb": 2.095141790271876,
+            "conditions": {
+              "four_paired": false,
+              "eight_paired": false,
+              "revision": false,
+              "language_regression_at_most_0.05_bpb": true
+            },
+            "all_conditions_pass": false
+          },
+          {
+            "seed": 9529,
+            "paired_metrics": {
+              "four_paired": 0.0,
+              "eight_paired": 0.0,
+              "revision": 0.0
+            },
+            "language_delta_from_native_bpb": 0.007611918827338471,
+            "language_limit_from_native_bpb": 2.1116094309840596,
+            "conditions": {
+              "four_paired": false,
+              "eight_paired": false,
+              "revision": false,
+              "language_regression_at_most_0.05_bpb": true
+            },
+            "all_conditions_pass": false
+          }
+        ],
+        "passes_original_screening_conditions": false
+      },
+      {
+        "config_id": "SS_native_factor",
+        "family": "cog",
+        "seed_checks": [
+          {
+            "seed": 9501,
+            "paired_metrics": {
+              "four_paired": 0.0,
+              "eight_paired": 0.0,
+              "revision": 0.0
+            },
+            "language_delta_from_native_bpb": -0.010963141026020029,
+            "language_limit_from_native_bpb": 2.109268569287036,
+            "conditions": {
+              "four_paired": false,
+              "eight_paired": false,
+              "revision": false,
+              "language_regression_at_most_0.05_bpb": true
+            },
+            "all_conditions_pass": false
+          },
+          {
+            "seed": 9511,
+            "paired_metrics": {
+              "four_paired": 0.0,
+              "eight_paired": 0.0,
+              "revision": 0.0
+            },
+            "language_delta_from_native_bpb": -0.005921335206633849,
+            "language_limit_from_native_bpb": 2.095141790271876,
+            "conditions": {
+              "four_paired": false,
+              "eight_paired": false,
+              "revision": false,
+              "language_regression_at_most_0.05_bpb": true
+            },
+            "all_conditions_pass": false
+          },
+          {
+            "seed": 9529,
+            "paired_metrics": {
+              "four_paired": 0.0,
+              "eight_paired": 0.0,
+              "revision": 0.0
+            },
+            "language_delta_from_native_bpb": 0.07233212505571363,
+            "language_limit_from_native_bpb": 2.1116094309840596,
+            "conditions": {
+              "four_paired": false,
+              "eight_paired": false,
+              "revision": false,
+              "language_regression_at_most_0.05_bpb": false
+            },
+            "all_conditions_pass": false
+          }
+        ],
+        "passes_original_screening_conditions": false
+      },
+      {
+        "config_id": "SS_native_native",
+        "family": "cog",
+        "seed_checks": [
+          {
+            "seed": 9501,
+            "paired_metrics": {
+              "four_paired": 0.0,
+              "eight_paired": 0.0,
+              "revision": 0.0
+            },
+            "language_delta_from_native_bpb": -0.0136561810243232,
+            "language_limit_from_native_bpb": 2.109268569287036,
+            "conditions": {
+              "four_paired": false,
+              "eight_paired": false,
+              "revision": false,
+              "language_regression_at_most_0.05_bpb": true
+            },
+            "all_conditions_pass": false
+          },
+          {
+            "seed": 9511,
+            "paired_metrics": {
+              "four_paired": 0.0,
+              "eight_paired": 0.0,
+              "revision": 0.0
+            },
+            "language_delta_from_native_bpb": -0.0039100913945664395,
+            "language_limit_from_native_bpb": 2.095141790271876,
+            "conditions": {
+              "four_paired": false,
+              "eight_paired": false,
+              "revision": false,
+              "language_regression_at_most_0.05_bpb": true
+            },
+            "all_conditions_pass": false
+          },
+          {
+            "seed": 9529,
+            "paired_metrics": {
+              "four_paired": 0.0,
+              "eight_paired": 0.0,
+              "revision": 0.0
+            },
+            "language_delta_from_native_bpb": -5.548280218414803e-05,
+            "language_limit_from_native_bpb": 2.1116094309840596,
+            "conditions": {
+              "four_paired": false,
+              "eight_paired": false,
+              "revision": false,
+              "language_regression_at_most_0.05_bpb": true
+            },
+            "all_conditions_pass": false
+          }
+        ],
+        "passes_original_screening_conditions": false
+      },
+      {
+        "config_id": "SS_presence_factor",
+        "family": "cog",
+        "seed_checks": [
+          {
+            "seed": 9501,
+            "paired_metrics": {
+              "four_paired": 0.0,
+              "eight_paired": 0.0,
+              "revision": 0.0
+            },
+            "language_delta_from_native_bpb": 0.00821382102979884,
+            "language_limit_from_native_bpb": 2.109268569287036,
+            "conditions": {
+              "four_paired": false,
+              "eight_paired": false,
+              "revision": false,
+              "language_regression_at_most_0.05_bpb": true
+            },
+            "all_conditions_pass": false
+          },
+          {
+            "seed": 9511,
+            "paired_metrics": {
+              "four_paired": 0.0,
+              "eight_paired": 0.0,
+              "revision": 0.0
+            },
+            "language_delta_from_native_bpb": -0.007531867984349905,
+            "language_limit_from_native_bpb": 2.095141790271876,
+            "conditions": {
+              "four_paired": false,
+              "eight_paired": false,
+              "revision": false,
+              "language_regression_at_most_0.05_bpb": true
+            },
+            "all_conditions_pass": false
+          },
+          {
+            "seed": 9529,
+            "paired_metrics": {
+              "four_paired": 0.0,
+              "eight_paired": 0.0,
+              "revision": 0.0
+            },
+            "language_delta_from_native_bpb": 0.026610749424669233,
+            "language_limit_from_native_bpb": 2.1116094309840596,
+            "conditions": {
+              "four_paired": false,
+              "eight_paired": false,
+              "revision": false,
+              "language_regression_at_most_0.05_bpb": true
+            },
+            "all_conditions_pass": false
+          }
+        ],
+        "passes_original_screening_conditions": false
+      },
+      {
+        "config_id": "SS_presence_native",
+        "family": "cog",
+        "seed_checks": [
+          {
+            "seed": 9501,
+            "paired_metrics": {
+              "four_paired": 0.0,
+              "eight_paired": 0.0,
+              "revision": 0.0
+            },
+            "language_delta_from_native_bpb": 0.009833763141636975,
+            "language_limit_from_native_bpb": 2.109268569287036,
+            "conditions": {
+              "four_paired": false,
+              "eight_paired": false,
+              "revision": false,
+              "language_regression_at_most_0.05_bpb": true
+            },
+            "all_conditions_pass": false
+          },
+          {
+            "seed": 9511,
+            "paired_metrics": {
+              "four_paired": 0.0,
+              "eight_paired": 0.0,
+              "revision": 0.0
+            },
+            "language_delta_from_native_bpb": -0.00033950406633698194,
+            "language_limit_from_native_bpb": 2.095141790271876,
+            "conditions": {
+              "four_paired": false,
+              "eight_paired": false,
+              "revision": false,
+              "language_regression_at_most_0.05_bpb": true
+            },
+            "all_conditions_pass": false
+          },
+          {
+            "seed": 9529,
+            "paired_metrics": {
+              "four_paired": 0.0,
+              "eight_paired": 0.0,
+              "revision": 0.0
+            },
+            "language_delta_from_native_bpb": 0.058335870971584214,
+            "language_limit_from_native_bpb": 2.1116094309840596,
+            "conditions": {
+              "four_paired": false,
+              "eight_paired": false,
+              "revision": false,
+              "language_regression_at_most_0.05_bpb": false
+            },
+            "all_conditions_pass": false
+          }
+        ],
+        "passes_original_screening_conditions": false
+      }
+    ],
+    "interpretation": "Paired criteria are necessary before independent confirmation; language criterion is necessary before promotion. The NN_native_native reference is explicit. All-zero paired outcomes determine failure independently of the language reference. Passing this audit never authorizes promotion."
+  },
+  "seed_sensitivity": {
+    "posthoc_descriptive_audit": true,
+    "candidate_promotion_authorized": false,
+    "choices_refit_or_changed": false,
+    "metrics": {
+      "language_bpb": {
+        "unit": "bits_per_byte",
+        "seedwise_mean_regret": {
+          "9501": {
+            "ridge": 0.003776393803960467,
+            "nearest_neighbor": 0.008051282184968476,
+            "smallest_parameter_count": 0.04392562736069182,
+            "uniform_random_exact": 0.023491665865261982
+          },
+          "9511": {
+            "ridge": 0.00595164116873464,
+            "nearest_neighbor": 0.005738725236193119,
+            "smallest_parameter_count": 0.004126519780049805,
+            "uniform_random_exact": 0.004022461100988372
+          },
+          "9529": {
+            "ridge": 0.014125926594760379,
+            "nearest_neighbor": 0.019283964987221517,
+            "smallest_parameter_count": 0.022955119911202193,
+            "uniform_random_exact": 0.020589470289601317
+          }
+        }
+      },
+      "eight_long": {
+        "unit": "fraction",
+        "seedwise_mean_regret": {
+          "9501": {
+            "ridge": 0.08407315340909091,
+            "nearest_neighbor": 0.0701171875,
+            "smallest_parameter_count": 0.056463068181818184,
+            "uniform_random_exact": 0.12295809659090909
+          },
+          "9511": {
+            "ridge": 0.10818536931818182,
+            "nearest_neighbor": 0.11404474431818182,
+            "smallest_parameter_count": 0.0994140625,
+            "uniform_random_exact": 0.08454663825757576
+          },
+          "9529": {
+            "ridge": 0.046324573863636365,
+            "nearest_neighbor": 0.03845880681818182,
+            "smallest_parameter_count": 0.025834517045454544,
+            "uniform_random_exact": 0.05817945075757576
+          }
+        }
+      },
+      "reset": {
+        "unit": "fraction",
+        "seedwise_mean_regret": {
+          "9501": {
+            "ridge": 0.3542258522727273,
+            "nearest_neighbor": 0.5360085227272727,
+            "smallest_parameter_count": 0.22691761363636365,
+            "uniform_random_exact": 0.4241950757575758
+          },
+          "9511": {
+            "ridge": 0.23490767045454544,
+            "nearest_neighbor": 0.2392578125,
+            "smallest_parameter_count": 0.2392578125,
+            "uniform_random_exact": 0.15950520833333331
+          },
+          "9529": {
+            "ridge": 0.15886008522727274,
+            "nearest_neighbor": 0.2627663352272727,
+            "smallest_parameter_count": 0.21067116477272727,
+            "uniform_random_exact": 0.18304924242424242
+          }
+        }
+      }
+    },
+    "interpretation": "The original recorded choices are unchanged. Seed-specific oracles and random comparators describe archived-seed sensitivity; fitting used these seed identities in other configuration groups, so this is not new-seed transfer or independent replication."
+  }
+}

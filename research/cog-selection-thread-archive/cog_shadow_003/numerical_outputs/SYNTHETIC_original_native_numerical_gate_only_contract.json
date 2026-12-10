@@ -1,0 +1,104 @@
+{
+  "config_id": "native",
+  "data_manifest_sha256": "1113d5816af94add6c17a63cb971c309f7ab3ab66d99640cbd653dffb9b98c98",
+  "device": "Tesla T4",
+  "expected_checks": [
+    {
+      "count": 2,
+      "kind": "ordinary",
+      "name": "update1.logits",
+      "phase": "update1"
+    },
+    {
+      "count": 2,
+      "kind": "ordinary",
+      "name": "update1.state",
+      "phase": "update1"
+    },
+    {
+      "count": 2,
+      "kind": "ordinary",
+      "name": "update1.gradients",
+      "phase": "update1"
+    },
+    {
+      "count": 2,
+      "kind": "parameter_delta",
+      "name": "update1.parameter_delta",
+      "phase": "update1"
+    },
+    {
+      "count": 2,
+      "kind": "argmax",
+      "name": "update1.argmax",
+      "phase": "update1"
+    },
+    {
+      "count": 2,
+      "kind": "ordinary",
+      "name": "update2.logits",
+      "phase": "update2"
+    },
+    {
+      "count": 2,
+      "kind": "ordinary",
+      "name": "update2.state",
+      "phase": "update2"
+    },
+    {
+      "count": 2,
+      "kind": "ordinary",
+      "name": "update2.gradients",
+      "phase": "update2"
+    },
+    {
+      "count": 2,
+      "kind": "parameter_delta",
+      "name": "update2.parameter_delta",
+      "phase": "update2"
+    },
+    {
+      "count": 2,
+      "kind": "argmax",
+      "name": "update2.argmax",
+      "phase": "update2"
+    },
+    {
+      "count": 2,
+      "kind": "exact",
+      "name": "resume.weights",
+      "phase": "resume"
+    },
+    {
+      "count": 2,
+      "kind": "exact",
+      "name": "resume.optimizer",
+      "phase": "resume"
+    },
+    {
+      "count": 2,
+      "kind": "ordinary",
+      "name": "carry.state",
+      "phase": "carry"
+    },
+    {
+      "count": 2,
+      "kind": "ordinary",
+      "name": "decode.logits",
+      "phase": "decode"
+    },
+    {
+      "count": 2,
+      "kind": "argmax",
+      "name": "decode.argmax",
+      "phase": "decode"
+    }
+  ],
+  "expected_receipt_sha256": "c859a44747f4c4d72d9a918ee771dd0d85b6de0f8ebfd7800960c7dba6f596ed",
+  "gate_id": "cog-structure-003-native-original-v1",
+  "precision": "float32",
+  "recipe_sha256": "6fb52fa23a6f56a8df84c6ad1e64f2202ae086b048ed2acfdeabffa0f69b8c2c",
+  "schema": "cog-numerical-contract-v1",
+  "scope": "original_native_numerical_gate_only",
+  "source_sha256": "34b8e10bc6b6868e214a7111c2f136117ab3f189a562d9277e4ce982a34031a0"
+}
