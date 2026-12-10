@@ -1,0 +1,25 @@
+name: COG Structure 001 engineering
+on:
+  push:
+    branches: [research/cog-structure-001-native]
+    paths: ['research/cog-structure-001/**', '.github/workflows/cog-structure-001.yml']
+  workflow_dispatch:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+      - name: Verify recurrence and 17M integration
+        run: |
+          set -o pipefail
+          python research/cog-structure-001/test_structure.py 2>&1 | tee structure-tests.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: structure-engineering-evidence
+          path: structure-tests.log
