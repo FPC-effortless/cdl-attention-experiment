@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "experiment": "COG-STRUCTURE-004",
+  "date": "2026-12-10",
+  "scope": "FP32 numerical execution qualification on observed Blackwell GPU; not model quality or speed",
+  "configuration": {
+    "architecture": "fresh all-H Native COG",
+    "native_parameters": 16996100,
+    "batch": 4,
+    "context_bytes": 2048,
+    "seed": 9301,
+    "optimizer": {
+      "type": "AdamW",
+      "lr": 0.0001,
+      "betas": [
+        0.9,
+        0.95
+      ],
+      "eps": 1e-8,
+      "weight_decay": 0.1,
+      "foreach": false,
+      "fused": false
+    },
+    "ordinary_tolerance": {
+      "atol": 0.00001,
+      "rtol": 0.001
+    },
+    "actual_update_tolerance": {
+      "atol": 1e-7,
+      "rtol": 0.005
+    },
+    "argmax": "exact",
+    "restore_005_loaded": false,
+    "architecture_changed": false,
+    "model_source_base": "21f6b21bd031d5aff58ab6c9a16724047d8a88a5",
+    "diagnostic_source_commit": "1e97984a112f8136d1fb11c92b88c87816577b70",
+    "corpus_revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "corpus_sha256": "002f9dcb30fb812c98673b1d2430ce22203f72239004359d4d8c40a9f4fc37ca"
+  },
+  "hardware": {
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "multi_processor_count": 188,
+    "torch": "2.11.0+cu130",
+    "cuda": "13.0"
+  },
+  "isolation": {
+    "initial_nondeterministic_campaign": {
+      "eager_first_step_exact_control_failures": 4,
+      "scan_oracle_comparisons": 116,
+      "scan_oracle_failures": 0,
+      "archive_sha256": "42511fdff71c2747436fc5067ee863b4f7ee30641f865f306d35d7ed9aeedf7d"
+    },
+    "strict_deterministic_native_modes": [
+      {
+        "mode": "default",
+        "exact_controls_pass": true,
+        "first_update_failed_delta_tensors": 74,
+        "first_update_failed_delta_elements": 209,
+        "failed_delta_elements_with_either_gradient_abs_le_epsilon": 196,
+        "first_argmax_mismatches": 1
+      },
+      {
+        "mode": "no_contraction",
+        "exact_controls_pass": true,
+        "first_update_failed_delta_tensors": 24,
+        "first_update_failed_delta_elements": 41,
+        "failed_delta_elements_with_either_gradient_abs_le_epsilon": 40,
+        "first_argmax_mismatches": 0
+      },
+      {
+        "mode": "aot_eager",
+        "exact_controls_pass": true,
+        "first_update_failed_delta_tensors": 0,
+        "first_update_failed_delta_elements": 0,
+        "first_argmax_mismatches": 0,
+        "exact_native_update_comparison_steps": 2
+      }
+    ],
+    "identical_gradient_adamw_replay": "exact in recorded controls",
+    "gradient_amplification_example": {
+      "parameter": "blocks.0.out.weight",
+      "flattened_index": 90440,
+      "eager_gradient": -5.838955985e-10,
+      "compiled_gradient": -2.091837814e-10,
+      "observed_update_difference": 0.000003468245267868042,
+      "first_step_formula_prediction": 0.000003467854122881938,
+      "absolute_residual": 3.911449861e-10,
+      "mode": "default",
+      "formula_scope": "Fresh-state first-step ideal AdamW formula; shared weight-decay contribution cancels"
+    }
+  },
+  "verified_aot_eager_qualification": {
+    "strict_deterministic_algorithms": true,
+    "status": "passed",
+    "arms": [
+      {
+        "arm": "native",
+        "gain": 0,
+        "checks": 9516,
+        "failed": 0
+      },
+      {
+        "arm": "anisotropic",
+        "gain": 0,
+        "checks": 9840,
+        "failed": 0
+      },
+      {
+        "arm": "anisotropic",
+        "gain": 0.2,
+        "checks": 9840,
+        "failed": 0
+      },
+      {
+        "arm": "rotation",
+        "gain": 0,
+        "checks": 9840,
+        "failed": 0
+      },
+      {
+        "arm": "rotation",
+        "gain": 0.2,
+        "checks": 9840,
+        "failed": 0
+      }
+    ],
+    "total_checks": 48876,
+    "failed": 0,
+    "exact": 48256,
+    "nonexact_within_original_tolerance": 620,
+    "nonexact_scope": "Within-path carry/decode comparisons, not eager-versus-AOT discrepancies",
+    "checkpoint_restore_scope": "Fresh model and optimizer within same Python worker process",
+    "archive_sha256": "6d3aece8c2bfd4da7e6fafd664d7e7af191a1e1a1957c84ad65d27583d3b3d41",
+    "nonexact_breakdown": {
+      "carry_restore": 370,
+      "decode_vs_contiguous": 250
+    }
+  },
+  "forward_only_candidate": {
+    "status": "rejected as a shared five-arm correction",
+    "policy": "affine_forward_no_contraction_eager_backward",
+    "worker_source_commit": "1e04d30f568392924c945b3da2646fa8a187c2b7",
+    "notebook_commit": "80b46cbb3c5081b45fbbba20092bb9778c2118a5",
+    "prior_harness_failure": {
+      "native_numerical_execution": false,
+      "reason": "Safe-path mode selected a shadow diagnostic; preflight import failed",
+      "archive_sha256": "0510f333e94f8eb282eedbabf6579f92b4afa0ba851a25c088c89ab15eb60089"
+    },
+    "source_selection_regression_tests": {
+      "passed": 2,
+      "total": 2
+    },
+    "native_admission_passed": true,
+    "native_exact_steps": 2,
+    "captured_replay_exact_comparisons": 48,
+    "captured_replay_failures": 0,
+    "boundary_identity_checks_per_audit": 15,
+    "boundary_identity_failures": 0,
+    "source_origins_verified_per_worker": 8,
+    "arms": [
+      {
+        "arm": "native",
+        "gain": 0,
+        "checks": 9516,
+        "failed": 0,
+        "exact": 9392
+      },
+      {
+        "arm": "anisotropic",
+        "gain": 0,
+        "checks": 9840,
+        "failed": 0,
+        "exact": 9716
+      },
+      {
+        "arm": "anisotropic",
+        "gain": 0.2,
+        "checks": 9840,
+        "failed": 0,
+        "exact": 9716
+      },
+      {
+        "arm": "rotation",
+        "gain": 0,
+        "checks": 9840,
+        "failed": 0,
+        "exact": 7927
+      },
+      {
+        "arm": "rotation",
+        "gain": 0.2,
+        "checks": 9840,
+        "failed": 75,
+        "exact": 6284
+      }
+    ],
+    "qualification_checks": 48876,
+    "qualification_failures": 75,
+    "exact": 43035,
+    "nonexact_passing": 5766,
+    "all_five_qualification_passed": false,
+    "failed_arm_details": {
+      "arm": "rotation",
+      "gain": 0.2,
+      "first_adamw_delta_failures": 71,
+      "next_adamw_delta_failures": 3,
+      "first_prediction_panel_failures": 1,
+      "first_argmax_mismatches": 1,
+      "positions": 8192,
+      "first_logit_max_abs": 0.0000018775463104248047,
+      "largest_failed_delta_max_abs": 0.000004123896360397339,
+      "exceptions": false
+    },
+    "rotation_zero_gain_scope": "Passes original tolerances but is not exact; forward differences emerge after its trainable angle gain changes",
+    "unresolved_mechanism_scope": "Nontrivial paired-rotation forward arithmetic; precise compiler transformation not established and no rotation scan capture preserved",
+    "archive_sha256": "de3a9f4ac02161e2a3a8191013131d989b6f5d3f51bbd1aaa3cccd0ac50f3893",
+    "archive_bytes": 57745807,
+    "elapsed_seconds": 452.60908130300004
+  },
+  "limitations": {
+    "original_t4_reproduction": false,
+    "whole_scan_inductor_fix": false,
+    "speedup_measured": false,
+    "full_training_started": false,
+    "quality_claim": false,
+    "fresh_process_checkpoint_restore_verified": false,
+    "full_model_fp64_oracle": false
+  },
+  "selected_shared_execution_policy": {
+    "name": "strict deterministic algorithms plus whole-scan aot_eager",
+    "basis": "Only this policy passed all five original numerical qualification arms in the completed campaigns",
+    "automatically_falls_back_per_arm": false
+  }
+}
