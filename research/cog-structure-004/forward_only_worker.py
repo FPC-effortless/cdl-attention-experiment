@@ -1,6 +1,7 @@
 """Strict deterministic worker for the explicit forward-only compilation boundary."""
 import argparse
 import hashlib
+import importlib
 import json
 import os
 from pathlib import Path
@@ -19,9 +20,65 @@ def sha(path):
         return hashlib.file_digest(handle, 'sha256').hexdigest()
 
 
+def load_pinned_sources(root):
+    """Resolve project imports from the verified package, including safe-path mode.
+
+    Python's safe-path mode deliberately omits the script directory. An ambient
+    PYTHONPATH or working directory must never select a different diagnostic.
+    Keep safe-path mode enabled and add only this explicitly verified source
+    directory before either production import. Verify the entire dependency
+    chain afterward, and reject conflicting preloaded project modules first.
+    """
+    root = Path(root).resolve()
+    research = root.parent
+    expected = {
+        'native_isolation': (root / 'native_isolation.py', '822a910ca0b41578da02047e605abeca5b0680d655af21366cd923b9973e65b6'),
+        'forward_only_policy': (root / 'forward_only_policy.py', '233c131fd044e598f379f5e5198ffc79a30b4f429ad0d0686463e06cec69585f'),
+        'preflight': (research / 'cog-structure-003/preflight.py', '3aa7149129b68e0c1cb7b670a92ef2a98182c4581812f05ab1cba020e8d48e10'),
+        'runtime': (research / 'cog-structure-002/runtime.py', '65a659058ab74a33dc27f54b0b46149365cf1bbf9949cb0c4dc6ae90f544db3d'),
+        'structure': (research / 'cog-structure-001/structure.py', '86c668d62ce1aec114650f12b1db6819f9f497c85bc9c34cd7023992465f1106'),
+        'scan_oracle': (root / 'scan_oracle.py', '7da38372c4ccb8527fd99a5b1f2d412d1d6c5a81c12357179cbc88e17e8a805e'),
+        'tensor_capture': (root / 'tensor_capture.py', 'ce41373e6af443ea75c368cece6e2bd6ad0de0df18e192e70e6c334bdd5b8a33'),
+        'structure_parent': (research / 'cog-lm-context-002-paired/tri_parent.py', '954590745aae2ed3f0305af002850b24b2f384256aa9c0d1ec09b4b2f686ce24'),
+    }
+    preloaded = {}
+    for name, (path, digest) in expected.items():
+        if not path.is_file() or sha(path) != digest:
+            raise RuntimeError('Pinned source identity mismatch before import: ' + name)
+        existing = sys.modules.get(name)
+        preloaded[name] = existing is not None
+        if existing is not None:
+            origin = getattr(existing, '__file__', None)
+            if origin is None or Path(origin).resolve() != path.resolve():
+                raise RuntimeError('Conflicting preloaded project module: ' + name)
+    sys.path.insert(0, str(root))
+    native = importlib.import_module('native_isolation')
+    policy_module = importlib.import_module('forward_only_policy')
+    modules = {'native_isolation': native, 'forward_only_policy': policy_module,
+               'preflight': native.pf, 'runtime': native.rt, 'structure': native.rt.ref,
+               'scan_oracle': sys.modules['scan_oracle'], 'tensor_capture': sys.modules['tensor_capture'],
+               'structure_parent': native.rt.ref.parent}
+    origins = {}
+    for name, module in modules.items():
+        path, digest = expected[name]
+        origin = getattr(module, '__file__', None)
+        if origin is None or Path(origin).resolve() != path.resolve() or sha(Path(origin)) != digest:
+            raise RuntimeError('Loaded project module does not match pinned source: ' + name)
+        origins[name] = {'file': str(Path(origin).resolve()), 'sha256': digest,
+                         'matches_pinned_source': True, 'preloaded': preloaded[name]}
+    if (native.pf.rt is not native.rt
+            or native.restore_tensor is not modules['tensor_capture'].restore_tensor
+            or native.serial_scalar_scan is not modules['scan_oracle'].serial_scalar_scan):
+        raise RuntimeError('Loaded diagnostic dependency bindings differ from verified modules')
+    receipt = {'strategy': 'verified source directory precedes production imports; complete module origin/hash checks',
+               'explicit_source_root': str(root), 'python_safe_path': bool(sys.flags.safe_path),
+               'safe_path_setting_changed': False, 'modules': origins}
+    return native, policy_module, receipt
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--kind', choices=['hardware', 'native', 'replay', 'qualification'], required=True)
+    parser.add_argument('--kind', choices=['hardware', 'source_check', 'native', 'replay', 'qualification'], required=True)
     parser.add_argument('--validation-jsonl', type=Path)
     parser.add_argument('--scan-capture', type=Path)
     parser.add_argument('--output', type=Path, required=True)
@@ -72,8 +129,16 @@ def main():
         args.output.write_text(json.dumps(info, indent=2) + '\n')
         return 0
 
-    import native_isolation as native
-    from forward_only_policy import make_policy, replay_capture, boundary_receipt
+    native, policy_module, imports = load_pinned_sources(root)
+    make_policy = policy_module.make_policy
+    replay_capture = policy_module.replay_capture
+    boundary_receipt = policy_module.boundary_receipt
+    execution['source_imports'] = imports
+    policy_path.write_text(json.dumps(execution, indent=2) + '\n')
+    if args.kind == 'source_check':
+        args.output.write_text(json.dumps(dict(execution, status='source_check_complete',
+                                              gpu_execution_performed=False), indent=2) + '\n')
+        return 0
     if not torch.cuda.is_available():
         raise RuntimeError('CUDA required; no CPU fallback in the GPU candidate worker')
     torch._dynamo.config.suppress_errors = False
