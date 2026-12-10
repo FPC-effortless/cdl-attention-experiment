@@ -1,0 +1,19 @@
+{
+  "profile": "COG-Contextual-Reference-001",
+  "status": "engineering_reference_semantically_unqualified",
+  "architecture": "unchanged REPAIR-009 downstream U_ctx",
+  "source_commit": "c309d970e82ec2e18f14da0d0fd4649b909d049d",
+  "source_run": 46102495624,
+  "seeds": [9001, 9011, 9029],
+  "parameters": 1096640,
+  "persistent_core": "two original CogLayer blocks with protected slots, delta background memory, fast recurrent vectors and temporal side states",
+  "controller": "original residual contextual role/address/payload router with 64-dimensional causal state",
+  "decoder": "original tied byte vocabulary",
+  "runtime": "reference.ContextualCOGReference",
+  "runtime_change": "clone carried tensors at session boundaries to release oversized backing views; bind snapshots to checkpoint SHA-256",
+  "oracle_inference": false,
+  "new_training": false,
+  "integrates_all_later_COG_variants": false,
+  "measured_compact_state_bytes_batch1_cpu_fp32": 3488,
+  "quality_acceptance": "All three original terminal semantic/language gates failed; no promotion"
+}
