@@ -1,0 +1,90 @@
+{
+  "scope": "Authentic SQuAD v1.1 full development corpus, fixed lexical control; NOT LRC/MemNet answer benchmark",
+  "train_sentences": 92150,
+  "dev_sentences": 10372,
+  "questions": 10570,
+  "answer_crosses_sentence_boundary": 70,
+  "input_sha256": {
+    "train": "3527663986b8295af4f7fcdff1ba1ff3f72d07d61a20f487cb238a6ef92fd955",
+    "dev": "95aa6a52d5d6a735563366753ca50492a658031da74f301ac5238b03966972c9"
+  },
+  "fit_encode_seconds": 5.954816762000007,
+  "cpu": "",
+  "panels": [
+    {
+      "nominal_records": 16,
+      "actual_max_records": 28,
+      "n": 10570,
+      "top1_support_accuracy": 0.7487228003784295,
+      "topk_gold_candidate_coverage": {
+        "2": 0.8701986754966887,
+        "4": 0.9461684011352886,
+        "8": 0.9775780510879849,
+        "16": 0.9933774834437086
+      },
+      "score_rank_median_ms": 0.2715635,
+      "score_rank_p95_ms": 0.4743004499999999,
+      "scope": "TFIDF gather+all-candidate scoring+full sort, prepared sparse vectors; NOT bounded query work"
+    },
+    {
+      "nominal_records": 64,
+      "actual_max_records": 64,
+      "n": 10570,
+      "top1_support_accuracy": 0.7228949858088931,
+      "topk_gold_candidate_coverage": {
+        "2": 0.8421002838221381,
+        "4": 0.9157994323557237,
+        "8": 0.94720908230842,
+        "16": 0.9649952696310312
+      },
+      "score_rank_median_ms": 0.295144,
+      "score_rank_p95_ms": 0.5244312,
+      "scope": "TFIDF gather+all-candidate scoring+full sort, prepared sparse vectors; NOT bounded query work"
+    },
+    {
+      "nominal_records": 256,
+      "actual_max_records": 256,
+      "n": 10570,
+      "top1_support_accuracy": 0.6699148533585619,
+      "topk_gold_candidate_coverage": {
+        "2": 0.7848628192999054,
+        "4": 0.869914853358562,
+        "8": 0.9167455061494797,
+        "16": 0.9397350993377483
+      },
+      "score_rank_median_ms": 0.381039,
+      "score_rank_p95_ms": 0.6121587,
+      "scope": "TFIDF gather+all-candidate scoring+full sort, prepared sparse vectors; NOT bounded query work"
+    },
+    {
+      "nominal_records": 1024,
+      "actual_max_records": 1024,
+      "n": 10570,
+      "top1_support_accuracy": 0.5934720908230842,
+      "topk_gold_candidate_coverage": {
+        "2": 0.7011352885525071,
+        "4": 0.7874172185430464,
+        "8": 0.8508041627246925,
+        "16": 0.8982024597918637
+      },
+      "score_rank_median_ms": 0.633159,
+      "score_rank_p95_ms": 0.9748212499999999,
+      "scope": "TFIDF gather+all-candidate scoring+full sort, prepared sparse vectors; NOT bounded query work"
+    },
+    {
+      "nominal_records": 4096,
+      "actual_max_records": 4096,
+      "n": 10570,
+      "top1_support_accuracy": 0.49914853358561967,
+      "topk_gold_candidate_coverage": {
+        "2": 0.5940397350993377,
+        "4": 0.6778618732261117,
+        "8": 0.7491012298959319,
+        "16": 0.8089877010406812
+      },
+      "score_rank_median_ms": 1.6177745,
+      "score_rank_p95_ms": 3.050215799999998,
+      "scope": "TFIDF gather+all-candidate scoring+full sort, prepared sparse vectors; NOT bounded query work"
+    }
+  ]
+}
