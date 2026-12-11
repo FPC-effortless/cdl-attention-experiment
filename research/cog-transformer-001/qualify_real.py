@@ -15,7 +15,10 @@ def run(mode,train,valid,a,device):
     if not torch.isfinite(loss):raise RuntimeError("nonfinite loss")
     loss.backward()
     grads={n:p.grad for n,p in m.named_parameters()}
-    if not all(g is not None and torch.isfinite(g).all() for g in grads.values()):raise RuntimeError("missing/nonfinite gradient")
+    missing=[n for n,g in grads.items() if g is None]
+    nonfinite=[n for n,g in grads.items() if g is not None and not torch.isfinite(g).all()]
+    if missing or nonfinite:
+        raise RuntimeError(f"{mode}: missing gradient {missing}; nonfinite gradient {nonfinite}")
     router_norm=sum(g.float().abs().sum().item() for n,g in grads.items() if n.endswith("gate.weight"))
     if mode=="hybrid_assisted" and not router_norm>0:raise RuntimeError("no router gradient")
     opt.step();sync(device);step_s=time.perf_counter()-start
