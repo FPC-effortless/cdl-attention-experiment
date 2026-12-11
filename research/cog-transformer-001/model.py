@@ -48,7 +48,7 @@ class GQA(nn.Module):
         mask = None if p == 0 or t == 1 else torch.arange(k.size(2),device=q.device)[None,:] <= torch.arange(p,p+t,device=q.device)[:,None]
         return F.scaled_dot_product_attention(q,k,v,attn_mask=mask,is_causal=p==0 and t>1,enable_gqa=self.heads!=self.kv_heads)
 
-    def recall_attention(self,q,k,v,p,bank,r):
+    def recall_attention_oracle(self,q,k,v,p,bank,r):
         # Candidate routing scans bounded block summaries, not all historical tokens.
         # Exact attention is computed only over local tokens and selected archived blocks.
         b,h,t,d = q.shape
@@ -77,6 +77,39 @@ class GQA(nn.Module):
         w = torch.cat((local,remote),-1).softmax(-1)
         wl,wr = w.split((local.size(-1),remote.size(-1)),-1)
         return (torch.einsum("bhts,bhsd->bhtd",wl,v.float())+torch.einsum("bhts,bhtsd->bhtd",wr,rv.float())).to(q.dtype)
+
+    def recall_attention(self,q,k,v,p,bank,r):
+        # Candidate routing scans bounded block summaries, not all historical tokens.
+        # Exact attention is computed only over local tokens and selected archived blocks.
+        b,h,t,d = q.shape
+        n = min(self.topk,len(bank))
+        if self.mode == "assisted":
+            summaries = torch.stack([z[2] for z in bank],1).float()
+            score = 8*torch.einsum("btd,bmd->btm",F.normalize(r.float(),dim=-1),F.normalize(summaries,dim=-1))
+            ids = score.topk(n,dim=-1).indices
+            prior = score.log_softmax(-1).gather(-1,ids)+math.log(len(bank))
+        else:
+            ids = torch.arange(len(bank)-n,len(bank),device=q.device).view(1,1,n).expand(b,t,n)
+            prior = q.new_zeros(b,t,n)
+        ix = torch.arange(b,device=q.device)[:,None,None]
+        # Gather raw, position-encoded KV for selected blocks only.
+        rk = torch.stack([z[0] for z in bank],1)[ix,ids]  # B,T,N,KV,C,D
+        rv = torch.stack([z[1] for z in bank],1)[ix,ids]
+        # Keep KV grouped: avoid materializing repeated KV tensors per query head.
+        groups = h//self.kv_heads
+        qg = q.reshape(b,self.kv_heads,groups,t,d).float()
+        rk = rk.permute(0,3,1,2,4,5).flatten(3,4).float()
+        rv = rv.permute(0,3,1,2,4,5).flatten(3,4).float()
+        local = torch.einsum("bkgtd,bksd->bkgts",qg,k.float())/math.sqrt(d)
+        mask = torch.arange(k.size(2),device=q.device)[None,:] <= torch.arange(p,p+t,device=q.device)[:,None]
+        local = local.masked_fill(~mask,float("-inf"))
+        remote = torch.einsum("bkgtd,bktsd->bkgts",qg,rk)/math.sqrt(d)
+        remote = remote+prior[:,None,None].repeat_interleave(self.block,-1)
+        w = torch.cat((local,remote),-1).softmax(-1)
+        wl,wr = w.split((local.size(-1),remote.size(-1)),-1)
+        result = torch.einsum("bkgts,bksd->bkgtd",wl,v.float())+torch.einsum("bkgts,bktsd->bkgtd",wr,rv)
+        return result.reshape(b,h,t,d).to(q.dtype)
+
 
     def forward(self,h,state=None):
         b,t,d = h.shape
