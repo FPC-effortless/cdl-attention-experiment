@@ -1,5 +1,6 @@
 """Engineering checks only. No synthetic quality claim."""
 import io
+import copy
 import unittest
 import torch
 from model import Model, Config, build, count, state_bytes, GQA, MODES
@@ -80,5 +81,28 @@ class Tests(unittest.TestCase):
             altered["bank"]=tuple((k,torch.zeros_like(v),summary) for k,v,summary in s["bank"])
             z,_=a(x[:,24:],altered)
             self.assertGreater((y-z).abs().max().item(),1e-6)
+
+    def test_grouped_recall_oracle(self):
+        for mode in ("assisted","fifo"):
+            with self.subTest(mode=mode):
+                torch.manual_seed(21)
+                a=GQA(48,64,6,2,mode,block=4,recent=1,archive=3,topk=2)
+                b=copy.deepcopy(a)
+                b.recall_attention=b.recall_attention_oracle
+                x=torch.randn(2,43,48,requires_grad=True)
+                xx=x.detach().clone().requires_grad_(True)
+                y,_=a(x);z,_=b(xx)
+                torch.testing.assert_close(y,z,atol=2e-5,rtol=2e-5)
+                y.square().mean().backward();z.square().mean().backward()
+                torch.testing.assert_close(x.grad,xx.grad,atol=2e-6,rtol=2e-5)
+                for (n,p),(nn,q) in zip(a.named_parameters(),b.named_parameters()):
+                    self.assertEqual(n,nn)
+                    torch.testing.assert_close(p.grad,q.grad,atol=2e-6,rtol=2e-5)
+                with torch.no_grad():
+                    a.eval();b.eval()
+                    _,sa=a(x[:,:23]);_,sb=b(x[:,:23])
+                    for i in range(23,43):
+                        ya,sa=a(x[:,i:i+1],sa);yb,sb=b(x[:,i:i+1],sb)
+                        torch.testing.assert_close(ya,yb,atol=2e-5,rtol=2e-5)
 
 if __name__=="__main__": unittest.main(verbosity=2)
