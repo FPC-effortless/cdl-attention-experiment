@@ -9,7 +9,7 @@ from pathlib import Path
 from unittest import mock
 import unittest
 import torch
-from model import Model, Config, build, count, state_bytes, GQA, MODES
+from model import Model, Config, build, count, state_bytes, GQA, MODES, P
 
 torch.set_num_threads(1)
 class Tests(unittest.TestCase):
@@ -22,6 +22,28 @@ class Tests(unittest.TestCase):
             m=build(mode)
             self.assertLess(abs(count(m)-17_000_000)/17_000_000,.002)
             self.assertEqual(m.kinds.count("A"),12 if mode.startswith("gqa") else 0 if mode=="native" else 3)
+    def test_attention_frontend_has_no_dead_parameters(self):
+        torch.manual_seed(17)
+        model = Model(self.config("gqa_frontend"))
+        ref = P.Local(model.cfg.d)
+        active = {n: p for n,p in ref.state_dict().items()
+                  if not n.startswith(("keyhead.", "valhead."))}
+        model.local.load_state_dict(active, strict=True)
+        x = self.sample()
+        with torch.no_grad():
+            a, last, _ = ref(x, model.emb)
+            b, own_last, _ = model.local(x, model.emb)
+            torch.testing.assert_close(a, b, rtol=0, atol=0)
+            torch.testing.assert_close(last, own_last, rtol=0, atol=0)
+        F = torch.nn.functional
+        z = model(x[:, :-1])
+        F.cross_entropy(z.flatten(0, 1),x[:, 1:].flatten()).backward()
+        self.assertFalse(any(n.startswith(("local.keyhead.", "local.valhead."))
+                             for n, _ in model.named_parameters()))
+        for n, p in model.named_parameters():
+            self.assertIsNotNone(p.grad,n)
+            self.assertTrue(torch.isfinite(p.grad).all(),n)
+
     def test_causality_and_streaming(self):
         for mode in MODES:
             with self.subTest(mode=mode), torch.no_grad():
