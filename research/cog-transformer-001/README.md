@@ -50,3 +50,7 @@ GPU commands (on an actual CUDA host, PyTorch 2.10+):
     python campaign.py --data /persistent/cog-wiki --out /persistent/cog-transformer-fp32
 
 The campaign runs a real-document one-update and streaming preflight before 21 full fits. Use separate output directories for equal-time and BF16 experiments; preflight must pass before a full campaign. Equal active time is not equal FLOPs. CPU preflight is not a substitute for GPU training. No GPU execution is implied by adding this launcher.
+
+## Attention-only frontend gradient qualification correction
+
+The original 4,096-byte real-data CPU job [48830816689](https://github.com/FPC-effortless/cdl-attention-experiment/actions/runs/48830816689) passed GQA and stopped in GQA+frontend. The shared parent frontend's keyhead/valhead outputs are consumed only by native H blocks; attention-only GQA+frontend had 528 unused parameters. This arm now uses parameter-free passthroughs for those two unused outputs. The original frontend embedding/residual transform and all native/hybrid paths are unchanged. Counting and matching parameters use the existing active width calculation. The focused test checks bit-exact frontend transform/restoration history with identical shared weights and finite, connected GQA+frontend gradients. Missing/nonfinite gradients are still hard failures; the real qualification diagnostic now prints their names. This is an engineering correction, not model-quality evidence.
