@@ -1,0 +1,54 @@
+"""Export official WikiText-103 raw splits, preserving article boundaries."""
+import argparse, hashlib, json, re
+from pathlib import Path
+
+REV="00aa25585682d4957f9e86edc73f59be7419af99"
+REPO="Salesforce/wikitext"
+FILES={"train":["train-00000-of-00002.parquet","train-00001-of-00002.parquet"],"validation":["validation-00000-of-00001.parquet"],"test":["test-00000-of-00001.parquet"]}
+HEADING=re.compile(r"^\s*=\s+[^=\n]+?\s+=\s*$")
+
+def articles(rows):
+    current=[]
+    for text in rows:
+        for line in text.splitlines(keepends=True):
+            if HEADING.fullmatch(line.strip()):
+                if current and "".join(current).strip(): yield "".join(current)
+                current=[]
+            if current or line.strip(): current.append(line if line.endswith("\n") else line+"\n")
+    if current and "".join(current).strip(): yield "".join(current)
+
+def sha(path):
+    with open(path,"rb") as f:return hashlib.file_digest(f,"sha256").hexdigest()
+
+def export(out,splits):
+    from huggingface_hub import hf_hub_download
+    import pyarrow.parquet as pq
+    out=Path(out);out.mkdir(parents=True,exist_ok=True)
+    manifest={"source":REPO,"revision":REV,"normalization":"preserve line text, add terminal newline when absent","splits":{}}
+    seen=set()
+    for split in splits:
+        paths=[Path(hf_hub_download(REPO,"wikitext-103-raw-v1/"+name,repo_type="dataset",revision=REV)) for name in FILES[split]]
+        def rows():
+            for path in paths:
+                for batch in pq.ParquetFile(path).iter_batches(columns=["text"],batch_size=8192):
+                    yield from batch.column(0).to_pylist()
+        path=out/(split+".jsonl");tmp=path.with_suffix(".tmp")
+        n=nb=dupes=0;own=set();overlap=0
+        with tmp.open("w",encoding="utf-8") as f:
+            for doc in articles(rows()):
+                raw=doc.encode("utf-8");h=hashlib.sha256(raw).hexdigest()
+                if h in own:dupes+=1;continue
+                if h in seen:overlap+=1;continue
+                own.add(h);n+=1;nb+=len(raw)
+                f.write(json.dumps({"text":doc},ensure_ascii=False)+"\n")
+        expected={"train":25000,"validation":200,"test":200}[split]
+        if n<expected:raise ValueError(f"article boundary validation failed: {split} {n} < {expected}")
+        tmp.replace(path);seen.update(own)
+        manifest["splits"][split]={"documents":n,"utf8_bytes":nb,"within_split_duplicates":dupes,"cross_split_duplicates_excluded":overlap,"jsonl_sha256":sha(path),"source_files":{p.name:sha(p) for p in paths}}
+    (out/"manifest.json").write_text(json.dumps(manifest,indent=2))
+    print(json.dumps(manifest,indent=2))
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser();p.add_argument("--out",required=True)
+    p.add_argument("--splits",nargs="+",choices=list(FILES),default=list(FILES))
+    a=p.parse_args();export(a.out,a.splits)
