@@ -190,6 +190,12 @@ class Model(nn.Module):
         self.cfg = cfg
         self.emb = nn.Embedding(256,cfg.d)
         self.local = None if cfg.mode == "gqa" else P.Local(cfg.d)
+        if cfg.mode == "gqa_frontend":
+            # Only native H layers consume the auxiliary key/val logits. Use
+            # parameter-free passthroughs in the attention-only frontend so the
+            # original h/last transform is unchanged and every parameter is active.
+            self.local.keyhead = nn.Identity()
+            self.local.valhead = nn.Identity()
         self.norm = nn.LayerNorm(cfg.d)
         self.kinds = tuple("A" if cfg.mode.startswith("gqa") or (cfg.mode.startswith("hybrid") and ((i+1)%cfg.stride==0 or i==cfg.depth-1)) else "H" for i in range(cfg.depth))
         amode = {"hybrid_local":"local","hybrid_assisted":"assisted","hybrid_fifo":"fifo"}.get(cfg.mode,"full")
