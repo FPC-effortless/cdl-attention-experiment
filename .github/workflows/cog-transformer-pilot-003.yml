@@ -1,0 +1,46 @@
+name: COG Transformer real training pilot 003
+on:
+  push:
+    branches: ["research/cog-transformer-real-pilot-003"]
+    paths: [".github/workflows/cog-transformer-pilot-003.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [gqa, hybrid_local, hybrid_assisted]
+    env:
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+      HF_HUB_DISABLE_XET: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install huggingface_hub pyarrow
+      - run: python research/cog-transformer-001/prepare_wikitext.py --out /tmp/cog-wiki --splits train validation test
+      - name: Frozen per-arm admission
+        run: python research/cog-transformer-001/qualify_real.py --device cpu --train /tmp/cog-wiki/train.jsonl --valid /tmp/cog-wiki/validation.jsonl --out preflight.json --modes ${{ matrix.mode }}
+      - name: Train on real data
+        run: |
+          python research/cog-transformer-001/train.py --device cpu --mode ${{ matrix.mode }} --train /tmp/cog-wiki/train.jsonl --valid /tmp/cog-wiki/validation.jsonl --out pilot --seed 17 --context 4096 --batch 2 --target-bytes 2000000 --eval-every 50 --eval-batches 8 --profile-lengths 512 4096 8192 --decode 32
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pilot-003-${{ matrix.mode }}
+          path: |
+            /tmp/cog-wiki/manifest.json
+            preflight.json
+            pilot/config.json
+            pilot/metrics.jsonl
+            pilot/profile.json
+          if-no-files-found: warn
+          retention-days: 30
