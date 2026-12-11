@@ -53,6 +53,16 @@ if __name__=="__main__":
     train,valid=load(a.train,a.context),load(a.valid,a.context)
     if train[1]&valid[1]:raise ValueError("train/validation overlap")
     rows=[]
+    failed=[]
     for mode in a.modes:
-        row=run(mode,train,valid,a,device);rows.append(row);print(json.dumps(row),flush=True)
-        Path(a.out).write_text(json.dumps({"device":str(device),"precision":a.precision,"torch":str(torch.__version__),"context":a.context,"rows":rows,"scope":"one-update engineering check, not model-quality experiment"},indent=2))
+        try:
+            row={"status":"passed",**run(mode,train,valid,a,device)}
+        except (AssertionError,RuntimeError,ValueError) as exc:
+            # Preserve independent arm receipts even when another arm fails.
+            # The full command still exits nonzero below on any failed arm.
+            row={"mode":mode,"status":"failed","error_type":type(exc).__name__,"error":str(exc)}
+            failed.append(mode)
+        rows.append(row);print(json.dumps(row),flush=True)
+        Path(a.out).write_text(json.dumps({"device":str(device),"precision":a.precision,"torch":str(torch.__version__),"context":a.context,"rows":rows,"failed_modes":failed,"expected_modes":a.modes,"scope":"one-update engineering check, not model-quality experiment"},indent=2))
+    if failed:
+        raise SystemExit("real-document qualification failed: "+", ".join(failed))
