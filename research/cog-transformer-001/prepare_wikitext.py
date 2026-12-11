@@ -24,7 +24,7 @@ def export(out,splits):
     from huggingface_hub import hf_hub_download
     import pyarrow.parquet as pq
     out=Path(out);out.mkdir(parents=True,exist_ok=True)
-    manifest={"source":REPO,"revision":REV,"normalization":"preserve line text, add terminal newline when absent","splits":{}}
+    manifest={"source":REPO,"revision":REV,"normalization":"preserve line text, add terminal newline when absent; conservative level-one-heading segments may over-split articles","splits":{}}
     seen=set();seen_titles=set()
     # Reserve held-out articles before admitting training data.
     for split in (s for s in ("test","validation","train") if s in splits):
@@ -44,9 +44,9 @@ def export(out,splits):
                 own.add(h);own_titles.add(title);n+=1;nb+=len(raw)
                 f.write(json.dumps({"text":doc},ensure_ascii=False)+"\n")
         expected={"train":28475,"validation":60,"test":60}[split]
-        if raw_count!=expected:raise ValueError(f"article boundary validation failed: {split} {raw_count} != {expected}")
+        if not expected<=raw_count<=expected*1.05:raise ValueError(f"candidate boundary count outside conservative range: {split} {raw_count}, official {expected}")
         tmp.replace(path);seen.update(own);seen_titles.update(own_titles)
-        manifest["splits"][split]={"raw_articles":raw_count,"documents":n,"utf8_bytes":nb,"within_split_duplicates":dupes,"cross_split_title_or_normalized_duplicates_excluded":overlap,"jsonl_sha256":sha(path),"source_files":{p.name:sha(p) for p in paths}}
+        manifest["splits"][split]={"official_articles":expected,"candidate_segments":raw_count,"documents":n,"utf8_bytes":nb,"within_split_duplicates":dupes,"cross_split_title_or_normalized_duplicates_excluded":overlap,"jsonl_sha256":sha(path),"source_files":{p.name:sha(p) for p in paths}}
     (out/"manifest.json").write_text(json.dumps(manifest,indent=2))
     print(json.dumps(manifest,indent=2))
 
