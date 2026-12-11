@@ -1,5 +1,6 @@
 """Engineering checks only. No synthetic quality claim."""
 import io
+import math
 import copy
 import contextlib
 import json
@@ -166,5 +167,24 @@ class Tests(unittest.TestCase):
             for k in ("model","optimizer","rng","torch_rng","step","seen","config"):eq(a[k],b[k])
             rows=[json.loads(line) for line in (root/"interrupted/metrics.jsonl").read_text().splitlines()]
             self.assertEqual([row["step"] for row in rows],[1,2,3,4])
+
+    def test_near_tie_continuous_recall(self):
+        from model import recall_prior
+        # Engineering counterexample: radically different payloads with nearly tied scores.
+        def output(eps):
+            score=torch.tensor([[[2.,1.+eps,1.-eps]]],requires_grad=True)
+            ids=score.topk(2,dim=-1).indices
+            prior=recall_prior(score,ids)
+            value=torch.tensor([[[1.,100.,-100.]]]).gather(-1,ids)
+            weights=prior.exp()
+            y=(weights*value).sum()/(1+weights.sum())
+            y.backward()
+            self.assertTrue(torch.isfinite(score.grad).all())
+            return y.item()
+        self.assertLess(abs(output(1e-7)-output(-1e-7)),1e-5)
+        output(0.)
+        score=torch.tensor([[[2.,1.,0.]]])
+        ids=score.topk(2,dim=-1).indices
+        torch.testing.assert_close(recall_prior(score,ids),score.log_softmax(-1).gather(-1,ids)+math.log(3))
 
 if __name__=="__main__": unittest.main(verbosity=2)
