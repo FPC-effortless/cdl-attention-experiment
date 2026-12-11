@@ -1,6 +1,12 @@
 """Engineering checks only. No synthetic quality claim."""
 import io
 import copy
+import contextlib
+import json
+import sys
+import tempfile
+from pathlib import Path
+from unittest import mock
 import unittest
 import torch
 from model import Model, Config, build, count, state_bytes, GQA, MODES
@@ -104,5 +110,39 @@ class Tests(unittest.TestCase):
                     for i in range(23,43):
                         ya,sa=a(x[:,i:i+1],sa);yb,sb=b(x[:,i:i+1],sb)
                         torch.testing.assert_close(ya,yb,atol=2e-5,rtol=2e-5)
+
+    def test_trainer_resume_exact(self):
+        # Engineering fixture only: compare uninterrupted and resumed optimizer updates.
+        import train
+        with tempfile.TemporaryDirectory() as td, contextlib.redirect_stdout(io.StringIO()):
+            root=Path(td)
+            for split,text in (("train","The quick brown fox jumps over the lazy dog. "*5),("validation","A separate document checks validation isolation. "*5)):
+                (root/(split+".jsonl")).write_text(json.dumps({"text":text})+"\n")
+            args=["train.py","--train",str(root/"train.jsonl"),"--valid",str(root/"validation.jsonl"),"--mode","gqa","--device","cpu","--context","16","--batch","2","--target-bytes","128","--eval-every","1","--eval-batches","1","--profile-lengths","16","--decode","2","--target-params","100000","--width","32","--depth","4","--heads","4","--kv-heads","2"]
+            def invoke(name,resume=False):
+                with mock.patch.object(sys,"argv",args+["--out",str(root/name)]+(["--resume"] if resume else [])):
+                    train.main()
+            invoke("continuous")
+            original=train.atomic_save
+            def interrupt(obj,path):
+                original(obj,path)
+                raise InterruptedError("simulated interruption after durable checkpoint")
+            with mock.patch.object(train,"atomic_save",side_effect=interrupt):
+                with self.assertRaises(InterruptedError):invoke("interrupted")
+            invoke("interrupted",True)
+            a=torch.load(root/"continuous/checkpoint.pt",weights_only=True)
+            b=torch.load(root/"interrupted/checkpoint.pt",weights_only=True)
+            def eq(x,y):
+                if isinstance(x,torch.Tensor):torch.testing.assert_close(x,y,atol=0,rtol=0)
+                elif isinstance(x,dict):
+                    self.assertEqual(x.keys(),y.keys())
+                    for k in x:eq(x[k],y[k])
+                elif isinstance(x,(list,tuple)):
+                    self.assertEqual(len(x),len(y))
+                    for xx,yy in zip(x,y):eq(xx,yy)
+                else:self.assertEqual(x,y)
+            for k in ("model","optimizer","rng","torch_rng","step","seen","config"):eq(a[k],b[k])
+            rows=[json.loads(line) for line in (root/"interrupted/metrics.jsonl").read_text().splitlines()]
+            self.assertEqual([row["step"] for row in rows],[1,2,3,4])
 
 if __name__=="__main__": unittest.main(verbosity=2)
