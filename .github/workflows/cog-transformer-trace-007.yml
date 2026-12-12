@@ -1,4 +1,4 @@
-name: COG Transformer score and storage qualification 009
+name: COG Transformer answer-byte trace qualification 011
 on:
   push:
     branches: ["research/cog-transformer-006-methodology"]
@@ -50,7 +50,7 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: score-storage-009
+          name: answer-byte-trace-011
           path: |
             trace.json
             /tmp/private-package/receipt.json
