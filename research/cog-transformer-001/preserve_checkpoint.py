@@ -39,7 +39,7 @@ def private_upload(folder,receipt):
     api=HfApi(token=token)
     info=api.repo_info(repo_id=repo,repo_type="model")
     if info.private is not True:raise RuntimeError("destination not explicitly private; refused")
-    prefix=f"cog-transformer/{receipt['mode']}/seed-{receipt['seed']}/step-{receipt['step']}-{receipt['weights_sha256'][:16]}"
+    prefix=f"cog-transformer/{receipt['mode']}/seed-{receipt['seed']}/step-{receipt['step']}-{receipt['checkpoint_sha256'][:16]}"
     commit=api.upload_folder(repo_id=repo,repo_type="model",folder_path=str(folder),path_in_repo=prefix,commit_message="Verified COG checkpoint "+receipt["weights_sha256"][:16])
     revision=commit.oid
     if not revision:raise RuntimeError("upload returned no pinned revision")
