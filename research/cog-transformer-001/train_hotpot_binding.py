@@ -69,7 +69,11 @@ def training(a):
             with torch.autocast(device_type=device.type,dtype=torch.bfloat16,enabled=a.precision=="bf16"):
                 loss,n,targets=objective(model,rows[i],device)
             if not torch.isfinite(loss):raise RuntimeError("nonfinite objective")
-            loss.backward();torch.nn.utils.clip_grad_norm_(model.parameters(),1.,error_if_nonfinite=True);opt.step()
+            loss.backward()
+            if step==0:
+                missing=[name for name,p in model.named_parameters() if p.grad is None]
+                if missing:raise RuntimeError("disconnected gradients: "+str(missing))
+            torch.nn.utils.clip_grad_norm_(model.parameters(),1.,error_if_nonfinite=True);opt.step()
             step+=1;seen+=n;target_seen+=targets
             if step%a.checkpoint_every==0 or step==total:
                 row={"step":step,"input_target_bytes":seen,"supervised_target_bytes":target_seen,"loss_nats":float(loss),"total_steps":total}
@@ -119,9 +123,12 @@ def evaluation(a):
         pred,answer,memory=generate(m,case,device,a.max_generation)
         gold=set(case["support"]);ev=float(pred==gold);af=f1(answer,case["answer"]);ae=float(normalize(answer)==normalize(case["answer"]))
         ef=2*len(pred&gold)/(len(pred)+len(gold)) if pred is not None else 0.
-        scores.append({"id":case["id"],"type":case["type"],"parse_ok":pred is not None,"evidence_em":ev,"evidence_f1":ef,"answer_em":ae,"answer_f1":af,"joint_em":ev*ae,"joint_f1":ef*af,"persistent_bytes":memory})
+        scores.append({"id":case["id"],"type":case["type"],"any_support_beyond_2624":any(len(case["prompt"].encode())-e>2624 for _,_,s,e in case["support_spans"]),"parse_ok":pred is not None,"evidence_em":ev,"evidence_f1":ef,"answer_em":ae,"answer_f1":af,"joint_em":ev*ae,"joint_f1":ef*af,"persistent_bytes":memory})
     summary={k:sum(r[k] for r in scores)/len(scores) for k in ("parse_ok","evidence_em","evidence_f1","answer_em","answer_f1","joint_em","joint_f1")}
-    result={"scope":"filtered HotpotQA document-level evidence and free generation; not official sentence-level Hotpot score","mode":cfg["model_config"]["mode"],"seed":cfg["seed"],"step":saved["step"],"checkpoint_sha256":sha(a.checkpoint),"validation_sha256":cfg["valid_sha256"],"cases":len(scores),"summary":summary,"rows":scores}
+    strata={}
+    for label,items in (("bridge",[r for r in scores if r["type"]=="bridge"]),("comparison",[r for r in scores if r["type"]=="comparison"]),("beyond_2624",[r for r in scores if r["any_support_beyond_2624"]]),("within_2624",[r for r in scores if not r["any_support_beyond_2624"]])):
+        if items:strata[label]={"n":len(items),**{k:sum(r[k] for r in items)/len(items) for k in summary}}
+    result={"scope":"engineering smoke only" if cfg["scope"]=="engineering smoke" else "filtered HotpotQA document-level evidence and free generation; not official sentence-level Hotpot score","mode":cfg["model_config"]["mode"],"seed":cfg["seed"],"step":saved["step"],"checkpoint_sha256":sha(a.checkpoint),"validation_sha256":cfg["valid_sha256"],"cases":len(scores),"summary":summary,"strata":strata,"rows":scores}
     Path(a.out).write_text(json.dumps(result,indent=2));print(json.dumps({k:v for k,v in result.items() if k!="rows"}),flush=True)
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--data",required=True);p.add_argument("--out",required=True);p.add_argument("--device",choices=["cpu","cuda"],default="cuda");p.add_argument("--mode",choices=MODES,default="native");p.add_argument("--seed",type=int,default=17);p.add_argument("--examples",type=int,default=0);p.add_argument("--epochs",type=int,default=1);p.add_argument("--lr",type=float,default=3e-4);p.add_argument("--precision",choices=["fp32","bf16"],default="fp32");p.add_argument("--checkpoint-every",type=int,default=250);p.add_argument("--resume",action="store_true");p.add_argument("--smoke",action="store_true");p.add_argument("--checkpoint");p.add_argument("--eval-limit",type=int,default=0);p.add_argument("--max-generation",type=int,default=160);a=p.parse_args()
