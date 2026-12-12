@@ -43,7 +43,7 @@ def objective(model,case,device,lm_weight):
 def training(a):
     if a.device=="cuda" and not torch.cuda.is_available():raise RuntimeError("CUDA required but unavailable")
     if a.smoke:
-        if a.examples!=2 or a.epochs!=1 or a.resume:raise ValueError("smoke is exactly two real examples and no resume")
+        if a.examples!=2 or a.epochs!=1 or a.stop_step not in (0,1,2) or a.private_artifact_stage:raise ValueError("smoke permits only two real examples, including a bounded resume check")
     elif a.private_artifact_stage:
         if os.environ.get("GITHUB_ACTIONS")!="true" or os.environ.get("GITHUB_REPOSITORY")!="FPC-effortless/woyengi-research-evidence" or os.environ.get("COG_PRIVATE_ARTIFACT_VERIFIED")!="true":raise RuntimeError("private artifact stage requires verified private workflow")
         if not a.stop_step or not a.pilot_train:raise ValueError("staged training requires frozen pilot and stop step")
