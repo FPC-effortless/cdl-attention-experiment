@@ -61,11 +61,11 @@ def main():
             prefix=z[:,max_prefix-length:max_prefix]
             loss=loss_on_suffix(model,prefix,suffix);sums[length]+=loss
             row["bpb"][str(length)]=loss/a.suffix/math.log(2)
-            if length in removed and cfg["model_config"]["mode"] in ("hybrid_assisted","hybrid_fifo"):
+            if length in removed and cfg["model_config"]["mode"] in ("hybrid_assisted","hybrid_assisted_hard","hybrid_fifo"):
                 ablated=loss_on_suffix(model,prefix,suffix,True);removed[length]+=ablated
                 row.setdefault("archive_removed_bpb",{})[str(length)]=ablated/a.suffix/math.log(2)
         rows.append(row)
     n=a.documents*a.suffix
-    result={"mode":cfg["model_config"]["mode"],"seed":cfg["seed"],"checkpoint_step":saved["step"],"training_bytes":saved["seen"],"test_sha256":sha(a.test),"documents":a.documents,"suffix_bytes":a.suffix,"bytes_per_prefix":n,"prefix_bpb":{k:v/n/math.log(2) for k,v in sums.items()},"archive_removed_bpb":{k:v/n/math.log(2) for k,v in removed.items()} if cfg["model_config"]["mode"] in ("hybrid_assisted","hybrid_fifo") else None,"rows":rows,"scope":"held-out next-byte continuation, not question answering or exact historical retrieval"}
+    result={"mode":cfg["model_config"]["mode"],"seed":cfg["seed"],"checkpoint_step":saved["step"],"training_bytes":saved["seen"],"test_sha256":sha(a.test),"documents":a.documents,"suffix_bytes":a.suffix,"bytes_per_prefix":n,"prefix_bpb":{k:v/n/math.log(2) for k,v in sums.items()},"archive_removed_bpb":{k:v/n/math.log(2) for k,v in removed.items()} if cfg["model_config"]["mode"] in ("hybrid_assisted","hybrid_assisted_hard","hybrid_fifo") else None,"rows":rows,"scope":"held-out next-byte continuation, not question answering or exact historical retrieval"}
     Path(a.out).write_text(json.dumps(result,indent=2));print(json.dumps({k:v for k,v in result.items() if k!="rows"}),flush=True)
 if __name__=="__main__":main()
