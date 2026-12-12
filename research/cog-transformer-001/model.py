@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT / "cog-structure-002"))
 import runtime as rt
 P = rt.ref.parent
 
-MODES = ("gqa", "gqa_frontend", "native", "hybrid_full", "hybrid_local", "hybrid_assisted", "hybrid_fifo")
+MODES = ("gqa", "gqa_frontend", "native", "hybrid_full", "hybrid_local", "hybrid_assisted", "hybrid_fifo", "hybrid_assisted_hard")
 
 def recall_prior(score,ids,fade_width=.01):
     """Continuous sparse weight at the top-k boundary; no extra KV blocks."""
@@ -241,8 +241,11 @@ class Model(nn.Module):
             self.local.valhead = nn.Identity()
         self.norm = nn.LayerNorm(cfg.d)
         self.kinds = tuple("A" if cfg.mode.startswith("gqa") or (cfg.mode.startswith("hybrid") and ((i+1)%cfg.stride==0 or i==cfg.depth-1)) else "H" for i in range(cfg.depth))
-        amode = {"hybrid_local":"local","hybrid_assisted":"assisted","hybrid_fifo":"fifo"}.get(cfg.mode,"full")
+        amode = {"hybrid_local":"local","hybrid_assisted":"assisted","hybrid_assisted_hard":"assisted","hybrid_fifo":"fifo"}.get(cfg.mode,"full")
         self.blocks = nn.ModuleList([P.Native(cfg.d,cfg.ff) if kind=="H" else GQA(cfg.d,cfg.ff,cfg.heads,cfg.kv_heads,amode,cfg.block,cfg.recent,cfg.archive,cfg.topk) for kind in self.kinds])
+        if cfg.mode == "hybrid_assisted_hard":
+            for kind,m in zip(self.kinds,self.blocks):
+                if kind=="A": m.recall_attention=m.recall_attention_hard
         rt.optimize(SimpleNamespace(blocks=[m for kind,m in zip(self.kinds,self.blocks) if kind=="H"]),"native")
         with torch.no_grad():
             for m in self.modules():
