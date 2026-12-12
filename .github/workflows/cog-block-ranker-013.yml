@@ -1,0 +1,28 @@
+name: COG real bounded block ranking 013
+on:
+  push:
+    branches: ["research/cog-transformer-006-methodology"]
+    paths: [".github/workflows/cog-block-ranker-013.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rank:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      HF_HUB_DISABLE_XET: "1"
+      OMP_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install huggingface_hub pyarrow numpy scikit-learn
+      - run: python research/cog-transformer-001/prepare_hotpot.py --out /tmp/hotpot
+      - run: python research/cog-transformer-001/hotpot_block_ranker_013.py --data /tmp/hotpot --out block-ranker.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bounded-block-ranker-013
+          path: block-ranker.json
