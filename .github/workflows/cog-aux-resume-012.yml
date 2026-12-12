@@ -1,0 +1,54 @@
+name: COG auxiliary objective and segmented restore 012
+on:
+  push:
+    branches: ["research/cog-transformer-006-methodology"]
+    paths: [".github/workflows/cog-aux-resume-012.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  engineering:
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        mode: [gqa, gqa_frontend, native, hybrid_full, hybrid_local, hybrid_fifo, hybrid_assisted, hybrid_assisted_hard]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+      HF_HUB_DISABLE_XET: "1"
+      PYTHONHASHSEED: "0"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install huggingface_hub pyarrow numpy safetensors
+      - run: python research/cog-transformer-001/prepare_hotpot.py --out /tmp/hotpot
+      - name: Check actual auxiliary loss and bounded same-host resume
+        env:
+          MODE: ${{ matrix.mode }}
+        run: |
+          set -euo pipefail
+          args=(--data /tmp/hotpot --device cpu --mode "$MODE" --seed 17 --smoke --examples 2 --lm-weight .1 --checkpoint-every 1)
+          python research/cog-transformer-001/train_hotpot_binding.py "${args[@]}" --out /tmp/seg --stop-step 1
+          python research/cog-transformer-001/train_hotpot_binding.py "${args[@]}" --out /tmp/seg --stop-step 2 --resume
+          python research/cog-transformer-001/train_hotpot_binding.py "${args[@]}" --out /tmp/full --stop-step 2
+          python - <<'PY'
+          import torch,json
+          def eq(a,b):
+              if torch.is_tensor(a):return torch.equal(a,b)
+              if isinstance(a,dict):return a.keys()==b.keys() and all(eq(a[k],b[k]) for k in a)
+              if isinstance(a,(tuple,list)):return len(a)==len(b) and all(eq(x,y) for x,y in zip(a,b))
+              return a==b
+          a=torch.load("/tmp/seg/checkpoint.pt",map_location="cpu",weights_only=True)
+          b=torch.load("/tmp/full/checkpoint.pt",map_location="cpu",weights_only=True)
+          for k in ("model","optimizer","torch_rng","step","seen","target_seen"):
+              assert eq(a[k],b[k]), k
+          r=a["row"]
+          assert abs(r["loss_nats"]-r["qa_loss_nats"]-.1*r["context_lm_loss_nats"])<1e-5
+          print(json.dumps({"scope":"engineering only, two real examples","mode":a["config"]["model_config"]["mode"],"exact_same_host_resume":True,"step":a["step"],"qa_loss":r["qa_loss_nats"],"lm_loss":r["context_lm_loss_nats"]}))
+          PY
