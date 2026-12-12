@@ -1,0 +1,62 @@
+name: COG assisted router paired admission replay
+on:
+  push:
+    branches: ['research/cog-transformer-004-router-replay']
+    paths: ['.github/workflows/cog-transformer-004-router-replay.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  paired:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        replica: [1, 2, 3]
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      HF_HUB_DISABLE_XET: '1'
+      PYTHONPATH: research/cog-transformer-001
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install huggingface_hub pyarrow
+      - run: python research/cog-transformer-001/prepare_wikitext.py --out /tmp/cog-wiki --splits train validation
+      - name: Replay exact streaming gate on same host, retaining both outcomes
+        run: |
+          lscpu > cpu.txt
+          for policy in hard fade; do
+            set +e
+            POLICY="$policy" python - <<'PY'
+          import os, runpy, sys
+          from model import GQA
+          policy = os.environ["POLICY"]
+          if policy == "hard":
+              GQA.recall_attention = GQA.recall_attention_hard
+          root = "research/cog-transformer-001/"
+          sys.argv = [root + "qualify_real.py", "--device", "cpu", "--train", "/tmp/cog-wiki/train.jsonl", "--valid", "/tmp/cog-wiki/validation.jsonl", "--out", policy+".json", "--modes", "hybrid_assisted"]
+          runpy.run_path(sys.argv[0], run_name="__main__")
+          PY
+            ec=$?
+            set -e
+            echo "$policy=$ec" >> outcomes.txt
+          done
+          test -s hard.json && test -s fade.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: paired-router-${{ matrix.replica }}
+          path: |
+            cpu.txt
+            hard.json
+            fade.json
+            outcomes.txt
+            /tmp/cog-wiki/manifest.json
+          retention-days: 30
