@@ -1,0 +1,64 @@
+name: COG Transformer 004 seven-arm three-seed CPU replication
+on:
+  push:
+    branches: ['research/cog-transformer-004-all-arms']
+    paths: ['.github/workflows/cog-transformer-004-cpu.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cog-transformer-004-cpu
+  cancel-in-progress: false
+jobs:
+  fit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [gqa, gqa_frontend, native, hybrid_full, hybrid_local, hybrid_fifo, hybrid_assisted]
+        seed: [17, 29, 43]
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      HF_HUB_DISABLE_XET: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      MODE: ${{ matrix.mode }}
+      SEED: ${{ matrix.seed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install huggingface_hub pyarrow
+      - name: Record hardware and pin
+        run: |
+          lscpu > cpu.txt
+          git rev-parse HEAD > source.txt
+      - run: python research/cog-transformer-001/prepare_wikitext.py --out /tmp/cog-wiki --splits train validation
+      - name: Frozen per-arm admission
+        run: python research/cog-transformer-001/qualify_real.py --device cpu --train /tmp/cog-wiki/train.jsonl --valid /tmp/cog-wiki/validation.jsonl --out preflight.json --modes "$MODE"
+      - name: Fit 17M model on real text
+        run: |
+          python research/cog-transformer-001/train.py --device cpu --precision fp32 --mode "$MODE" --train /tmp/cog-wiki/train.jsonl --valid /tmp/cog-wiki/validation.jsonl --out result --seed "$SEED" --context 4096 --batch 2 --target-bytes 2000000 --eval-every 50 --eval-batches 8 --profile-lengths 512 4096 8192 --decode 32
+      - name: Record checkpoint hash
+        if: always()
+        run: if test -f result/checkpoint.pt; then sha256sum result/checkpoint.pt > checkpoint.sha256; fi
+      - name: Preserve metrics, including failed arms
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cpu-004-${{ matrix.mode }}-${{ matrix.seed }}
+          path: |
+            source.txt
+            cpu.txt
+            /tmp/cog-wiki/manifest.json
+            preflight.json
+            checkpoint.sha256
+            result/config.json
+            result/metrics.jsonl
+            result/profile.json
+          retention-days: 30
