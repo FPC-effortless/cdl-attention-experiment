@@ -187,4 +187,14 @@ class Tests(unittest.TestCase):
         ids=score.topk(2,dim=-1).indices
         torch.testing.assert_close(recall_prior(score,ids),score.log_softmax(-1).gather(-1,ids)+math.log(3))
 
+    def test_explicit_hard_router_matched_initialization(self):
+        a=build("hybrid_assisted",seed=29)
+        b=build("hybrid_assisted_hard",seed=29)
+        self.assertEqual(count(a),count(b))
+        for name,tensor in a.state_dict().items():
+            torch.testing.assert_close(tensor,b.state_dict()[name],atol=0,rtol=0)
+        for block in b.blocks:
+            if isinstance(block,GQA):
+                self.assertEqual(block.recall_attention.__func__,GQA.recall_attention_hard)
+
 if __name__=="__main__": unittest.main(verbosity=2)
