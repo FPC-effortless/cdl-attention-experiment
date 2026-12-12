@@ -1,0 +1,26 @@
+name: COG simultaneous evidence capacity 013
+on:
+  push:
+    branches: ["research/cog-transformer-006-methodology"]
+    paths: [".github/workflows/cog-topk-audit-013.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      HF_HUB_DISABLE_XET: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install huggingface_hub pyarrow
+      - run: python research/cog-transformer-001/prepare_hotpot.py --out /tmp/hotpot
+      - run: python research/cog-transformer-001/audit_hotpot_topk.py --data /tmp/hotpot --out capacity.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: simultaneous-capacity-013
+          path: capacity.json
