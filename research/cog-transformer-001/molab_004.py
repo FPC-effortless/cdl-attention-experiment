@@ -9,6 +9,7 @@ app = marimo.App()
 @app.cell
 def _():
     import marimo as mo
+    import os as _launch_os
     import subprocess as sp
     import sys
     from pathlib import Path
@@ -22,6 +23,7 @@ def _():
     pin = "1a49331d5576fcb7a2a5b921b7100c2c658ce20f"
     remote = "https://github.com/FPC-effortless/cdl-attention-experiment.git"
     src = repo / "research/cog-transformer-001"
+    _launch_os.environ["PYTHONPATH"] = str(src)
     modes = ["gqa", "gqa_frontend", "native", "hybrid_full", "hybrid_local", "hybrid_fifo", "hybrid_assisted"]
     preflight = mo.ui.run_button(label="Run Blackwell admission for all seven arms")
     mo.vstack([mo.md("## COG Transformer 004: all seven arms, seeds 17/29/43"), preflight])
