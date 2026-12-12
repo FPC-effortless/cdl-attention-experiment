@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np
 from sklearn.linear_model import SGDClassifier
 from prepare_hotpot import tokens,sha
+from hotpot_residency import classify
 
 def read(path):
     with open(path) as f:
@@ -39,7 +40,7 @@ def main():
         x=features(case);gold=set(case["support"])
         for method,scores in (("bm25",x[:,0]),("trained_ranker",model.decision_function(x))):
             predicted=set(np.argsort(-scores,kind="stable")[:2].tolist())
-            for stratum in ["all",case["type"],"beyond_2624" if any(len(case["prompt"].encode())-e>2624 for _,_,s,e in case["support_spans"]) else "within_2624"]:
+            for stratum in ["all",case["type"],classify(case)["fine_stratum"],"beyond_2624" if any(len(case["prompt"].encode())-e>2624 for _,_,s,e in case["support_spans"]) else "within_2624"]:
                 c=counts[method+"_"+stratum];c["n"]+=1;c["exact_pair"]+=int(predicted==gold);c["complete_support"]+=int(gold<=predicted);c["support_recall_sum"]+=len(predicted&gold)/len(gold)
     result={"scope":"trained external passage ranker only; no answer generation or COG training","train_cases":seen,"positive_doc_labels":positive,"train_sha256":sha(train),"validation_sha256":sha(dev),"metrics":{k:dict(v)|{"exact_pair_rate":v["exact_pair"]/v["n"],"mean_support_recall":v["support_recall_sum"]/v["n"]} for k,v in counts.items()}}
     Path(a.out).write_text(json.dumps(result,indent=2));print(json.dumps(result),flush=True)
