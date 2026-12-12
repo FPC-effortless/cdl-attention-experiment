@@ -8,8 +8,21 @@ from model import MODES
 def main():
     p=argparse.ArgumentParser();p.add_argument("--train",required=True);p.add_argument("--valid",required=True)
     p.add_argument("--out",required=True);p.add_argument("--mode",choices=MODES,required=True);p.add_argument("--seed",type=int,required=True)
-    p.add_argument("--checkpoint-every",type=int,default=250);p.add_argument("--target-bytes",type=int,default=8_000_000);p.add_argument("--device",choices=["cpu","cuda"],default="cuda");p.add_argument("--precision",choices=["fp32","bf16"],default="fp32");p.add_argument("--resume",action="store_true");a=p.parse_args()
+    p.add_argument("--storage-policy",choices=["remote-required","ephemeral-smoke"],default="remote-required");p.add_argument("--checkpoint-every",type=int,default=250);p.add_argument("--target-bytes",type=int,default=8_000_000);p.add_argument("--device",choices=["cpu","cuda"],default="cuda");p.add_argument("--precision",choices=["fp32","bf16"],default="fp32");p.add_argument("--resume",action="store_true");a=p.parse_args()
     if a.checkpoint_every<1:raise ValueError("positive checkpoint interval required")
+    if a.storage_policy=="ephemeral-smoke":
+        # Deliberately bounded engineering mode, never a full quality fit.
+        if a.target_bytes>16384 or a.resume:
+            raise ValueError("ephemeral smoke permits <=16384 requested bytes and no resume")
+        import train
+        old=sys.argv[:]
+        try:
+            sys.argv=["train.py","--train",a.train,"--valid",a.valid,"--out",a.out,"--mode",a.mode,"--seed",str(a.seed),"--target-bytes",str(a.target_bytes),"--device",a.device,"--precision",a.precision,"--eval-every","1","--eval-batches","1","--profile-lengths","512","--decode","2"]
+            train.main()
+            print(json.dumps({"storage_policy":"ephemeral-smoke","scope":"engineering only; no remote persistence or quality claim"}),flush=True)
+        finally:
+            sys.argv=old
+        return
     token=os.environ.get("HF_TOKEN");repo=os.environ.get("HF_PRIVATE_REPO")
     if not token or not repo:raise RuntimeError("private checkpoint destination is not configured; refusing to train")
     api=HfApi(token=token)
