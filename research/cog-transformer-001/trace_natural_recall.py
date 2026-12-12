@@ -43,7 +43,7 @@ def install(model,start,answer_spans,oracle):
                 raw=raw_scores[0,j] if raw_scores is not None else None
                 weakest=min(float(raw[x-origin]) for x in natural) if raw is not None else None
                 raw_targets=[{"block":x,"raw_score":float(raw[x-origin]),"gap_to_weakest_selected":float(raw[x-origin])-weakest,"rank_min":1+int((raw>raw[x-origin]).sum())} for x in sorted(targets)] if raw is not None else None
-                if oracle and chosen and len(chosen)<=ids.size(-1):
+                if oracle and chosen and len(chosen)<=ids.size(-1) and not any(x<=set(natural) for x in complete):
                     # Preserve exact multiset of original rank priors, reassign best
                     # slots to the oracle evidence blocks, fill with natural IDs.
                     ranks=prior[0,j].argsort(descending=True).tolist()
@@ -57,14 +57,23 @@ def install(model,start,answer_spans,oracle):
                      "selected_blocks":selected,"complete_answer_selected":any(x<=set(selected) for x in complete),
                      "any_answer_selected":bool(targets&set(selected)),
                      "prior_multiset_preserved":before_prior==prior[0,j].tolist()}
-                pending.append((row,[i for i,x in enumerate(selected) if x in targets],b.block))
+                slots=[i for i,x in enumerate(selected) if x in targets]
+                # Union exact annotated answer byte positions (do not double count repeats).
+                answer_offsets=sorted({i*b.block+offset for i in slots for offset in range(b.block) if any(s<=selected[i]*b.block+offset<e for s,e in answer_spans)})
+                pending.append((row,slots,b.block,answer_offsets))
             cursor[0]+=ids.size(1)
             return ids,prior
         def after(wr,pending=pending):
-            for j,(row,slots,width) in enumerate(pending):
+            for j,(row,slots,width,answer_offsets) in enumerate(pending):
                 # wr: B, KV heads, groups, time, retrieved blocks * block width.
                 mass=wr[0,:,:,j].reshape(wr.size(1),wr.size(2),-1,width).sum(-1)
                 row["answer_block_attention_mass"]=float(mass[...,slots].sum(-1).mean()) if slots else 0.
+                exact=float(wr[0,:,:,j,answer_offsets].sum(-1).mean()) if answer_offsets else 0.
+                block_mass=row["answer_block_attention_mass"]
+                row["answer_byte_attention_mass"]=exact
+                row["other_bytes_in_answer_blocks_mass"]=max(0.,block_mass-exact)
+                row["answer_byte_fraction_of_answer_block_mass"]=exact/block_mass if block_mass>0 else None
+                row["selected_answer_byte_count"]=len(answer_offsets)
                 rows.append(row)
         src=textwrap.dedent(inspect.getsource(method))
         a="    ix = torch.arange(b,device=q.device)[:,None,None]"
@@ -121,12 +130,22 @@ def main():
             reference=candidate_scores(model,history,q,cs,device)
             torch.testing.assert_close(torch.tensor(normal),torch.tensor(reference),atol=1e-5,rtol=1e-6)
             forced,oracle=traced_scores(model,history,q,cs,occurrence,device,True)
+            no_evidence= candidate_scores(model,noise[:len(ctx)]+noise[len(ctx):len(ctx)+distance],q,cs,device)
             final=max(x["position"] for x in tr)
-            row={"id":qid,"distance":distance,"correct_index":ix,"natural_scores":normal,"oracle_scores":forced,"natural_margin":margin(normal,ix),"oracle_margin":margin(forced,ix),"natural_trace":tr,"oracle_trace":oracle,"final_query_position":final}
+            last=[t for t in tr if t["position"]==final]
+            evidence_lift=margin(normal,ix)-margin(no_evidence,ix)
+            max_block_mass=max(t["answer_block_attention_mass"] for t in last)
+            max_byte_mass=max(t["answer_byte_attention_mass"] for t in last)
+            # Exploratory flag, not causal proof of entity collision. Thresholds fixed before rerun.
+            flags={"high_block_low_lift":max_block_mass>=.05 and evidence_lift<=.01,"high_block_low_exact_byte_share":any(t["answer_block_attention_mass"]>=.05 and t["answer_byte_fraction_of_answer_block_mass"] is not None and t["answer_byte_fraction_of_answer_block_mass"]<.1 for t in last)}
+            row={"id":qid,"distance":distance,"correct_index":ix,"natural_scores":normal,"oracle_scores":forced,"natural_margin":margin(normal,ix),"no_evidence_scores":no_evidence,"evidence_margin_lift_nats":evidence_lift,"max_final_answer_block_mass":max_block_mass,"max_final_answer_byte_mass":max_byte_mass,"diagnostic_flags":flags,"oracle_margin":margin(forced,ix),"natural_trace":tr,"oracle_trace":oracle,"final_query_position":final}
             receipt["rows"].append(row)
         subset=[r for r in receipt["rows"] if r["distance"]==distance]
         final=[t for r in subset for t in r["natural_trace"] if t["position"]==r["final_query_position"] and t["complete_answer_resident"]]
         summary={"distance":distance,"cases":len(subset),"eligible_layer_queries":len(final),"natural_complete_selection":sum(t["complete_answer_selected"] for t in final),"mean_answer_block_mass":sum(t["answer_block_attention_mass"] for t in final)/len(final) if final else None,"natural_accuracy":sum(max(range(4),key=lambda i:r["natural_scores"][i])==r["correct_index"] for r in subset)/len(subset),"oracle_accuracy":sum(max(range(4),key=lambda i:r["oracle_scores"][i])==r["correct_index"] for r in subset)/len(subset),"mean_oracle_margin_lift_nats":sum(r["oracle_margin"]-r["natural_margin"] for r in subset)/len(subset)}
+        summary["high_block_low_lift_count"]=sum(r["diagnostic_flags"]["high_block_low_lift"] for r in subset)
+        summary["high_block_low_exact_byte_share_count"]=sum(r["diagnostic_flags"]["high_block_low_exact_byte_share"] for r in subset)
+        summary["mean_evidence_margin_lift_nats"]=sum(r["evidence_margin_lift_nats"] for r in subset)/len(subset)
         gaps=[x["gap_to_weakest_selected"] for t in final for x in (t["raw_target_scores"] or []) if x["block"] not in t["natural_selected_blocks"]]
         summary["missed_resident_score_gaps"]={"count":len(gaps),"mean":sum(gaps)/len(gaps) if gaps else None,"min":min(gaps) if gaps else None,"max":max(gaps) if gaps else None}
         print(json.dumps(summary),flush=True);receipt.setdefault("summary",[]).append(summary)
