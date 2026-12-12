@@ -7,8 +7,8 @@ from model import build, count, state_bytes, MODES
 from train import load,batch,sync
 
 def run(mode,train,valid,a,device):
-    m=build(mode).to(device);opt=torch.optim.AdamW(m.parameters(),lr=3e-4,foreach=False,fused=False)
-    x,y=batch(train,random.Random(17),a.context,1,device)
+    m=build(mode,seed=a.seed).to(device);opt=torch.optim.AdamW(m.parameters(),lr=3e-4,foreach=False,fused=False)
+    x,y=batch(train,random.Random(a.seed),a.context,1,device)
     m.train();sync(device);start=time.perf_counter()
     with torch.autocast(device_type=device.type,dtype=torch.bfloat16,enabled=a.precision=="bf16"):
         z=m(x);loss=F.cross_entropy(z.flatten(0,1),y.flatten())
@@ -20,7 +20,7 @@ def run(mode,train,valid,a,device):
     if missing or nonfinite:
         raise RuntimeError(f"{mode}: missing gradient {missing}; nonfinite gradient {nonfinite}")
     router_norm=sum(g.float().abs().sum().item() for n,g in grads.items() if n.endswith("gate.weight"))
-    if mode=="hybrid_assisted" and not router_norm>0:raise RuntimeError("no router gradient")
+    if mode in ("hybrid_assisted","hybrid_assisted_hard") and not router_norm>0:raise RuntimeError("no router gradient")
     opt.step();sync(device);step_s=time.perf_counter()-start
     del z,grads
     vx,_=batch(valid,random.Random(83),a.context,1,device)
@@ -45,7 +45,7 @@ def run(mode,train,valid,a,device):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--train",required=True);p.add_argument("--valid",required=True);p.add_argument("--out",required=True)
-    p.add_argument("--device",default="cuda");p.add_argument("--precision",choices=["fp32","bf16"],default="fp32");p.add_argument("--context",type=int,default=4096);p.add_argument("--decode",type=int,default=16);p.add_argument("--modes",nargs="+",choices=MODES,default=MODES);a=p.parse_args()
+    p.add_argument("--seed",type=int,default=17);p.add_argument("--device",default="cuda");p.add_argument("--precision",choices=["fp32","bf16"],default="fp32");p.add_argument("--context",type=int,default=4096);p.add_argument("--decode",type=int,default=16);p.add_argument("--modes",nargs="+",choices=MODES,default=MODES);a=p.parse_args()
     if a.context<=2624 or not 0<a.decode<a.context//2:raise ValueError("require archive eviction and valid decode")
     device=torch.device(a.device)
     if device.type=="cuda" and not torch.cuda.is_available():raise RuntimeError("CUDA unavailable")
