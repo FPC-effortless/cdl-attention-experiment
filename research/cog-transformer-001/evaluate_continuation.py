@@ -8,7 +8,7 @@ from train import load
 
 @torch.no_grad()
 def loss_on_suffix(model,prefix,suffix,remove_archive=False):
-    logits,state=model(prefix,carry=True)
+    _,state=model(prefix[:,:-1],carry=True)
     if remove_archive:
         layers,last=state
         layers=list(layers)
@@ -16,8 +16,9 @@ def loss_on_suffix(model,prefix,suffix,remove_archive=False):
             if isinstance(block,GQA) and block.mode in ("assisted","fifo"):
                 st=dict(layers[i]);st["bank"]=();layers[i]=st
         state=(tuple(layers),last)
-    tail,_=model(suffix[:,:-1],state,True)
-    predictions=torch.cat((logits[:,-1:],tail),1)
+    # Replay the last prefix byte after the intervention: all target predictions
+    # are downstream of archive removal, including the first suffix byte.
+    predictions,_=model(torch.cat((prefix[:,-1:],suffix[:,:-1]),1),state,True)
     return float(F.cross_entropy(predictions.flatten(0,1),suffix.flatten(),reduction="sum"))
 
 def sha(path):
@@ -37,6 +38,9 @@ def main():
     cfg=saved["config"]
     if sha(a.train)!=cfg["train_sha256"] or sha(a.valid)!=cfg["valid_sha256"]:
         raise ValueError("checkpoint corpus identity mismatch")
+    here=Path(__file__).resolve().parent
+    for rel,expected in cfg["source_sha256"].items():
+        if sha(here.parent/rel)!=expected:raise ValueError("checkpoint source identity mismatch: "+rel)
     max_prefix=max(a.prefixes)
     train,valid,test=(load(path,max_prefix+a.suffix-1) for path in (a.train,a.valid,a.test))
     if (train[1]&valid[1]) or (train[1]&test[1]) or (valid[1]&test[1]):
