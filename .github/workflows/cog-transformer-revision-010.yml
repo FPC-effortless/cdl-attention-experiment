@@ -1,0 +1,22 @@
+name: COG real dialogue revision audit 010
+on:
+  push:
+    branches: ["research/cog-transformer-006-methodology"]
+    paths: [".github/workflows/cog-transformer-revision-010.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  revision:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python research/cog-transformer-001/audit_multiwoz_revision.py --cache /tmp/woz --out revision.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: revision-audit-010
+          path: revision.json
