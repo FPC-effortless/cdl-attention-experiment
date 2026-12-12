@@ -1,7 +1,7 @@
 """Natural QA routing attribution: actual selection, attention mass, and rank-prior-preserving oracle.
 Oracle intervention uses answer annotations; never reported as learned recall.
 """
-import argparse,inspect,json,textwrap,types
+import argparse,inspect,json,math,textwrap,types
 from pathlib import Path
 import torch
 from torch.nn import functional as F
@@ -53,7 +53,7 @@ def install(model,start,answer_spans,oracle):
                 selected=[origin+int(x) for x in ids[0,j]]
                 row={"layer":layer,"position":cursor[0]+j,"resident_answer_blocks":sorted(targets),
                      "complete_answer_resident":bool(complete),"natural_selected_blocks":natural,
-                     "answer_block_lifecycle":{"archive_resident":sorted(targets),"local":sorted(local),"fifo_evicted":sorted(evicted),"not_yet_written":sorted(future),"degradation_status":"not_measured"},"raw_target_scores":raw_targets,"raw_natural_selected_scores":[float(raw[x-origin]) for x in natural] if raw is not None else None,"natural_priors":before_prior,
+                     "answer_block_lifecycle":{"archive_resident":sorted(targets),"local":sorted(local),"fifo_evicted":sorted(evicted),"not_yet_written":sorted(future),"degradation_status":"not_measured"},"raw_target_scores":raw_targets,"raw_natural_selected_scores":[float(raw[x-origin]) for x in natural] if raw is not None else None,"natural_priors":[v if math.isfinite(v) else None for v in before_prior],"selected_raw_scores":[float(raw[x-origin]) for x in selected] if raw is not None else None,
                      "selected_blocks":selected,"complete_answer_selected":any(x<=set(selected) for x in complete),
                      "any_answer_selected":bool(targets&set(selected)),
                      "prior_multiset_preserved":before_prior==prior[0,j].tolist()}
