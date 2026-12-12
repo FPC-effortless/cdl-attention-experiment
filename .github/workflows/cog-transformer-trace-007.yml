@@ -1,4 +1,4 @@
-name: COG Transformer trace and durability qualification 007
+name: COG Transformer score and storage qualification 009
 on:
   push:
     branches: ["research/cog-transformer-006-methodology"]
@@ -32,8 +32,17 @@ jobs:
           test "$rc" -ne 0
           grep -q 'private checkpoint destination is not configured; refusing to train' /tmp/refusal.log
           test ! -e /tmp/refused-fit
-      - name: Engineering checkpoint, one real update only
-        run: python research/cog-transformer-001/train.py --train /tmp/cog-wiki/train.jsonl --valid /tmp/cog-wiki/validation.jsonl --device cpu --mode hybrid_assisted --out /tmp/trace-fit --seed 17 --context 4096 --batch 1 --target-bytes 4096 --eval-every 1 --eval-batches 1 --profile-lengths 512 --decode 2
+      - name: Explicit ephemeral smoke without credentials
+        run: env -u HF_TOKEN -u HF_PRIVATE_REPO python research/cog-transformer-001/train_and_preserve.py --storage-policy ephemeral-smoke --train /tmp/cog-wiki/train.jsonl --valid /tmp/cog-wiki/validation.jsonl --device cpu --mode hybrid_assisted --out /tmp/trace-fit --seed 17 --target-bytes 8192
+      - name: Reject oversized ephemeral training
+        run: |
+          set +e
+          env -u HF_TOKEN -u HF_PRIVATE_REPO python research/cog-transformer-001/train_and_preserve.py --storage-policy ephemeral-smoke --train /tmp/cog-wiki/train.jsonl --valid /tmp/cog-wiki/validation.jsonl --device cpu --mode hybrid_assisted --out /tmp/rejected-oversize --seed 17 --target-bytes 2000000 >/tmp/oversize.log 2>&1
+          rc=$?
+          set -e
+          test "$rc" -ne 0
+          grep -q 'ephemeral smoke permits' /tmp/oversize.log
+          test ! -e /tmp/rejected-oversize
       - name: Verify complete training-state preservation locally
         run: python research/cog-transformer-001/preserve_checkpoint.py --checkpoint /tmp/trace-fit/checkpoint.pt --out /tmp/private-package --include-resume
       - name: Check natural trace and oracle intervention on two held-out questions
@@ -41,7 +50,7 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: trace-durability-007
+          name: score-storage-009
           path: |
             trace.json
             /tmp/private-package/receipt.json
