@@ -1,5 +1,5 @@
 """CUDA capacity sweep, common precision and allocator cap, optimized GQA baseline.
-Random initialized weights unless a matching trained checkpoint is supplied; speed not quality.
+Random initialized weights; speed not quality.
 """
 import argparse,gc,hashlib,json,random,statistics,time
 from pathlib import Path
@@ -20,7 +20,7 @@ def run(model,seq,length,decode,chunk,mode,precision,repeats,device):
                 if mode=="gqa":
                     _,s=model(seq[:,:1],carry=True)
                     layers,last,old=preallocated_install(model,s,length+decode-1)
-                    s=(layers,last);offset=1
+                    s=(layers,last);del layers,last;offset=1
                 else:
                     old=native_install(model);offset=0
                 while offset<length:
@@ -65,9 +65,10 @@ def main():
                 for _ in range(b):
                     d=rng.choice(eligible);offset=rng.randrange(len(d)-length-a.decode+1)
                     raw.append(d[offset:offset+length+a.decode])
-                seq=torch.tensor([list(x) for x in raw],dtype=torch.long,device=device)
+                seq=None
                 row={"mode":mode,"context":length,"batch":b,"input_sha256":hashlib.sha256(b"".join(raw)).hexdigest()}
                 try:
+                    seq=torch.tensor([list(x) for x in raw],dtype=torch.long,device=device)
                     samples=run(model,seq,length,a.decode,a.chunk,mode,a.precision,a.repeats,device)
                     d=statistics.median(x["decode_s"] for x in samples);pref=statistics.median(x["prefill_s"] for x in samples)
                     row|={"status":"measured","aggregate_decode_bytes_s":b*a.decode/d,"per_stream_decode_bytes_s":a.decode/d,"decode_ms_per_step":1000*d/a.decode,"aggregate_prefill_bytes_s":b*length/pref,"peak_allocated_bytes":max(x["peak_allocated"] for x in samples),"peak_reserved_bytes":max(x["peak_reserved"] for x in samples),"state_bytes":samples[0]["prefill_state_bytes"],"raw_repeats":samples}
