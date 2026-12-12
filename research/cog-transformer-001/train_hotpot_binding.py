@@ -8,13 +8,14 @@ from torch.nn import functional as F
 from model import build,Model,Config,MODES,count,state_bytes
 from train import atomic_save
 from preserve_checkpoint import package,private_upload,sha
+from hotpot_residency import classify
 
 def load_rows(path):
     with open(path) as f:return [json.loads(line) for line in f]
 
 def sources():
     here=Path(__file__).resolve().parent
-    return {str(p.relative_to(here.parent)):sha(p) for p in [Path(__file__).resolve(),here/"model.py",here/"train.py",here/"prepare_hotpot.py",here.parent/"cog-structure-002/runtime.py",here.parent/"cog-structure-001/structure.py",here.parent/"cog-lm-context-002-paired/tri_parent.py"]}
+    return {str(p.relative_to(here.parent)):sha(p) for p in [Path(__file__).resolve(),here/"model.py",here/"train.py",here/"prepare_hotpot.py",here/"hotpot_residency.py",here.parent/"cog-structure-002/runtime.py",here.parent/"cog-structure-001/structure.py",here.parent/"cog-lm-context-002-paired/tri_parent.py"]}
 
 def verify_storage():
     from huggingface_hub import HfApi,hf_hub_download
@@ -44,16 +45,37 @@ def training(a):
     else:verify_storage()
     root=Path(a.data);out=Path(a.out);out.mkdir(parents=True,exist_ok=a.resume)
     train_path=root/"train.jsonl";dev_path=root/"validation.jsonl"
-    rows=load_rows(train_path)
+    if a.pilot_manifest or a.pilot_train:
+        if not (a.pilot_manifest and a.pilot_train) or a.examples or a.smoke:raise ValueError("pilot manifest and train must be supplied together; no additional sampling")
+        pm=json.loads(Path(a.pilot_manifest).read_text())
+        if pm["splits"]["train"]["source_sha256"]!=sha(train_path) or pm["splits"]["validation"]["source_sha256"]!=sha(dev_path) or pm["pilot"]["sha256"]!=sha(a.pilot_train):raise ValueError("pilot provenance mismatch")
+        rows=load_rows(a.pilot_train)
+        from collections import Counter
+        if len(set(r["id"] for r in rows))!=2000 or Counter(classify(r)["stratum"] for r in rows)!={"in_horizon":1000,"out_of_horizon":1000}:raise ValueError("expected exact 2000-case balanced panel")
+    else:rows=load_rows(train_path)
     if not rows:raise ValueError("empty train")
     if a.examples:rows=rows[:a.examples] if a.smoke else random.Random(610).sample(rows,min(a.examples,len(rows)))
     device=torch.device(a.device);torch.manual_seed(a.seed)
     if a.device=="cuda":torch.backends.cuda.matmul.allow_tf32=False
-    model=build(a.mode,seed=a.seed).to(device);opt=torch.optim.AdamW(model.parameters(),lr=a.lr,betas=(.9,.95),weight_decay=.1,foreach=False,fused=False)
-    cfg={"task":"hotpot_support_documents_and_answer_v1","model_config":vars(model.cfg),"params":count(model),"seed":a.seed,"epochs":a.epochs,"examples":a.examples,"lr":a.lr,"device":a.device,"precision":a.precision,"hardware":torch.cuda.get_device_name(device) if a.device=="cuda" else "CPU","torch":str(torch.__version__),"source_sha256":sources(),"train_sha256":sha(train_path),"valid_sha256":sha(dev_path),"checkpoint_every":a.checkpoint_every,"scope":"engineering smoke" if a.smoke else "supervised natural QA"}
+    model=build(a.mode,seed=a.seed).to(device)
+    if a.pretrained or a.pretrained_sha256:
+        if not (a.pretrained and a.pretrained_sha256) or a.resume or a.smoke:raise ValueError("explicit pinned pretraining required, incompatible with resume/smoke")
+        if sha(a.pretrained)!=a.pretrained_sha256:raise ValueError("pretrained checkpoint digest mismatch")
+        init=torch.load(a.pretrained,map_location="cpu",weights_only=True);ic=init["config"]
+        if ic.get("model_config")!=vars(model.cfg):raise ValueError("pretrained architecture mismatch")
+        here=Path(__file__).resolve().parent
+        required=[here/"model.py",here.parent/"cog-structure-002/runtime.py",here.parent/"cog-structure-001/structure.py",here.parent/"cog-lm-context-002-paired/tri_parent.py"]
+        for f in required:
+            if ic.get("source_sha256",{}).get(str(f.relative_to(here.parent)))!=sha(f):raise ValueError("pretrained model source mismatch: "+str(f))
+        if ic.get("task") is not None:raise ValueError("expected language-pretrained checkpoint, not another task fit")
+        model.load_state_dict(init["model"],strict=True)
+        del init
+    opt=torch.optim.AdamW(model.parameters(),lr=a.lr,betas=(.9,.95),weight_decay=.1,foreach=False,fused=False)
+    cfg={"task":"hotpot_support_documents_and_answer_v1","model_config":vars(model.cfg),"params":count(model),"seed":a.seed,"epochs":a.epochs,"examples":a.examples,"lr":a.lr,"device":a.device,"precision":a.precision,"hardware":torch.cuda.get_device_name(device) if a.device=="cuda" else "CPU","torch":str(torch.__version__),"source_sha256":sources(),"train_sha256":sha(train_path),"valid_sha256":sha(dev_path),"checkpoint_every":a.checkpoint_every,"pilot_train_sha256":sha(a.pilot_train) if a.pilot_train else None,"pretrained_sha256":a.pretrained_sha256,"scope":"engineering smoke" if a.smoke else "supervised natural QA"}
     step=seen=target_seen=0;cp=out/"checkpoint.pt"
     if a.resume:
         saved=torch.load(cp,map_location="cpu",weights_only=True)
+        if not a.pretrained:cfg["pretrained_sha256"]=saved["config"].get("pretrained_sha256")
         if saved["config"]!=cfg:raise ValueError("resume config/source/data mismatch")
         model.load_state_dict(saved["model"]);opt.load_state_dict(saved["optimizer"]);torch.set_rng_state(saved["torch_rng"])
         if a.device=="cuda":torch.cuda.set_rng_state_all(saved["cuda_rng"])
@@ -123,15 +145,15 @@ def evaluation(a):
         pred,answer,memory=generate(m,case,device,a.max_generation)
         gold=set(case["support"]);ev=float(pred==gold);af=f1(answer,case["answer"]);ae=float(normalize(answer)==normalize(case["answer"]))
         ef=2*len(pred&gold)/(len(pred)+len(gold)) if pred is not None else 0.
-        scores.append({"id":case["id"],"type":case["type"],"any_support_beyond_2624":any(len(case["prompt"].encode())-e>2624 for _,_,s,e in case["support_spans"]),"parse_ok":pred is not None,"evidence_em":ev,"evidence_f1":ef,"answer_em":ae,"answer_f1":af,"joint_em":ev*ae,"joint_f1":ef*af,"persistent_bytes":memory})
+        scores.append({"id":case["id"],"type":case["type"],"residency_stratum":classify(case)["stratum"],"any_support_beyond_2624":any(len(case["prompt"].encode())-e>2624 for _,_,s,e in case["support_spans"]),"parse_ok":pred is not None,"evidence_em":ev,"evidence_f1":ef,"answer_em":ae,"answer_f1":af,"joint_em":ev*ae,"joint_f1":ef*af,"persistent_bytes":memory})
     summary={k:sum(r[k] for r in scores)/len(scores) for k in ("parse_ok","evidence_em","evidence_f1","answer_em","answer_f1","joint_em","joint_f1")}
     strata={}
-    for label,items in (("bridge",[r for r in scores if r["type"]=="bridge"]),("comparison",[r for r in scores if r["type"]=="comparison"]),("beyond_2624",[r for r in scores if r["any_support_beyond_2624"]]),("within_2624",[r for r in scores if not r["any_support_beyond_2624"]])):
+    for label,items in (("bridge",[r for r in scores if r["type"]=="bridge"]),("comparison",[r for r in scores if r["type"]=="comparison"]),("beyond_2624",[r for r in scores if r["any_support_beyond_2624"]]),("within_2624",[r for r in scores if not r["any_support_beyond_2624"]]),("exact_in_horizon",[r for r in scores if r["residency_stratum"]=="in_horizon"]),("exact_out_of_horizon",[r for r in scores if r["residency_stratum"]=="out_of_horizon"])):
         if items:strata[label]={"n":len(items),**{k:sum(r[k] for r in items)/len(items) for k in summary}}
     result={"scope":"engineering smoke only" if cfg["scope"]=="engineering smoke" else "filtered HotpotQA document-level evidence and free generation; not official sentence-level Hotpot score","mode":cfg["model_config"]["mode"],"seed":cfg["seed"],"step":saved["step"],"checkpoint_sha256":sha(a.checkpoint),"validation_sha256":cfg["valid_sha256"],"cases":len(scores),"summary":summary,"strata":strata,"rows":scores}
     Path(a.out).write_text(json.dumps(result,indent=2));print(json.dumps({k:v for k,v in result.items() if k!="rows"}),flush=True)
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--data",required=True);p.add_argument("--out",required=True);p.add_argument("--device",choices=["cpu","cuda"],default="cuda");p.add_argument("--mode",choices=MODES,default="native");p.add_argument("--seed",type=int,default=17);p.add_argument("--examples",type=int,default=0);p.add_argument("--epochs",type=int,default=1);p.add_argument("--lr",type=float,default=3e-4);p.add_argument("--precision",choices=["fp32","bf16"],default="fp32");p.add_argument("--checkpoint-every",type=int,default=250);p.add_argument("--resume",action="store_true");p.add_argument("--smoke",action="store_true");p.add_argument("--checkpoint");p.add_argument("--eval-limit",type=int,default=0);p.add_argument("--max-generation",type=int,default=160);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("--data",required=True);p.add_argument("--out",required=True);p.add_argument("--device",choices=["cpu","cuda"],default="cuda");p.add_argument("--mode",choices=MODES,default="native");p.add_argument("--seed",type=int,default=17);p.add_argument("--examples",type=int,default=0);p.add_argument("--epochs",type=int,default=1);p.add_argument("--lr",type=float,default=3e-4);p.add_argument("--precision",choices=["fp32","bf16"],default="fp32");p.add_argument("--checkpoint-every",type=int,default=250);p.add_argument("--resume",action="store_true");p.add_argument("--smoke",action="store_true");p.add_argument("--checkpoint");p.add_argument("--eval-limit",type=int,default=0);p.add_argument("--max-generation",type=int,default=160);p.add_argument("--pilot-manifest");p.add_argument("--pilot-train");p.add_argument("--pretrained");p.add_argument("--pretrained-sha256");a=p.parse_args()
     if min(a.epochs,a.checkpoint_every,a.max_generation)<1 or min(a.examples,a.eval_limit)<0:raise ValueError("invalid arguments")
     if a.checkpoint:evaluation(a)
     else:training(a)
