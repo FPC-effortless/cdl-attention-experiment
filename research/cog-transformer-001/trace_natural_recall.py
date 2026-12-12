@@ -16,7 +16,7 @@ def install(model,start,answer_spans,oracle):
         if not isinstance(blk,GQA) or blk.mode not in ("assisted","fifo"):continue
         method=blk.recall_attention.__func__
         cursor=[start];pending=[]
-        def before(b,ids,prior,bank,cursor=cursor,pending=pending,layer=layer):
+        def before(b,ids,prior,bank,raw_scores,cursor=cursor,pending=pending,layer=layer):
             if ids.size(0)!=1:raise ValueError("single example only")
             current=cursor[0]//b.block
             if len(bank)!=min(b.archive,max(0,current-b.recent)):
@@ -27,7 +27,12 @@ def install(model,start,answer_spans,oracle):
             available=set(range(origin,origin+len(bank)))
             blocksets=[set(range(s//b.block,(e-1)//b.block+1)) for s,e in answer_spans]
             complete=[x for x in blocksets if x<=available]
-            targets=set().union(*(x&available for x in blocksets))
+            original=set().union(*blocksets)
+            targets=original&available
+            local={i for i in original if current-b.recent<=i<=current}
+            evicted={i for i in original if i<origin}
+            future={i for i in original if i>current}
+            if targets|local|evicted|future!=original:raise RuntimeError("unaccounted answer block")
             # Choose most recent fully resident occurrence, never by model score.
             chosen=max(complete,key=lambda x:(max(x),-len(x))) if complete else set()
             ids=ids.clone();prior=prior.clone()
@@ -35,6 +40,9 @@ def install(model,start,answer_spans,oracle):
             for j in range(ids.size(1)):
                 natural=[origin+int(x) for x in ids[0,j]]
                 before_prior=prior[0,j].tolist()
+                raw=raw_scores[0,j] if raw_scores is not None else None
+                weakest=min(float(raw[x-origin]) for x in natural) if raw is not None else None
+                raw_targets=[{"block":x,"raw_score":float(raw[x-origin]),"gap_to_weakest_selected":float(raw[x-origin])-weakest,"rank_min":1+int((raw>raw[x-origin]).sum())} for x in sorted(targets)] if raw is not None else None
                 if oracle and chosen and len(chosen)<=ids.size(-1):
                     # Preserve exact multiset of original rank priors, reassign best
                     # slots to the oracle evidence blocks, fill with natural IDs.
@@ -45,6 +53,7 @@ def install(model,start,answer_spans,oracle):
                 selected=[origin+int(x) for x in ids[0,j]]
                 row={"layer":layer,"position":cursor[0]+j,"resident_answer_blocks":sorted(targets),
                      "complete_answer_resident":bool(complete),"natural_selected_blocks":natural,
+                     "answer_block_lifecycle":{"archive_resident":sorted(targets),"local":sorted(local),"fifo_evicted":sorted(evicted),"not_yet_written":sorted(future),"degradation_status":"not_measured"},"raw_target_scores":raw_targets,"raw_natural_selected_scores":[float(raw[x-origin]) for x in natural] if raw is not None else None,"natural_priors":before_prior,
                      "selected_blocks":selected,"complete_answer_selected":any(x<=set(selected) for x in complete),
                      "any_answer_selected":bool(targets&set(selected)),
                      "prior_multiset_preserved":before_prior==prior[0,j].tolist()}
@@ -62,7 +71,7 @@ def install(model,start,answer_spans,oracle):
         z="    wl,wr = w.split((local.size(-1),remote.size(-1)),-1)"
         if src.count(a)!=1 or src.count(z)!=1:raise ValueError("unexpected routing implementation")
         ns=dict(method.__globals__)|{"before_trace":before,"after_trace":after}
-        exec(src.replace(a,"    ids,prior = before_trace(self,ids,prior,bank)\n"+a).replace(z,z+"\n    after_trace(wr)"),ns)
+        exec(src.replace(a,"    ids,prior = before_trace(self,ids,prior,bank,score if self.mode == \"assisted\" else None)\n"+a).replace(z,z+"\n    after_trace(wr)"),ns)
         old.append((blk,blk.recall_attention,cursor));blk.recall_attention=types.MethodType(ns[method.__name__],blk)
     return old,rows
 
@@ -118,6 +127,8 @@ def main():
         subset=[r for r in receipt["rows"] if r["distance"]==distance]
         final=[t for r in subset for t in r["natural_trace"] if t["position"]==r["final_query_position"] and t["complete_answer_resident"]]
         summary={"distance":distance,"cases":len(subset),"eligible_layer_queries":len(final),"natural_complete_selection":sum(t["complete_answer_selected"] for t in final),"mean_answer_block_mass":sum(t["answer_block_attention_mass"] for t in final)/len(final) if final else None,"natural_accuracy":sum(max(range(4),key=lambda i:r["natural_scores"][i])==r["correct_index"] for r in subset)/len(subset),"oracle_accuracy":sum(max(range(4),key=lambda i:r["oracle_scores"][i])==r["correct_index"] for r in subset)/len(subset),"mean_oracle_margin_lift_nats":sum(r["oracle_margin"]-r["natural_margin"] for r in subset)/len(subset)}
+        gaps=[x["gap_to_weakest_selected"] for t in final for x in (t["raw_target_scores"] or []) if x["block"] not in t["natural_selected_blocks"]]
+        summary["missed_resident_score_gaps"]={"count":len(gaps),"mean":sum(gaps)/len(gaps) if gaps else None,"min":min(gaps) if gaps else None,"max":max(gaps) if gaps else None}
         print(json.dumps(summary),flush=True);receipt.setdefault("summary",[]).append(summary)
         Path(a.out).write_text(json.dumps(receipt,indent=2))
 if __name__=="__main__":main()
