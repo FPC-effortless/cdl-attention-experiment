@@ -1,0 +1,40 @@
+name: COG direct lookup ladder 014
+on:
+  push:
+    branches: ["research/cog-transformer-014-direct-lookup"]
+    paths: [".github/workflows/cog-direct-lookup-014.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fit:
+    strategy:
+      fail-fast: false
+      max-parallel: 15
+      matrix:
+        arm: [gqa, gqa_frontend, native, hybrid_full, hybrid_local, hybrid_fifo, assisted_hard, assisted_fade, fifo_k8, assisted_k8]
+        seed: [17, 29, 43]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: |
+          set -euo pipefail
+          mkdir -p result
+          git rev-parse HEAD > result/source.txt
+          lscpu > result/cpu.txt
+          python research/cog-transformer-001/probe_lookup_014.py --selfcheck > result/fixture.txt
+          python research/cog-transformer-001/probe_lookup_014.py --arm ${{ matrix.arm }} --seed ${{ matrix.seed }} --steps 800 --eval-batch 2 --out result/lookup.json | tee result/curve.jsonl
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lookup-014-${{ matrix.arm }}-${{ matrix.seed }}
+          path: result/
+          if-no-files-found: warn
