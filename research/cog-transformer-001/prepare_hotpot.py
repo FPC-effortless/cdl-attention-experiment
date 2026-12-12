@@ -65,6 +65,7 @@ def main():
                         key=norm(r["question"])
                         if r["id"] in seen_ids or key in seen_questions:
                             count["exact_question_or_id_overlap"]+=1;continue
+                        seen_ids.add(r["id"]);seen_questions.add(key)
                         c,reason=format_case(r)
                         if c is None:count[reason]+=1;continue
                         lengths.append(c["bytes"])
@@ -74,7 +75,6 @@ def main():
                         count["all_support_beyond_512"]+=int(all(len(c["prompt"].encode())-e>576 for _,_,s,e in c["support_spans"]))
                         count["any_support_beyond_2624"]+=int(any(len(c["prompt"].encode())-e>2624 for _,_,s,e in c["support_spans"]))
                         f.write(json.dumps(c,ensure_ascii=False)+"\n")
-                        seen_ids.add(r["id"]);seen_questions.add(key)
         if count["source_rows"]!=expected:raise ValueError(f"unexpected {split} rows: {count}")
         lengths.sort()
         stats[split]={"counts":dict(count),"median_untruncated_bytes":lengths[len(lengths)//2],"files":source,"jsonl_sha256":sha(dest)}
