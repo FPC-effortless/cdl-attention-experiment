@@ -1,0 +1,50 @@
+name: COG Transformer matched CPU benchmark 004
+on:
+  push:
+    branches: ["research/cog-transformer-004-extended-training"]
+    paths: [".github/workflows/cog-transformer-benchmark-004.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  previous-profiles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 48833732447
+          github-token: ${{ github.token }}
+          pattern: pilot-003-*
+          path: receipts
+      - run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          for path in sorted(Path("receipts").rglob("profile.json")):
+              print(json.dumps({"arm":str(path),"profile":json.loads(path.read_text())}))
+          PY
+  same-host:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+      HF_HUB_DISABLE_XET: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install huggingface_hub pyarrow
+      - run: lscpu
+      - run: python research/cog-transformer-001/prepare_wikitext.py --out /tmp/cog-wiki --splits train validation test
+      - run: python research/cog-transformer-001/benchmark_same_host.py --train /tmp/cog-wiki/train.jsonl --valid /tmp/cog-wiki/validation.jsonl --out matched-cpu.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: matched-cpu-004
+          path: matched-cpu.json
+          if-no-files-found: warn
