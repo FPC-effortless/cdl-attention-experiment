@@ -21,7 +21,7 @@ def classify(case,block=64,recent=8,archive=32):
     all_reachable=all(not s["evicted"] for s in spans)
     any_full_per_doc=all(any(not s["evicted"] for s in ss) for ss in by_doc.values())
     archive_only=all_reachable and all(not s["local"] for s in spans)
-    return {"stratum":"in_horizon" if all_reachable else "out_of_horizon","all_annotated_sentences_reachable":all_reachable,"each_doc_has_reachable_support_sentence":any_full_per_doc,"archive_only":archive_only,"any_full_sentence_evicted":any(not s["local"] and not s["archive"] for s in spans),"any_support_block_evicted":not all_reachable,"local_only":all(not s["archive"] and not s["evicted"] for s in spans),"approx_out":any(p+1-e>2624 for _,_,s,e in case["support_spans"]),"spans":spans}
+    return {"stratum":"in_horizon" if all_reachable else "out_of_horizon","fine_stratum":("out_of_horizon" if not all_reachable else "archive_only" if archive_only else "local_only" if all(not s["archive"] and not s["evicted"] for s in spans) else "cross_boundary"),"all_annotated_sentences_reachable":all_reachable,"each_doc_has_reachable_support_sentence":any_full_per_doc,"archive_only":archive_only,"any_full_sentence_evicted":any(not s["local"] and not s["archive"] for s in spans),"any_support_block_evicted":not all_reachable,"local_only":all(not s["archive"] and not s["evicted"] for s in spans),"approx_out":any(p+1-e>2624 for _,_,s,e in case["support_spans"]),"spans":spans}
 def main():
     p=argparse.ArgumentParser();p.add_argument("--data",required=True);p.add_argument("--out",required=True);p.add_argument("--per-stratum",type=int,default=1000);a=p.parse_args()
     root=Path(a.data);out=Path(a.out);out.mkdir(parents=True,exist_ok=False)
@@ -35,19 +35,20 @@ def main():
                 for k in ("archive_only","local_only","each_doc_has_reachable_support_sentence","any_full_sentence_evicted","approx_out"):c[k]+=int(x[k])
                 c["approx_disagrees"]+=int(x["approx_out"]!=x["any_support_block_evicted"])
                 f.write(json.dumps({"id":row["id"],**x})+"\n")
-                if split=="train":pools[x["stratum"]].append((row,x))
+                if split=="train":pools[x["fine_stratum"]].append((row,x))
         receipt["splits"][split]={"counts":dict(c),"source_sha256":sha(src)}
         print(json.dumps({"split":split,**dict(c)}),flush=True)
     chosen=[]
-    for k in ("in_horizon","out_of_horizon"):
-        rng=random.Random(1010+(k=="out_of_horizon"))
-        # preserve natural question type proportions within each stratum via simple random sample.
-        selected=rng.sample(pools[k],a.per_stratum);chosen.extend(selected)
-    random.Random(1012).shuffle(chosen)
+    if a.per_stratum!=1000:raise ValueError("frozen 012 curriculum requires 1000 per coarse stratum")
+    quotas={"archive_only":550,"cross_boundary":425,"local_only":25,"out_of_horizon":1000}
+    for i,(k,n) in enumerate(quotas.items()):
+        rng=random.Random(1200+i)
+        chosen.extend(rng.sample(pools[k],n))
+    random.Random(1212).shuffle(chosen)
     panel=out/"pilot-train.jsonl"
     with panel.open("w") as f:
         for row,x in chosen:f.write(json.dumps(row|{"residency_stratum":x["stratum"]},ensure_ascii=False)+"\n")
-    receipt["pilot"]={"count":len(chosen),"counts":dict(collections.Counter(x["stratum"] for _,x in chosen)),"bytes":sum(r["bytes"] for r,_ in chosen),"input_target_bytes":sum(r["bytes"]-1 for r,_ in chosen),"target_bytes":sum(len(r["target"].encode()) for r,_ in chosen),"sha256":sha(panel),"seed":1010}
+    receipt["pilot"]={"count":len(chosen),"counts":dict(collections.Counter(x["stratum"] for _,x in chosen)),"fine_counts":dict(collections.Counter(x["fine_stratum"] for _,x in chosen)),"bytes":sum(r["bytes"] for r,_ in chosen),"input_target_bytes":sum(r["bytes"]-1 for r,_ in chosen),"target_bytes":sum(len(r["target"].encode()) for r,_ in chosen),"sha256":sha(panel),"seed":1200}
     print(json.dumps({"pilot":receipt["pilot"]}),flush=True)
     (out/"manifest.json").write_text(json.dumps(receipt,indent=2))
 if __name__=="__main__":main()
