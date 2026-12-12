@@ -1,0 +1,32 @@
+name: COG Transformer real binding benchmark 010
+on:
+  push:
+    branches: ["research/cog-transformer-006-methodology"]
+    paths: [".github/workflows/cog-transformer-binding-010.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  hotpot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      HF_HUB_DISABLE_XET: "1"
+      OMP_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install huggingface_hub pyarrow numpy scikit-learn
+      - run: python research/cog-transformer-001/prepare_hotpot.py --out /tmp/hotpot
+      - run: python research/cog-transformer-001/hotpot_ranker.py --data /tmp/hotpot --out hotpot-baseline.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hotpot-binding-010
+          path: |
+            /tmp/hotpot/manifest.json
+            hotpot-baseline.json
+          if-no-files-found: warn
