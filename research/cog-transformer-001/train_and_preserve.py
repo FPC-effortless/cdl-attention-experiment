@@ -25,7 +25,7 @@ def main():
         downloaded=hf_hub_download(repo_id=repo,repo_type="model",filename=name,revision=commit.oid,token=token,local_dir=str(Path(tmp)/"download"),force_download=True)
         if sha(downloaded)!=sha(probe):raise RuntimeError("storage write/read canary mismatch")
     here=Path(__file__).resolve().parent;out=Path(a.out).resolve()
-    import train
+    import train, torch
     cmd=[str(here/"train.py"),"--train",a.train,"--valid",a.valid,"--out",str(out),"--mode",a.mode,"--seed",str(a.seed),"--target-bytes",str(a.target_bytes),"--device",a.device,"--precision",a.precision,"--eval-every",str(a.checkpoint_every)]
     if a.resume:cmd.append("--resume")
     original_save=train.atomic_save
@@ -38,7 +38,9 @@ def main():
         digest=sha(path)
         with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
             dest=Path(tmp)/"package"
-            receipt=package(path,dest,include_resume=True)
+            # Packaging constructs CPU models. Do not perturb training RNG.
+            with torch.random.fork_rng(devices=[]):
+                receipt=package(path,dest,include_resume=True)
             remote=private_upload(dest,receipt)
         log={"step":receipt["step"],"target_bytes":receipt["target_bytes"],"checkpoint_sha256":digest,"wrapper_sha256":sha(__file__),**remote}
         # Local private receipt; only redacted fields go to stdout.
@@ -57,7 +59,6 @@ def main():
     if not cp.exists():raise RuntimeError("training produced no checkpoint")
     if uploaded.get("checkpoint_sha256")!=sha(cp):
         # Already complete resume or an existing checkpoint: verify remote copy.
-        import torch
         durable_save(torch.load(cp,map_location="cpu",weights_only=True),cp)
     if uploaded.get("target_bytes",0)<a.target_bytes:raise RuntimeError("incomplete exposure; last checkpoint preserved")
 if __name__=="__main__":main()
