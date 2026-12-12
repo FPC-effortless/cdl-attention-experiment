@@ -1,0 +1,39 @@
+name: COG exact capability strata 011
+on:
+  push:
+    branches: ["research/cog-transformer-006-methodology"]
+    paths: [".github/workflows/cog-transformer-strata-011.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  hotpot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      HF_HUB_DISABLE_XET: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install huggingface_hub pyarrow
+      - run: python research/cog-transformer-001/prepare_hotpot.py --out /tmp/hotpot
+      - run: python research/cog-transformer-001/hotpot_residency.py --data /tmp/hotpot --out /tmp/strata
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hotpot-strata-011
+          path: /tmp/strata/manifest.json
+  revision:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python research/cog-transformer-001/stratify_multiwoz_revision.py --cache /tmp/woz --out /tmp/revision
+      - uses: actions/upload-artifact@v4
+        with:
+          name: revision-strata-011
+          path: /tmp/revision/
