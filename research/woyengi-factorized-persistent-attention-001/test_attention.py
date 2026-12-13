@@ -21,7 +21,7 @@ class FACPATests(unittest.TestCase):
         y, state = self.model(x)
         self.assertEqual(tuple(y.shape), (2, 7, 32))
         self.assertEqual(tuple(state["memory"].shape), (2, 12, 16))
-        self.assertLessEqual(state["local_k"].shape[2], 5)
+        self.assertLessEqual(state["local_k"].shape[2], 4)
 
     def test_causal_prefix_invariance(self):
         x = torch.randn(2, 13, 32)
@@ -59,6 +59,16 @@ class FACPATests(unittest.TestCase):
             _, state = self.model(x)
         self.assertTrue(torch.isfinite(state["memory"]).all())
         self.assertLessEqual(state["memory"].norm(dim=-1).max().item(), 100.0)
+
+    def test_window_one_and_relative_bias(self):
+        model = FactorizedPersistentAttention(d_model=16, heads=4, n_entity=2,
+                                              n_relation=2, d_address=4,
+                                              d_value=8, window=1)
+        x = torch.randn(2, 6, 16)
+        y, state = model(x)
+        self.assertEqual(tuple(y.shape), (2, 6, 16))
+        self.assertEqual(state["local_k"].shape[2], 0)
+        self.assertIsNotNone(model.relative_bias.grad)
 
     def test_state_round_trip(self):
         x = torch.randn(2, 14, 32)
