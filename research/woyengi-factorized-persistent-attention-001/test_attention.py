@@ -53,6 +53,14 @@ class FACPATests(unittest.TestCase):
             self.assertIsNotNone(parameter.grad, name)
             self.assertTrue(torch.isfinite(parameter.grad).all(), name)
 
+    def test_double_precision_input_gradcheck(self):
+        model = FactorizedPersistentAttention(
+            d_model=8, heads=2, n_entity=2, n_relation=2,
+            d_address=4, d_value=4, window=2).double()
+        x = torch.randn(1, 2, 8, dtype=torch.double, requires_grad=True)
+        self.assertTrue(torch.autograd.gradcheck(
+            lambda z: model(z)[0], (x,), eps=1e-6, atol=2e-4, rtol=2e-3))
+
     def test_convex_commit_bound_and_zero_write(self):
         old = torch.randn(2, 12, 16)
         target = torch.randn(2, 16)
