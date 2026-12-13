@@ -1753,7 +1753,12 @@
       "independent_replay_receipt": null,
       "access_classification": "public_source_with_unresolved_artifact_dependencies",
       "scientific_gate": "recorded Blackwell AOT-eager numerical pass only",
-      "superseded_by": [],
+      "superseded_by": [
+        {
+          "study_id": "COG-NATIVE-ISOLATION-001",
+          "scope": "Original T4 reproduction and within-path fresh-process next-update restoration; does not replace Blackwell receipt"
+        }
+      ],
       "study_id": "COG-STRUCTURE-004",
       "source_commit": "ed417d59338e223e6b1c2c6a7a051743f7421bbd",
       "protocol_path": "research/cog-structure-004/BLACKWELL_NUMERICAL_RECEIPT.json",
@@ -1764,24 +1769,42 @@
       ]
     },
     {
-      "architecture": "native COG and specified geometric controls",
+      "architecture": "native COG",
       "source_repository": "FPC-effortless/cdl-attention-experiment",
-      "dataset_manifest": null,
-      "dependency_lock": null,
+      "dataset_manifest": {
+        "sha256": "002f9dcb30fb812c98673b1d2430ce22203f72239004359d4d8c40a9f4fc37ca",
+        "split": "WikiText-103 validation",
+        "distinct_targets": 16384
+      },
+      "dependency_lock": "research/cog-native-isolation-001/SOURCE_LOCK.json",
       "checkpoint_manifest": null,
-      "reproduction_command": null,
+      "reproduction_command": "Use research/cog-native-isolation-001/kaggle_replay.ipynb on Tesla T4 with PyTorch 2.11.0+cu130; diagnostic only",
       "independent_replay_receipt": null,
-      "access_classification": "public_source_with_unresolved_artifact_dependencies",
-      "scientific_gate": "unqualified fresh-process extension; consult run receipt",
+      "access_classification": "public_source_and_summary_private_raw_evidence",
+      "scientific_gate": "Original T4 failure reproduced and first prefix rounding operation localized; native qualification FAIL",
       "superseded_by": [],
       "study_id": "COG-NATIVE-ISOLATION-001",
-      "source_commit": "88ac750268611d0b6bfca0e9684b1bdf036873be",
+      "source_commit": "308ea4acd2e1ef03cb5e2528b5b4bc76041df6fd",
       "protocol_path": "research/cog-native-isolation-001/README.md",
-      "evidence_location": "https://github.com/FPC-effortless/cdl-attention-experiment/blob/88ac750268611d0b6bfca0e9684b1bdf036873be/research/cog-native-isolation-001/README.md",
-      "known_failures": [],
+      "evidence_location": "https://github.com/FPC-effortless/cdl-attention-experiment/blob/308ea4acd2e1ef03cb5e2528b5b4bc76041df6fd/research/cog-native-isolation-001/T4_RESULT.md",
+      "known_failures": [
+        "75 first-step and 1 second-step update-tensor comparisons",
+        "2 first-batch next-byte disagreements"
+      ],
       "missing_artifacts": [
-        "GPU results must be indexed separately from source engineering checks"
-      ]
+        "Corrected full-model fast-compiled parity receipt",
+        "Split-prefix/cached-decoding qualification and optimized throughput"
+      ],
+      "execution_evidence": {
+        "hardware": "Tesla T4",
+        "torch": "2.11.0+cu130",
+        "parameters": 16996100,
+        "targets": 16384,
+        "eager_repeat_exact": true,
+        "identical_gradient_checks": 6648,
+        "fresh_process_restore_checks_per_path": 2043,
+        "full_training_fits": 0
+      }
     }
   ]
 }
