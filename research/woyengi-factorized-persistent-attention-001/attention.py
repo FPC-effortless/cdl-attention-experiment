@@ -88,6 +88,8 @@ class FactorizedPersistentAttention(nn.Module):
                 raise ValueError("persistent memory shape does not match this layer")
             if local_k.shape[:2] != (batch, self.heads) or local_v.shape != local_k.shape:
                 raise ValueError("local KV state shape does not match this layer")
+            if local_k.shape[2] > self.window - 1:
+                raise ValueError("local cache exceeds the configured past-token window")
 
         outputs = []
         for t in range(steps):
@@ -120,8 +122,13 @@ class FactorizedPersistentAttention(nn.Module):
             alpha = eta.unsqueeze(-1) * p_addr.unsqueeze(-1)
             memory = memory + alpha * (target - memory)
 
-            local_k = keys[:, :, -self.window :, :]
-            local_v = values[:, :, -self.window :, :]
+            # Keep at most W-1 past tokens; the current token made the attended
+            # window length W. Special-case W=1 because -0 would retain all keys.
+            if self.window == 1:
+                local_k, local_v = keys[:, :, :0, :], values[:, :, :0, :]
+            else:
+                local_k = keys[:, :, -(self.window - 1) :, :]
+                local_v = values[:, :, -(self.window - 1) :, :]
 
         return torch.stack(outputs, dim=1), {
             "memory": memory, "local_k": local_k, "local_v": local_v
