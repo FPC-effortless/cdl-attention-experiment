@@ -68,7 +68,9 @@ class FACPATests(unittest.TestCase):
         y, state = model(x)
         self.assertEqual(tuple(y.shape), (2, 6, 16))
         self.assertEqual(state["local_k"].shape[2], 0)
+        y.square().mean().backward()
         self.assertIsNotNone(model.relative_bias.grad)
+        self.assertTrue(torch.isfinite(model.relative_bias.grad).all())
 
     def test_state_round_trip(self):
         x = torch.randn(2, 14, 32)
