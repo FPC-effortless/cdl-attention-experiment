@@ -1,0 +1,22 @@
+{
+  "capture_sha256": "3dd3dd422fa07b7af55362cf6442daf6004b6566353fc4bd41d016173f730ca6",
+  "location": {
+    "scan_call": 0,
+    "batch": 0,
+    "time": 1,
+    "pair": 7,
+    "component": 0,
+    "feature": 14,
+    "prefix_stride": 1
+  },
+  "a1": 0.7738021612167358,
+  "c0": -0.12274034321308136,
+  "c1": 0.0993119329214096,
+  "z0": -0.8600910902023315,
+  "z1": 0.43904900550842285,
+  "a0": 0.8572937846183777,
+  "observed_eager": 0.004335187375545502,
+  "observed_inductor": 0.0043351901695132256,
+  "equation": "c1 + a1 * c0",
+  "reason": "At time index 1 only prefix stride j=1 contributes; later j>=2 preserve this prefix. Incoming state is absent (zero)."
+}
