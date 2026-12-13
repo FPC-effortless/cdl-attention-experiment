@@ -73,6 +73,12 @@ class FactorizedPersistentAttention(nn.Module):
         p_mix = confidence * p_addr + (1.0 - confidence) * p_cont
         return p_addr, p_cont, confidence, p_mix
 
+    @staticmethod
+    def _commit(memory: Tensor, p_addr: Tensor, eta: Tensor, target: Tensor) -> Tensor:
+        """Apply the address-only convex write; eta has shape [batch, 1]."""
+        alpha = eta.unsqueeze(-1) * p_addr.unsqueeze(-1)
+        return memory + alpha * (target.unsqueeze(1) - memory)
+
     def forward(self, x: Tensor, state: Optional[dict[str, Tensor]] = None):
         if x.ndim != 3 or x.shape[1] < 1 or x.shape[2] != self.d_model:
             raise ValueError("x must have shape [batch, nonempty_time, d_model]")
@@ -118,9 +124,8 @@ class FactorizedPersistentAttention(nn.Module):
 
             # Addressing controls writes; content fallback cannot redirect writes.
             eta = torch.sigmoid(self.write_gate(x_t))
-            target = self.write_value(x_t).unsqueeze(1)
-            alpha = eta.unsqueeze(-1) * p_addr.unsqueeze(-1)
-            memory = memory + alpha * (target - memory)
+            target = self.write_value(x_t)
+            memory = self._commit(memory, p_addr, eta, target)
 
             # Keep at most W-1 past tokens; the current token made the attended
             # window length W. Special-case W=1 because -0 would retain all keys.
