@@ -14,6 +14,16 @@ theorem convex_mix_normalized
           simp [Finset.sum_add_distrib, Finset.mul_sum]
     _ = 1 := by rw [hp, hq]; ring
 
+/-- A convex mixture of nonnegative distributions is pointwise nonnegative. -/
+theorem convex_mix_nonnegative
+    {n : ℕ} (p q : Fin n → ℝ) (a : ℝ)
+    (hp : ∀ i, 0 ≤ p i) (hq : ∀ i, 0 ≤ q i)
+    (ha_lo : 0 ≤ a) (ha_hi : a ≤ 1) :
+    ∀ i, 0 ≤ a * p i + (1 - a) * q i := by
+  intro i
+  exact add_nonneg (mul_nonneg ha_lo (hp i))
+    (mul_nonneg (sub_nonneg.mpr ha_hi) (hq i))
+
 /-- Convex interpolation preserves a scalar interval. -/
 theorem convex_update_interval
     (old target lo hi a : ℝ)
