@@ -53,12 +53,17 @@ class FACPATests(unittest.TestCase):
             self.assertIsNotNone(parameter.grad, name)
             self.assertTrue(torch.isfinite(parameter.grad).all(), name)
 
-    def test_write_is_finite_and_bounded_fixture(self):
-        x = torch.randn(2, 12, 32)
-        with torch.no_grad():
-            _, state = self.model(x)
-        self.assertTrue(torch.isfinite(state["memory"]).all())
-        self.assertLessEqual(state["memory"].norm(dim=-1).max().item(), 100.0)
+    def test_convex_commit_bound_and_zero_write(self):
+        old = torch.randn(2, 12, 16)
+        target = torch.randn(2, 16)
+        p_addr = torch.softmax(torch.randn(2, 12), dim=-1)
+        eta = torch.sigmoid(torch.randn(2, 1))
+        updated = self.model._commit(old, p_addr, eta, target)
+        self.assertTrue(torch.isfinite(updated).all())
+        bound = torch.maximum(old.norm(dim=-1), target.norm(dim=-1).unsqueeze(1))
+        self.assertTrue(torch.all(updated.norm(dim=-1) <= bound + 1e-6))
+        unchanged = self.model._commit(old, p_addr, torch.zeros_like(eta), target)
+        torch.testing.assert_close(unchanged, old, atol=0, rtol=0)
 
     def test_window_one_and_relative_bias(self):
         model = FactorizedPersistentAttention(d_model=16, heads=4, n_entity=2,
