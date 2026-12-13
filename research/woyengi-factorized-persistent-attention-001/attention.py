@@ -107,10 +107,12 @@ class FactorizedPersistentAttention(nn.Module):
             # Include current token, but no future token, in local attention.
             keys = torch.cat((local_k, k.unsqueeze(2)), dim=2)
             values = torch.cat((local_v, v.unsqueeze(2)), dim=2)
-            scores = torch.einsum("bhd,bhld->bhl", q.float(), keys.float())
+            score_dtype = torch.float64 if q.dtype == torch.float64 else torch.float32
+            scores = torch.einsum("bhd,bhld->bhl", q.to(score_dtype), keys.to(score_dtype))
             scores = scores * (self.d_head ** -0.5)
             distances = torch.arange(keys.shape[2] - 1, -1, -1, device=device)
-            scores = scores + self.relative_bias[:, distances].unsqueeze(0).float()
+            bias = self.relative_bias[:, distances].unsqueeze(0).to(score_dtype)
+            scores = scores + bias
             weights = torch.softmax(scores, dim=-1).to(values.dtype)
             local = torch.einsum("bhl,bhld->bhd", weights, values)
             local = self.local_out(local.reshape(batch, self.d_model))
