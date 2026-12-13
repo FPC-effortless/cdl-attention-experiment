@@ -6,7 +6,7 @@ Status: proposed reference operator. The algebra below is exact; numerical and i
 
 For one layer and batch item, let input x_t be in R^d; local q,k,v are in R^(H x d_h), with d=H d_h; entity and relation dictionaries K_E in R^(E x d_a), K_R in R^(R x d_a); content dictionary K_C in R^((ER) x d_a); and persistent values M_(t-1) in R^((ER) x d_v).
 
-Persistent state is bounded by ER d_v values per layer, plus at most H W d_h local K/V values for window W.
+Persistent state is bounded by ER d_v values per layer, plus at most 2 H (W-1) d_h cached local K/V scalars for window W. The attended local window includes the current token and at most W-1 previous tokens.
 
 ## 2. Factorized address and content distributions
 
@@ -37,7 +37,7 @@ The write distribution is a_t, not pi_t:
 alpha_(t,s) = eta_t a_t[s] in [0,1],
 M_t[s] = (1-alpha_(t,s)) M_(t-1)[s] + alpha_(t,s)u_t.
 
-The token reads M_(t-1), emits its output, and only then commits M_t. The current write cannot affect its own persistent read. Content fallback can retrieve a slot but cannot redirect the write to a content-only match.
+The token reads M_(t-1), emits its output, and only then commits M_t. The current write cannot affect its own persistent read. Local attention includes a learned per-head relative-distance bias over distances 0 through W-1; the cache stores only the W-1 previous tokens. Content fallback can retrieve a slot but cannot redirect the write to a content-only match.
 
 ## 4. Exact properties
 
@@ -67,7 +67,7 @@ Proof by induction: M_0 is input-independent; if M_(t-1) depends only on x_(<t),
 
 ## 5. Complexity
 
-Per token, factorized address scoring costs O((E+R)d_a); content scoring costs O(ER d_a); reading and writing persistent values costs O(ER d_v); local attention costs O(H W d_h). Thus the reference implementation is linear in sequence length for fixed E,R,W, but its per-token persistent-memory work scales with ER. The Python token loop is a correctness reference, not an optimized GPU implementation.
+Per token, factorized address scoring costs O((E+R)d_a); content scoring costs O(ER d_a); reading and writing persistent values costs O(ER d_v); local attention costs O(H W d_h), including the current token and at most W-1 cached past tokens. Thus the reference implementation is linear in sequence length for fixed E,R,W, but its per-token persistent-memory work scales with ER. The Python token loop is a correctness reference, not an optimized GPU implementation.
 
 Full causal attention remains O(T^2 d) prefill and O(T d) history scan per generated token absent kernel/cache optimizations. FACPA does not claim to reproduce full attention's exact token-level retrieval: it retrieves a compressed learned state.
 
