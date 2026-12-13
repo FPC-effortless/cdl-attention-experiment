@@ -34,6 +34,8 @@ class FactorizedPersistentAttention(nn.Module):
         self.k_local = nn.Linear(d_model, d_model, bias=False)
         self.v_local = nn.Linear(d_model, d_model, bias=False)
         self.local_out = nn.Linear(d_model, d_model, bias=False)
+        # Learned relative-distance bias makes the local causal path order-sensitive.
+        self.relative_bias = nn.Parameter(torch.zeros(heads, window))
 
         self.q_entity = nn.Linear(d_model, self.d_address, bias=False)
         self.q_relation = nn.Linear(d_model, self.d_address, bias=False)
@@ -99,6 +101,8 @@ class FactorizedPersistentAttention(nn.Module):
             values = torch.cat((local_v, v.unsqueeze(2)), dim=2)
             scores = torch.einsum("bhd,bhld->bhl", q.float(), keys.float())
             scores = scores * (self.d_head ** -0.5)
+            distances = torch.arange(keys.shape[2] - 1, -1, -1, device=device)
+            scores = scores + self.relative_bias[:, distances].unsqueeze(0).float()
             weights = torch.softmax(scores, dim=-1).to(values.dtype)
             local = torch.einsum("bhl,bhld->bhd", weights, values)
             local = self.local_out(local.reshape(batch, self.d_model))
