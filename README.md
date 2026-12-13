@@ -11,6 +11,8 @@ pinned: false
 
 # Conditional Description-Length Attention Test
 
+For the wider Woyengi CSM/COG programme, start with the [current research handoff](RESEARCH_RESUME.md) and [source crosswalk](research/recovery/CATALOGUE.json). This README below describes the original CDL experiment.
+
 A falsification-first experiment for the hypothesis that relevance can be defined by conditional description length rather than only learned Q/K compatibility.
 
 ## Model
