@@ -1,0 +1,128 @@
+name: FACPA 006 Veritas ecosystem admission and parallel execution
+on:
+  push:
+    branches: ['research/facpa-veritas-006']
+    paths:
+      - '.github/workflows/facpa-veritas-006.yml'
+      - 'research/facpa-memory-006/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: facpa-veritas-006
+  cancel-in-progress: false
+env:
+  VERITAS_REF: eec439492407b0aa26922c23b5ae40d95289f4eb
+  OMP_NUM_THREADS: '4'
+  MKL_NUM_THREADS: '4'
+  HF_HUB_DISABLE_TELEMETRY: '1'
+jobs:
+  admission:
+    runs-on: ubuntu-latest
+    outputs:
+      ready: ${{ steps.gate.outputs.ready }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: research/facpa-memory-006
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: FPC-effortless/veritas
+          ref: ${{ env.VERITAS_REF }}
+          path: ecosystem
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install ./ecosystem ./ecosystem/integrations/trainlab ./ecosystem/integrations/forge ./ecosystem/integrations/research_lab
+      - name: Initialize actual Research Lab program and freeze plan
+        run: |
+          research-lab --root evidence/lab init --program facpa006 --objective "Fixed budget full-size complementary attention" --seconds 411600 --cpu-slots 21
+          cp research/facpa-memory-006/protocol.json evidence/protocol.json
+          git -C ecosystem rev-parse HEAD > evidence/veritas-commit.txt
+          python -m pip freeze > evidence/runtime.txt
+      - id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd research/facpa-memory-006
+          ready=true
+          for seed in 17 29 43; do
+            for arm in native-lm full-lm facpa-lm native-focus full-focus facpa-focus tiered-focus; do
+              python trainlab_entry.py prepare "$arm" "$seed"
+              if [ ! -f "reviewed/$arm-$seed.json" ]; then ready=false; fi
+            done
+          done
+          if [ "$ready" = false ]; then
+            set +e
+            trainlab run recipe-native-lm-17.json --runs ../../evidence/admission-runs > ../../evidence/trainlab-admission.log 2>&1
+            rc=$?
+            set -e
+            cat ../../evidence/trainlab-admission.log
+            test "$rc" -ne 0
+            echo "REVIEW_REQUIRED: no claim-bearing execution admitted" > ../../evidence/status.txt
+          else
+            old=$(gh api repos/${{ github.repository }}/actions/runs/49912611749 --jq .status)
+            if [ "$old" != completed ]; then
+              ready=false
+              echo "Original run active; prevent overlapping duplicate fits" > ../../evidence/status.txt
+            fi
+          fi
+          cp recipe-*.json ../../evidence/
+          echo "ready=$ready" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: veritas-admission
+          path: evidence/
+          retention-days: 7
+  train:
+    needs: admission
+    if: needs.admission.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [17, 29, 43]
+        arm: [native-lm, full-lm, facpa-lm, native-focus, full-focus, facpa-focus, tiered-focus]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: research/facpa-memory-006
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: FPC-effortless/veritas
+          ref: ${{ env.VERITAS_REF }}
+          path: ecosystem
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install datasets==3.6.0 huggingface_hub==0.32.6 ./ecosystem ./ecosystem/integrations/trainlab ./ecosystem/integrations/forge ./ecosystem/integrations/research_lab
+      - name: Execute via actual TrainLab gate
+        run: |
+          cd research/facpa-memory-006
+          python trainlab_entry.py prepare "${{ matrix.arm }}" "${{ matrix.seed }}"
+          trainlab run "recipe-${{ matrix.arm }}-${{ matrix.seed }}.json" --runs ../../evidence/runs
+      - name: Verify and import actual completed TrainLab receipts
+        if: always()
+        run: |
+          research-lab --root evidence/lab init --program "facpa006-${{ matrix.arm }}-${{ matrix.seed }}" --objective "Import verified execution receipt" --seconds 19600 --cpu-slots 1
+          for f in evidence/runs/*/run.json; do
+            [ -f "$f" ] || continue
+            dir=$(dirname "$f")
+            if trainlab verify "$dir"; then research-lab --root evidence/lab import-trainlab "$dir"; fi
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: veritas-facpa-${{ matrix.arm }}-${{ matrix.seed }}
+          path: evidence/
+          retention-days: 7
+          compression-level: 0
