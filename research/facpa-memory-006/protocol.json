@@ -1,0 +1,63 @@
+{
+  "schema": "facpa.research-plan.v1",
+  "status": "REVIEW_REQUIRED",
+  "claim": "At fixed exposure on full-size paired COG models, memory-focused training improves FACPA's use of historical information relative to ordinary training and matched controls.",
+  "excluded_claims": [
+    "General intelligence or reasoning superiority",
+    "Convergence or capacity limit",
+    "GPU throughput",
+    "Independently verified free-generation accuracy"
+  ],
+  "architecture": {
+    "width": 384,
+    "depth": 12,
+    "context_bytes": 2048,
+    "parameter_target": 17000000,
+    "source": "source-pinned.json"
+  },
+  "budget": {
+    "targets_per_fit": 25000000,
+    "seeds": [
+      17,
+      29,
+      43
+    ],
+    "arms": [
+      "native-lm",
+      "full-lm",
+      "facpa-lm",
+      "native-focus",
+      "full-focus",
+      "facpa-focus",
+      "tiered-focus"
+    ],
+    "total_targets": 525000000,
+    "runner": "standard GitHub hosted CPU; no paid runner requested",
+    "parallelism": "all eligible matrix jobs, provider concurrency limits apply"
+  },
+  "datasets": {
+    "wikitext_revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "squad_revision": "7b6d24c440a36b6815f21b70d25016731768db1f",
+    "splits": "publisher train and validation, no test access",
+    "forge_status": "RAW_TEXT_ADAPTER_NOT_QUALIFIED",
+    "review_requirements": [
+      "source license and semantic overlap review",
+      "verify held-out document grouping and answer-distance strata",
+      "pin dataset content hashes",
+      "no invented operational timestamps or rights declarations"
+    ]
+  },
+  "regime": {
+    "objective": "paired mixed-text language baseline versus answer-weighted objective; no supplied address",
+    "evaluation": "held-out BPB, teacher-forced answer BPB/accuracy, persistent bank erasure, slot traces",
+    "limitations": "16 QA examples per milestone are diagnostic; independent scoring, more representative QA, matched compute and 8K context extension are still required"
+  },
+  "adequacy": {
+    "model_size": "full architecture and actual parameter count, competence controls required",
+    "training_duration": "25M committed targets, partial segments are not complete comparisons",
+    "datasets": "freeze exact bytes and evaluate leakage; Forge review pending",
+    "training_regime": "paired example order and objective, source hash and actual training counters; review required"
+  },
+  "veritas_commit": "eec439492407b0aa26922c23b5ae40d95289f4eb",
+  "review": "No independent reviewer or complete criterion evidence available. Do not promote or bypass TrainLab."
+}
