@@ -1,0 +1,45 @@
+name: FACPA 007 checkpoint preservation
+on:
+  push:
+    branches: ['research/facpa-causal-007']
+    paths: ['.github/workflows/facpa-007-preserve.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  preserve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [native-lm, full-lm, facpa-lm, native-focus, full-focus, facpa-focus]
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Retrieve existing artifact from original run
+        run: gh run download 49912611749 -n "facpa006-${{ matrix.arm }}-17" -D preserved
+      - name: Verify receipt and hash every file
+        run: |
+          cd preserved
+          python - <<'PY'
+          import json,pathlib
+          p=pathlib.Path('.')
+          ident=json.loads((p/'identity.json').read_text())
+          status=json.loads((p/'status.json').read_text())
+          assert ident['seed']==17 and ident['arm']=='${{ matrix.arm }}'
+          assert (p/'checkpoint.pt').stat().st_size>100_000_000
+          assert status['targets']>0
+          print(ident['arm'],status)
+          PY
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: facpa007-preserved-${{ matrix.arm }}-17
+          path: preserved/
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
