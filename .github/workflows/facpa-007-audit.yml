@@ -1,0 +1,47 @@
+name: FACPA 007 retrospective causal checkpoint audit
+on:
+  push:
+    branches: ['research/facpa-causal-007']
+    paths: ['.github/workflows/facpa-007-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [native-lm, full-lm, facpa-lm, native-focus, full-focus, facpa-focus]
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      OMP_NUM_THREADS: '4'
+      MKL_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: research/facpa-memory-006
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install datasets==3.6.0 huggingface_hub==0.32.6
+      - name: Retrieve exact preserved artifact
+        run: |
+          gh run download 49977894981 -n "facpa007-preserved-${{ matrix.arm }}-17" -D preserved
+          (cd preserved && sha256sum -c SHA256SUMS)
+      - name: Run retrospective analysis (no fitting, no qualification)
+        run: |
+          python research/facpa-memory-006/causal007.py --checkpoint preserved/checkpoint.pt --arm "${{ matrix.arm }}" --out audit --per-bin 40
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: facpa007-audit-${{ matrix.arm }}
+          path: audit/
+          retention-days: 30
+          if-no-files-found: warn
