@@ -1,0 +1,59 @@
+{
+  "arm": "cmt001",
+  "arm_description": "independent CMT-001 equation reference",
+  "config": {
+    "axis_seed": 1729,
+    "block": 64,
+    "eps": 1e-06,
+    "ff": 896,
+    "kv_heads": 2,
+    "layers": 12,
+    "max_cells": 128,
+    "mode": "contrast",
+    "q_heads": 6,
+    "recent_blocks": 8,
+    "vocab": 256,
+    "width": 384
+  },
+  "dataset": {
+    "raw_bytes": 1115394,
+    "raw_sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+    "split": "contiguous first 90% train / final 10% validation",
+    "train_bytes": 1003854,
+    "upstream_commit": "6f9487a6fe5b420b7ca9afb0d7c078e37c1d1b4e",
+    "url": "https://raw.githubusercontent.com/karpathy/char-rnn/6f9487a6fe5b420b7ca9afb0d7c078e37c1d1b4e/data/tinyshakespeare/input.txt",
+    "validation_bytes": 111540
+  },
+  "environment": {
+    "deterministic_algorithms": true,
+    "device": "GitHub-hosted CPU runner",
+    "max_rss_kib": 2478944,
+    "python": "3.12.16",
+    "threads": 2,
+    "torch": "2.6.0+cpu"
+  },
+  "initial_state_sha256": "1c4bed51c1f08a7e08ed0a1670097fca5c69f1073aa963ef892b4922aed832e1",
+  "parameters": 17212800,
+  "seed": 43,
+  "source": {
+    "cmt001_reference_sha256": "4d0bd36adbda60b196453ab5f42b0dfd2c0f260629c8e083072993ee5e9f46fa",
+    "cmt002_model_sha256": "44ef80b5f6b8737ef4a44e76dfe6772b71e9f48a9abfb8a8b4e2d63bf722d49a",
+    "runner_sha256": "c85450c4a8063ded4432d09131a7e9f8a5467970ab833702dc576a5a0542ad8e"
+  },
+  "training": {
+    "active_seconds": 259.0761823429996,
+    "batch_size": 2,
+    "context_bytes": 1024,
+    "final_train_bpb": 3.4378496071792255,
+    "optimizer_steps": 128,
+    "target_bytes": 262144,
+    "target_bytes_per_active_second": 1011.8413727933463,
+    "targets_seen": 262144,
+    "training_tape_sha256": "5fd8e71bfbf88a902db1569f66ac5765e48372246f7b6c9bf0dab81eab745998"
+  },
+  "validation": {
+    "validation_accuracy": 0.298675537109375,
+    "validation_bpb": 3.4766067574644137,
+    "validation_bytes": 32768
+  }
+}

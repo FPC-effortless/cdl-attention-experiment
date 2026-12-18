@@ -1,0 +1,89 @@
+{
+  "scope": "engineering only; initialized/illustrative fixtures, no scientific fit or throughput claim",
+  "torch": "2.6.0+cpu",
+  "python": "3.12.16 (main, Oct 26 2026, 02:48:44) [GCC 15.2.0]",
+  "tests": {
+    "moment_and_two_pole_oracle": {
+      "passed": true,
+      "seconds": 0.0027,
+      "pooled_error": 2.220446049250313e-16,
+      "pair_attention_error": 2.220446049250313e-16
+    },
+    "finite_and_correct_gradients": {
+      "passed": true,
+      "seconds": 0.4103,
+      "gradcheck": true,
+      "zero_and_near_zero_finite": true
+    },
+    "precompression_full_attention_parity": {
+      "passed": true,
+      "seconds": 0.0202,
+      "logit_max_abs": 0.0,
+      "gradient_max_abs": 1.734723475976807e-18
+    },
+    "chunking_gradient_and_causality": {
+      "passed": true,
+      "seconds": 0.2439,
+      "logit_max_abs": 2.220446049250313e-16,
+      "gradient_max_abs": 1.3010426069826053e-18,
+      "causal_prefix_error": 0.0,
+      "old_cell_sizes": [
+        28,
+        24,
+        8
+      ]
+    },
+    "identity_bound_cache_and_restore": {
+      "passed": true,
+      "seconds": 0.0607,
+      "bitwise": true,
+      "physical_tensor_bytes": 7872
+    },
+    "optimizer_restart": {
+      "passed": true,
+      "seconds": 0.7544,
+      "bitwise_model_optimizer_and_loss": true,
+      "illustrative_fixture_only": true
+    },
+    "actual_retained_backing": {
+      "passed": true,
+      "seconds": 0.2918,
+      "contrast_bytes": 7872,
+      "mean_bytes": 5376,
+      "local_bytes": 6144,
+      "positions": 256,
+      "measured_order_descending": [
+        [
+          "contrast",
+          7872
+        ],
+        [
+          "local",
+          6144
+        ],
+        [
+          "mean",
+          5376
+        ]
+      ],
+      "note": "Record actual backing bytes; do not assume a strict ordering before measurement."
+    },
+    "long_fp32_merge_oracle": {
+      "passed": true,
+      "seconds": 0.1222,
+      "max_abs_vs_float64": 1.625647059189106e-07,
+      "cells": 128,
+      "positions": 32768
+    },
+    "17m_training_smoke": {
+      "passed": true,
+      "seconds": 1.2905,
+      "parameters": 17212800,
+      "positions": 576,
+      "optimizer_steps": 1,
+      "fixture_only": true,
+      "cells_per_layer": 2
+    }
+  },
+  "status": "PASS"
+}
