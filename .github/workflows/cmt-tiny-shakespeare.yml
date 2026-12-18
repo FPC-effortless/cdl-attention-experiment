@@ -14,7 +14,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: cmt-tiny-shakespeare-\${{ github.ref }}
+  group: cmt-tiny-shakespeare-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -53,7 +53,7 @@ jobs:
           retention-days: 30
 
   train:
-    name: Train \${{ matrix.arm }}
+    name: Train ${{ matrix.arm }}
     needs: verify
     runs-on: ubuntu-latest
     timeout-minutes: 350
@@ -92,14 +92,14 @@ jobs:
       - name: Train three fresh seeds on pinned Tiny Shakespeare
         run: |
           python -u research/CMT-TinyShakespeare/src/run_tiny_shakespeare.py \
-            --arm "\${{ matrix.arm }}" \
-            --output "research/CMT-TinyShakespeare/runs/\${{ matrix.arm }}"
+            --arm "${{ matrix.arm }}" \
+            --output "research/CMT-TinyShakespeare/runs/${{ matrix.arm }}"
       - name: Preserve run logs, receipts, and seed-17 checkpoint
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: cmt-tiny-shakespeare-\${{ matrix.arm }}
-          path: research/CMT-TinyShakespeare/runs/\${{ matrix.arm }}/
+          name: cmt-tiny-shakespeare-${{ matrix.arm }}
+          path: research/CMT-TinyShakespeare/runs/${{ matrix.arm }}/
           if-no-files-found: warn
           retention-days: 30
 
@@ -126,22 +126,22 @@ jobs:
       - name: Copy receipts and logs (not binary checkpoints)
         run: |
           set -euo pipefail
-          DEST="research/CMT-TinyShakespeare/results/\${GITHUB_RUN_ID}"
+          DEST="research/CMT-TinyShakespeare/results/${GITHUB_RUN_ID}"
           mkdir -p "$DEST"
           if [ -d collected ]; then
             find collected -type f ! -name '*.pt' -print0 | while IFS= read -r -d '' FILE; do
-              REL="\${FILE#collected/}"
+              REL="${FILE#collected/}"
               mkdir -p "$DEST/$(dirname "$REL")"
               cp "$FILE" "$DEST/$REL"
             done
           fi
           {
-            echo "# CMT Tiny Shakespeare run \${GITHUB_RUN_ID}"
+            echo "# CMT Tiny Shakespeare run ${GITHUB_RUN_ID}"
             echo
-            echo "- Commit: \${GITHUB_SHA}"
-            echo "- Ref: \${GITHUB_REF_NAME}"
-            echo "- Verification result: \${{ needs.verify.result }}"
-            echo "- Training result: \${{ needs.train.result }}"
+            echo "- Commit: ${GITHUB_SHA}"
+            echo "- Ref: ${GITHUB_REF_NAME}"
+            echo "- Verification result: ${{ needs.verify.result }}"
+            echo "- Training result: ${{ needs.train.result }}"
             echo "- Runner: GitHub-hosted CPU"
             echo "- Arms: CMT-001 reference, CMT-002 native, centroid, full GQA, local GQA"
             echo "- Seeds: 17, 29, 43"
@@ -155,8 +155,8 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "research/CMT-TinyShakespeare/results/\${GITHUB_RUN_ID}"
+          git add "research/CMT-TinyShakespeare/results/${GITHUB_RUN_ID}"
           if ! git diff --cached --quiet; then
-            git commit -m "Record CMT Tiny Shakespeare run \${GITHUB_RUN_ID}"
+            git commit -m "Record CMT Tiny Shakespeare run ${GITHUB_RUN_ID}"
             git push origin HEAD:research/cmt-tiny-shakespeare-actions-20261218
           fi
