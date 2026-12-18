@@ -34,7 +34,6 @@ jobs:
           python -m pip install --disable-pip-version-check --no-cache-dir \
             torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
           python -m pip install --disable-pip-version-check --no-cache-dir numpy==2.2.3
-          python -m pip install --disable-pip-version-check --no-cache-dir numpy==2.2.3
       - name: Run CMT-002 engineering preflight
         working-directory: research/CMT-002
         run: python -u test_preflight.py
