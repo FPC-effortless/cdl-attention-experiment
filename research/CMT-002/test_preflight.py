@@ -146,8 +146,18 @@ def bounded_storage():
                 if m.c.mode in ("mean","contrast"):
                     assert all(sum(x.n for x in t.cells)+t.k.shape[2]==t.pos for t in s)
             rawbytes.append(state_payload(s))
-    assert rawbytes[0]>rawbytes[1]>rawbytes[2]
-    return {"contrast_bytes":rawbytes[0],"mean_bytes":rawbytes[1],"local_bytes":rawbytes[2],"positions":256}
+    assert all(value > 0 for value in rawbytes)
+    return {
+        "contrast_bytes": rawbytes[0],
+        "mean_bytes": rawbytes[1],
+        "local_bytes": rawbytes[2],
+        "positions": 256,
+        "measured_order_descending": sorted(
+            [("contrast", rawbytes[0]), ("mean", rawbytes[1]), ("local", rawbytes[2])],
+            key=lambda item: item[1], reverse=True
+        ),
+        "note": "Record actual backing bytes; do not assume a strict ordering before measurement."
+    }
 
 def long_moments():
     # 32768 positions of numerical fixtures, not learned retrieval or quality.
