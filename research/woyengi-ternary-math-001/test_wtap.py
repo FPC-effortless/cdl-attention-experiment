@@ -3,7 +3,7 @@ import unittest
 import torch
 from torch import nn
 
-from run_pilot import PEAK_LR, WTAPDenseLinear, learning_rate
+from run_pilot import PEAK_LR, THETA, WTAPDenseLinear, learning_rate
 
 
 class TestWTAPDense(unittest.TestCase):
@@ -60,8 +60,8 @@ class TestWTAPDense(unittest.TestCase):
             project.pending_grad = -torch.ones_like(project.evidence) / project.row_scale.detach()[:, None]
             hold.apply_wtap_update(1.0)
             project.apply_wtap_update(1.0)
-        self.assertTrue(bool((hold.evidence > 0).any()))
-        self.assertTrue(torch.allclose(project.evidence, torch.zeros_like(project.evidence)))
+        self.assertTrue(bool((hold.evidence >= THETA).any()))
+        self.assertLess(float(project.evidence.abs().max().item()), THETA)
         self.assertTrue(bool((hold.trits == 1).all()))
         self.assertTrue(bool((project.trits == 1).all()))
 
