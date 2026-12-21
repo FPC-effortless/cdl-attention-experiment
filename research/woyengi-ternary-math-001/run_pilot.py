@@ -404,13 +404,14 @@ def train_one(
         lr = learning_rate(step)
         for group in optimizer.param_groups:
             group["lr"] = lr
-        optimizer.step()
         if wtap:
             ratio = lr / PEAK_LR
             for module in wtap:
+                # Apply the trit update with the row scale used to form this step's gradient.
                 module.apply_wtap_update(ratio)
                 if module.last_update:
                     flip_history.append(module.last_update["flip_fraction"])
+        optimizer.step()
         curve.append(float(loss.detach().item()))
 
         if (step + 1) % 64 == 0:
