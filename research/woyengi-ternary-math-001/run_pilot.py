@@ -119,7 +119,7 @@ class WTAPDenseLinear(nn.Module):
         scale = w.abs().mean(dim=1).clamp_min(1e-8)
         q = (w / scale[:, None]).round().clamp(-1, 1).to(torch.int8)
         self.register_buffer("trits", q)
-        self.row_scale = nn.Parameter(scale.clone())
+        self.log_row_scale = nn.Parameter(scale.log())
         self.bias = nn.Parameter(source.bias.detach().clone()) if source.bias is not None else None
         self.register_buffer("evidence", torch.zeros_like(w, dtype=torch.float32))
         self.register_buffer("row_v", torch.zeros(w.shape[0], dtype=torch.float32))
@@ -127,6 +127,10 @@ class WTAPDenseLinear(nn.Module):
         self.register_buffer("step_count", torch.zeros((), dtype=torch.int64))
         self.pending_grad: torch.Tensor | None = None
         self.last_update: dict[str, float] = {}
+
+    @property
+    def row_scale(self) -> torch.Tensor:
+        return self.log_row_scale.exp()
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         w = self.trits.to(dtype=x.dtype) * self.row_scale.to(dtype=x.dtype)[:, None]
@@ -333,29 +337,36 @@ def model_storage_metrics(model: nn.Module, wtap: list[WTAPDenseLinear]) -> dict
     if not selected:
         return {"ff_weight_count": 0}
     fp32_master_plus_adam = 12 * n
+    fp32_training_with_grad = 16 * n
     if not wtap:
         return {
             "ff_weight_count": int(n),
-            "fp32_master_plus_adam_bytes_for_ff": int(fp32_master_plus_adam),
-            "wtap_runtime_state_bytes_for_ff": None,
+            "fp32_parameter_plus_adam_bytes_for_ff": int(fp32_master_plus_adam),
+            "fp32_parameter_adam_plus_gradient_bytes_for_ff": int(fp32_training_with_grad),
+            "wtap_training_state_bytes_for_ff": None,
         }
-    wtap_payload = sum(
+    wtap_persistent = sum(
         m.trits.numel() * m.trits.element_size()
         + m.evidence.numel() * m.evidence.element_size()
         + m.row_v.numel() * m.row_v.element_size()
         + m.col_v.numel() * m.col_v.element_size()
-        + m.row_scale.numel() * m.row_scale.element_size()
+        + m.log_row_scale.numel() * m.log_row_scale.element_size()
         for m in wtap
     )
+    wtap_gradient = 4 * n
+    wtap_training = wtap_persistent + wtap_gradient
     packed_5trit_bytes = sum((m.trits.numel() + 4) // 5 for m in wtap)
     return {
         "ff_weight_count": int(n),
         "ternary_weight_count": int(n),
-        "fp32_master_plus_adam_bytes_for_ff": int(fp32_master_plus_adam),
-        "wtap_dense_runtime_state_bytes_for_ff": int(wtap_payload),
+        "fp32_parameter_plus_adam_bytes_for_ff": int(fp32_master_plus_adam),
+        "fp32_parameter_adam_plus_gradient_bytes_for_ff": int(fp32_training_with_grad),
+        "wtap_persistent_state_bytes_for_ff": int(wtap_persistent),
+        "wtap_temporary_dense_gradient_bytes_for_ff": int(wtap_gradient),
+        "wtap_training_state_bytes_for_ff": int(wtap_training),
         "wtap_packed_5trit_weight_bytes_estimate": int(packed_5trit_bytes),
-        "wtap_vs_fp32_master_adam_payload_ratio": float(wtap_payload / fp32_master_plus_adam),
-        "note": "WTAP runtime retains dense FP32 evidence and expanded int8 trits; 5-trit packing is a payload estimate, not a training kernel.",
+        "wtap_vs_fp32_training_payload_ratio": float(wtap_training / fp32_training_with_grad),
+        "note": "Expanded int8 trits + dense FP32 evidence, factored moments, log-scales and one dense temporary gradient; 5-trit packing is an estimate only.",
     }
 
 
