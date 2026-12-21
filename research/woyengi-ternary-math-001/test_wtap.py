@@ -3,7 +3,7 @@ import unittest
 import torch
 from torch import nn
 
-from run_pilot import WTAPDenseLinear, learning_rate
+from run_pilot import PEAK_LR, WTAPDenseLinear, learning_rate
 
 
 class TestWTAPDense(unittest.TestCase):
@@ -70,7 +70,7 @@ class TestWTAPDense(unittest.TestCase):
         self.assertTrue(all(torch.isfinite(torch.tensor(v)) for v in values))
         self.assertGreater(values[0], 0.0)
         self.assertGreater(values[128], values[-1])
-        self.assertAlmostEqual(values[-1], 0.1 * values[1], places=8)
+        self.assertAlmostEqual(values[-1], 0.1 * PEAK_LR, places=10)
 
 
 if __name__ == "__main__":
