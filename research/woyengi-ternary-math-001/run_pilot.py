@@ -30,7 +30,7 @@ sys.path.insert(0, str(TRAIN_ADAPTER))
 from models import build, logits  # noqa: E402
 
 DATA_URL = "https://s3.amazonaws.com/research.metamind.io/wikitext/wikitext-2-raw-v1.zip"
-DATA_NAME = "wikitext-2-raw-v1"
+DATA_NAME = "wikitext-2-raw"
 SEEDS = (9001, 9011)
 ARCHITECTURES = ("HH", "U")
 METHODS = ("fp32", "ternary_ste", "wtap_hold", "wtap_project")
