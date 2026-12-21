@@ -31,7 +31,7 @@ class TestWTAPDense(unittest.TestCase):
         self.assertEqual(tuple(layer.pending_grad.shape), (5, 7))
         self.assertTrue(torch.isfinite(layer.pending_grad).all())
         self.assertIsNotNone(x.grad)
-        self.assertIsNotNone(layer.row_scale.grad)
+        self.assertIsNotNone(layer.log_row_scale.grad)
         self.assertIsNotNone(layer.bias.grad)
 
     def test_subthreshold_evidence_accumulates_until_a_trit_flip(self):
